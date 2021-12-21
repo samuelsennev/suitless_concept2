@@ -1,9 +1,10 @@
 <?php
 
 // use Inertia\Inertia;
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\PageController;
-// use Illuminate\Foundation\Application;
+use App\Http\Controllers\Web\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -18,6 +19,9 @@ use App\Http\Controllers\Web\PageController;
 
 Route::get('/', [PageController::class, 'welcome'])->name('welcome');
 
-Route::group(['middleare' => ['auth:sanctum', 'verified']], function (){
+Route::middleware('auth:sanctum')->group(function(){
     Route::get('/dashboard', [PageController::class, 'dashboard'])->name('dashboard');
+    Route::get('/chat', [PageController::class, 'chat'])->name('chat');
+
+    Route::get('/my-profile', [PageController::class, 'myProfile'])->name('my-profile');
 });

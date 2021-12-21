@@ -1,25 +1,27 @@
 <template>
     <jet-action-section>
         <template #title>
-            Two Factor Authentication
+            Autenticação em 2 etapas
         </template>
 
         <template #description>
-            Add additional security to your account using two factor authentication.
+            Sim, o nome é meio estranho... o que acontece na prática é que sua conta terá mais uma fase de segurança.
         </template>
 
         <template #content>
             <h3 class="text-lg font-medium text-gray-900" v-if="twoFactorEnabled">
-                You have enabled two factor authentication.
+                Você ativou a segunda camada de verificação!
             </h3>
 
             <h3 class="text-lg font-medium text-gray-900" v-else>
-                You have not enabled two factor authentication.
+                Você não ativou a sua camada de verificação!
             </h3>
 
             <div class="mt-3 max-w-xl text-sm text-gray-600">
                 <p>
-                    When two factor authentication is enabled, you will be prompted for a secure, random token during authentication. You may retrieve this token from your phone's Google Authenticator application.
+                    Quando essa autenticação for ativada, 
+                    você terá um token seguro e 
+                    aleatório. Para acessar esse token, gerado a cada alguns instantes, basta entrar no apliactivo do Google Authenticator no seu celular.
                 </p>
             </div>
 
@@ -27,7 +29,7 @@
                 <div v-if="qrCode">
                     <div class="mt-4 max-w-xl text-sm text-gray-600">
                         <p class="font-semibold">
-                            Two factor authentication is now enabled. Scan the following QR code using your phone's authenticator application.
+                            Segunda camada de verificação ativada. Entre no Google Authenticator e escaneie o QR code.
                         </p>
                     </div>
 
@@ -38,7 +40,8 @@
                 <div v-if="recoveryCodes.length > 0">
                     <div class="mt-4 max-w-xl text-sm text-gray-600">
                         <p class="font-semibold">
-                            Store these recovery codes in a secure password manager. They can be used to recover access to your account if your two factor authentication device is lost.
+                            Salve esses códigos de recuperação em um local seguro, pelo amor que você tem da vida. 
+                            Eles podem ser usados para recuperar a sua conta, caso o Google Authenticator tenha dado pau, impedindo de acessar os tokens.
                         </p>
                     </div>
 
@@ -54,7 +57,7 @@
                 <div v-if="! twoFactorEnabled">
                     <jet-confirms-password @confirmed="enableTwoFactorAuthentication">
                         <jet-button type="button" :class="{ 'opacity-25': enabling }" :disabled="enabling">
-                            Enable
+                            Ativar
                         </jet-button>
                     </jet-confirms-password>
                 </div>
@@ -63,13 +66,13 @@
                     <jet-confirms-password @confirmed="regenerateRecoveryCodes">
                         <jet-secondary-button class="mr-3"
                                         v-if="recoveryCodes.length > 0">
-                            Regenerate Recovery Codes
+                            Gerar novos codigos de recuperação
                         </jet-secondary-button>
                     </jet-confirms-password>
 
                     <jet-confirms-password @confirmed="showRecoveryCodes">
                         <jet-secondary-button class="mr-3" v-if="recoveryCodes.length === 0">
-                            Show Recovery Codes
+                            Mostrar códigos de recuperação
                         </jet-secondary-button>
                     </jet-confirms-password>
 
@@ -77,7 +80,7 @@
                         <jet-danger-button
                                         :class="{ 'opacity-25': disabling }"
                                         :disabled="disabling">
-                            Disable
+                            Desativar
                         </jet-danger-button>
                     </jet-confirms-password>
                 </div>

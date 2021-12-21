@@ -5,12 +5,15 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 class PageController extends Controller
 {
-    public function welcome(){
+    static function welcome(){
         return Inertia::render('Welcome', [
             'canLogin' => Route::has('login'),
             'canRegister' => Route::has('register'),
@@ -21,5 +24,17 @@ class PageController extends Controller
 
     public function dashboard(){
         return Inertia::render('Dashboard');
+    }
+
+    public function chat(){
+        return Inertia::render('Chat');
+    }
+
+    public function myProfile(){
+        $userLogged = Auth::user();
+
+        return Inertia::render('Profile/MyProfile', [
+            'user' => $userLogged,
+        ]);
     }
 }

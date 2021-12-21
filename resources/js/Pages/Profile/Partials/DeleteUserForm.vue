@@ -1,32 +1,32 @@
 <template>
     <jet-action-section>
         <template #title>
-            Delete Account
+            Excluir a minha conta
         </template>
 
         <template #description>
-            Permanently delete your account.
+            Ah, pode parar! Quer mesmo excluir a sua conta? Não tem volta... sua conta será excluída pra sempre 
         </template>
 
         <template #content>
             <div class="max-w-xl text-sm text-gray-600">
-                Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.
+               Assim que excluir, todas as informações vinculadas à sua conta serão excluídas permanentemente. Antes de excluir a sua conta, sugiro que faça o download de alguma informação importante.
             </div>
 
             <div class="mt-5">
                 <jet-danger-button @click="confirmUserDeletion">
-                    Delete Account
+                    Excluir minha conta
                 </jet-danger-button>
             </div>
 
             <!-- Delete Account Confirmation Modal -->
             <jet-dialog-modal :show="confirmingUserDeletion" @close="closeModal">
                 <template #title>
-                    Delete Account
+                    Excluir minha conta
                 </template>
 
                 <template #content>
-                    Are you sure you want to delete your account? Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.
+                    Tem certeza disso? Novamente, você não terá mais nenhuma informação aqui dentro. Se quiser mesmo apagar a sua conta, digite a sua senha abaixo. :(
 
                     <div class="mt-4">
                         <jet-input type="password" class="mt-1 block w-3/4" placeholder="Password"
@@ -40,11 +40,11 @@
 
                 <template #footer>
                     <jet-secondary-button @click="closeModal">
-                        Cancel
+                        Cancelar
                     </jet-secondary-button>
 
                     <jet-danger-button class="ml-2" @click="deleteUser" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
-                        Delete Account
+                        Excluir minha conta
                     </jet-danger-button>
                 </template>
             </jet-dialog-modal>
