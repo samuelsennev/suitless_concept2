@@ -57,13 +57,19 @@ class MessageController extends Controller
      */
     public function store(Request $request)
     {
-        $message = new Message();
-        $message->user_from = Auth::user()->id;
-        $message->user_to = $request->user_to;
-        $message->content = filter_var($request->content, FILTER_SANITIZE_STRIPPED);
-        $message->save();
-
-        Event::dispatch(new SendMessage($message, $request->user_to));
+        if(strip_tags($request->content) == ""){
+            return response()->json([
+                'error' => 'Você precisa digitar alguma coisa!'
+            ], Response::HTTP_OK);
+        } else {
+            $message = new Message();
+            $message->user_from = Auth::user()->id;
+            $message->user_to = $request->user_to;
+            $message->content = filter_var($request->content, FILTER_SANITIZE_STRIPPED);
+            $message->save();
+    
+            Event::dispatch(new SendMessage($message, $request->user_to));
+        }
     }
 
     /**

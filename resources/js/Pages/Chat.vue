@@ -18,17 +18,19 @@
                                 :class="(userActive && userActive.id == user.id) ? 'bg-gray-200 bg-opacity-50' : ''"
                                 class="p-6 text-lg text-gray-600 leading-7 font-semibold border-b border-gray-200 overflow-auto hover:bg-gray-200 hover:bg-opacity-50 hover:cursor-pointer">
                                 <img class="h-20 mx-auto rounded-full object-cover" :src="user.profile_photo_url">
-                                <p class="text-center sm:font-sm overflow-hidden" style="word-wrap: break-word">
-                                    {{ user.name }}
-                                    <span v-if="user.notification" class="ml-2 w-2 h-2 newMessageAlert rounded-full"></span>
-                                </p>
+                                <div class="w-8/12 mx-auto">
+                                    <p class="text-center overflow-hidden" style="word-wrap: break-word">
+                                        {{ user.name }}
+                                        <span v-if="user.notificationCounter" class="ml-2 px-2 text-sm text-center text-white newMessageAlert rounded-full"> {{ user.notificationCounter }} </span>
+                                    </p>    
+                                </div>
                             </li>
                         </ul>
                     </div>
 
                     <!-- Message box -->
                     <div class="w-full bg-white shadow-xl sm:rounded-lg flex flex-col justify-between" id="messageBox" style="display: none">
-                        <button @click="backToPartners()" class="font-semibold pl-3 pt-3">
+                        <button @click="exitChat()" class="font-semibold pl-3 pt-3">
                             <p class="float-left bg-gray-200 rounded shadow-lg p-2">Voltar</p>
                         </button>
                         <div class="w-6/12 mx-auto inline-flex flex flex-col">
@@ -53,6 +55,7 @@
 
                         <!-- Form -->
                         <div v-if="userActive" class="w-full bg-gray-200 bg-opacity-25 p-6 border-t border-gray-200">
+                            <span class="mb-3 font-semibold">{{ error.message }}</span>
                             <form v-on:submit.prevent="sendMessage">
                                 <div class="flex rounded-md overflow-hidden border border-gray-100">
                                     <input v-model="message" type="text" class="flex-1 px-4 py-2 text-sm border-gray-300 focus:outline-none">
@@ -84,8 +87,11 @@
                 messages: [],
                 userActive: null,
                 message: '',
-                notification: false,
+                notification: [],
                 searchPartner: false,
+                error: {
+                    message: ""
+                },
             }
         },
         computed: {
@@ -107,11 +113,6 @@
                 }
             },
 
-            backToPartners: function(){
-                document.getElementById('partners').style.display = '';
-                document.getElementById('messageBox').style.display = 'none';
-            },
-
             loadMessages: async function(userId) {
                 document.getElementById('partners').style.display = 'none';
                 document.getElementById('messageBox').style.display = '';
@@ -131,7 +132,26 @@
                 })
 
                 if(user) {
+                    this.notification.forEach(notific => {
+                        if(notific.user_from === user[0].id){
+                            console.log(this.notification)
+                            if (notific.user_from === user[0].id) {
+                                axios.delete(route('api.destroyNotification', [user[0].id, this.user.id]))
+
+                                this.notification.splice(notific, user[0].notificationCounter);
+                            }
+                        }
+                    });
+
                     user[0].notification = false
+                    user[0].notificationCounter = undefined
+
+                    if(this.notification.length <= 0){
+                        this.$page.props.user.notifications = false;
+                    }
+
+                    console.log(user[0].notificationCounter)
+                    console.log(this.notification)
                 }
 
                 this.scrollToBottom();
@@ -142,15 +162,19 @@
                     'content': this.message,
                     'user_to': this.userActive.id,
                 }).then(response => {
-                    this.messages.push({
-                        'user_from': this.user.id,
-                        'user_to': this.userActive.id,
-                        'content': this.message,
-                        'created_at': new Date().toISOString(),
-                        'updated_at': new Date().toISOString(),
-                    })
+                    if(response.data.error){
+                        this.error.message = response.data.error
+                    } else {
+                        this.messages.push({
+                            'user_from': this.user.id,
+                            'user_to': this.userActive.id,
+                            'content': this.message,
+                            'created_at': new Date().toISOString(),
+                            'updated_at': new Date().toISOString(),
+                        })
 
-                    this.message = '';
+                        this.message = '';
+                    }
                 });
 
                 await axios.post('api/notification/store', {
@@ -160,11 +184,53 @@
 
                 this.scrollToBottom();
             },
+
+            exitChat: async function(){
+                document.getElementById('partners').style.display = '';
+                document.getElementById('messageBox').style.display = 'none';
+
+                Echo.private(`user.${this.user.id}`).listen('.SendMessage', async (e) => {
+                    if(e.message){
+                        const user = this.users.filter((user) => {
+                            if(user.id === e.message.user_from) {
+                                return user;
+                            }
+                        })
+
+                        if(user) {
+                            user[0].notification = true
+                            if(user[0].notificationCounter){
+                                user[0].notificationCounter += 1
+                            } else {
+                                user[0].notificationCounter = 1
+                            }
+
+                            this.notification.push({'user_from': user[0].id})
+                        }
+                        this.$page.props.user.notifications = true;
+                    }
+
+                    // console.log(e)
+                })
+            }
         },
 
         mounted() {
             axios.get('api/users').then(response => {
                 this.users = response.data.users;
+                this.notification = response.data.notification
+
+                let counter = 1
+                this.users.forEach(usr => {
+                    this.notification.forEach(notific => {
+                        if(usr.id === notific.user_from){
+                            usr.notification = true
+                            usr.notificationCounter = counter;
+                            counter++;
+                        }
+                    })
+                    counter = 1
+                });
             })
 
             Echo.private(`user.${this.user.id}`).listen('.SendMessage', async (e) => {
@@ -179,7 +245,15 @@
                     })
                     if(user) {
                         user[0].notification = true
+                        if(user[0].notificationCounter){
+                            user[0].notificationCounter += 1
+                        } else {
+                            user[0].notificationCounter = 1
+                        }
+
+                        this.notification.push({'user_from': user[0].id})
                     }
+                    this.$page.props.user.notifications = true;
                 }
             })
         },
@@ -225,7 +299,7 @@
 }
 
 .newMessageAlert {
-    background: #ff7247;
+    background-color: #ff7247;
 }
 
 .messageFromMe {

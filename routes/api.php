@@ -30,8 +30,8 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::post('/messages/store', [MessageController::class, 'store'])->name('api.storeMessage');
 
     Route::post('/notification/store', [NotificationController::class, 'store'])->name('api.storeNotification');
-    Route::get('/notification/get', [NotificationController::class, 'get'])->name('api.getNotification');
-    Route::post('/notification/destroy/{notification_id}', [NotificationController::class, 'destroy'])->name('api.destroyNotification');
+    Route::get('/notification/get/{userId}', [NotificationController::class, 'get'])->name('api.getNotification');
+    Route::delete('/notification/destroy/{user_from}/{user_to}', [NotificationController::class, 'destroy'])->name('api.destroyNotification');
 
     Route::get('/experience/get', [UserController::class, 'getExp'])->name('api.getExp');
     Route::post('/experience/store', [UserController::class, 'storeExp'])->name('api.storeExp');

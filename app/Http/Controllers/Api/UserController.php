@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Notification;
 use App\Models\User;
 use App\Models\UserExperience;
 use App\Models\UserGraduation;
@@ -29,9 +30,11 @@ class UserController extends Controller
         //List user's logged partnership with status = 1
         $userLoggedId = Auth::user()->id;
         $users = User::where('id', "!=", $userLoggedId)->get();
-        
+        $notification = Notification::select('user_from')->where('user_to', '=', Auth::user()->id)->get();
+
         return response()->json([
-            'users' => $users
+            'users' => $users,
+            'notification' => $notification,
         ], Response::HTTP_OK);
     }
 

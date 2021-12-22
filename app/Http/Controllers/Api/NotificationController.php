@@ -7,6 +7,7 @@ use App\Models\Notification;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Symfony\Component\HttpFoundation\Response;
 
 class NotificationController extends Controller
 {
@@ -18,15 +19,27 @@ class NotificationController extends Controller
         $notification->save();
     }
 
-    static public function get(){
-        $notification = Notification::where('user_to', '=', Auth::user()->id)->get();
+    static public function get($userId){
+        $notification = Notification::where('user_to', '=', $userId)->get();
 
         if(count($notification) > 0) {
-            dd('tem notification');
+            return response()->json([
+                'notification' => $notification
+            ], Response::HTTP_OK);
         }
     }
 
-    public function destroy($id){
+    public function destroy(User $user_from, User $user_to){
+        $notification = Notification::where('user_from', '=', $user_from->id)->where('user_to', '=', $user_to->id)->get();
 
+        if(count($notification) > 0){
+            foreach($notification as $notific){
+                $notific->delete();
+            }
+
+            return response()->json([
+                'notification' => 'Notificação foi excluída'
+            ], Response::HTTP_OK);
+        }
     }
 }

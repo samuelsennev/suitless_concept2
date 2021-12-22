@@ -30,6 +30,7 @@
                                 </jet-nav-link>
                                 <jet-nav-link :href="route('chat')" :active="route().current('chat')" class="text-white text-lg font-semibold">
                                     Conversas
+                                    <span v-if="$page.props.user.notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
                                 </jet-nav-link>
                             </div>
                         </div>
@@ -166,6 +167,7 @@
                         </jet-responsive-nav-link>
                         <jet-responsive-nav-link :href="route('chat')" :active="route().current('chat')" class="text-white">
                             Conversas
+                            <span v-if="$page.props.user.notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
                         </jet-responsive-nav-link>
                     </div>
 
@@ -302,5 +304,13 @@
                 this.$inertia.post(route('logout'));
             },
         },
+
+        mounted() {
+            axios.get(route('api.getNotification', this.$page.props.user.id)).then(response => {
+                if(response.data != ""){
+                    this.$page.props.user.notifications = true;
+                }
+            })
+        }
     })
 </script>

@@ -3,6 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        
+        <!-- Favicon -->
+        <link rel="shortcut icon" href="{{ url('images/favicon.ico') }}">
 
         <title inertia>{{ config('app.name') }}</title>
 
@@ -11,6 +14,7 @@
 
         <!-- Styles -->
         <link rel="stylesheet" href="{{ mix('css/app.css') }}">
+
 
         <!-- Scripts -->
         @routes

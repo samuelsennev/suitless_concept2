@@ -10,7 +10,7 @@
                 <div class="bg-white shadow-xl flex rounded">
                     <div class="w-full text-center">
                         <div class="w-full flex flex-col p-6">
-                            <img :src="user.profile_photo_path" :alt="user.name" class="rounded-full h-40 w-40 mx-auto">
+                            <img :src="user.profile_photo_url" :alt="user.name" class="rounded-full h-40 w-40 mx-auto">
                         </div>
 
                         <div class="w-full flex flex-col pb-6 mx-auto">
@@ -364,7 +364,7 @@
             destroyExp: function(value) {
                 axios.delete(route('api.destroyExp', value)).then(response => {
                     // Find the experience and remove from the array
-                    for (var i =0; i < this.userExperiences.length; i++) {
+                    for (var i = 0; i < this.userExperiences.length; i++) {
                         if (this.userExperiences[i].id === value) {
                             this.userExperiences.splice(i,1);
                             break;
@@ -443,7 +443,7 @@
             destroyGrad: function(value) {
                 axios.delete(route('api.destroyGrad', value)).then(response => {
                     // Find the experience and remove from the array
-                    for (var i =0; i < this.userGraduations.length; i++) {
+                    for (var i = 0; i < this.userGraduations.length; i++) {
                         if (this.userGraduations[i].id === value) {
                             this.userGraduations.splice(i,1);
                             break;
