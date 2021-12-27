@@ -3,6 +3,11 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Partnership;
+use App\Models\User;
+use App\Models\UserExperience;
+use App\Models\UserGraduation;
+use App\Models\UserOccupationArea;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -22,12 +27,20 @@ class PageController extends Controller
         ]);
     }
 
-    public function dashboard(){
-        return Inertia::render('Dashboard');
+    public function home(){
+        return Inertia::render('Home');
     }
 
     public function chat(){
         return Inertia::render('Chat');
+    }
+
+    public function findPartner(){
+        return Inertia::render('FindPartner');
+    }
+
+    public function showPartners(){
+        return Inertia::render('ShowPartners');
     }
 
     public function myProfile(){
@@ -36,5 +49,53 @@ class PageController extends Controller
         return Inertia::render('Profile/MyProfile', [
             'user' => $userLogged,
         ]);
+    }
+
+    public function getUserPage($userId){
+        if($userId == Auth::user()->id){
+            return redirect()->route('my-profile');
+        } else {
+            $userFound = User::select(
+                'id',
+                'name',
+                'profile_photo_path',
+                'bio'
+            )->where(
+                'users.id', '=', $userId
+            )->first();
+    
+            if($userFound){
+                $userFoundOccupationAreas = UserOccupationArea::select(
+                    'area',
+                )->where(
+                    'user_id', '=', $userId
+                )->get();
+    
+                $userFoundExperiences = UserExperience::select(
+                    'locale',
+                    'experience',
+                    'experience_date',
+                )->where(
+                    'user_id', '=', $userId
+                )->get();
+    
+                $userFoundGraduations = UserGraduation::select(
+                    'locale',
+                    'course',
+                    'graduation_date',
+                )->where(
+                    'user_id', '=', $userId
+                )->get();
+    
+                return Inertia::render('Users/UserProfile', [
+                    'userFound' => $userFound,
+                    'userFoundOccupationAreas' => $userFoundOccupationAreas,
+                    'userFoundExperiences' => $userFoundExperiences,
+                    'userFoundGraduations' => $userFoundGraduations,
+                ]);
+            } else {
+                return 'esse usuário não existe...';
+            }
+        }
     }
 }

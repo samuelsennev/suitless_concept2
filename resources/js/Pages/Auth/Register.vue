@@ -31,6 +31,11 @@
             </div>
 
             <div class="mt-4">
+                <jet-label for="birthday" value="Data do seu nascimento" />
+                <jet-input id="birthday" type="date" class="mt-1 block w-full" v-model="form.birthday" required/>
+            </div>
+
+            <div class="mt-4">
                 <jet-label for="password" value="Senha" />
                 <jet-input id="password" type="password" class="mt-1 block w-full" v-model="form.password" required autocomplete="new-password" />
             </div>
@@ -96,6 +101,7 @@
                     email: '',
                     bio: '',
                     phone: '',
+                    birthday: '',
                     password: '',
                     password_confirmation: '',
                     terms: false,

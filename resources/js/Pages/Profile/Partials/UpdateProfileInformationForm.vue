@@ -67,6 +67,13 @@
                 <jet-input id="phone" type="text" class="mt-1 block w-full" v-model="form.phone" autocomplete="phone" />
                 <jet-input-error :message="form.errors.phone" class="mt-2" />
             </div>
+
+            <!-- Birthday -->
+            <div class="col-span-6 sm:col-span-4">
+                <jet-label for="birthday" value="Data de nascimento" />
+                <jet-input id="birthday" type="date" class="mt-1 block w-full" v-model="form.birthday" autocomplete="birthday" />
+                <jet-input-error :message="form.errors.birthday" class="mt-2" />
+            </div>
         </template>
 
         <template #actions>
@@ -112,6 +119,7 @@
                     email: this.user.email,
                     phone: this.user.phone,
                     bio: this.user.bio,
+                    birthday: this.user.birthday,
                     photo: null,
                 }),
 

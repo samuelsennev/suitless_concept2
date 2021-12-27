@@ -1,5 +1,5 @@
 <template>
-    <app-layout title="My Profile">
+    <app-layout title="Meu Perfil">
         <template #header>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 Mas que belo ser humano, fala sério :)
@@ -21,6 +21,44 @@
                 </div>
             </div>
             <div class="max-w-3xl mt-3 mx-auto sm:px-6 lg:px-8">
+                <div class="w-10/12 inline-flex flex flex-col">
+                    <p class="font-semibold text-base m-2 mt-5">Áreas que você tem interesse em</p>
+                </div>
+                <div 
+                    @click="addOccupationArea = !addOccupationArea"
+                    class="w-2/12 inline-flex flex flex-col bg-white shadow-lg hover:bg-gray-600 hover:bg-opacity-50 hover:text-white hover:cursor-pointer rounded">
+                    <p class="w-full font-semibold text-base my-2 text-center" id="addText">Add</p>
+                </div>
+                <hr class="my-3">
+                <!-- Add Occupation Area Form -->
+                <div :class="{'hidden': !addOccupationArea}" class="w-full mb-3" id="addOccupationAreaForm">
+                    <div class="bg-white shadow-xl flex p-6 px-auto overflow-hidden rounded">
+                        <div class="w-full">
+                            <form v-on:submit.prevent="storeOccupationArea">
+                                <div class="w-full">
+                                    <label for="área">Qual a área de atuação você tem interesse em atuar?</label>
+                                    <jet-input-error :message="errorFormat(occupationAreaForm.errors.área)" class="mt-2 font-semibold" />
+                                </div>
+                                <div class="w-full pt-3 border-b-2">
+                                    <input class="w-full rounded border-none" type="text" name="área" id="área" placeholder="Ex.: Tecnologia, Marketing, ..." maxlength="255">
+                                </div>
+                                <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!-- Occupation areas -->
+                <span class="mb-3 font-semibold">{{ occupationResponse.message }}</span>
+                <div v-if="userOccupationAreas.length > 0" class="grid grid-cols-2 md:grid-cols-4">
+                    <div class="p-3" v-for="area in userOccupationAreas" :key="area.id" >
+                        <div class="text-sm">
+                            <p class="userOccupationAreas p-3 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-200 rounded-lg shadow-lg text-center" style="word-wrap: break-word">
+                                {{ area.area }}
+                                <a href="#" @click="destroyOccupation(area.id)" class="w-full p-1 mt-3 inline-flex flex flex-col text-center text-white bg-red-500 shadow-lg hover:bg-red-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">Apagar</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
                 <div class="w-10/12 inline-flex flex flex-col">
                     <p class="font-semibold text-base m-2 mt-5">Experiências</p>
                 </div>
@@ -47,7 +85,7 @@
                                     <jet-input-error :message="errorFormat(expForm.errors.experiência)" class="mt-2 font-semibold" />
                                 </div>
                                 <div class="w-full pt-3 border-b-2">
-                                    <input class="w-full rounded border-none" type="text" name="experiência" id="experiência" placeholder="Ex.: Programador Web" maxlength="100">
+                                    <input class="w-full rounded border-none" type="text" name="experiência" id="experiência" placeholder="Ex.: Experiência em Programação Web" maxlength="100">
                                 </div>
                                 <div class="w-full pt-3">
                                     <label for="quando">Quando foi?</label>
@@ -147,7 +185,7 @@
                                     <jet-input-error :message="errorFormat(gradForm.errors.formação)" class="mt-2 font-semibold" />
                                 </div>
                                 <div class="w-full pt-3 border-b-2">
-                                    <input class="w-full rounded border-none" type="text" name="formação" id="formação" placeholder="Ex.: Programador Web" maxlength="100">
+                                    <input class="w-full rounded border-none" type="text" name="formação" id="formação" placeholder="Ex.: Formação/Certificado em Marketing" maxlength="100">
                                 </div>
                                 <div class="w-full pt-3">
                                     <label for="data_da_formação">Quando se formou/formará?</label>
@@ -238,16 +276,31 @@
         },
         data() {
             return {
+                userOccupationAreas: [],
+                addOccupationArea: false,
+
                 userExperiences: [],
                 addExp: false,
+
                 userGraduations: [],
                 addGrad: false,
+
+                occupationResponse: {
+                    message: ""
+                },
+
                 expResponse: {
                     message: ""
                 },
                 gradResponse: {
                     message: ""
                 },
+
+                occupationAreaForm: this.$inertia.form({
+                    _method: 'POST',
+                    área: '',
+                    errors: [],
+                }),
 
                 expForm: this.$inertia.form({
                     _method: 'POST',
@@ -295,6 +348,49 @@
                 }
 
                 return error
+            },
+
+            scrollToItem: function(value){
+                if(this.userOccupationAreas.length) {
+                    document.querySelectorAll(`.${value}:last-child`)[0].scrollIntoView();
+                }
+            },
+
+            storeOccupationArea: function(){
+                this.occupationAreaForm.área = document.getElementById('área').value
+                
+                axios.post(route('api.storeOccupation'), {
+                    'área': this.occupationAreaForm.área
+                }).then(response => {
+                    if(response.data.errors){
+                        this.occupationAreaForm.errors = response.data.errors
+                    } else {
+                        document.getElementById('área').value = ''
+                        this.addOccupationArea = !this.addOccupationArea
+                        this.userOccupationAreas.unshift(response.data.occupation)
+                        this.occupationResponse.message = response.data.message
+                    }
+                })
+            },
+
+            destroyOccupation: function(value) {
+                axios.delete(route('api.destroyOccupation', value)).then(response => {
+                    // Find the experience and remove from the array
+                    for (var i = 0; i < this.userOccupationAreas.length; i++) {
+                        if (this.userOccupationAreas[i].id === value) {
+                            this.userOccupationAreas.splice(i,1);
+                            break;
+                        }
+                    }
+
+                    if(this.userOccupationAreas.length <= 0){
+                        
+                    }
+
+                    this.occupationResponse.message = response.data.message
+                })
+
+                this.scrollToItem('userOccupationAreas')
             },
 
             storeExp: function() {
@@ -455,6 +551,10 @@
             },
         },
         mounted() {
+            axios.get(route('api.getOccupation')).then(response => {
+                this.userOccupationAreas = response.data.userOccupationArea;
+            })
+
             axios.get(route('api.getExp')).then(response => {
                 this.userExperiences = response.data.userExperiences;
             })

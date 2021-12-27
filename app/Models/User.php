@@ -28,6 +28,7 @@ class User extends Authenticatable
         'email',
         'bio',
         'phone',
+        'birthday',
         'password',
         'profile_photo_path'
     ];

@@ -10,20 +10,18 @@
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
                 <div class="flex">
                     <!-- List users -->
-                    <div class="partners w-8/12 mx-auto bg-white shadow-xl sm:rounded-lg overflow-y-auto" id="partners">
+                    <div class="partners lg:w-6/12 w-full mx-auto bg-white shadow-xl sm:rounded-lg overflow-y-auto" id="partners">
                         <ul>
                             <li 
                                 v-for="user in users" :key="user.id"
                                 @click="() => {loadMessages(user.id)}"
                                 :class="(userActive && userActive.id == user.id) ? 'bg-gray-200 bg-opacity-50' : ''"
-                                class="p-6 text-lg text-gray-600 leading-7 font-semibold border-b border-gray-200 overflow-auto hover:bg-gray-200 hover:bg-opacity-50 hover:cursor-pointer">
-                                <img class="h-20 mx-auto rounded-full object-cover" :src="user.profile_photo_url">
-                                <div class="w-8/12 mx-auto">
-                                    <p class="text-center overflow-hidden" style="word-wrap: break-word">
-                                        {{ user.name }}
-                                        <span v-if="user.notificationCounter" class="ml-2 px-2 text-sm text-center text-white newMessageAlert rounded-full"> {{ user.notificationCounter }} </span>
-                                    </p>    
-                                </div>
+                                class="flex p-6 text-lg text-gray-600 leading-7 font-semibold border-b border-gray-200 overflow-auto hover:bg-gray-200 hover:bg-opacity-50 hover:cursor-pointer">
+                                <img class="flex h-20 rounded-full object-cover" :src="user.profile_photo_url">
+                                <p class="flex my-auto ml-3 overflow-hidden" style="word-wrap: break-word">
+                                    {{ user.name }}
+                                    <span v-if="user.chatNotificationCounter" class="ml-2 px-2 my-auto text-sm text-center text-white newMessageAlert rounded-full"> {{ user.chatNotificationCounter }} </span>
+                                </p>
                             </li>
                         </ul>
                     </div>
@@ -58,7 +56,7 @@
                             <span class="mb-3 font-semibold">{{ error.message }}</span>
                             <form v-on:submit.prevent="sendMessage">
                                 <div class="flex rounded-md overflow-hidden border border-gray-100">
-                                    <input v-model="message" type="text" class="flex-1 px-4 py-2 text-sm border-gray-300 focus:outline-none">
+                                    <input v-model="message" type="text" class="flex-1 px-4 py-2 text-sm border-gray-300 focus:outline-none rounded-l-md">
                                     <button type="submit" class="px-6 bg-indigo-500 hover:bg-indigo-600 text-white py-2">></button>
                                 </div>
                             </form>
@@ -87,7 +85,7 @@
                 messages: [],
                 userActive: null,
                 message: '',
-                notification: [],
+                chat_notification: [],
                 searchPartner: false,
                 error: {
                     message: ""
@@ -132,26 +130,22 @@
                 })
 
                 if(user) {
-                    this.notification.forEach(notific => {
+                    this.chat_notification.forEach(notific => {
                         if(notific.user_from === user[0].id){
-                            console.log(this.notification)
                             if (notific.user_from === user[0].id) {
-                                axios.delete(route('api.destroyNotification', [user[0].id, this.user.id]))
+                                axios.delete(route('api.destroyChatNotification', [user[0].id, this.user.id]))
 
-                                this.notification.splice(notific, user[0].notificationCounter);
+                                this.chat_notification.splice(notific, user[0].chatNotificationCounter);
                             }
                         }
                     });
 
-                    user[0].notification = false
-                    user[0].notificationCounter = undefined
+                    user[0].chat_notification = false
+                    user[0].chatNotificationCounter = null
 
-                    if(this.notification.length <= 0){
-                        this.$page.props.user.notifications = false;
+                    if(this.chat_notification.length <= 0){
+                        this.$page.props.user.chat_notifications = false;
                     }
-
-                    console.log(user[0].notificationCounter)
-                    console.log(this.notification)
                 }
 
                 this.scrollToBottom();
@@ -177,9 +171,8 @@
                     }
                 });
 
-                await axios.post('api/notification/store', {
+                await axios.post(route('api.storeChatNotification'), {
                     'user_to': this.userActive.id,
-                    'content': `${this.user.name} enviou uma mensagem para você`,
                 });
 
                 this.scrollToBottom();
@@ -198,19 +191,17 @@
                         })
 
                         if(user) {
-                            user[0].notification = true
-                            if(user[0].notificationCounter){
-                                user[0].notificationCounter += 1
+                            user[0].chat_notification = true
+                            if(user[0].chatNotificationCounter){
+                                user[0].chatNotificationCounter += 1
                             } else {
-                                user[0].notificationCounter = 1
+                                user[0].chatNotificationCounter = 1
                             }
 
-                            this.notification.push({'user_from': user[0].id})
+                            this.chat_notification.push({'user_from': user[0].id})
                         }
-                        this.$page.props.user.notifications = true;
+                        this.$page.props.user.chat_notifications = true;
                     }
-
-                    // console.log(e)
                 })
             }
         },
@@ -218,14 +209,14 @@
         mounted() {
             axios.get('api/users').then(response => {
                 this.users = response.data.users;
-                this.notification = response.data.notification
+                this.chat_notification = response.data.chat_notification
 
                 let counter = 1
                 this.users.forEach(usr => {
-                    this.notification.forEach(notific => {
+                    this.chat_notification.forEach(notific => {
                         if(usr.id === notific.user_from){
-                            usr.notification = true
-                            usr.notificationCounter = counter;
+                            usr.chat_notification = true
+                            usr.chatNotificationCounter = counter;
                             counter++;
                         }
                     })
@@ -244,16 +235,16 @@
                         }
                     })
                     if(user) {
-                        user[0].notification = true
-                        if(user[0].notificationCounter){
-                            user[0].notificationCounter += 1
+                        user[0].chat_notification = true
+                        if(user[0].chatNotificationCounter){
+                            user[0].chatNotificationCounter += 1
                         } else {
-                            user[0].notificationCounter = 1
+                            user[0].chatNotificationCounter = 1
                         }
 
-                        this.notification.push({'user_from': user[0].id})
+                        this.chat_notification.push({'user_from': user[0].id})
                     }
-                    this.$page.props.user.notifications = true;
+                    this.$page.props.user.chat_notifications = true
                 }
             })
         },

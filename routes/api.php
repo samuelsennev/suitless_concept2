@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\PartnershipController;
+use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -29,9 +31,13 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::get('/messages/{user}', [MessageController::class, 'listMessages'])->name('api.getMessages');
     Route::post('/messages/store', [MessageController::class, 'store'])->name('api.storeMessage');
 
-    Route::post('/notification/store', [NotificationController::class, 'store'])->name('api.storeNotification');
-    Route::get('/notification/get/{userId}', [NotificationController::class, 'get'])->name('api.getNotification');
-    Route::delete('/notification/destroy/{user_from}/{user_to}', [NotificationController::class, 'destroy'])->name('api.destroyNotification');
+    Route::post('/chat/notification/store', [NotificationController::class, 'storeChatNotific'])->name('api.storeChatNotification');
+    Route::get('/chat/notification/get/{userId}', [NotificationController::class, 'getChatNotific'])->name('api.getChatNotification');
+    Route::delete('/chat/notification/destroy/{user_from}/{user_to}', [NotificationController::class, 'destroyChatNotific'])->name('api.destroyChatNotification');
+
+    Route::post('/parceria/notification/store', [NotificationController::class, 'storePartnerNotific'])->name('api.storePartnerNotification');
+    Route::get('/parceria/notification/get/{userId}', [NotificationController::class, 'getPartnerNotific'])->name('api.getPartnerNotification');
+    Route::delete('/parceria/notification/destroy/{user_to}', [NotificationController::class, 'destroyPartnerNotific'])->name('api.destroyPartnerNotification');
 
     Route::get('/experience/get', [UserController::class, 'getExp'])->name('api.getExp');
     Route::post('/experience/store', [UserController::class, 'storeExp'])->name('api.storeExp');
@@ -42,4 +48,20 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::post('/graduation/store', [UserController::class, 'storeGrad'])->name('api.storeGrad');
     Route::put('/graduation/update/{graduation}', [UserController::class, 'updateGrad'])->name('api.updateGrad');
     Route::delete('/graduation/destroy/{graduation}', [UserController::class, 'destroyGrad'])->name('api.destroyGrad');
+    Route::post('/parceria/status/{userId}', [PartnershipController::class, 'getPartnership'])->name('api.getPartnership');
+    Route::post('/parceria/enviar-convite/{userId}', [PartnershipController::class, 'store'])->name('api.sendInvite');
+    Route::post('/parceria/aceitar/{partnershipId}', [PartnershipController::class, 'update'])->name('api.updatePartnership');
+    Route::post('/parceria/cancelar/{partnershipId}', [PartnershipController::class, 'destroy'])->name('api.destroyPartnership');
+
+    Route::get('/occupation/get', [UserController::class, 'getOccupationArea'])->name('api.getOccupation');
+    Route::post('/occupation/store', [UserController::class, 'storeOccupationArea'])->name('api.storeOccupation');
+    Route::delete('/occupation/destroy/{occupationArea}', [UserController::class, 'destroyOccupationArea'])->name('api.destroyOccupation');
+
+    Route::post('/buscar/pessoas/generalizado', [SearchController::class, 'getGenericResults'])->name('api.getGenericResults');
+    Route::post('/buscar/pessoas/personalizado', [SearchController::class, 'getCustomResults'])->name('api.getCustomResults');
+
+    Route::get('/minhas-parcerias', [PartnershipController::class, 'getPartners'])->name('api.getMyPartners');
+    Route::get('/convites/enviados/parcerias', [PartnershipController::class, 'getInvitesSent'])->name('api.getInvitesSent');
+    Route::get('/convites/recebidos/parcerias', [PartnershipController::class, 'getInvitesReceived'])->name('api.getInvitesReceived');
+
 });

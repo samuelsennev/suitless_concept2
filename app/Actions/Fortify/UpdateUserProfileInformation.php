@@ -23,6 +23,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'bio' => ['string', 'max:255'],
             'phone' => ['required', 'string', 'min:11|max:11'],
+            'birthday' => ['required', 'date'],
             'photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
         ])->validateWithBag('updateProfileInformation');
 
@@ -39,6 +40,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 'email' => $input['email'],
                 'bio' => $input['bio'],
                 'phone' => $input['phone'],
+                'birthday' => $input['birthday'],
             ])->save();
         }
     }
@@ -57,6 +59,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'email' => $input['email'],
             'bio' => $input['bio'],
             'phone' => $input['phone'],
+            'birthday' => $input['birthday'],
             'email_verified_at' => null,
         ])->save();
 

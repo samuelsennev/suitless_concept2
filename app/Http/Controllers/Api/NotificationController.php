@@ -11,26 +11,27 @@ use Symfony\Component\HttpFoundation\Response;
 
 class NotificationController extends Controller
 {
-    public function store(Request $request){
+    // CHAT SECTION
+    public function storeChatNotific(Request $request){
         $notification = new Notification();
         $notification->user_from = Auth::user()->id;
         $notification->user_to = $request->user_to;
-        $notification->content = $request->content;
+        $notification->content = 'chat';
         $notification->save();
     }
 
-    static public function get($userId){
-        $notification = Notification::where('user_to', '=', $userId)->get();
+    static public function getChatNotific($userId){
+        $notification = Notification::where('user_to', '=', $userId)->where('content', '=', 'chat')->get();
 
         if(count($notification) > 0) {
             return response()->json([
-                'notification' => $notification
+                'chat_notification' => $notification
             ], Response::HTTP_OK);
         }
     }
 
-    public function destroy(User $user_from, User $user_to){
-        $notification = Notification::where('user_from', '=', $user_from->id)->where('user_to', '=', $user_to->id)->get();
+    public function destroyChatNotific(User $user_from, User $user_to){
+        $notification = Notification::where('user_from', '=', $user_from->id)->where('user_to', '=', $user_to->id)->where('content', '=', 'chat')->get();
 
         if(count($notification) > 0){
             foreach($notification as $notific){
@@ -38,7 +39,40 @@ class NotificationController extends Controller
             }
 
             return response()->json([
-                'notification' => 'Notificação foi excluída'
+                'chat_notification' => 'Notificação foi excluída'
+            ], Response::HTTP_OK);
+        }
+    }
+
+    // PARTNER SECTION
+    public function storePartnerNotific(Request $request){
+        $notification = new Notification();
+        $notification->user_from = Auth::user()->id;
+        $notification->user_to = $request->user_to;
+        $notification->content = 'partner request';
+        $notification->save();
+    }
+
+    static public function getPartnerNotific($userId){
+        $notification = Notification::where('user_to', '=', $userId)->where('content', '=', 'partner request')->get();
+
+        if(count($notification) > 0) {
+            return response()->json([
+                'partner_notification' => $notification
+            ], Response::HTTP_OK);
+        }
+    }
+
+    public function destroyPartnerNotific(User $user_to){
+        $notification = Notification::where('user_to', '=', $user_to->id)->where('content', '=', 'partner request')->get();
+
+        if(count($notification) > 0){
+            foreach($notification as $notific){
+                $notific->delete();
+            }
+
+            return response()->json([
+                'partner_notification' => 'Notificação foi excluída'
             ], Response::HTTP_OK);
         }
     }

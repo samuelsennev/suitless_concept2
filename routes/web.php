@@ -17,11 +17,15 @@ use App\Http\Controllers\Web\UserController;
 |
 */
 
-Route::get('/', [PageController::class, 'welcome'])->name('welcome');
+Route::get('/sobre', [PageController::class, 'welcome'])->name('welcome');
 
 Route::middleware('auth:sanctum')->group(function(){
-    Route::get('/dashboard', [PageController::class, 'dashboard'])->name('dashboard');
-    Route::get('/chat', [PageController::class, 'chat'])->name('chat');
+    Route::get('/', [PageController::class, 'home'])->name('home');
+    Route::get('/conversas', [PageController::class, 'chat'])->name('chat');
+    Route::get('/encontrar', [PageController::class, 'findPartner'])->name('find-partners');
+
+    Route::get('/parcerias', [PageController::class, 'showPartners'])->name('show-partners');
 
     Route::get('/my-profile', [PageController::class, 'myProfile'])->name('my-profile');
+    Route::get('/usuario/{userId}', [PageController::class, 'getUserPage'])->name('get-userPage');
 });

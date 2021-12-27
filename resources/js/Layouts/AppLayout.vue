@@ -12,25 +12,26 @@
                         <div class="flex">
                             <!-- Logo -->
                             <div class="flex-shrink-0 flex items-center">
-                                <Link :href="route('dashboard')">
+                                <Link :href="route('home')">
                                     <jet-application-mark class="block h-12 w-auto" />
                                 </Link>
                             </div>
 
                             <!-- Navigation Links -->
                             <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
-                                <jet-nav-link :href="route('dashboard')" :active="route().current('dashboard')" class="text-white text-lg font-semibold">
-                                    Dashboard
+                                <jet-nav-link :href="route('home')" :active="route().current('home')" class="text-white text-lg font-semibold">
+                                    Home
                                 </jet-nav-link>
-                                <jet-nav-link :href="route('welcome')" :active="route().current('welcome')" class="text-white text-lg font-semibold">
+                                <jet-nav-link :href="route('find-partners')" :active="route().current('find-partners')" class="text-white text-lg font-semibold">
                                     Encontrar
                                 </jet-nav-link>
-                                <jet-nav-link :href="route('welcome')" :active="route().current('welcome')" class="text-white text-lg font-semibold">
-                                    Solicitações
+                                <jet-nav-link :href="route('show-partners')" :active="route().current('show-partners')" class="text-white text-lg font-semibold">
+                                    Parcerias
+                                    <span v-if="$page.props.user.partner_notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
                                 </jet-nav-link>
                                 <jet-nav-link :href="route('chat')" :active="route().current('chat')" class="text-white text-lg font-semibold">
                                     Conversas
-                                    <span v-if="$page.props.user.notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
+                                    <span v-if="$page.props.user.chat_notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
                                 </jet-nav-link>
                             </div>
                         </div>
@@ -96,7 +97,7 @@
                                 <jet-dropdown align="right" width="48">
                                     <template #trigger>
                                         <button v-if="$page.props.jetstream.managesProfilePhotos" class="flex text-sm border-2 border-white rounded-full focus:outline-none focus:border-gray-300 transition">
-                                            <img class="h-12 w-12 rounded-full object-cover" :src="$page.props.user.profile_photo_url" :alt="$page.props.user.name" />
+                                            <img class="h-12 w-12 rounded-full object-cover flex-shrink-0" :src="$page.props.user.profile_photo_url" :alt="$page.props.user.name" />
                                         </button>
 
                                         <span v-else class="inline-flex rounded-md">
@@ -156,18 +157,19 @@
                 <!-- Responsive Navigation Menu -->
                 <div :class="{'block': showingNavigationDropdown, 'hidden': ! showingNavigationDropdown}" class="sm:hidden">
                     <div class="pt-2 pb-3 space-y-1">
-                        <jet-responsive-nav-link :href="route('dashboard')" :active="route().current('dashboard')" class="text-white">
-                            Dashboard
+                        <jet-responsive-nav-link :href="route('home')" :active="route().current('home')" class="text-white">
+                            Home
                         </jet-responsive-nav-link>
-                        <jet-responsive-nav-link :href="route('welcome')" :active="route().current('welcome')" class="text-white">
+                        <jet-responsive-nav-link :href="route('find-partners')" :active="route().current('find-partners')" class="text-white">
                             Encontrar
                         </jet-responsive-nav-link>
-                        <jet-responsive-nav-link :href="route('welcome')" :active="route().current('welcome')" class="text-white">
-                            Solicitações
+                        <jet-responsive-nav-link :href="route('show-partners')" :active="route().current('show-partners')" class="text-white">
+                            Parcerias
+                            <span v-if="$page.props.user.partner_notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
                         </jet-responsive-nav-link>
                         <jet-responsive-nav-link :href="route('chat')" :active="route().current('chat')" class="text-white">
                             Conversas
-                            <span v-if="$page.props.user.notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
+                            <span v-if="$page.props.user.chat_notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
                         </jet-responsive-nav-link>
                     </div>
 
@@ -306,9 +308,15 @@
         },
 
         mounted() {
-            axios.get(route('api.getNotification', this.$page.props.user.id)).then(response => {
+            axios.get(route('api.getChatNotification', this.$page.props.user.id)).then(response => {
                 if(response.data != ""){
-                    this.$page.props.user.notifications = true;
+                    this.$page.props.user.chat_notifications = true
+                }
+            })
+
+            axios.get(route('api.getPartnerNotification', this.$page.props.user.id)).then(response => {
+                if(response.data != ""){
+                    this.$page.props.user.partner_notifications = true
                 }
             })
         }
