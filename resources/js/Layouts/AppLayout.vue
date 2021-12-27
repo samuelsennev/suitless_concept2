@@ -33,6 +33,9 @@
                                     Conversas
                                     <span v-if="$page.props.user.chat_notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
                                 </jet-nav-link>
+                                <jet-nav-link :href="route('find-partners')" :active="route().current('find-partners')" class="text-white text-lg font-semibold">
+                                    Sugestões
+                                </jet-nav-link>
                             </div>
                         </div>
 
