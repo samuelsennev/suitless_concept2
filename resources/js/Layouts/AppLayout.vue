@@ -36,9 +36,6 @@
                                 <jet-nav-link :href="route('get-suggestionsPage')" :active="route().current('get-suggestionsPage')" class="text-white text-lg font-semibold">
                                     Sugestões
                                 </jet-nav-link>
-                                <jet-nav-link :href="route('get-feedbackPage')" :active="route().current('get-feedbackPage')" class="text-white text-lg font-semibold">
-                                    Nos Avalie
-                                </jet-nav-link>
                             </div>
                         </div>
 
@@ -179,9 +176,6 @@
                         </jet-responsive-nav-link>
                         <jet-responsive-nav-link :href="route('get-suggestionsPage')" :active="route().current('get-suggestionsPage')" class="text-white">
                             Sugestões
-                        </jet-responsive-nav-link>
-                        <jet-responsive-nav-link :href="route('get-feedbackPage')" :active="route().current('get-feedbackPage')" class="text-white">
-                            Nos Avalie
                         </jet-responsive-nav-link>
                     </div>
 
