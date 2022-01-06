@@ -106,7 +106,7 @@
                                     <div class="mt-2 text-sm text-gray-500">
                                         Nós, da Suitless nunca iremos solicitar a sua senha. Portanto, não confie em e-mails que estiverem a solicitando, serão golpes!
                                         <br><br>
-                                        Como mencionamos, estamos em fase BETA, ou seja, pode acontecer alguns bugs imprevistos... Caso sinta que precise de ajuda em alguma coisa, nos mande uma mensagem no whatsapp (43) 98837-1337 ;)
+                                        Como mencionamos, estamos em fase BETA, ou seja, pode acontecer alguns bugs imprevistos, basta atualizar a página (mas fique tranquilo(a), estamos trabalhando nisso)... Caso sinta que precise de ajuda em alguma coisa, nos mande uma mensagem no whatsapp (43) 98837-1337 ;)
                                     </div>
                                 </div>
                             </div>
