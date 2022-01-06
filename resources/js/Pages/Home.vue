@@ -82,7 +82,7 @@
 
                                 <div class="ml-12">
                                     <div class="mt-2 text-sm text-gray-500">
-                                        Os usuários aceitando os seus convites de parcerias, ou você aceitando os deles, eles ficarão disponíveis na sessão de conversas. Vocês poderão utiliza-la para se conhecerem melhor, trocar ideias sobre o projeto e tudo mais!
+                                        Os usuários aceitando os seus convites de parcerias, ou você aceitando os deles, eles ficarão disponíveis na sessão de conversas. Vocês poderão utilizá-la para se conhecerem melhor, trocar ideias sobre o projeto e tudo mais!
                                     </div>
 
                                     <a :href="route('chat')">

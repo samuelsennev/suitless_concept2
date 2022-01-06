@@ -3,7 +3,7 @@
 
     <jet-authentication-card>
         <template #logo>
-            <jet-authentication-card-logo />
+            <jet-authentication-card-logo/>
         </template>
 
         <jet-validation-errors class="mb-4" />
@@ -31,13 +31,21 @@
             </div>
 
             <div class="flex items-center justify-end mt-4">
-                <Link v-if="canResetPassword" :href="route('password.request')" class="underline text-sm text-gray-600 hover:text-gray-900">
-                    Puts, esqueci minha senha
+                <Link :href="route('register')" class="bg-gray-50 rounded-lg shadow-md p-2 text-sm text-gray-600 hover:bg-gray-100">
+                    Criar conta
                 </Link>
 
-                <jet-button class="ml-4" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
+                <jet-button class="ml-4 shadow-md" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                     Entrar
                 </jet-button>
+            </div>
+
+            <hr class="my-6">
+
+            <div class="flex items-center justify-center my-3">
+                <Link v-if="canResetPassword" :href="route('password.request')" class="bg-gray-50 rounded-lg shadow-md p-2 text-gray-600 hover:bg-gray-100">
+                    Puts, esqueci minha senha...
+                </Link>
             </div>
         </form>
     </jet-authentication-card>

@@ -14,10 +14,14 @@ class NotificationController extends Controller
     // CHAT SECTION
     public function storeChatNotific(Request $request){
         $notification = new Notification();
-        $notification->user_from = Auth::user()->id;
+        $notification->user_from = $request->user_from;
         $notification->user_to = $request->user_to;
         $notification->content = 'chat';
         $notification->save();
+
+        return response()->json([
+            'last_notification' => $notification->created_at
+        ], Response::HTTP_OK);
     }
 
     static public function getChatNotific($userId){

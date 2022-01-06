@@ -98,4 +98,12 @@ class PageController extends Controller
             }
         }
     }
+
+    public function getSuggestionsPage(){
+        return Inertia::render('Suggestion');
+    }
+
+    public function getFeedbackPage(){
+        return Inertia::render('Feedback');
+    }
 }

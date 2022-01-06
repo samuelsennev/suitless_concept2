@@ -57,11 +57,41 @@
                     </div>
                     <div class="py-8 px-3">
                         <div class="bg-white rounded-lg shadow-lg">
-                            <div class="p-6 sm:px-20" id="myPartners" style="display: none">
+                            <div class="p-6 sm:px-20" id="myPartners">
                                 <div class="mt-8 text-2xl">
                                     Suas parcerias
                                 </div>
                                 <div v-if="partners">
+                                    <!-- SEARCH PARTNERS FORM -->
+                                    <form class="my-3 p-3 mx-1" v-on:submit.prevent="searchPartners">
+                                        <span v-if="searchPartnerMessage.error" class="my-3 my-auto text-lg text-center font-semibold rounded-full text-red-600"> {{ searchPartnerMessage.error }} </span>
+                                        <div class="flex inline-block grid grid-cols-2">
+                                            <div class="border-b-2 mr-2 border-gray-200">
+                                                <input class="w-full outline-none border-none rounded-lg bg-transparent focus:outline-none" type="text" name="search_partner" id="search_partner" placeholder="Nome">
+                                            </div>
+                                            <button class="bg-gray-200 rounded-lg shadow-lg hover:bg-gray-400 hover:text-white" type="submit"><p class="font-semibold">Procurar</p></button>
+                                        </div>
+                                    </form>
+
+                                    <!-- PARTNERS FOUND -->
+                                    <div id="partnersFound">
+                                        <span v-if="searchPartnerMessage.message" class="my-3 my-auto text-lg text-center font-semibold rounded-full"> {{ searchPartnerMessage.message }} </span>
+                                        <div v-if="partnersFound.length > 0">
+                                            <div class="grid grid-cols-1 md:grid-cols-3">
+                                                <div class="p-3" v-for="partner in partnersFound" :key="partner.id" >
+                                                    <a :href="route('get-userPage', partner.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
+                                                        <img class="flex h-12 w-12 mx-auto rounded-full object-cover" :src="partner.profile_photo_url">
+                                                        <p class="flex mx-auto" style="word-wrap: break-word">
+                                                            {{ partner.name }}
+                                                        </p>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <hr class="my-3">
+                                        </div>
+                                    </div>
+
+                                    <!-- PARTNERS OUT OF SEARCH RESULT -->
                                     <div class="grid grid-cols-1 md:grid-cols-3">
                                         <div class="p-3" v-for="partner in partners" :key="partner.id" >
                                             <a :href="route('get-userPage', partner.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
@@ -88,6 +118,36 @@
                                     Convites enviados
                                 </div>
                                 <div v-if="invitesSent.invites">
+                                    <!-- SEARCH PARTNERS FORM -->
+                                    <form class="my-3 p-3 mx-1" v-on:submit.prevent="searchPendentInvites">
+                                        <span v-if="searchPendentInvitesMessage.error" class="my-3 my-auto text-lg text-center font-semibold rounded-full text-red-600"> {{ searchPendentInvitesMessage.error }} </span>
+                                        <div class="flex inline-block grid grid-cols-2">
+                                            <div class="border-b-2 mr-2 border-gray-200">
+                                                <input class="w-full outline-none border-none rounded-lg bg-transparent focus:outline-none" type="text" name="search_pendent_invites" id="search_pendent_invites" placeholder="Nome">
+                                            </div>
+                                            <button class="bg-gray-200 rounded-lg shadow-lg hover:bg-gray-400 hover:text-white" type="submit"><p class="font-semibold">Procurar</p></button>
+                                        </div>
+                                    </form>
+
+                                    <!-- PENDENT INVITES FOUND -->
+                                    <div id="partnersFound">
+                                        <span v-if="searchPendentInvitesMessage.message" class="my-3 my-auto text-lg text-center font-semibold rounded-full"> {{ searchPendentInvitesMessage.message }} </span>
+                                        <div v-if="pendentInvitesFound.length > 0">
+                                            <div class="grid grid-cols-1 md:grid-cols-3">
+                                                <div class="p-3" v-for="partner in pendentInvitesFound" :key="partner.id" >
+                                                    <a :href="route('get-userPage', partner.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
+                                                        <img class="flex h-12 w-12 mx-auto rounded-full object-cover" :src="partner.profile_photo_url">
+                                                        <p class="flex mx-auto" style="word-wrap: break-word">
+                                                            {{ partner.name }}
+                                                        </p>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <hr class="my-3">
+                                        </div>
+                                    </div>
+
+                                    <!-- PENDENT INVITES OUT OF SEARCH RESULT -->
                                     <div class="grid grid-cols-1 md:grid-cols-3">
                                         <div class="p-3" v-for="partner_sent in invitesSent.invites" :key="partner_sent.id">
                                             <a :href="route('get-userPage', partner_sent.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
@@ -114,6 +174,36 @@
                                     Convites recebidos
                                 </div>
                                 <div v-if="invitesReceived.invites">
+                                    <!-- SEARCH RECEIVED INVITES FORM -->
+                                    <form class="my-3 p-3 mx-1" v-on:submit.prevent="searchReceivedInvites">
+                                        <span v-if="searchReceivedInvitesMessage.error" class="my-3 my-auto text-lg text-center font-semibold rounded-full text-red-600"> {{ searchReceivedInvitesMessage.error }} </span>
+                                        <div class="flex inline-block grid grid-cols-2">
+                                            <div class="border-b-2 mr-2 border-gray-200">
+                                                <input class="w-full outline-none border-none rounded-lg bg-transparent focus:outline-none" type="text" name="search_received_invites" id="search_received_invites" placeholder="Nome">
+                                            </div>
+                                            <button class="bg-gray-200 rounded-lg shadow-lg hover:bg-gray-400 hover:text-white" type="submit"><p class="font-semibold">Procurar</p></button>
+                                        </div>
+                                    </form>
+
+                                    <!-- RECEIVED INVITES FOUND -->
+                                    <div id="partnersFound">
+                                        <span v-if="searchReceivedInvitesMessage.message" class="my-3 my-auto text-lg text-center font-semibold rounded-full"> {{ searchReceivedInvitesMessage.message }} </span>
+                                        <div v-if="receivedInvitesFound.length > 0">
+                                            <div class="grid grid-cols-1 md:grid-cols-3">
+                                                <div class="p-3" v-for="partner in receivedInvitesFound" :key="partner.id" >
+                                                    <a :href="route('get-userPage', partner.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
+                                                        <img class="flex h-12 w-12 mx-auto rounded-full object-cover" :src="partner.profile_photo_url">
+                                                        <p class="flex mx-auto" style="word-wrap: break-word">
+                                                            {{ partner.name }}
+                                                        </p>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <hr class="my-3">
+                                        </div>
+                                    </div>
+
+                                    <!-- RECEIVED INVITES OUT OF SEARCH RESULT -->
                                     <div class="grid grid-cols-1 md:grid-cols-3">
                                         <div class="p-3" v-for="partner_received in invitesReceived.invites" :key="partner_received.id">
                                             <a :href="route('get-userPage', partner_received.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
@@ -161,6 +251,25 @@
                 partners: {},
                 invitesSent: {},
                 invitesReceived: {},
+
+                searchPartnerMessage: {
+                    message: "",
+                    error: "",
+                },
+
+                searchPendentInvitesMessage: {
+                    message: "",
+                    error: "",
+                },
+
+                searchReceivedInvitesMessage: {
+                    message: "",
+                    error: "",
+                },
+
+                partnersFound: [],
+                pendentInvitesFound: [],
+                receivedInvitesFound: [],
             }
         },
 
@@ -176,6 +285,27 @@
                 }
             },
 
+            searchPartners: function(){
+                this.partnersFound = []
+                var userName = document.getElementById('search_partner').value
+                userName = userName.trim()
+                if(userName == ""){
+                    this.searchPartnerMessage.error = "Você precisa digitar alguma coisa"
+                } else {
+                    const user = this.partners.filter((user) => {
+                        if(user.name.includes(userName)) {
+                            document.getElementById('search_partner').value = ""
+                            this.partnersFound.push(user)
+
+                            this.searchPartnerMessage.message = `Encontrei essas pessoas com: "${userName}"`
+                        } else {
+                            this.searchPartnerMessage.message = `Não encontrei ninguém com: "${userName}"`
+                        }
+                    })
+                    this.searchPartnerMessage.error = ""
+                }
+            },
+
             sentInvites: function (){
                 if(document.getElementById('sentInvites').style.display == 'none'){
                     document.getElementById('sentInvites').style.display = ''
@@ -183,6 +313,26 @@
                     document.getElementById('receivedInvites').style.display = 'none'
                 } else {
                     document.getElementById('sentInvites').style.display = 'none'
+                }
+            },
+
+            searchPendentInvites: function(){
+                this.pendentInvitesFound = []
+                var userName = document.getElementById('search_pendent_invites').value
+                userName = userName.trim()
+                if(userName == ""){
+                    this.searchPendentInvitesMessage.error = "Você precisa digitar alguma coisa"
+                } else {
+                    const user = this.invitesSent.invites.filter((user) => {
+                        if(user.name.includes(userName)) {
+                            document.getElementById('search_pendent_invites').value = ""
+                            this.pendentInvitesFound.push(user)
+                            this.searchPendentInvitesMessage.message = `Encontrei essas pessoas com: "${userName}"`
+                        } else {
+                            this.searchPendentInvitesMessage.message = `Não encontrei ninguém com: "${userName}"`
+                        }
+                    })
+                    this.searchPendentInvitesMessage.error = ""
                 }
             },
 
@@ -198,7 +348,27 @@
                 } else {
                     document.getElementById('receivedInvites').style.display = 'none'
                 }
-            }
+            },
+
+            searchReceivedInvites: function(){
+                this.receivedInvitesFound = []
+                var userName = document.getElementById('search_received_invites').value
+                userName = userName.trim()
+                if(userName == ""){
+                    this.searchReceivedInvitesMessage.error = "Você precisa digitar alguma coisa"
+                } else {
+                    const user = this.invitesReceived.invites.filter((user) => {
+                        if(user.name.includes(userName)) {
+                            document.getElementById('search_received_invites').value = ""
+                            this.receivedInvitesFound.push(user)
+                            this.searchReceivedInvitesMessage.message = `Encontrei essas pessoas com: "${userName}"`
+                        } else {
+                            this.searchReceivedInvitesMessage.message = `Não encontrei ninguém com: "${userName}"`
+                        }
+                    })
+                    this.searchReceivedInvitesMessage.error = ""
+                }
+            },
         },
 
         mounted() {

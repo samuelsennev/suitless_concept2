@@ -45,6 +45,10 @@ class User extends Authenticatable
         'remember_token',
         'two_factor_recovery_codes',
         'two_factor_secret',
+        'pm_last_four',
+        'pm_type',
+        'stripe_id',
+        'trial_ends_at'
     ];
 
     /**

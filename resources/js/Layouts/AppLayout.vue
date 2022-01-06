@@ -1,11 +1,11 @@
 <template>
     <div>
-        <Head :title="title" />
+        <Head :title="title"/>
 
         <jet-banner />
 
         <div class="min-h-screen bg-gray-100">
-            <nav class="border-b border-gray-100" style="background-color: #FF7247">
+            <nav class="border-b border-gray-100" style="background-color: #FF7247" id="navbar">
                 <!-- Primary Navigation Menu -->
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="flex justify-between h-16">
@@ -33,8 +33,11 @@
                                     Conversas
                                     <span v-if="$page.props.user.chat_notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
                                 </jet-nav-link>
-                                <jet-nav-link :href="route('find-partners')" :active="route().current('find-partners')" class="text-white text-lg font-semibold">
+                                <jet-nav-link :href="route('get-suggestionsPage')" :active="route().current('get-suggestionsPage')" class="text-white text-lg font-semibold">
                                     Sugestões
+                                </jet-nav-link>
+                                <jet-nav-link :href="route('get-feedbackPage')" :active="route().current('get-feedbackPage')" class="text-white text-lg font-semibold">
+                                    Nos Avalie
                                 </jet-nav-link>
                             </div>
                         </div>
@@ -174,6 +177,12 @@
                             Conversas
                             <span v-if="$page.props.user.chat_notifications" class="ml-2 w-2 h-2 bg-white rounded-full"></span>
                         </jet-responsive-nav-link>
+                        <jet-responsive-nav-link :href="route('get-suggestionsPage')" :active="route().current('get-suggestionsPage')" class="text-white">
+                            Sugestões
+                        </jet-responsive-nav-link>
+                        <jet-responsive-nav-link :href="route('get-feedbackPage')" :active="route().current('get-feedbackPage')" class="text-white">
+                            Nos Avalie
+                        </jet-responsive-nav-link>
                     </div>
 
                     <!-- Responsive Settings Options -->
@@ -250,7 +259,7 @@
             </nav>
 
             <!-- Page Heading -->
-            <header class="bg-white shadow" v-if="$slots.header">
+            <header class="bg-white shadow" v-if="$slots.header" id="header">
                 <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                     <slot name="header"></slot>
                 </div>

@@ -73,7 +73,7 @@
                             </div>
                         </div>
                     </button>
-                    <button>
+                    <a v-if="partnership == true" :href="route('chat', {chat_with: userFound.name.split(' ')[0]})">
                         <div class="p-3">
                             <div class="text-sm">
                                 <p 
@@ -83,7 +83,16 @@
                                 </p>
                             </div>
                         </div>
-                    </button>
+                    </a>
+                    <div v-else class="p-3">
+                        <div class="text-sm">
+                            <p 
+                                class="p-3 w-full my-auto inline-flex flex flex-col font-semibold text-sm bg-gray-200 rounded-lg shadow-lg text-center" 
+                                style="word-wrap: break-word">
+                                Inicie uma parceria com esse usuário para poder mandar uma mensagem
+                            </p>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
@@ -206,7 +215,6 @@
             },
 
             acceptPartnership: function (partnershipId){
-                console.log(partnershipId)
                 axios.post(route('api.updatePartnership', partnershipId)).then(response => {
                     if(response.data.success){
                         this.partnership = true
@@ -223,7 +231,6 @@
             },
 
             destroyPartnership: function (partnershipId){
-                console.log(partnershipId)
                 axios.post(route('api.destroyPartnership', partnershipId)).then(response => {
                     if(response.data.success){
                         this.partnership = null
