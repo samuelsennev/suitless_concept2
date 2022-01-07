@@ -6,7 +6,8 @@
             <div class="flex mx-auto pt-8 sm:justify-start sm:pt-0">
                 <div class="w-full pt-4">
                     <jet-application-logo class="block h-30 w-auto mx-auto" />
-                    <h1 class="text-center my-3 font-semibold text-2xl" style="color: #FF7247">Suitless</h1>
+                    <div class="text-center my-3 font-semibold text-2xl" style="color: #FF7247">Suitless</div>
+                    <h1 class="text-center text-gray-300 font-semibold text-sm mr-1">(BETA)</h1>
                 </div>
             </div>
             <h1 class="text-center my-3 text-base text-gray-600">Somente 3 coisas.</h1>
@@ -60,8 +61,8 @@
                                 <div class="flex mt-8 w-full">
                                     <div class="text-center text-sm text-gray-500 mx-auto">
                                         <div class="flex items-center">
-                                            <a href="https://instagram.com/suitlessbr" target="_blank" class="ml-1 underline">
-                                                @suitlessbr
+                                            <a href="https://instagram.com/suitlessbr" target="_blank">
+                                                <p class="underline font-semibold text-lg" style="color: #FF7247">@suitlessbr</p>
                                             </a>
                                         </div>
                                     </div>
