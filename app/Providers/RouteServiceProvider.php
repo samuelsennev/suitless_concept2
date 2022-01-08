@@ -4,8 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Request;
 use Illuminate\Support\Facades\Route;
 
 class RouteServiceProvider extends ServiceProvider
@@ -36,6 +36,17 @@ class RouteServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->configureRateLimiting();
+
+        if(env("APP_ENV") === 'production'){
+            // $url = Request::url();
+            $url = Request::url();
+            $check = strstr($url, "http://");
+
+            if($check) {
+                $newUrl = str_replace("http", "https", $url);
+                header("Location:" . $newUrl);
+            }
+        }
 
         $this->routes(function () {
             Route::prefix('api')
