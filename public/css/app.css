@@ -1262,11 +1262,11 @@ select {
 .ml-auto {
 	margin-left: auto;
 }
-.mb-12 {
-	margin-bottom: 3rem;
-}
 .mr-1 {
 	margin-right: 0.25rem;
+}
+.mb-12 {
+	margin-bottom: 3rem;
 }
 .block {
 	display: block;
