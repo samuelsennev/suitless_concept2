@@ -29,12 +29,6 @@
                                 <div class="ml-12 text-lg text-gray-600 leading-7 font-semibold">Pesquisa Generalizada</div>
                             </div>
 
-                            <div class="ml-12">
-                                <div class="mt-2 text-sm text-gray-500">
-                                    Aqui você poderá pesquisar por alguém usando qualquer palavra. Pode ser por áreas de atuações, experiências, formações/graduações, nome de usuário... tudo!
-                                </div>
-                            </div>
-
                             <div class="w-10/12 mt-3 bg-white mx-auto p-3 shadow-lg rounded-lg hover:bg-gray-400 hover:text-white">
                                 <a href="#" @click="genericSearchDiv()" class="text-center">
                                     <div class="flex items-center font-semibold">
@@ -53,11 +47,6 @@
                                 <div class="ml-12 text-lg text-gray-600 leading-7 font-semibold"><a href="#">Pesquisa Personalizada</a></div>
                             </div>
 
-                            <div class="ml-12">
-                                <div class="mt-2 text-sm text-gray-500">
-                                    Caso você queira fazer uma pesquisa um pouco mais precisa, de acordo com o seu contexto, você pode também, e é tão simples quanto a generalizada!
-                                </div>
-                            </div>
                             <div class="w-10/12 mt-3 bg-white mx-auto p-3 shadow-lg rounded-lg hover:bg-gray-400 hover:text-white">
                                 <a href="#" @click="customSearchDiv()" class="text-center">
                                     <div class="flex items-center font-semibold">
@@ -84,7 +73,7 @@
                         </div>
 
                         <div class="mt-6 text-gray-500">
-                            Como eu disse, pode ser qualquer coisa, o nome de algum usuário, alguma experiência... é só digitar alguma palavra abaixo e pronto!
+                            Aqui você poderá pesquisar por alguém usando qualquer palavra. Pode ser por áreas de atuações, experiências, formações/graduações, nome de usuário... tudo!
                         </div>
 
                         <div class="bg-gray-100 rounded-lg shadow-lg p-5 my-3">
@@ -132,7 +121,7 @@
                         </div>
 
                         <div class="mt-6 text-gray-500">
-                            Bom, abaixo deixei alguns campos para te situar melhor nessa pesquisa...
+                            Caso você queira fazer uma pesquisa um pouco mais precisa, de acordo com o seu contexto, você pode também, e é tão simples quanto a generalizada! Abaixo deixei alguns campos para te situar melhor nessa pesquisa...
                         </div>
 
                         <div class="bg-gray-100 rounded-lg shadow-lg p-5 my-3">
