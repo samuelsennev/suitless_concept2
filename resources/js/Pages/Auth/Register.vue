@@ -27,12 +27,12 @@
             <div class="mt-4">
                 <jet-label for="phone" value="Seu celular - Apenas os números" />
                 <p class="font-medium text-xs mb-3 p-3 bg-gray-100 rounded shadow-md">Ex.: DDD123456789 (Óbvio, substitua o "DDD" pelo seu código de área hehe)</p>
-                <jet-input id="phone" type="number" class="mt-1 block w-full" v-model="form.phone" required placeholder="Insira um telefone válido"/>
+                <jet-input id="phone" type="number" class="mt-1 block w-full" max-length="11" v-model="form.phone" required placeholder="Insira um telefone válido"/>
             </div>
 
             <div class="mt-4">
                 <jet-label for="birthday" value="Data do seu nascimento" />
-                <jet-input id="birthday" type="date" class="mt-1 block w-full" v-model="form.birthday" required/>
+                <jet-input id="birthday" type="date" max="2010-01-01" class="mt-1 block w-full" v-model="form.birthday" required/>
             </div>
 
             <div class="mt-4">
