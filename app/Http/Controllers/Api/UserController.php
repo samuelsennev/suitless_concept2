@@ -3,15 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Message;
 use App\Models\Notification;
-use App\Models\Partnership;
-use App\Models\Suggestion;
 use App\Models\User;
 use App\Models\UserExperience;
 use App\Models\UserGraduation;
 use App\Models\UserOccupationArea;
-use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

@@ -38,9 +38,7 @@ class NotificationController extends Controller
         $notification = Notification::where('user_from', '=', $user_from->id)->where('user_to', '=', $user_to->id)->where('content', '=', 'chat')->get();
 
         if(count($notification) > 0){
-            foreach($notification as $notific){
-                $notific->delete();
-            }
+            $notification->delete();
 
             return response()->json([
                 'chat_notification' => 'Notificação foi excluída'
@@ -71,9 +69,7 @@ class NotificationController extends Controller
         $notification = Notification::where('user_to', '=', $user_to->id)->where('content', '=', 'partner request')->get();
 
         if(count($notification) > 0){
-            foreach($notification as $notific){
-                $notific->delete();
-            }
+            $notification->delete();
 
             return response()->json([
                 'partner_notification' => 'Notificação foi excluída'
