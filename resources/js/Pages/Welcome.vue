@@ -39,7 +39,7 @@
                                 <p class="text-center">
                                     O único ativo que ninguém consegue nos tirar, o conhecimento. 
                                     Obtido através da troca de informações, debates e discussões. 
-                                    Dentro da Suitless todos têm algo a agregar, as piores ideias são aquelas que guardamos para nós.
+                                    Dentro da Suitless todos tem algo a agregar, as piores ideias são aquelas que guardamos para nós.
                                 </p>
                             </div>
                         </div>

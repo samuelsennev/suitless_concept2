@@ -35,15 +35,11 @@ class NotificationController extends Controller
     }
 
     public function destroyChatNotific(User $user_from, User $user_to){
-        $notification = Notification::where('user_from', '=', $user_from->id)->where('user_to', '=', $user_to->id)->where('content', '=', 'chat')->get();
-
-        if(count($notification) > 0){
-            $notification->delete();
-
-            return response()->json([
-                'chat_notification' => 'Notificação foi excluída'
-            ], Response::HTTP_OK);
-        }
+        $notification = Notification::where('user_from', '=', $user_from->id)->where('user_to', '=', $user_to->id)->where('content', '=', 'chat')->delete();
+        
+        return response()->json([
+            'chat_notification' => 'Notificação foi excluída'
+        ], Response::HTTP_OK);
     }
 
     // PARTNER SECTION
@@ -66,14 +62,10 @@ class NotificationController extends Controller
     }
 
     public function destroyPartnerNotific(User $user_to){
-        $notification = Notification::where('user_to', '=', $user_to->id)->where('content', '=', 'partner request')->get();
+        $notification = Notification::where('user_to', '=', $user_to->id)->where('content', '=', 'partner request')->delete();
 
-        if(count($notification) > 0){
-            $notification->delete();
-
-            return response()->json([
-                'partner_notification' => 'Notificação foi excluída'
-            ], Response::HTTP_OK);
-        }
+        return response()->json([
+            'partner_notification' => 'Notificação foi excluída'
+        ], Response::HTTP_OK);
     }
 }

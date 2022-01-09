@@ -21,7 +21,7 @@
 
                             <div class="mt-6 text-gray-500">
                                 Saiba, desde já, que estamos muito orgulhosos por você ter criado a sua conta :). 
-                                Ainda estamos em fase BETA e gostaríamos muito que você nós ajudasse a melhorar essa plataforma, 
+                                Ainda estamos em fase BETA e gostaríamos muito que você nos ajudasse a melhorar essa plataforma, 
                                 para que, cada vez mais, consigamos empurrar a humanidade para frente!
                                 <br><br>
                                 Sabemos que parcerias são essenciais para os nossos projetos. Há aquele ditado comum: "Para você encontrar o parceiro ideal para o seu projeto, você precisa frequentar lugares em que essas pessoas estão."
@@ -104,7 +104,7 @@
 
                                 <div class="ml-12">
                                     <div class="mt-2 text-sm text-gray-500">
-                                        Nós, da Suitless nunca iremos solicitar a sua senha. Portanto, não confie em e-mails que estiverem a solicitando, serão golpes!
+                                        A Suitless nunca irá solicitar a sua senha. Portanto, não confie em e-mails que estiverem a solicitando, serão golpes!
                                         <br><br>
                                         Como mencionamos, estamos em fase BETA, ou seja, pode acontecer alguns bugs imprevistos, basta atualizar a página (mas fique tranquilo(a), estamos trabalhando nisso)... Caso sinta que precise de ajuda em alguma coisa, nos mande uma mensagem no whatsapp (43) 98837-1337 ;)
                                     </div>
