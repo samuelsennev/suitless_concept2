@@ -1,5 +1,5 @@
 <template>
-    <Head title="Two-factor Confirmation" />
+    <Head title="Confirmação em 2 fatores" />
 
     <jet-authentication-card>
         <template #logo>

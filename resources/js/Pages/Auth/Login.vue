@@ -1,5 +1,5 @@
 <template>
-    <Head title="Log in" />
+    <Head title="Entrar" />
 
     <jet-authentication-card>
         <template #logo>

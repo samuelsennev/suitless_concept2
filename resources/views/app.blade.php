@@ -19,7 +19,7 @@
         <!-- Scripts -->
         @routes
         <script src="{{ mix('js/app.js') }}" defer></script>
-    </head>
+    </head> 
     <body class="font-sans antialiased">
         @inertia
 

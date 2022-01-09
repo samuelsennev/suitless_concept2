@@ -1,5 +1,5 @@
 <template>
-    <Head title="Register" />
+    <Head title="Cadastrar" />
 
     <jet-authentication-card>
         <template #logo>
@@ -27,7 +27,7 @@
             <div class="mt-4">
                 <jet-label for="phone" value="Seu celular - Apenas os números" />
                 <p class="font-medium text-xs mb-3 p-3 bg-gray-100 rounded shadow-md">Ex.: DDD123456789 (Óbvio, substitua o "DDD" pelo seu código de área hehe)</p>
-                <jet-input id="phone" type="text" class="mt-1 block w-full" v-model="form.phone" required placeholder="Insira um telefone válido"/>
+                <jet-input id="phone" type="number" class="mt-1 block w-full" v-model="form.phone" required placeholder="Insira um telefone válido"/>
             </div>
 
             <div class="mt-4">
@@ -45,7 +45,7 @@
                 <jet-input id="password_confirmation" type="password" class="mt-1 block w-full" v-model="form.password_confirmation" required autocomplete="new-password" />
             </div>
 
-            <div class="mt-4 bg-gray-100 rounded shadow-md p-3" v-if="$page.props.jetstream.hasTermsAndPrivacyPolicyFeature">
+            <!-- <div class="mt-4 bg-gray-100 rounded shadow-md p-3" v-if="$page.props.jetstream.hasTermsAndPrivacyPolicyFeature">
                 <jet-label for="terms">
                     <div class="flex items-center">
                         <jet-checkbox name="terms" class="bg-transparent" id="terms" v-model:checked="form.terms" />
@@ -55,7 +55,7 @@
                         </div>
                     </div>
                 </jet-label>
-            </div>
+            </div> -->
 
             <div class="flex items-center justify-end mt-4">
                 <Link :href="route('login')" class="bg-gray-50 rounded-lg shadow-md p-2 text-sm text-gray-600 hover:bg-gray-100">
@@ -103,7 +103,7 @@
                     birthday: '',
                     password: '',
                     password_confirmation: '',
-                    terms: false,
+                    // terms: false,
                 })
             }
         },

@@ -1,5 +1,5 @@
 <template>
-    <Head title="Secure Area" />
+    <Head title="Confirmar senha" />
 
     <jet-authentication-card>
         <template #logo>

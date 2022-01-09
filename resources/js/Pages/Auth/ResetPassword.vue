@@ -1,5 +1,5 @@
 <template>
-    <Head title="Reset Password" />
+    <Head title="Redefinir senha" />
 
     <jet-authentication-card>
         <template #logo>

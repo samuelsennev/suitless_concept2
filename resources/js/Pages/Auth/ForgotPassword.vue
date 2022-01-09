@@ -1,5 +1,5 @@
 <template>
-    <Head title="Forgot Password" />
+    <Head title="Esqueci minha senha" />
 
     <jet-authentication-card>
         <template #logo>

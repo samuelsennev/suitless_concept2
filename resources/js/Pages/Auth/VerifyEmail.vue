@@ -1,5 +1,5 @@
 <template>
-    <Head title="Email Verification" />
+    <Head title="Verifique seu email" />
 
     <jet-authentication-card>
         <template #logo>
