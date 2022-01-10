@@ -9,37 +9,107 @@
         <jet-validation-errors class="mb-4" />
 
         <form @submit.prevent="submit">
+
+            <!-- NAME FIELD -->
             <div>
                 <jet-label for="name" value="Nome" />
                 <jet-input id="name" type="text" class="mt-1 block w-full" v-model="form.name" required autofocus autocomplete="name" placeholder="Não precisa ser o nome completo..."/>
             </div>
 
+            <!-- EMAIL FIELD -->
             <div class="mt-4">
                 <jet-label for="email" value="Email" />
                 <jet-input id="email" type="email" class="mt-1 block w-full" v-model="form.email" required placeholder="Insira um email válido"/>
             </div>
 
+            <!-- BIO FIELD -->
             <div class="mt-4">
                 <jet-label for="bio" value="Biografia" />
                 <jet-input id="bio" type="text" class="mt-1 block w-full" v-model="form.bio" required placeholder="Pode ser qualquer coisa!"/>
             </div>
 
+            <!-- PHONE FIELD -->
             <div class="mt-4">
                 <jet-label for="phone" value="Seu celular - Apenas os números" />
-                <p class="font-medium text-xs mb-3 p-3 bg-gray-100 rounded shadow-md">Ex.: DDD123456789 (Óbvio, substitua o "DDD" pelo seu código de área hehe)</p>
-                <jet-input id="phone" type="number" class="mt-1 block w-full" max-length="11" v-model="form.phone" required placeholder="Insira um telefone válido"/>
+                <div class="flex inline-block">
+                    <p class="p-3">+55</p>
+
+                    <!-- PHONE PREFIX -->
+                    <jet-input 
+                        id="phone_prefix" 
+                        type="number" 
+                        class="mt-1 ml-2 w-4/12" 
+                        oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+                        maxlength="3" 
+                        v-model="form.phone_prefix" 
+                        placeholder="DDD"
+                        required
+                    />
+
+                    <!-- PHONE NUMBER -->
+                    <jet-input 
+                        id="phone" 
+                        type="number" 
+                        class="mt-1 ml-2 block w-full" 
+                        oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+                        maxlength="9" 
+                        v-model="form.phone" 
+                        placeholder="Número"
+                        required
+                    />
+                </div>
             </div>
 
+            <!-- BIRTHDAY FIELD -->
             <div class="mt-4">
                 <jet-label for="birthday" value="Data do seu nascimento" />
-                <jet-input id="birthday" type="date" max="2010-01-01" class="mt-1 block w-full" v-model="form.birthday" required/>
+                <div class="grid grid-cols-3">
+                    <!-- BIRTHDAY DAY -->
+                    <div class="mr-2">
+                        <jet-input 
+                            id="birthday_day" 
+                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
+                            type="number"
+                            maxlength="2" 
+                            class="mt-1 block w-full" v-model="form.birthday_day" 
+                            placeholder="Dia" 
+                            required
+                        />
+                    </div>
+                    
+                    <!-- BIRTHDAY MONTH -->
+                    <div class="mr-2">
+                        <jet-input 
+                            id="birthday_month" 
+                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
+                            type="number"
+                            maxlength="2" 
+                            class="mt-1 block w-full" v-model="form.birthday_month" 
+                            placeholder="Mês" 
+                            required
+                        />
+                    </div>
+                    
+                    <!-- BIRTHDAY YEAR -->
+                    <jet-input 
+                        id="birthday_year" 
+                        oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
+                        type="number"
+                        maxlength="4" 
+                        class="mt-1 block w-full" v-model="form.birthday_year" 
+                        placeholder="Ano" 
+                        required
+                    />
+                </div>
             </div>
 
+            <!-- PASSWORD FIELD -->
             <div class="mt-4">
                 <jet-label for="password" value="Senha" />
                 <jet-input id="password" type="password" class="mt-1 block w-full" v-model="form.password" required autocomplete="new-password" />
             </div>
 
+            <!-- CONFIRM PASSWORD FIELD -->
             <div class="mt-4">
                 <jet-label for="password_confirmation" value="Confirme a Senha" />
                 <jet-input id="password_confirmation" type="password" class="mt-1 block w-full" v-model="form.password_confirmation" required autocomplete="new-password" />
@@ -99,8 +169,11 @@
                     name: '',
                     email: '',
                     bio: '',
+                    phone_prefix: '',
                     phone: '',
-                    birthday: '',
+                    birthday_day: '',
+                    birthday_month: '',
+                    birthday_year: '',
                     password: '',
                     password_confirmation: '',
                     // terms: false,

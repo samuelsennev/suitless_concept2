@@ -16,13 +16,16 @@
                     <div class="p-6">
                         <div class="flex items-center">
                             <div class="w-full text-lg leading-7 font-semibold">
-                                <p class="underline text-center text-gray-900 dark:text-white">Networking</p>
+                                <p class="text-center text-gray-900 dark:text-white">Networking</p>
                             </div>
                         </div>
 
                         <div>
                             <div class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
-                                <p class="text-center">Conecte-se com pessoas sedentas por inovação espalhadas pelo Brasil inteiro. Crie parcerias e com os seus projetos, deixe a sua marca nesse mundo.</p>
+                                <p class="text-center">
+                                    Conecte-se com pessoas sedentas por inovação espalhadas pelo Brasil inteiro. 
+                                    Crie parcerias e com os seus projetos, deixe a sua marca nesse mundo.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -30,7 +33,7 @@
                     <div class="p-6 border-t border-gray-200 dark:border-gray-700">
                         <div class="flex items-center">
                             <div class="w-full text-lg leading-7 font-semibold">
-                                <p class="underline text-center text-gray-900 dark:text-white">Discussão de ideias</p>
+                                <p class="text-center text-gray-900 dark:text-white">Discussão de ideias</p>
                             </div>
                         </div>
 
@@ -48,7 +51,7 @@
                     <div class="p-6 border-t border-gray-200 dark:border-gray-700">
                         <div class="flex items-center">
                             <div class="w-full text-lg leading-7 font-semibold">
-                                <p class="underline text-center text-gray-900 dark:text-white">Mão na massa</p>
+                                <p class="text-center text-gray-900 dark:text-white">Mão na massa</p>
                             </div>
                         </div>
 
