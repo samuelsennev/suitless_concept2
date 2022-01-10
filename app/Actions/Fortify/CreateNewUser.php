@@ -25,12 +25,12 @@ class CreateNewUser implements CreatesNewUsers
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'bio' => ['required', 'string', 'max:255'],
-            'phone_prefix' => ['required', 'number', 'min:2', 'max:3'],
-            'phone' => ['required', 'number', 'min:11|max:11'],
-            'birthday_day' => ['required', 'number', 'min|max:2'],
-            'birthday_month' => ['required', 'number', 'min|max:2'],
-            'birthday_year' => ['required', 'number', 'min|max:4'],
-            'password' => $this->passwordRules(),
+            'prefixo' => ['required', 'numeric', 'min:11'],
+            'celular' => ['required', 'numeric', 'max:999999999'],
+            'dia_nascimento' => ['required', 'numeric', 'min:1', 'max:31'],
+            'mes_nascimento' => ['required', 'numeric', 'min:1', 'max:12'],
+            'ano_nascimento' => ['required', 'numeric', 'min:1920', 'max:2010'],
+            'senha' => $this->passwordRules(),
             // 'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['required', 'accepted'] : '',
         ])->validate();
  

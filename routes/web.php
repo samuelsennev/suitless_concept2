@@ -4,7 +4,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\PageController;
-use App\Http\Controllers\Web\UserController;
 use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
 
 /*
@@ -20,7 +19,7 @@ use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
 
 Route::get('/sobre', [PageController::class, 'welcome'])->name('welcome');
 
-Route::middleware('auth:sanctum')->group(function(){
+Route::middleware(['auth:sanctum', EnsureEmailIsVerified::class])->group(function(){
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('/conversas', [PageController::class, 'chat'])->name('chat');
     Route::get('/encontrar', [PageController::class, 'findPartner'])->name('find-partners');
