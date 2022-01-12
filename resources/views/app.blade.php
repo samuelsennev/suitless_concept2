@@ -23,8 +23,6 @@
     <body class="font-sans antialiased">
         @inertia
 
-        @env ('local')
-            <script src="http://localhost/browser-sync/browser-sync-client.js"></script>
-        @endenv
+        <script src="{{ config('app.url') }}/browser-sync/browser-sync-client.js"></script>
     </body>
 </html>
