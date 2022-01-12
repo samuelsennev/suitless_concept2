@@ -12,7 +12,7 @@
             Caso não tenha aparecido, verifique se não entrou na sessão de <strong style="color: #FF7247">SPAM</strong> ou <strong style="color: #FF7247">LIXO ELETRÔNICO</strong>. Se não tiver em nenhum dos dois, envie outro!
         </div>
 
-        <div class="mb-4 font-medium text-sm text-green-600 font-semibold" v-if="verificationLinkSent" >
+        <div class="my-4 font-medium text-sm text-green-600 font-semibold" v-if="verificationLinkSent" >
             Um novo link de verificação foi enviado no email fornecido durante o cadastro.
         </div>
 

@@ -28,10 +28,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Schema::defaultStringLength(191);
-
-        if(config('app.env') !== 'local') {
-            URL::forceScheme('https');
-        }
+        
+        // if(config('app.env') !== 'local') {
+        //     URL::forceScheme('https');
+        // }
 
         Inertia::share('auth.user', function(){{
             return Auth::user();

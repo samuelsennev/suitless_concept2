@@ -26448,7 +26448,7 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 
 var _hoisted_2 = {
   key: 0,
-  "class": "mb-4 font-medium text-sm text-green-600 font-semibold"
+  "class": "my-4 font-medium text-sm text-green-600 font-semibold"
 };
 var _hoisted_3 = {
   "class": "mt-4 flex items-center justify-between"
