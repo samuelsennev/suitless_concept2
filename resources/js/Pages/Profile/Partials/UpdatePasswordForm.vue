@@ -9,6 +9,7 @@
         </template>
 
         <template #form>
+            <input class="hidden" type="text" name="username" id="username" autocomplete="username" :value="this.$page.props.user.name">
             <div class="col-span-6 sm:col-span-4">
                 <jet-label for="current_password" value="Senha atual" />
                 <jet-input id="current_password" type="password" class="mt-1 block w-full" v-model="form.current_password" ref="current_password" autocomplete="current-password" />
