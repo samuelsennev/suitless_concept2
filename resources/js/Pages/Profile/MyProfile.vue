@@ -147,7 +147,7 @@
                     <div class="w-full flex mt-2">
                         <!-- Edit button -->
                         <div
-                            @click="showEditExpForm(experience.id)"
+                            @click="hideSeekEditExpForm(experience.id)"
                             class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-gray-400 mr-3 shadow-lg hover:bg-gray-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
                             Editar
                         </div>
@@ -245,7 +245,7 @@
                     <div class="w-full flex mt-2">
                         <!-- Edit button -->
                         <div
-                            @click="showEditGradForm(graduation.id)" 
+                            @click="hideSeekEditGradForm(graduation.id)" 
                             class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-gray-400 mr-3 shadow-lg hover:bg-gray-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
                             Editar
                         </div>
@@ -416,7 +416,7 @@
                 })
             },
 
-            showEditExpForm: function(expId){
+            hideSeekEditExpForm: function(expId){
                 let tag = document.getElementById(`editExpForm_${expId}`)
 
                 if(tag.getAttribute('style') == 'display: none;'){
@@ -451,7 +451,7 @@
                                 break
                             }
                         }
-                        this.hideEditExpForm(expId)
+                        this.hideSeekEditExpForm(expId)
                         this.expResponse.message = response.data.message
                     }
                 })
@@ -495,7 +495,7 @@
                 })
             },
 
-            showEditGradForm: function(gradId){
+            hideSeekEditGradForm: function(gradId){
                 let tag = document.getElementById(`editGradForm_${gradId}`)
 
                 if(tag.getAttribute('style') == 'display: none;'){
@@ -530,7 +530,7 @@
                                 break
                             }
                         }
-                        this.hideEditExpForm(gradId)
+                        this.hideSeekEditGradForm(gradId)
                         this.gradResponse.message = response.data.message
                     }
                 })

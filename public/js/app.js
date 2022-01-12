@@ -21952,7 +21952,7 @@ __webpack_require__.r(__webpack_exports__);
         }
       });
     },
-    showEditExpForm: function showEditExpForm(expId) {
+    hideSeekEditExpForm: function hideSeekEditExpForm(expId) {
       var tag = document.getElementById("editExpForm_".concat(expId));
 
       if (tag.getAttribute('style') == 'display: none;') {
@@ -21988,7 +21988,7 @@ __webpack_require__.r(__webpack_exports__);
             }
           }
 
-          _this4.hideEditExpForm(expId);
+          _this4.hideSeekEditExpForm(expId);
 
           _this4.expResponse.message = response.data.message;
         }
@@ -22035,7 +22035,7 @@ __webpack_require__.r(__webpack_exports__);
         }
       });
     },
-    showEditGradForm: function showEditGradForm(gradId) {
+    hideSeekEditGradForm: function hideSeekEditGradForm(gradId) {
       var tag = document.getElementById("editGradForm_".concat(gradId));
 
       if (tag.getAttribute('style') == 'display: none;') {
@@ -22071,7 +22071,7 @@ __webpack_require__.r(__webpack_exports__);
             }
           }
 
-          _this7.hideEditExpForm(gradId);
+          _this7.hideSeekEditGradForm(gradId);
 
           _this7.gradResponse.message = response.data.message;
         }
@@ -28558,7 +28558,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         /* PROPS */
         , _hoisted_48), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_66, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Edit button "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
           onClick: function onClick($event) {
-            return _ctx.showEditExpForm(experience.id);
+            return _ctx.hideSeekEditExpForm(experience.id);
           },
           "class": "w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-gray-400 mr-3 shadow-lg hover:bg-gray-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg"
         }, " Editar ", 8
@@ -28679,7 +28679,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         /* PROPS */
         , _hoisted_90), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_108, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Edit button "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
           onClick: function onClick($event) {
-            return _ctx.showEditGradForm(graduation.id);
+            return _ctx.hideSeekEditGradForm(graduation.id);
           },
           "class": "w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-gray-400 mr-3 shadow-lg hover:bg-gray-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg"
         }, " Editar ", 8
