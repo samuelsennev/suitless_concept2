@@ -26202,9 +26202,11 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           return _ctx.submit && _ctx.submit.apply(_ctx, arguments);
         }, ["prevent"]))
       }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-        type: "hidden",
+        "class": "hidden",
+        type: "text",
         name: "username",
         id: "username",
+        autocomplete: "username",
         value: _this.$page.props.user.name
       }, null, 8
       /* PROPS */
