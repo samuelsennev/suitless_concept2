@@ -7,12 +7,12 @@
         </template>
 
         <div class="mb-4 text-sm text-gray-600">
-            Uhull! Antes de acessar a sua conta, poderia clicar no link, para verificar a sua conta, que enviamos no seu email?.
+            BOA!! Antes de acessar a sua conta, enviamos um link no email que você nos forneceu. Para ativar a sua conta, basta clicá-lo!
             <br><br>
-            Caso não tenha aparecido, verifique se não entrou na sessão de spam. Se não tiver em nenhum dos dois, envie outro!
+            Caso não tenha aparecido, verifique se não entrou na sessão de <strong style="color: #FF7247">SPAM</strong> ou <strong style="color: #FF7247">LIXO ELETRÔNICO</strong>. Se não tiver em nenhum dos dois, envie outro!
         </div>
 
-        <div class="mb-4 font-medium text-sm text-green-600" v-if="verificationLinkSent" >
+        <div class="mb-4 font-medium text-sm text-green-600 font-semibold" v-if="verificationLinkSent" >
             Um novo link de verificação foi enviado no email fornecido durante o cadastro.
         </div>
 
