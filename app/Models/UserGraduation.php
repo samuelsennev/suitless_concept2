@@ -8,4 +8,16 @@ use Illuminate\Database\Eloquent\Model;
 class UserGraduation extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'user_id',
+        'locale',
+        'course',
+        'graduation_date'
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
 }

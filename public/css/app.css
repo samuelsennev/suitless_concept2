@@ -1396,6 +1396,15 @@ select {
 .w-2\/12 {
 	width: 16.666667%;
 }
+.w-9\/12 {
+	width: 75%;
+}
+.w-1\/12 {
+	width: 8.333333%;
+}
+.w-3\/12 {
+	width: 25%;
+}
 .min-w-0 {
 	min-width: 0px;
 }
@@ -1803,6 +1812,9 @@ select {
 }
 .pb-6 {
 	padding-bottom: 1.5rem;
+}
+.pr-2 {
+	padding-right: 0.5rem;
 }
 .text-left {
 	text-align: left;

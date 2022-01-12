@@ -9,5 +9,14 @@ class Partnership extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_from', 'user_to', 'status'];
+    protected $fillable = [
+        'user_from', 
+        'user_to', 
+        'status'
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_from' || 'user_to', 'id');
+    }
 }

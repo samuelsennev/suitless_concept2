@@ -9,5 +9,13 @@ class UserOccupationArea extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['area'];
+    protected $fillable = [
+        'user_id', 
+        'area'
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
 }

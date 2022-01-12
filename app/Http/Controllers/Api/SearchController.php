@@ -25,47 +25,52 @@ class SearchController extends Controller
                 'errors' => $errors
             ], Response::HTTP_OK);
         } else {
+            $byName = User::select('id', 'name', 'bio', 'profile_photo_path')->where('name', 'LIKE', "%{$request->input('busca')}%")->get();
+            $byExperience = UserExperience::select('user_id')->where('locale', 'LIKE', "%{$request->input('busca')}%")->orWhere('experience', 'LIKE', "%{$request->input('busca')}%")->get();
+            $byGraduation = UserGraduation::select('user_id')->where('locale', 'LIKE', "%{$request->input('busca')}%")->orWhere('course', 'LIKE', "%{$request->input('busca')}%")->get();
+            $byOccupationArea = UserOccupationArea::select('user_id')->where('area', 'LIKE', "%{$request->input('busca')}%")->get();
 
-            $results = User::select(
-                'users.id',
-                'users.name',
-                'users.bio',
-                'users.profile_photo_path',
-                'user_experiences.locale',
-                'user_experiences.experience',
-                'user_graduations.locale',
-                'user_graduations.course',
-                'user_occupation_areas.area'
-            )->leftJoin(
-                'user_experiences', 'users.id', '=', 'user_experiences.user_id'
-            )->leftJoin(
-                'user_graduations', 'users.id', '=', 'user_graduations.user_id'
-            )->leftJoin(
-                'user_occupation_areas', 'users.id', '=', 'user_occupation_areas.user_id'
-            )->where(
-                'users.name', 'LIKE', "%{$request->input('busca')}%"
-            )->orWhere(
-                'user_experiences.locale', 'LIKE', "%{$request->input('busca')}%"
-            )->orWhere(
-                'user_experiences.experience', 'LIKE', "%{$request->input('busca')}%"
-            )->orWhere(
-                'user_graduations.locale', 'LIKE', "%{$request->input('busca')}%"
-            )->orWhere(
-                'user_graduations.course', 'LIKE', "%{$request->input('busca')}%"
-            )->orWhere(
-                'user_occupation_areas.area', 'LIKE', "%{$request->input('busca')}%"
-            )->limit(
-                10
-            )->get();
+            $usersFound = array();
+            if(count($byName) > 0){
+                foreach($byName as $user){
+                    array_push($usersFound, $user->id);
+                }
+            }
+
+            if(count($byExperience) > 0){
+                foreach($byExperience as $grad){
+                    if(!in_array($grad->user_id, $usersFound)){
+                        array_push($usersFound, $grad->user_id);
+                    }
+                }
+            }
+
+            if(count($byGraduation) > 0){
+                foreach($byGraduation as $grad){
+                    if(!in_array($grad->user_id, $usersFound)){
+                        array_push($usersFound, $grad->user_id);
+                    }
+                }
+            }
+
+            if(count($byOccupationArea) > 0){
+                foreach($byOccupationArea as $grad){
+                    if(!in_array($grad->user_id, $usersFound)){
+                        array_push($usersFound, $grad->user_id);
+                    }
+                }
+            }
+
+            $results = User::select('id', 'name', 'bio', 'profile_photo_path')->whereIn('id', $usersFound)->get();
             
             if(count($results) > 0){
                 return response()->json([
-                    'message' => "Encontrei essas pessoas com a palavra: {$request->input('busca')}",
+                    'message' => "Encontrei essas pessoas com a pesquisa: {$request->input('busca')}",
                     'results' => $results
                 ]);
             } else {
                 return response()->json([
-                    'message' => "Não encontrei ninguém com a palavra: {$request->input('busca')}"
+                    'message' => "Não encontrei ninguém com a pesquisa: {$request->input('busca')}"
                 ]);
             }
         }

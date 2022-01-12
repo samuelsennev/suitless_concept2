@@ -122,7 +122,7 @@
                                 <p class="font-semibold text-lg">{{ experience.experience }}</p>
                             </div>
                             <div class="w-full p-1 text-gray-500">
-                                <p class="font-medium text-sm">{{ experience.locale }} - {{ experience.experience_date }}</p>
+                                <p class="font-medium text-sm">{{ experience.locale }} <br> {{ experience.experience_date }}</p>
                             </div>
                         </div>
                     </div>
@@ -139,7 +139,7 @@
                                 <p class="font-semibold text-lg">{{ graduation.course }}</p>
                             </div>
                             <div class="w-full p-1 text-gray-500">
-                                <p class="font-medium text-sm">{{ graduation.locale }} - {{ graduation.graduation_date }}</p>
+                                <p class="font-medium text-sm">{{ graduation.locale }} <br> {{ graduation.graduation_date }}</p>
                             </div>
                         </div>
                     </div>

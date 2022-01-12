@@ -13,4 +13,9 @@ class Suggestion extends Model
         'user_from',
         'suggestion'
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_from', 'id');
+    }
 }

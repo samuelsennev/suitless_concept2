@@ -48,7 +48,12 @@ class User extends Authenticatable implements MustVerifyEmail
         'pm_last_four',
         'pm_type',
         'stripe_id',
-        'trial_ends_at'
+        'trial_ends_at',
+        'current_team_id',
+        // 'email',
+        // 'birthday',
+        // 'created_at',
+        // 'updated_at',
     ];
 
     /**
@@ -68,4 +73,40 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $appends = [
         'profile_photo_url'
     ];
+
+    public function feedbacks() {
+        return $this->hasMany(Feedback::class, 'user_from', 'id');
+    }
+
+    public function friendsLink() {
+        return $this->hasMany(FriendLink::class, 'user_from', 'id');
+    }
+
+    public function messages() {
+        return $this->hasMany(Message::class, 'user_from' || 'user_to', 'id');
+    }
+
+    public function notifications() {
+        return $this->hasMany(Notification::class, 'user_from' || 'user_to', 'id');
+    }
+
+    public function partnerships() {
+        return $this->hasMany(Partnership::class, 'user_from' || 'user_to', 'id');
+    }
+
+    public function suggestion() {
+        return $this->hasMany(Suggestion::class, 'user_from', 'id');
+    }
+
+    public function experiences() {
+        return $this->hasMany(UserExperience::class, 'user_id', 'id');
+    }
+
+    public function graduations() {
+        return $this->hasMany(UserGraduation::class, 'user_id', 'id');
+    }
+
+    public function occupationAreas() {
+        return $this->hasMany(UserOccupationArea::class, 'user_id', 'id');
+    }
 }

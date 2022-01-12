@@ -267,6 +267,7 @@
                 axios.post(route('api.getGenericResults'), {
                     'busca': this.genericSearchAreaForm.busca
                 }).then(response => {
+
                     if(response.data.errors){
                         this.genericSearchAreaForm.errors = response.data.errors
                         document.getElementById('busca').value = ''

@@ -9,5 +9,14 @@ class Notification extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_from', 'user_to', 'content'];
+    protected $fillable = [
+        'user_from', 
+        'user_to', 
+        'content'
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_from' || 'user_to', 'id');
+    }
 }
