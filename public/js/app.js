@@ -20777,8 +20777,8 @@ __webpack_require__.r(__webpack_exports__);
         dia_nascimento: '',
         mes_nascimento: '',
         ano_nascimento: '',
-        senha: '',
-        confirmar_senha: '' // terms: false,
+        password: '',
+        password_confirmation: '' // terms: false,
 
       })
     };
@@ -22480,9 +22480,12 @@ __webpack_require__.r(__webpack_exports__);
         _method: 'PUT',
         name: this.user.name,
         email: this.user.email,
-        phone: this.user.phone,
         bio: this.user.bio,
-        birthday: this.user.birthday,
+        cod_area: this.user.phone.slice(0, 2),
+        numero_celular: this.user.phone.slice(2, this.user.phone.length),
+        dia_nascimento: this.user.birthday.split("-")[2],
+        mes_nascimento: this.user.birthday.split("-")[1],
+        ano_nascimento: this.user.birthday.split("-")[0],
         photo: null
       }),
       photoPreview: null
@@ -25969,6 +25972,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           return _ctx.form.email = $event;
         }),
         required: "",
+        autocomplete: "email",
         placeholder: "Insira um email válido"
       }, null, 8
       /* PROPS */
@@ -25984,6 +25988,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           return _ctx.form.bio = $event;
         }),
         required: "",
+        autocomplete: "bio",
         placeholder: "Pode ser qualquer coisa!"
       }, null, 8
       /* PROPS */
@@ -26077,9 +26082,9 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         id: "password",
         type: "password",
         "class": "mt-1 block w-full",
-        modelValue: _ctx.form.senha,
+        modelValue: _ctx.form.password,
         "onUpdate:modelValue": _cache[8] || (_cache[8] = function ($event) {
-          return _ctx.form.senha = $event;
+          return _ctx.form.password = $event;
         }),
         required: "",
         autocomplete: "new-password"
@@ -26092,9 +26097,9 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         id: "password_confirmation",
         type: "password",
         "class": "mt-1 block w-full",
-        modelValue: _ctx.form.confirmar_senha,
+        modelValue: _ctx.form.password_confirmation,
         "onUpdate:modelValue": _cache[9] || (_cache[9] = function ($event) {
-          return _ctx.form.confirmar_senha = $event;
+          return _ctx.form.password_confirmation = $event;
         }),
         required: "",
         autocomplete: "new-password"
@@ -29490,13 +29495,81 @@ var _hoisted_11 = {
 var _hoisted_12 = {
   "class": "col-span-6 sm:col-span-4"
 };
-var _hoisted_13 = {
-  "class": "col-span-6 sm:col-span-4"
+
+var _hoisted_13 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "my-2 text-sm font-semibold",
+  id: "phone_message",
+  style: {
+    "color": "red",
+    "display": "none"
+  }
+}, null, -1
+/* HOISTED */
+);
+
+var _hoisted_14 = {
+  "class": "flex inline-block"
 };
 
-var _hoisted_14 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Salvei! ");
+var _hoisted_15 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "p-3"
+}, "+55", -1
+/* HOISTED */
+);
 
-var _hoisted_15 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Salvar ");
+var _hoisted_16 = {
+  "class": "col-span-6 sm:col-span-4"
+};
+var _hoisted_17 = {
+  "class": "grid grid-cols-3"
+};
+var _hoisted_18 = {
+  "class": "grid grid-cols-3"
+};
+var _hoisted_19 = {
+  "class": "mr-2"
+};
+
+var _hoisted_20 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "mt-2 text-sm font-semibold",
+  id: "birthday_day_message",
+  style: {
+    "color": "red",
+    "display": "none"
+  }
+}, null, -1
+/* HOISTED */
+);
+
+var _hoisted_21 = {
+  "class": "mr-2"
+};
+
+var _hoisted_22 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "mt-2 text-sm font-semibold",
+  id: "birthday_month_message",
+  style: {
+    "color": "red",
+    "display": "none"
+  }
+}, null, -1
+/* HOISTED */
+);
+
+var _hoisted_23 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "mt-2 text-sm font-semibold",
+  id: "birthday_year_message",
+  style: {
+    "color": "red",
+    "display": "none"
+  }
+}, null, -1
+/* HOISTED */
+);
+
+var _hoisted_24 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Salvei! ");
+
+var _hoisted_25 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Salvar ");
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_jet_label = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-label");
@@ -29636,43 +29709,118 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       /* PROPS */
       , ["message"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Phone "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_12, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
         "for": "phone",
-        value: "Celular"
-      }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
-        id: "phone",
-        type: "text",
-        "class": "mt-1 block w-full",
-        modelValue: _ctx.form.phone,
-        "onUpdate:modelValue": _cache[4] || (_cache[4] = function ($event) {
-          return _ctx.form.phone = $event;
-        }),
-        autocomplete: "phone"
+        value: "Seu celular - Apenas os números"
+      }), _hoisted_13, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
+        message: _ctx.form.errors.cod_area,
+        "class": "mt-2"
       }, null, 8
       /* PROPS */
-      , ["modelValue"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
+      , ["message"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
+        message: _ctx.form.errors.numero_celular,
+        "class": "mt-2"
+      }, null, 8
+      /* PROPS */
+      , ["message"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_14, [_hoisted_15, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PHONE AREA CODE "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
+        id: "phone_area_cod",
+        type: "number",
+        "class": "mt-1 ml-2 w-4/12",
+        oninput: "javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);",
+        min: "11",
+        maxlength: "2",
+        modelValue: _ctx.form.cod_area,
+        "onUpdate:modelValue": _cache[4] || (_cache[4] = function ($event) {
+          return _ctx.form.cod_area = $event;
+        }),
+        placeholder: "DDD",
+        required: ""
+      }, null, 8
+      /* PROPS */
+      , ["modelValue"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PHONE NUMBER "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
+        id: "phone_number",
+        type: "number",
+        "class": "mt-1 ml-2 block w-full",
+        min: "0",
+        maxlength: "9",
+        modelValue: _ctx.form.numero_celular,
+        "onUpdate:modelValue": _cache[5] || (_cache[5] = function ($event) {
+          return _ctx.form.numero_celular = $event;
+        }),
+        placeholder: "Número",
+        required: ""
+      }, null, 8
+      /* PROPS */
+      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
         message: _ctx.form.errors.phone,
         "class": "mt-2"
       }, null, 8
       /* PROPS */
-      , ["message"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Birthday "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_13, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
+      , ["message"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Birthday "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_16, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
         "for": "birthday",
-        value: "Data de nascimento"
-      }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
-        id: "birthday",
-        type: "date",
-        "class": "mt-1 block w-full",
-        modelValue: _ctx.form.birthday,
-        "onUpdate:modelValue": _cache[5] || (_cache[5] = function ($event) {
-          return _ctx.form.birthday = $event;
-        }),
-        autocomplete: "birthday"
-      }, null, 8
-      /* PROPS */
-      , ["modelValue"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
-        message: _ctx.form.errors.birthday,
+        value: "Data do seu nascimento"
+      }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_17, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
+        message: _ctx.form.errors.dia_nascimento,
         "class": "mt-2"
       }, null, 8
       /* PROPS */
-      , ["message"])])];
+      , ["message"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
+        message: _ctx.form.errors.mes_nascimento,
+        "class": "mt-2"
+      }, null, 8
+      /* PROPS */
+      , ["message"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
+        message: _ctx.form.errors.ano_nascimento,
+        "class": "mt-2"
+      }, null, 8
+      /* PROPS */
+      , ["message"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" BIRTHDAY DAY "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_19, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
+        id: "birthday_day",
+        oninput: "javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);",
+        type: "number",
+        min: "1",
+        max: "31",
+        maxlength: "2",
+        "class": "mt-1 block w-full",
+        modelValue: _ctx.form.dia_nascimento,
+        "onUpdate:modelValue": _cache[6] || (_cache[6] = function ($event) {
+          return _ctx.form.dia_nascimento = $event;
+        }),
+        placeholder: "Dia",
+        required: ""
+      }, null, 8
+      /* PROPS */
+      , ["modelValue"]), _hoisted_20]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" BIRTHDAY MONTH "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_21, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
+        id: "birthday_month",
+        oninput: "javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);",
+        type: "number",
+        min: "1",
+        max: "12",
+        maxlength: "2",
+        "class": "mt-1 block w-full",
+        modelValue: _ctx.form.mes_nascimento,
+        "onUpdate:modelValue": _cache[7] || (_cache[7] = function ($event) {
+          return _ctx.form.mes_nascimento = $event;
+        }),
+        placeholder: "Mês",
+        required: ""
+      }, null, 8
+      /* PROPS */
+      , ["modelValue"]), _hoisted_22]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" BIRTHDAY YEAR "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
+        id: "birthday_year",
+        oninput: "javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);",
+        type: "number",
+        min: "1920",
+        max: "2010",
+        maxlength: "4",
+        "class": "mt-1 block w-full",
+        modelValue: _ctx.form.ano_nascimento,
+        "onUpdate:modelValue": _cache[8] || (_cache[8] = function ($event) {
+          return _ctx.form.ano_nascimento = $event;
+        }),
+        placeholder: "Ano",
+        required: ""
+      }, null, 8
+      /* PROPS */
+      , ["modelValue"]), _hoisted_23])])])];
     }),
     actions: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
       return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_action_message, {
@@ -29680,7 +29828,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         "class": "mr-3"
       }, {
         "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-          return [_hoisted_14];
+          return [_hoisted_24];
         }),
         _: 1
         /* STABLE */
@@ -29694,7 +29842,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         disabled: _ctx.form.processing
       }, {
         "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-          return [_hoisted_15];
+          return [_hoisted_25];
         }),
         _: 1
         /* STABLE */

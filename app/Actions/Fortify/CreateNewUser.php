@@ -22,24 +22,25 @@ class CreateNewUser implements CreatesNewUsers
     public function create(array $input)
     {
         Validator::make($input, [
-            'name' => ['required', 'string', 'max:255'],
+            'nome' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'bio' => ['required', 'string', 'max:255'],
-            'prefixo' => ['required', 'numeric', 'min:11'],
-            'celular' => ['required', 'numeric', 'max:999999999'],
+            'cod_area' => ['required', 'numeric', 'min:11'],
+            'numero_celular' => ['required', 'numeric', 'max:999999999'],
             'dia_nascimento' => ['required', 'numeric', 'min:1', 'max:31'],
             'mes_nascimento' => ['required', 'numeric', 'min:1', 'max:12'],
             'ano_nascimento' => ['required', 'numeric', 'min:1920', 'max:2010'],
-            'senha' => $this->passwordRules(),
+            'password' => $this->passwordRules(),
+            'password_confirmation' => ['required', 'string', 'min:8']
             // 'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['required', 'accepted'] : '',
-        ])->validate();
+        ])->validated();
  
         return User::create([
-            'name' => $input['name'],
+            'name' => $input['nome'],
             'email' => $input['email'],
             'bio' => $input['bio'],
-            'phone' => $input['phone_prefix'] . $input['phone'],
-            'birthday' => $input['birthday_year'] . "-" . $input['birthday_month'] . "-" .$input['birthday_day'],
+            'phone' => $input['cod_area'] . $input['numero_celular'],
+            'birthday' => $input['ano_nascimento'] . "-" . $input['mes_nascimento'] . "-" .$input['dia_nascimento'],
             'password' => Hash::make($input['password']),
         ]);
     }

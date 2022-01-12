@@ -63,16 +63,101 @@
 
             <!-- Phone -->
             <div class="col-span-6 sm:col-span-4">
-                <jet-label for="phone" value="Celular" />
-                <jet-input id="phone" type="text" class="mt-1 block w-full" v-model="form.phone" autocomplete="phone" />
+                <jet-label for="phone" value="Seu celular - Apenas os números" />
+                <p class="my-2 text-sm font-semibold" id="phone_message" style="color: red; display: none"></p>
+                <jet-input-error :message="form.errors.cod_area" class="mt-2" />
+                <jet-input-error :message="form.errors.numero_celular" class="mt-2" />
+                <div class="flex inline-block">
+                    <p class="p-3">+55</p>
+
+                    <!-- PHONE AREA CODE -->
+                    <jet-input 
+                        id="phone_area_cod" 
+                        type="number" 
+                        class="mt-1 ml-2 w-4/12" 
+                        oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
+                        min="11"
+                        maxlength="2" 
+                        v-model="form.cod_area" 
+                        placeholder="DDD"
+                        required
+                    />
+
+                    <!-- PHONE NUMBER -->
+                    <jet-input 
+                        id="phone_number" 
+                        type="number" 
+                        class="mt-1 ml-2 block w-full" 
+                        min="0"
+                        maxlength="9" 
+                        v-model="form.numero_celular" 
+                        placeholder="Número"
+                        required
+                    />
+                </div>
                 <jet-input-error :message="form.errors.phone" class="mt-2" />
             </div>
 
             <!-- Birthday -->
             <div class="col-span-6 sm:col-span-4">
-                <jet-label for="birthday" value="Data de nascimento" />
-                <jet-input id="birthday" type="date" class="mt-1 block w-full" v-model="form.birthday" autocomplete="birthday" />
-                <jet-input-error :message="form.errors.birthday" class="mt-2" />
+                <jet-label for="birthday" value="Data do seu nascimento" />
+                <div class="grid grid-cols-3">
+                    <jet-input-error :message="form.errors.dia_nascimento" class="mt-2" />
+                    <jet-input-error :message="form.errors.mes_nascimento" class="mt-2" />
+                    <jet-input-error :message="form.errors.ano_nascimento" class="mt-2" />
+                </div>
+                <div class="grid grid-cols-3">
+                    <!-- BIRTHDAY DAY -->
+                    <div class="mr-2">
+                        <jet-input 
+                            id="birthday_day" 
+                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
+                            type="number"
+                            min="1"
+                            max="31"
+                            maxlength="2" 
+                            class="mt-1 block w-full" 
+                            v-model="form.dia_nascimento" 
+                            placeholder="Dia" 
+                            required
+                        />
+                        <p class="mt-2 text-sm font-semibold" id="birthday_day_message" style="color: red; display: none"></p>
+                    </div>
+                    
+                    <!-- BIRTHDAY MONTH -->
+                    <div class="mr-2">
+                        <jet-input 
+                            id="birthday_month" 
+                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
+                            type="number"
+                            min="1"
+                            max="12"
+                            maxlength="2" 
+                            class="mt-1 block w-full" 
+                            v-model="form.mes_nascimento" 
+                            placeholder="Mês" 
+                            required
+                        />
+                        <p class="mt-2 text-sm font-semibold" id="birthday_month_message" style="color: red; display: none"></p>
+                    </div>
+                    
+                    <!-- BIRTHDAY YEAR -->
+                    <div>
+                        <jet-input 
+                            id="birthday_year" 
+                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
+                            type="number"
+                            min="1920"
+                            max="2010"
+                            maxlength="4" 
+                            class="mt-1 block w-full" 
+                            v-model="form.ano_nascimento" 
+                            placeholder="Ano" 
+                            required
+                        />
+                        <p class="mt-2 text-sm font-semibold" id="birthday_year_message" style="color: red; display: none"></p>
+                    </div>
+                </div>
             </div>
         </template>
 
@@ -117,9 +202,12 @@
                     _method: 'PUT',
                     name: this.user.name,
                     email: this.user.email,
-                    phone: this.user.phone,
                     bio: this.user.bio,
-                    birthday: this.user.birthday,
+                    cod_area: this.user.phone.slice(0, 2),
+                    numero_celular: this.user.phone.slice(2, (this.user.phone.length)),
+                    dia_nascimento: this.user.birthday.split("-")[2],
+                    mes_nascimento: this.user.birthday.split("-")[1],
+                    ano_nascimento: this.user.birthday.split("-")[0],
                     photo: null,
                 }),
 

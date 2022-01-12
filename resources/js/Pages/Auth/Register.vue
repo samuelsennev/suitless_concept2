@@ -19,13 +19,13 @@
             <!-- EMAIL FIELD -->
             <div class="mt-4">
                 <jet-label for="email" value="Email" />
-                <jet-input id="email" type="email" class="mt-1 block w-full" v-model="form.email" required placeholder="Insira um email válido"/>
+                <jet-input id="email" type="email" class="mt-1 block w-full" v-model="form.email" required autocomplete="email" placeholder="Insira um email válido"/>
             </div>
 
             <!-- BIO FIELD -->
             <div class="mt-4">
                 <jet-label for="bio" value="Biografia" />
-                <jet-input id="bio" type="text" class="mt-1 block w-full" v-model="form.bio" required placeholder="Pode ser qualquer coisa!"/>
+                <jet-input id="bio" type="text" class="mt-1 block w-full" v-model="form.bio" required autocomplete="bio" placeholder="Pode ser qualquer coisa!"/>
             </div>
 
             <!-- PHONE FIELD -->
@@ -120,14 +120,14 @@
             <div class="mt-4">
                 <jet-label for="password" value="Senha" />
                 <p class="my-2 text-sm font-semibold" id="password_message" style="color: red; display: none"></p>
-                <jet-input id="password" type="password" class="mt-1 block w-full" v-model="form.senha" required autocomplete="new-password" />
+                <jet-input id="password" type="password" class="mt-1 block w-full" v-model="form.password" required autocomplete="new-password" />
             </div>
 
             <!-- CONFIRM PASSWORD FIELD -->
             <div class="mt-4">
                 <jet-label for="password_confirmation" value="Confirme a Senha" />
                 <p class="my-2 text-sm font-semibold" id="confirm_password_message" style="color: red; display: none"></p>
-                <jet-input id="password_confirmation" type="password" class="mt-1 block w-full" v-model="form.confirmar_senha" required autocomplete="new-password" />
+                <jet-input id="password_confirmation" type="password" class="mt-1 block w-full" v-model="form.password_confirmation" required autocomplete="new-password" />
             </div>
 
             <!-- <div class="mt-4 bg-gray-100 rounded shadow-md p-3" v-if="$page.props.jetstream.hasTermsAndPrivacyPolicyFeature">
@@ -189,8 +189,8 @@
                     dia_nascimento: '',
                     mes_nascimento: '',
                     ano_nascimento: '',
-                    senha: '',
-                    confirmar_senha: '',
+                    password: '',
+                    password_confirmation: '',
                     // terms: false,
                 }),
             }

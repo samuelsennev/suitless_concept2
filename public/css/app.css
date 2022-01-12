@@ -1150,9 +1150,6 @@ select {
 .m-2 {
 	margin: 0.5rem;
 }
-.m-1 {
-	margin: 0.25rem;
-}
 .mx-auto {
 	margin-left: auto;
 	margin-right: auto;
@@ -1180,6 +1177,10 @@ select {
 .my-2 {
 	margin-top: 0.5rem;
 	margin-bottom: 0.5rem;
+}
+.mx-2 {
+	margin-left: 0.5rem;
+	margin-right: 0.5rem;
 }
 .ml-3 {
 	margin-left: 0.75rem;
@@ -1382,20 +1383,14 @@ select {
 .w-8\/12 {
 	width: 66.666667%;
 }
+.w-4\/12 {
+	width: 33.333333%;
+}
 .w-40 {
 	width: 10rem;
 }
 .w-2\/12 {
 	width: 16.666667%;
-}
-.w-1\/12 {
-	width: 8.333333%;
-}
-.w-3 {
-	width: 0.75rem;
-}
-.w-4\/12 {
-	width: 33.333333%;
 }
 .min-w-0 {
 	min-width: 0px;
