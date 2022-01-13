@@ -10,7 +10,7 @@
 
         <template #form>
             <!-- Profile Photo -->
-            <div class="col-span-6 sm:col-span-4 mx-auto bg-gray-50 rounded p-3 shadow-lg">
+            <div class="col-span-6 sm:col-span-4 mx-auto bg-gray-50 rounded-lg p-3 shadow-lg">
                 <!-- Profile Photo File Input -->
                 <input type="file" class="hidden"
                             ref="photo"

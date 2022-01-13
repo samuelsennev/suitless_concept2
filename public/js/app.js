@@ -23104,7 +23104,7 @@ var _hoisted_2 = {
   "class": "mt-5 md:mt-0 md:col-span-2"
 };
 var _hoisted_3 = {
-  "class": "px-4 py-5 sm:p-6 bg-white shadow sm:rounded-lg"
+  "class": "px-4 py-5 sm:p-6 bg-white shadow-lg rounded-lg"
 };
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_jet_section_title = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-section-title");
@@ -23193,10 +23193,13 @@ var _hoisted_1 = {
   "class": "min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100"
 };
 var _hoisted_2 = {
-  "class": "w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg"
+  "class": "w-full sm:max-w-sm mt-6"
+};
+var _hoisted_3 = {
+  "class": "mx-2 px-6 py-4 bg-white shadow-lg overflow-hidden rounded-lg"
 };
 function render(_ctx, _cache) {
-  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "logo")]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "default")])]);
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "logo")]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "default")])])]);
 }
 
 /***/ }),
@@ -23791,11 +23794,14 @@ var _hoisted_2 = {
   "class": "mt-5 md:mt-0 md:col-span-2"
 };
 var _hoisted_3 = {
-  "class": "grid grid-cols-3 gap-6"
+  "class": "px-4 py-5 bg-white sm:p-6 shadow-lg rounded-tl-lg rounded-tr-lg"
 };
 var _hoisted_4 = {
+  "class": "grid grid-cols-3 gap-6"
+};
+var _hoisted_5 = {
   key: 0,
-  "class": "flex items-center justify-end px-4 py-3 bg-gray-50 text-right sm:px-6 shadow sm:rounded-bl-md sm:rounded-br-md"
+  "class": "flex items-center justify-end px-4 py-3 bg-gray-50 text-right sm:px-6 shadow-lg rounded-bl-md rounded-br-md"
 };
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_jet_section_title = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-section-title");
@@ -23814,11 +23820,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     onSubmit: _cache[0] || (_cache[0] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function ($event) {
       return _ctx.$emit('submitted');
     }, ["prevent"]))
-  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-    "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["px-4 py-5 bg-white sm:p-6 shadow", _ctx.hasActions ? 'sm:rounded-tl-md sm:rounded-tr-md' : 'sm:rounded-md'])
-  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "form")])], 2
-  /* CLASS */
-  ), _ctx.hasActions ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_4, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "actions")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)], 32
+  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_4, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "form")])]), _ctx.hasActions ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_5, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "actions")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)], 32
   /* HYDRATE_EVENTS */
   )])]);
 }
@@ -26872,13 +26874,13 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "py-12"
+  "class": "py-12 mx-2"
 };
 var _hoisted_3 = {
   "class": "max-w-7xl mx-auto sm:px-6 lg:px-8"
 };
 var _hoisted_4 = {
-  "class": "bg-white overflow-hidden shadow-xl sm:rounded-lg"
+  "class": "bg-white overflow-hidden shadow-xl rounded-lg"
 };
 var _hoisted_5 = {
   "class": "p-6 sm:px-20 bg-white border-b border-gray-200"
@@ -27143,13 +27145,13 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "py-12"
+  "class": "py-12 mx-2"
 };
 var _hoisted_3 = {
   "class": "max-w-7xl mx-auto sm:px-6 lg:px-8"
 };
 var _hoisted_4 = {
-  "class": "bg-white overflow-hidden shadow-xl sm:rounded-lg",
+  "class": "bg-white overflow-hidden shadow-xl rounded-lg",
   id: "mainContent"
 };
 var _hoisted_5 = {
@@ -27645,13 +27647,13 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "py-12"
+  "class": "py-12 mx-2"
 };
 var _hoisted_3 = {
   "class": "max-w-7xl mx-auto sm:px-6 lg:px-8"
 };
 var _hoisted_4 = {
-  "class": "bg-white overflow-hidden shadow-xl sm:rounded-lg"
+  "class": "bg-white overflow-hidden shadow-xl rounded-lg"
 };
 var _hoisted_5 = {
   "class": "p-6 sm:px-20 bg-white border-b border-gray-200"
@@ -28726,7 +28728,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Excluir a minha conta ");
 
-var _hoisted_2 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Ah, pode parar! Quer mesmo excluir a sua conta? Não tem volta... sua conta será excluída pra sempre ");
+var _hoisted_2 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Ah, pode parar! Quer mesmo excluir a sua conta? Não tem volta... sua conta será excluída pra sempre... ");
 
 var _hoisted_3 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "max-w-xl text-sm text-gray-600"
@@ -29507,7 +29509,7 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNod
 var _hoisted_2 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Atualize o perfil da sua conta, e a sua biografia! ");
 
 var _hoisted_3 = {
-  "class": "col-span-6 sm:col-span-4 mx-auto bg-gray-50 rounded p-3 shadow-lg"
+  "class": "col-span-6 sm:col-span-4 mx-auto bg-gray-50 rounded-lg p-3 shadow-lg"
 };
 var _hoisted_4 = {
   "class": "mt-2"
@@ -29920,7 +29922,7 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "max-w-7xl mx-auto py-10 sm:px-6 lg:px-8"
+  "class": "max-w-7xl mx-2 py-10 sm:px-6 lg:px-8"
 };
 var _hoisted_3 = {
   key: 0
@@ -30003,13 +30005,13 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "py-12"
+  "class": "py-12 mx-2"
 };
 var _hoisted_3 = {
   "class": "max-w-7xl mx-auto sm:px-6 lg:px-8"
 };
 var _hoisted_4 = {
-  "class": "bg-white overflow-hidden shadow-xl sm:rounded-lg"
+  "class": "bg-white overflow-hidden shadow-xl rounded-lg"
 };
 var _hoisted_5 = {
   "class": "p-6 sm:px-20 bg-white"
@@ -30571,13 +30573,13 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "py-12"
+  "class": "py-12 mx-2"
 };
 var _hoisted_3 = {
   "class": "max-w-7xl mx-auto sm:px-6 lg:px-8"
 };
 var _hoisted_4 = {
-  "class": "bg-white overflow-hidden shadow-xl sm:rounded-lg"
+  "class": "bg-white overflow-hidden shadow-xl rounded-lg"
 };
 var _hoisted_5 = {
   "class": "p-6 sm:px-20 bg-white border-b border-gray-200"
@@ -31146,7 +31148,10 @@ var _withScopeId = function _withScopeId(n) {
 };
 
 var _hoisted_1 = {
-  "class": "relative flex items-top justify-center min-h-screen bg-gray-100 dark:bg-gray-900 sm:items-center sm:pt-0"
+  "class": "relative flex items-top justify-center min-h-screen bg-gray-100 dark:bg-gray-900 sm:items-center sm:pt-0",
+  style: {
+    "background-color": "rgba(243, 244, 246, var(--tw-bg-opacity))"
+  }
 };
 var _hoisted_2 = {
   "class": "max-w-6xl mx-auto sm:px-6 lg:px-8"
@@ -31177,7 +31182,7 @@ var _hoisted_6 = /*#__PURE__*/_withScopeId(function () {
   );
 });
 
-var _hoisted_7 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createStaticVNode)("<h1 class=\"text-center my-3 text-base text-gray-600\" data-v-317d1a6e>Somente 3 coisas.</h1><div class=\"mt-3 bg-white dark:bg-gray-800 overflow-hidden shadow sm:rounded-lg\" data-v-317d1a6e><div class=\"grid grid-cols-1\" data-v-317d1a6e><div class=\"p-6\" data-v-317d1a6e><div class=\"flex items-center\" data-v-317d1a6e><div class=\"w-full text-lg leading-7 font-semibold\" data-v-317d1a6e><p class=\"text-center text-gray-900 dark:text-white\" data-v-317d1a6e>Networking</p></div></div><div data-v-317d1a6e><div class=\"mt-2 text-gray-600 dark:text-gray-400 text-sm\" data-v-317d1a6e><p class=\"text-center\" data-v-317d1a6e> Conecte-se com pessoas sedentas por inovação espalhadas pelo Brasil inteiro. Crie parcerias e com os seus projetos, deixe a sua marca nesse mundo. </p></div></div></div><div class=\"p-6 border-t border-gray-200 dark:border-gray-700\" data-v-317d1a6e><div class=\"flex items-center\" data-v-317d1a6e><div class=\"w-full text-lg leading-7 font-semibold\" data-v-317d1a6e><p class=\"text-center text-gray-900 dark:text-white\" data-v-317d1a6e>Discussão de ideias</p></div></div><div data-v-317d1a6e><div class=\"mt-2 text-gray-600 dark:text-gray-400 text-sm\" data-v-317d1a6e><p class=\"text-center\" data-v-317d1a6e> O único ativo que ninguém consegue nos tirar, o conhecimento. Obtido através da troca de informações, debates e discussões. Dentro da Suitless todos tem algo a agregar, as piores ideias são aquelas que guardamos para nós. </p></div></div></div><div class=\"p-6 border-t border-gray-200 dark:border-gray-700\" data-v-317d1a6e><div class=\"flex items-center\" data-v-317d1a6e><div class=\"w-full text-lg leading-7 font-semibold\" data-v-317d1a6e><p class=\"text-center text-gray-900 dark:text-white\" data-v-317d1a6e>Mão na massa</p></div></div><div data-v-317d1a6e><div class=\"mt-2 text-gray-600 dark:text-gray-400 text-sm\" data-v-317d1a6e><p class=\"text-center\" data-v-317d1a6e> Trocas de informações e parcerias feitas? Ao contrário do conhecimento, o tempo é algo que podemos perder. Portanto, não pense muito. Junte as informações adquiridas com o seu time e acelera. </p><div class=\"flex mt-8 w-full\" data-v-317d1a6e><div class=\"text-center text-sm text-gray-500 mx-auto\" data-v-317d1a6e><div class=\"flex items-center\" data-v-317d1a6e><a href=\"https://instagram.com/suitlessbr\" target=\"_blank\" data-v-317d1a6e><p class=\"underline font-semibold text-lg\" style=\"color:#FF7247;\" data-v-317d1a6e>@suitlessbr</p></a></div></div></div></div></div></div></div></div>", 2);
+var _hoisted_7 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createStaticVNode)("<h1 class=\"text-center my-3 text-base text-gray-600\" data-v-317d1a6e>Somente 3 coisas.</h1><div class=\"mt-3 mx-2 bg-white dark:bg-gray-800 overflow-hidden shadow-lg rounded-lg\" data-v-317d1a6e><div class=\"grid grid-cols-1\" data-v-317d1a6e><div class=\"p-6\" data-v-317d1a6e><div class=\"flex items-center\" data-v-317d1a6e><div class=\"w-full text-lg leading-7 font-semibold\" data-v-317d1a6e><p class=\"text-center text-gray-900 dark:text-white\" data-v-317d1a6e>Networking</p></div></div><div data-v-317d1a6e><div class=\"mt-2 text-gray-600 dark:text-gray-400 text-sm\" data-v-317d1a6e><p class=\"text-center\" data-v-317d1a6e> Conecte-se com pessoas sedentas por inovação espalhadas pelo Brasil inteiro. Crie parcerias e com os seus projetos, deixe a sua marca nesse mundo. </p></div></div></div><div class=\"p-6 border-t border-gray-200 dark:border-gray-700\" data-v-317d1a6e><div class=\"flex items-center\" data-v-317d1a6e><div class=\"w-full text-lg leading-7 font-semibold\" data-v-317d1a6e><p class=\"text-center text-gray-900 dark:text-white\" data-v-317d1a6e>Discussão de ideias</p></div></div><div data-v-317d1a6e><div class=\"mt-2 text-gray-600 dark:text-gray-400 text-sm\" data-v-317d1a6e><p class=\"text-center\" data-v-317d1a6e> O único ativo que ninguém consegue nos tirar, o conhecimento. Obtido através da troca de informações, debates e discussões. Dentro da Suitless todos tem algo a agregar, as piores ideias são aquelas que guardamos para nós. </p></div></div></div><div class=\"p-6 border-t border-gray-200 dark:border-gray-700\" data-v-317d1a6e><div class=\"flex items-center\" data-v-317d1a6e><div class=\"w-full text-lg leading-7 font-semibold\" data-v-317d1a6e><p class=\"text-center text-gray-900 dark:text-white\" data-v-317d1a6e>Mão na massa</p></div></div><div data-v-317d1a6e><div class=\"mt-2 text-gray-600 dark:text-gray-400 text-sm\" data-v-317d1a6e><p class=\"text-center\" data-v-317d1a6e> Trocas de informações e parcerias feitas? Ao contrário do conhecimento, o tempo é algo que podemos perder. Portanto, não pense muito. Junte as informações adquiridas com o seu time e acelera. </p><div class=\"flex mt-8 w-full\" data-v-317d1a6e><div class=\"text-center text-sm text-gray-500 mx-auto\" data-v-317d1a6e><div class=\"flex items-center\" data-v-317d1a6e><a href=\"https://instagram.com/suitlessbr\" target=\"_blank\" data-v-317d1a6e><p class=\"underline font-semibold text-lg\" style=\"color:#FF7247;\" data-v-317d1a6e>@suitlessbr</p></a></div></div></div></div></div></div></div></div>", 2);
 
 var _hoisted_9 = {
   key: 0,

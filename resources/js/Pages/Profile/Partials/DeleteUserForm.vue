@@ -5,7 +5,7 @@
         </template>
 
         <template #description>
-            Ah, pode parar! Quer mesmo excluir a sua conta? Não tem volta... sua conta será excluída pra sempre 
+            Ah, pode parar! Quer mesmo excluir a sua conta? Não tem volta... sua conta será excluída pra sempre...
         </template>
 
         <template #content>

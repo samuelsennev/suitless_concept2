@@ -4,8 +4,10 @@
             <slot name="logo" />
         </div>
 
-        <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-            <slot />
+        <div class="w-full sm:max-w-sm mt-6">
+            <div class="mx-2 px-6 py-4 bg-white shadow-lg overflow-hidden rounded-lg">
+                <slot />
+            </div>
         </div>
     </div>
 </template>
