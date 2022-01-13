@@ -55,13 +55,13 @@
                             </div>
                         </div>
                     </div>
-                    <div class="py-8 px-3">
+                    <div class="py-8">
                         <div class="bg-white rounded-lg shadow-lg">
                             <div class="p-6 sm:px-20" id="myPartners">
                                 <div class="mt-8 text-2xl">
                                     Suas parcerias
                                 </div>
-                                <div v-if="partners">
+                                <div v-if="partners.available">
                                     <!-- SEARCH PARTNERS FORM -->
                                     <form class="my-3 p-3 mx-1" v-on:submit.prevent="searchPartners">
                                         <span v-if="searchPartnerMessage.error" class="my-3 my-auto text-lg text-center font-semibold rounded-full text-red-600"> {{ searchPartnerMessage.error }} </span>
@@ -105,7 +105,7 @@
                                 </div>
                                 <div v-if="partners.message">
                                     <div class="p-3">
-                                        <div class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
+                                        <div class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-base bg-gray-50 rounded-lg shadow-lg text-center">
                                             <p class="flex mx-auto" style="word-wrap: break-word">
                                                 {{ partners.message }}
                                             </p>
@@ -132,30 +132,30 @@
                                     <!-- PENDENT INVITES FOUND -->
                                     <div id="partnersFound">
                                         <span v-if="searchPendentInvitesMessage.message" class="my-3 my-auto text-lg text-center font-semibold rounded-full"> {{ searchPendentInvitesMessage.message }} </span>
-                                        <div v-if="pendentInvitesFound.length > 0">
-                                            <div class="grid grid-cols-1 md:grid-cols-3">
-                                                <div class="p-3" v-for="partner in pendentInvitesFound" :key="partner.id" >
-                                                    <a :href="route('get-userPage', partner.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
-                                                        <img class="flex h-12 w-12 mx-auto rounded-full object-cover" :src="partner.profile_photo_url">
-                                                        <p class="flex mx-auto" style="word-wrap: break-word">
-                                                            {{ partner.name }}
-                                                        </p>
-                                                    </a>
-                                                </div>
+                                        <div class="grid grid-cols-1 md:grid-cols-3">
+                                            <div class="p-3" v-for="partner in pendentInvitesFound" :key="partner.id" >
+                                                <a :href="route('get-userPage', partner.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
+                                                    <img class="flex h-12 w-12 mx-auto rounded-full object-cover" :src="partner.profile_photo_url">
+                                                    <p class="flex mx-auto" style="word-wrap: break-word">
+                                                        {{ partner.name }}
+                                                    </p>
+                                                </a>
                                             </div>
-                                            <hr class="my-3">
                                         </div>
+                                        <hr class="my-3">
                                     </div>
 
                                     <!-- PENDENT INVITES OUT OF SEARCH RESULT -->
                                     <div class="grid grid-cols-1 md:grid-cols-3">
-                                        <div class="p-3" v-for="partner_sent in invitesSent.invites" :key="partner_sent.id">
-                                            <a :href="route('get-userPage', partner_sent.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
-                                                <img class="flex h-12 w-12 mx-auto rounded-full object-cover" :src="partner_sent.profile_photo_url">
-                                                <p class="flex mx-auto" style="word-wrap: break-word">
-                                                    {{ partner_sent.name }}
-                                                </p>
-                                            </a>
+                                        <div v-if="invitesSent.length > 0">
+                                            <div class="p-3" v-for="partner_sent in invitesSent.invites" :key="partner_sent.id">
+                                                <a :href="route('get-userPage', partner_sent.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
+                                                    <img class="flex h-12 w-12 mx-auto rounded-full object-cover" :src="partner_sent.profile_photo_url">
+                                                    <p class="flex mx-auto" style="word-wrap: break-word">
+                                                        {{ partner_sent.name }}
+                                                    </p>
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -374,7 +374,7 @@
         mounted() {
             axios.get(route('api.getMyPartners')).then(response => {
                 if(response.data.partners){
-                    this.partners = response.data.partners
+                    this.partners.available = response.data.partners
                 }
 
                 if(response.data.message){

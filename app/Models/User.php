@@ -32,7 +32,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'phone',
         'birthday',
         'password',
-        'profile_photo_path'
+        'profile_photo_path',
+        'email_verified_at'
     ];
 
     /**

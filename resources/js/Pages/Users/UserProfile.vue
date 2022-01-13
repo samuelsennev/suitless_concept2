@@ -5,7 +5,7 @@
                 Perfil de {{ userFound.name }}
             </h2>
         </template>
-        <div class="py-12">
+        <div class="py-12 mx-2">
             <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
                 <div class="bg-white shadow-xl flex rounded">
                     <div class="w-full text-center">

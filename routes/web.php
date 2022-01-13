@@ -19,16 +19,16 @@ use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
 
 Route::get('/sobre', [PageController::class, 'welcome'])->name('welcome');
 
-Route::middleware('auth:sanctum')->group(function(){
-    Route::get('/', [PageController::class, 'home'])->name('home');
-    Route::get('/conversas', [PageController::class, 'chat'])->name('chat');
-    Route::get('/encontrar', [PageController::class, 'findPartner'])->name('find-partners');
+Route::middleware(['auth:sanctum'])->group(function(){
+    Route::get('/', [PageController::class, 'home'])->name('home')->middleware('verified');
+    Route::get('/conversas', [PageController::class, 'chat'])->name('chat')->middleware('verified');
+    Route::get('/encontrar', [PageController::class, 'findPartner'])->name('find-partners')->middleware('verified');
 
-    Route::get('/parcerias', [PageController::class, 'showPartners'])->name('show-partners');
+    Route::get('/parcerias', [PageController::class, 'showPartners'])->name('show-partners')->middleware('verified');
 
-    Route::get('/my-profile', [PageController::class, 'myProfile'])->name('my-profile');
-    Route::get('/usuario/{userId}', [PageController::class, 'getUserPage'])->name('get-userPage');
+    Route::get('/my-profile', [PageController::class, 'myProfile'])->name('my-profile')->middleware('verified');
+    Route::get('/usuario/{userId}', [PageController::class, 'getUserPage'])->name('get-userPage')->middleware('verified');
 
-    Route::get('/sugestoes', [PageController::class, 'getSuggestionsPage'])->name('get-suggestionsPage');
-    Route::get('/nos-avalie', [PageController::class, 'getFeedbackPage'])->name('get-feedbackPage');
+    Route::get('/sugestoes', [PageController::class, 'getSuggestionsPage'])->name('get-suggestionsPage')->middleware('verified');
+    Route::get('/nos-avalie', [PageController::class, 'getFeedbackPage'])->name('get-feedbackPage')->middleware('verified');
 });

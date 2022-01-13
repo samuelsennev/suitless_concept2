@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
@@ -27,14 +28,19 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        
         Schema::defaultStringLength(191);
         
-        // if(config('app.env') !== 'local') {
-        //     URL::forceScheme('https');
-        // }
-
         Inertia::share('auth.user', function(){{
+            // if(Auth::user()->email_verified_at == null){
+            //     $this->redirectVerifyEmail();
+            // } else {
+            // }
             return Auth::user();
         }});
     }
+
+    // public function redirectVerifyEmail() {
+    //     return EnsureEmailIsVerified::class;
+    // }
 }

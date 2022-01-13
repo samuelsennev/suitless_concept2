@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
@@ -25,6 +26,11 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        // if(Auth::user() !== null){
+        //     // if(Auth::user()->email_verified_at == null){
+        //     //     return redirect()->route('verification.notice');
+        //     // }
+        //     dd(Auth::user());
+        // }
     }
 }
