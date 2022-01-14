@@ -20792,6 +20792,12 @@ __webpack_require__.r(__webpack_exports__);
           return _this.form.reset('password', 'password_confirmation');
         }
       });
+      document.getElementById('phone_message').innerHtml = '';
+      document.getElementById('birthday_day_message').innerHtml = '';
+      document.getElementById('birthday_month_message').innerHtml = '';
+      document.getElementById('birthday_year_message').innerHtml = '';
+      document.getElementById('password_message').innerHtml = '';
+      document.getElementById('confirm_password_message').innerHtml = '';
     }
   },
   mounted: function mounted() {
