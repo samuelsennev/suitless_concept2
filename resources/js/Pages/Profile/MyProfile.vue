@@ -48,7 +48,8 @@
                     </div>
                 </div>
                 <!-- Occupation areas -->
-                <span class="mb-3 ml-2 font-semibold">{{ occupationResponse.message }}</span>
+                <span class="mb-2 ml-2 font-semibold">{{ occupationResponse.message }}</span>
+                <br>
                 <div v-if="userOccupationAreas.length > 0" class="grid grid-cols-2 md:grid-cols-4">
                     <div class="p-3" v-for="area in userOccupationAreas" :key="area.id" >
                         <div class="text-sm">
