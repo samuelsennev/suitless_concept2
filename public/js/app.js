@@ -20792,12 +20792,6 @@ __webpack_require__.r(__webpack_exports__);
           return _this.form.reset('password', 'password_confirmation');
         }
       });
-      document.getElementById('phone_message').innerHtml = '';
-      document.getElementById('birthday_day_message').innerHtml = '';
-      document.getElementById('birthday_month_message').innerHtml = '';
-      document.getElementById('birthday_year_message').innerHtml = '';
-      document.getElementById('password_message').innerHtml = '';
-      document.getElementById('confirm_password_message').innerHtml = '';
     }
   },
   mounted: function mounted() {
@@ -26115,7 +26109,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         autocomplete: "new-password"
       }, null, 8
       /* PROPS */
-      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div class=\"mt-4 bg-gray-100 rounded shadow-md p-3\" v-if=\"$page.props.jetstream.hasTermsAndPrivacyPolicyFeature\">\n                <jet-label for=\"terms\">\n                    <div class=\"flex items-center\">\n                        <jet-checkbox name=\"terms\" class=\"bg-transparent\" id=\"terms\" v-model:checked=\"form.terms\" />\n\n                        <div class=\"ml-2\">\n                            Eu concordo com os <a target=\"_blank\" :href=\"route('terms.show')\" class=\"underline text-sm text-gray-600 hover:text-gray-900\">Termos de Serviço</a> e com a <a target=\"_blank\" :href=\"route('policy.show')\" class=\"underline text-sm text-gray-600 hover:text-gray-900\">Política de Privacidade</a>\n                        </div>\n                    </div>\n                </jet-label>\n            </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_Link, {
+      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div class=\"mt-4 bg-gray-100 rounded shadow-md p-3\" v-if=\"$page.props.jetstream.hasTermsAndPrivacyPolicyFeature\">\r\n                <jet-label for=\"terms\">\r\n                    <div class=\"flex items-center\">\r\n                        <jet-checkbox name=\"terms\" class=\"bg-transparent\" id=\"terms\" v-model:checked=\"form.terms\" />\r\n\r\n                        <div class=\"ml-2\">\r\n                            Eu concordo com os <a target=\"_blank\" :href=\"route('terms.show')\" class=\"underline text-sm text-gray-600 hover:text-gray-900\">Termos de Serviço</a> e com a <a target=\"_blank\" :href=\"route('policy.show')\" class=\"underline text-sm text-gray-600 hover:text-gray-900\">Política de Privacidade</a>\r\n                        </div>\r\n                    </div>\r\n                </jet-label>\r\n            </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_Link, {
         href: _ctx.route('login'),
         "class": "bg-gray-50 rounded-lg shadow-md p-2 text-sm text-gray-600 hover:bg-gray-100"
       }, {
