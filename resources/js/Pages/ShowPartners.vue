@@ -93,7 +93,7 @@
 
                                     <!-- PARTNERS OUT OF SEARCH RESULT -->
                                     <div class="grid grid-cols-1 md:grid-cols-3">
-                                        <div class="p-3" v-for="partner in partners" :key="partner.id" >
+                                        <div class="p-3" v-for="partner in partners.available" :key="partner.id" >
                                             <a :href="route('get-userPage', partner.id)" target="_blank" class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
                                                 <img class="flex h-12 w-12 mx-auto rounded-full object-cover" :src="partner.profile_photo_url">
                                                 <p class="flex mx-auto" style="word-wrap: break-word">
