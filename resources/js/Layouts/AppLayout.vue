@@ -19,6 +19,9 @@
 
                             <!-- Navigation Links -->
                             <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                                <jet-nav-link v-if="$page.props.user.isAdmin == 1" :href="route('admin.index')" :active="route().current('admin.index')" class="text-white text-lg font-semibold">
+                                    Admin
+                                </jet-nav-link>
                                 <jet-nav-link :href="route('home')" :active="route().current('home')" class="text-white text-lg font-semibold">
                                     Home
                                 </jet-nav-link>
@@ -160,6 +163,11 @@
                 <!-- Responsive Navigation Menu -->
                 <div :class="{'block': showingNavigationDropdown, 'hidden': ! showingNavigationDropdown}" class="sm:hidden">
                     <div class="pt-2 pb-3 space-y-1">
+                        <div v-if="$page.props.user.isAdmin == 1">
+                            <jet-responsive-nav-link :href="route('admin.index')" :active="route().current('admin.index')" class="text-white">
+                                Administração
+                            </jet-responsive-nav-link>
+                        </div>
                         <jet-responsive-nav-link :href="route('home')" :active="route().current('home')" class="text-white">
                             Home
                         </jet-responsive-nav-link>
@@ -200,6 +208,12 @@
                             <jet-responsive-nav-link :href="route('profile.show')" :active="route().current('profile.show')">
                                 Configurações
                             </jet-responsive-nav-link>
+
+                            <div v-if="$page.props.user.isAdmin == 1">
+                                <jet-responsive-nav-link :href="route('admin.index')" :active="route().current('admin.index')">
+                                    Administrativo
+                                </jet-responsive-nav-link>
+                            </div>
 
                             <jet-responsive-nav-link :href="route('api-tokens.index')" :active="route().current('api-tokens.index')" v-if="$page.props.jetstream.hasApiFeatures">
                                 API Tokens

@@ -33,7 +33,9 @@ class User extends Authenticatable implements MustVerifyEmail
         'birthday',
         'password',
         'profile_photo_path',
-        'email_verified_at'
+        'email_verified_at',
+        'isAdmin',
+        'isAllowedToLogin'
     ];
 
     /**

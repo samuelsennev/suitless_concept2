@@ -42,6 +42,8 @@ class CreateNewUser implements CreatesNewUsers
             'phone' => $input['cod_area'] . $input['numero_celular'],
             'birthday' => $input['ano_nascimento'] . "-" . $input['mes_nascimento'] . "-" .$input['dia_nascimento'],
             'password' => Hash::make($input['password']),
+            'isAllowedToLogin' => 1,
+            'isAdmin' => 0,
         ]);
     }
 }

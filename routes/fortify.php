@@ -1,6 +1,8 @@
 <?php
 
 // use Illuminate\Auth\Middleware\EnsureEmailIsVerified;
+
+use App\Http\Controllers\Web\RegisterQueueController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
@@ -69,10 +71,21 @@ Route::group(['middleware' => config('fortify.middleware', ['web'])], function (
             Route::get('/register', [RegisteredUserController::class, 'create'])
                 ->middleware(['guest:'.config('fortify.guard')])
                 ->name('register');
+
+            Route::get('/register/with-link/{link_code}', [RegisteredUserController::class, 'create'])
+                ->middleware(['guest:'.config('fortify.guard')]);
+
+            Route::get('/register/queue', [RegisterQueueController::class, 'getRegisterQueuePage'])
+                ->middleware(['guest:'.config('fortify.guard')])
+                ->name('register.queue.page');
         }
 
-        Route::post('/register', [RegisteredUserController::class, 'store'])
-            ->middleware(['guest:'.config('fortify.guard')]);
+        Route::post('/register/with-link', [RegisteredUserController::class, 'store'])
+            ->middleware(['guest:'.config('fortify.guard')])->name('register.with-link');
+
+        Route::post('/register/wihtout-link', [RegisterQueueController::class, 'store'])
+            ->middleware(['guest:'.config('fortify.guard')])
+            ->name('register.without-link');
     }
 
     // Email Verification...

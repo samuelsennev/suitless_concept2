@@ -6,9 +6,28 @@
             <jet-authentication-card-logo />
         </template>
 
+        <div id="forInvalidLinks"></div>
+
         <jet-validation-errors class="mb-4" />
 
-        <form @submit.prevent="submit">
+        <form @submit.prevent="submit" id="registerForm" class="mb-3">
+
+            <div v-if="validLink != null">
+                <p class="text-base">Você está usando o convite de:</p>
+                <div class="flex bg-gray-100 rounded-lg p-3 mt-2 mb-4 shadow-lg lg:max-w-xl lg:mx-auto">
+                    <img :src="validLink.user_from_profile_photo_url" :alt="validLink.user_from" class="h-12 w-12 my-auto rounded-full flex-shrink-0">
+                    <p class="text-base my-auto ml-3 overflow-hidden" style="word-wrap: break-word">
+                        {{ validLink.user_from }}
+                    </p>
+                </div>
+                <span class="block mt-1 text-xs text-gray-400">Link criado em: <strong>{{ formatDate(validLink.created_at) }}</strong></span>
+                <span class="block mt-1 text-xs text-gray-400">Status: <strong>{{ validLink.status }}</strong></span>
+                <hr class="my-5">
+            </div>
+            <div v-if="undefinedLinkMessage != ''" class="mt-2">
+                <p class="text-base text-center">{{ undefinedLinkMessage }}</p>
+                <hr class="my-5">
+            </div>
 
             <!-- NAME FIELD -->
             <div>
@@ -164,6 +183,7 @@
     import JetLabel from '@/Jetstream/Label.vue'
     import JetValidationErrors from '@/Jetstream/ValidationErrors.vue'
     import { Head, Link } from '@inertiajs/inertia-vue3';
+    import moment from 'moment';
 
     export default defineComponent({
         components: {
@@ -191,20 +211,79 @@
                     ano_nascimento: '',
                     password: '',
                     password_confirmation: '',
+                    // 1 = yes and 0 = no
+                    isAllowedToLogin: 0
                     // terms: false,
                 }),
+
+                validLink: null,
+                undefinedLinkMessage: '',
+                submitEvent: 0
             }
         },
 
         methods: {
-            submit() {
-                this.form.post(this.route('register'), {
-                    onFinish: () => this.form.reset('password', 'password_confirmation'),
+            hasLink: function() {
+                var link = window.location.href
+
+                axios.post(route('api.linkCheck'), {
+                    link: link
+                }).then(response => {
+                    if(response.data.error){
+                        document.getElementById('registerForm').remove()
+                        document.getElementById('forInvalidLinks').innerHTML = `
+                            <p class="text-base text-gray-600">${response.data.error}</p>
+                            <br>
+                            <p class="text-base text-gray-600">
+                                Caso queira criar uma conta sem o convite, entrando na lista de espera até que chegue a sua vez para consiguir o acesso,
+                                <a href="${route('register')}" style="color: #FF7247">clique aqui</a>!
+                            </p>
+                            <hr class="my-5">
+                            <p class="text-base text-gray-600">Atenciosamente,</p>
+                            <p class="text-base text-gray-600">Time Suitless - <a href="https://instagram/suitless.com.br" style="color: #FF7247">@suitless.com.br</a>.</p>
+                        `
+                    } else if (response.data.link_data) {
+                        /* 
+                        - submitEvent = 0 -> register without link (default)
+                        - submitEvent = 1 -> register with link
+                        **/
+                        this.validLink = response.data.link_data
+                        this.submitEvent = 1
+                    } else {
+                        if(window.location.href.split("/register")[1] != ''){
+                            this.undefinedLinkMessage = 'Esse link não existe ou já foi usado!'
+                        } else {
+                            this.undefinedLinkMessage = 'Cadastro sem link'
+                        }
+                    }
                 })
-            }
+            },
+
+            formatDate: function(value) {
+                moment.locale('pt-br');
+                if(value) {
+                    return moment(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY HH:mm");
+                }
+            },
+
+            submit() {
+                if(this.submitEvent == 1){
+                    this.form.isAllowedToLogin = 1
+
+                    this.form.post(this.route('register.with-link'), {
+                        onFinish: () => this.form.reset('password', 'password_confirmation'),
+                    })
+                } else {
+                    this.form.post(this.route('register.without-link'), {
+                        onFinish: () => this.form.reset('password', 'password_confirmation'),
+                    })
+                }
+            },
         },
 
         mounted() {
+            this.hasLink()
+
             // PHONE AREA CODE LISTENER
             document.getElementById('phone_area_cod').addEventListener("input", function() {
                 if (this.value.length > 3) {

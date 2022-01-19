@@ -20,6 +20,12 @@
                     <jet-section-border />
                 </div>
 
+                <div>
+                    <register-links :user="$page.props.user" class="mt-10 sm:mt-0"/>
+
+                    <jet-section-border />
+                </div>
+
                 <div v-if="$page.props.jetstream.canManageTwoFactorAuthentication">
                     <two-factor-authentication-form class="mt-10 sm:mt-0" />
 
@@ -44,6 +50,7 @@
     import DeleteUserForm from '@/Pages/Profile/Partials/DeleteUserForm.vue'
     import JetSectionBorder from '@/Jetstream/SectionBorder.vue'
     import LogoutOtherBrowserSessionsForm from '@/Pages/Profile/Partials/LogoutOtherBrowserSessionsForm.vue'
+    import RegisterLinks from '@/Pages/Profile/Partials/RegisterLinks.vue'
     import TwoFactorAuthenticationForm from '@/Pages/Profile/Partials/TwoFactorAuthenticationForm.vue'
     import UpdatePasswordForm from '@/Pages/Profile/Partials/UpdatePasswordForm.vue'
     import UpdateProfileInformationForm from '@/Pages/Profile/Partials/UpdateProfileInformationForm.vue'
@@ -56,9 +63,14 @@
             DeleteUserForm,
             JetSectionBorder,
             LogoutOtherBrowserSessionsForm,
+            RegisterLinks,
             TwoFactorAuthenticationForm,
             UpdatePasswordForm,
-            UpdateProfileInformationForm,
+            UpdateProfileInformationForm
         },
+        
+        // mounted() {
+        //     console.log(this.$page.props.jetstream)
+        // }
     })
 </script>

@@ -365,7 +365,8 @@
                 this.occupationAreaForm.área = document.getElementById('área').value
                 
                 axios.post(route('api.storeOccupation'), {
-                    'área': this.occupationAreaForm.área
+                    'área': this.occupationAreaForm.área,
+                    preserveScroll: true
                 }).then(response => {
                     if(response.data.errors){
                         this.occupationAreaForm.errors = response.data.errors
@@ -379,7 +380,9 @@
             },
 
             destroyOccupation: function(value) {
-                axios.delete(route('api.destroyOccupation', value)).then(response => {
+                axios.delete(route('api.destroyOccupation', value), {
+                    preserveScroll: true
+                }).then(response => {
                     // Find the experience and remove from the array
                     for (var i = 0; i < this.userOccupationAreas.length; i++) {
                         if (this.userOccupationAreas[i].id === value) {
@@ -406,7 +409,8 @@
                 axios.post(route('api.storeExp'), {
                     'onde': this.expForm.onde,
                     'experiência': this.expForm.experiência,
-                    'quando': this.expForm.quando
+                    'quando': this.expForm.quando,
+                    preserveScroll: true
                 }).then(response => {
                     if(response.data.errors){
                         this.expForm.errors = response.data.errors
@@ -439,7 +443,8 @@
                 axios.put(route('api.updateExp', expId), {
                     'onde': this.editExpForm.onde,
                     'experiência': this.editExpForm.experiência,
-                    'quando': this.editExpForm.quando
+                    'quando': this.editExpForm.quando,
+                    preserveScroll: true
                 }).then(response => {
                     if(response.data.form){
                         this.editExpForm.forms = response.data.form
@@ -463,7 +468,9 @@
             },
 
             destroyExp: function(value) {
-                axios.delete(route('api.destroyExp', value)).then(response => {
+                axios.delete(route('api.destroyExp', value), {
+                    preserveScroll: true
+                }).then(response => {
                     // Find the experience and remove from the array
                     for (var i = 0; i < this.userExperiences.length; i++) {
                         if (this.userExperiences[i].id === value) {
@@ -485,6 +492,7 @@
                     'instituição': this.gradForm.instituição,
                     'formação': this.gradForm.formação,
                     'data_da_formação': this.gradForm.data_da_formação,
+                    preserveScroll: true
                 }).then(response => {
                     if(response.data.errors){
                         this.gradForm.errors = response.data.errors
@@ -519,6 +527,7 @@
                     'instituição': this.editGradForm.instituição,
                     'formação': this.editGradForm.formação,
                     'data_da_formação': this.editGradForm.data_da_formação,
+                    preserveScroll: true
                 }).then(response => {
                     if(response.data.form){
                         this.editGradForm.forms = response.data.form
@@ -542,7 +551,9 @@
             },
 
             destroyGrad: function(value) {
-                axios.delete(route('api.destroyGrad', value)).then(response => {
+                axios.delete(route('api.destroyGrad', value), {
+                    preserveScroll: true
+                }).then(response => {
                     // Find the experience and remove from the array
                     for (var i = 0; i < this.userGraduations.length; i++) {
                         if (this.userGraduations[i].id === value) {

@@ -38,7 +38,7 @@
     import JetAuthenticationCardLogo from '@/Jetstream/AuthenticationCardLogo.vue'
     import JetButton from '@/Jetstream/Button.vue'
     import { Head, Link } from '@inertiajs/inertia-vue3';
-import ActionSection from '../../Jetstream/ActionSection.vue';
+    import ActionSection from '../../Jetstream/ActionSection.vue';
 
     export default defineComponent({
         components: {

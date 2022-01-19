@@ -64,7 +64,7 @@
                                 <div class="flex mt-8 w-full">
                                     <div class="text-center text-sm text-gray-500 mx-auto">
                                         <div class="flex items-center">
-                                            <a href="https://instagram.com/suitlessbr" target="_blank">
+                                            <a href="https://instagram.com/suitless.com.br" target="_blank">
                                                 <p class="underline font-semibold text-lg" style="color: #FF7247">@suitlessbr</p>
                                             </a>
                                         </div>

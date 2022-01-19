@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\FeedbackController;
+use App\Http\Controllers\Api\LinkController;
 use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PartnershipController;
@@ -24,6 +25,8 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::post('/check/link', [LinkController::class, 'isLinkValid'])->name('api.linkCheck');
 
 Route::middleware('auth:sanctum')->group(function(){
     // CHAT
@@ -78,4 +81,8 @@ Route::middleware('auth:sanctum')->group(function(){
 
     // FEEDBACK
     Route::post('/feedback/salvar', [FeedbackController::class, 'store'])->name('api.storeFeedback');
+
+    // LINK
+    Route::get('/link/get', [LinkController::class, 'getLinks'])->name('api.getLinks');
+    Route::post('/users/{user}/link/criar/', [LinkController::class, 'storeLink'])->name('api.generateLink');
 });

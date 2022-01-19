@@ -16,7 +16,7 @@ export default new Vuex.Store({
 
     actions: {
         userStateAction: ({commit}) => {
-            axios.get('api/user/me').then(response => {
+            axios.get(route('api.getMe')).then(response => {
                 const userResponse = response.data.user
                 commit('setUserState', userResponse)
             })

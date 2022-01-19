@@ -2,6 +2,7 @@
 
 // use Inertia\Inertia;
 
+use App\Http\Controllers\Admin\Web\PageController as AdminPageController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\PageController;
 
@@ -18,16 +19,20 @@ use App\Http\Controllers\Web\PageController;
 
 Route::get('/sobre', [PageController::class, 'welcome'])->name('welcome');
 
-Route::middleware(['auth:sanctum'])->group(function(){
-    Route::get('/', [PageController::class, 'home'])->name('home')->middleware('verified');
-    Route::get('/conversas', [PageController::class, 'chat'])->name('chat')->middleware('verified');
-    Route::get('/encontrar', [PageController::class, 'findPartner'])->name('find-partners')->middleware('verified');
+Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(function(){
+    Route::get('/', [PageController::class, 'home'])->name('home');
+    Route::get('/conversas', [PageController::class, 'chat'])->name('chat');
+    Route::get('/encontrar', [PageController::class, 'findPartner'])->name('find-partners');
 
-    Route::get('/parcerias', [PageController::class, 'showPartners'])->name('show-partners')->middleware('verified');
+    Route::get('/parcerias', [PageController::class, 'showPartners'])->name('show-partners');
 
-    Route::get('/my-profile', [PageController::class, 'myProfile'])->name('my-profile')->middleware('verified');
-    Route::get('/usuario/{userId}', [PageController::class, 'getUserPage'])->name('get-userPage')->middleware('verified');
+    Route::get('/my-profile', [PageController::class, 'myProfile'])->name('my-profile');
+    Route::get('/usuario/{userId}', [PageController::class, 'getUserPage'])->name('get-userPage');
 
-    Route::get('/sugestoes', [PageController::class, 'getSuggestionsPage'])->name('get-suggestionsPage')->middleware('verified');
-    Route::get('/nos-avalie', [PageController::class, 'getFeedbackPage'])->name('get-feedbackPage')->middleware('verified');
+    Route::get('/sugestoes', [PageController::class, 'getSuggestionsPage'])->name('get-suggestionsPage');
+    Route::get('/nos-avalie', [PageController::class, 'getFeedbackPage'])->name('get-feedbackPage');
+});
+
+Route::middleware(['verified', 'auth:sanctum', 'admin'])->group(function(){
+    Route::get('/admin', [AdminPageController::class, 'getIndexPage'])->name('admin.index');
 });

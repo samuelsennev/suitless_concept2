@@ -11,8 +11,8 @@ class FriendLink extends Model
 
     protected $fillable = [
         'user_from',
-        'link',
-        'link_status'
+        'url',
+        'status'
     ];
 
     public function user()
