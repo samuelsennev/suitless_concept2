@@ -22921,7 +22921,7 @@ __webpack_require__.r(__webpack_exports__);
       if (userName == "") {
         this.searchPartnerMessage.error = "Você precisa digitar alguma coisa";
       } else {
-        var user = this.partners.filter(function (user) {
+        var user = this.partners.available.filter(function (user) {
           if (user.name.includes(userName)) {
             document.getElementById('search_partner').value = "";
 

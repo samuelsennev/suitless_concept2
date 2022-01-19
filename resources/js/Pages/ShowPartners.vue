@@ -292,7 +292,7 @@
                 if(userName == ""){
                     this.searchPartnerMessage.error = "Você precisa digitar alguma coisa"
                 } else {
-                    const user = this.partners.filter((user) => {
+                    const user = this.partners.available.filter((user) => {
                         if(user.name.includes(userName)) {
                             document.getElementById('search_partner').value = ""
                             this.partnersFound.push(user)
