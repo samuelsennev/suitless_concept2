@@ -34,6 +34,13 @@ class CreateNewUser implements CreatesNewUsers
             'password_confirmation' => ['required', 'string', 'min:8']
             // 'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['required', 'accepted'] : '',
         ])->validated();
+
+        $link = FriendLink::where('id', '=', $input['linkId'])->first();
+        
+        if($link){
+            $link->status = "Usado";
+            $link->save();
+        }
  
         return User::create([
             'name' => $input['nome'],

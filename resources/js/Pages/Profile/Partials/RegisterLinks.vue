@@ -15,8 +15,9 @@
             <div class="col-span-6 sm:col-span-4">
                 <div v-if="userLinks.generated" id="links-check">
                     <div v-for="link in userLinks.generated" :key="link.id" id="links">
-                        <div class="p-3 bg-gray-100 rounded-lg shadow-md mb-2">
-                            <p>{{ link.url }}</p>
+                        <div class="w-full p-3 bg-gray-100 inline-block rounded-lg shadow-md mb-2">
+                            <p class="inline-flex">{{ link.url }}</p>
+                            <p class="inline-flex float-right">({{ link.status }})</p>
                         </div>
                     </div>
                 </div>

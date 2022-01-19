@@ -56,7 +56,7 @@ class LinkController extends Controller
     }
 
     public function isLinkvalid(Request $request){
-        $link = FriendLink::select('user_from', 'url', 'status', 'created_at')->where(
+        $link = FriendLink::select('id', 'user_from', 'url', 'status', 'created_at')->where(
             'url', '=', $request->input('link')
         )->where('status', '=', 'Novo')->first();
 
@@ -67,6 +67,7 @@ class LinkController extends Controller
             if($user){
                 return response()->json([
                     'link_data' => [
+                        'id' => $link->id,
                         'status' => $link->status,
                         'created_at' => $link->created_at,
                         'user_from' => $user->name,

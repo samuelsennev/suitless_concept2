@@ -212,8 +212,9 @@
                     password: '',
                     password_confirmation: '',
                     // 1 = yes and 0 = no
-                    isAllowedToLogin: 0
+                    isAllowedToLogin: 0,
                     // terms: false,
+                    linkId: null
                 }),
 
                 validLink: null,
@@ -269,6 +270,7 @@
             submit() {
                 if(this.submitEvent == 1){
                     this.form.isAllowedToLogin = 1
+                    this.form.linkId = this.validLink.id
 
                     this.form.post(this.route('register.with-link'), {
                         onFinish: () => this.form.reset('password', 'password_confirmation'),
