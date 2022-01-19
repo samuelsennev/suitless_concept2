@@ -22455,8 +22455,10 @@ __webpack_require__.r(__webpack_exports__);
           }
         }
 
-        for (var i = 0; i < _this.form.qtd_links; i++) {
-          _this.numberOfAvailableLinks.pop();
+        if (_this.$page.props.user.id != 1) {
+          for (var i = 0; i < _this.form.qtd_links; i++) {
+            _this.numberOfAvailableLinks.pop();
+          }
         }
       });
     }
@@ -22468,8 +22470,10 @@ __webpack_require__.r(__webpack_exports__);
       if (response.data.links) {
         _this2.userLinks.generated = response.data.links;
 
-        for (var i = 0; i < _this2.userLinks.generated.length; i++) {
-          _this2.numberOfAvailableLinks.pop();
+        if (_this2.$page.props.user.id != 1) {
+          for (var i = 0; i < _this2.userLinks.generated.length; i++) {
+            _this2.numberOfAvailableLinks.pop();
+          }
         }
       } else {
         _this2.userLinks.message = response.data.message;

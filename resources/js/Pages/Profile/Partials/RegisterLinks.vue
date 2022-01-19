@@ -133,8 +133,10 @@
                         }
                     }
                     
-                    for(let i = 0; i < this.form.qtd_links; i++){
-                        this.numberOfAvailableLinks.pop()
+                    if(this.$page.props.user.id != 1){
+                        for(let i = 0; i < this.form.qtd_links; i++){
+                            this.numberOfAvailableLinks.pop()
+                        }
                     }
                 })
             },
@@ -145,8 +147,10 @@
                 if(response.data.links){
                     this.userLinks.generated = response.data.links
 
-                    for (let i = 0; i < this.userLinks.generated.length; i++) {
-                        this.numberOfAvailableLinks.pop()
+                    if(this.$page.props.user.id != 1){
+                        for (let i = 0; i < this.userLinks.generated.length; i++) {
+                            this.numberOfAvailableLinks.pop()
+                        }
                     }
                 } else {
                     this.userLinks.message = response.data.message

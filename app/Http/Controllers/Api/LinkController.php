@@ -27,10 +27,8 @@ class LinkController extends Controller
     }
 
     public function storeLink(Request $request, User $user){
-        // How many links the user can generate
-        $numberOfLinksAvailable = 3 - (count($user->friendsLink) + $request->input('qtd_links'));
 
-        if($user && ($numberOfLinksAvailable <= 3 && $numberOfLinksAvailable >= 0)){
+        if($user->id == 1){
             $links = array();
 
             for($i = 0; $i < $request->input('qtd_links'); $i++){
@@ -47,11 +45,33 @@ class LinkController extends Controller
             return response()->json([
                 'links' => $links
             ], Response::HTTP_OK);
-
         } else {
-            return response()->json([
-                'error' => explode(" ", $user->name)[0] . ', você ultrapassou a quantidade máxima de links...'
-            ], Response::HTTP_OK);
+            // How many links the user can generate
+            $numberOfLinksAvailable = 3 - (count($user->friendsLink) + $request->input('qtd_links'));
+    
+            if($user && ($numberOfLinksAvailable <= 3 && $numberOfLinksAvailable >= 0)){
+                $links = array();
+    
+                for($i = 0; $i < $request->input('qtd_links'); $i++){
+                    $link = new FriendLink();
+                    $link->user_from = $user->id;
+                    $code = time();
+                    $link->url = config('app.url') . '/register/with-link/' . $code;
+                    $link->status = 'Novo';
+                    $link->save();
+    
+                    array_push($links, $link);
+                }
+    
+                return response()->json([
+                    'links' => $links
+                ], Response::HTTP_OK);
+    
+            } else {
+                return response()->json([
+                    'error' => explode(" ", $user->name)[0] . ', você ultrapassou a quantidade máxima de links...'
+                ], Response::HTTP_OK);
+            }
         }
     }
 
