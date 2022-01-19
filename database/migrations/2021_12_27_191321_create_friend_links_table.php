@@ -16,8 +16,8 @@ class CreateFriendLinksTable extends Migration
         Schema::create('friend_links', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_from');
-            $table->string('url', 255);
-            $table->string('status', 5);
+            $table->string('link', 255);
+            $table->string('link_status', 5);
             $table->timestamps();
 
             $table->foreign('user_from')->references('id')->on('users')->onDelete('cascade');
