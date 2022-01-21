@@ -130,20 +130,17 @@
                                                         <span class="text-sm inline-block text-gray-500 dark:text-gray-100">
                                                             Total:
                                                             <span class="text-gray-700 dark:text-white font-bold">
-                                                                {{ usersAllowedToLogin[0].counter }}
+                                                                {{ usersAllowedCounter }}
                                                             </span>
                                                             /50
                                                         </span>
                                                     </div>
                                                     <div class="w-full h-2 bg-gray-200 rounded-full">
-                                                        <div class="h-full text-center text-xs text-white bg-purple-500 rounded-full" :style="{'width': (usersAllowedToLogin[0].counter/50)*100 + '%'}"></div>
+                                                        <div class="h-full text-center text-xs text-white bg-purple-500 rounded-full" :style="{'width': (usersAllowedCounter/50)*100 + '%'}"></div>
                                                     </div>
                                                 </div>
                                                 <div class="flex mt-3">
                                                     <div v-for="userAllowed in usersAllowedToLogin" :key="userAllowed.id">
-                                                        <a :href="route('get-userPage', userAllowed.id)" target="_blank">
-                                                            <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userAllowed.profile_photo_url" :alt="userAllowed.name"/>
-                                                        </a>
                                                         <a :href="route('get-userPage', userAllowed.id)" target="_blank">
                                                             <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userAllowed.profile_photo_url" :alt="userAllowed.name"/>
                                                         </a>
@@ -203,13 +200,13 @@
                                                         <span class="text-sm inline-block text-gray-500 dark:text-gray-100">
                                                             Total:
                                                             <span class="text-gray-700 dark:text-white font-bold">
-                                                                {{ usersOnRegisterQueue[0].counter }}
+                                                                {{ usersOnQueueCounter }}
                                                             </span>
                                                             /50
                                                         </span>
                                                     </div>
                                                     <div class="w-full h-2 bg-gray-200 rounded-full">
-                                                        <div class="h-full text-center text-xs text-white bg-purple-500 rounded-full" :style="{'width': (usersOnRegisterQueue[0].counter/50)*100 + '%'}"></div>
+                                                        <div class="h-full text-center text-xs text-white bg-purple-500 rounded-full" :style="{'width': (usersOnQueueCounter/50)*100 + '%'}"></div>
                                                     </div>
                                                 </div>
                                                 <div class="flex mt-3 -space-x-2">
@@ -260,7 +257,7 @@
                                                 <p class="font-bold text-md p-4 text-black dark:text-white">
                                                     Pesquisas generalizadas feitas
                                                     <span class="text-sm text-gray-500 dark:text-gray-300 dark:text-white ml-2">
-                                                        ({{ user_generalized_searches[0].counter }})
+                                                        ({{ generalized_searches_counter }})
                                                     </span>
                                                 </p>
                                                 <ul>
@@ -310,7 +307,7 @@
                                                 <p class="font-bold text-md p-4 text-black dark:text-white">
                                                     Pesquisas personalizadas feitas
                                                     <span class="text-sm text-gray-500 dark:text-gray-300 dark:text-white ml-2">
-                                                        ({{ user_personalized_searches[0].counter }})
+                                                        ({{ personalized_searches_counter }})
                                                     </span>
                                                 </p>
                                                 <ul>
@@ -531,6 +528,12 @@
             user_personalized_searches: Object,
             feedbacks: Object,
             suggestions: Object,
+
+            //counters
+            usersAllowedCounter: Object,
+            usersOnQueueCounter: Object,
+            generalized_searches_counter: Object,
+            personalized_searches_counter: Object,
         },
 
         data() {
