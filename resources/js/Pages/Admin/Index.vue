@@ -139,10 +139,15 @@
                                                         <div class="h-full text-center text-xs text-white bg-purple-500 rounded-full" :style="{'width': (usersAllowedToLogin[0].counter/50)*100 + '%'}"></div>
                                                     </div>
                                                 </div>
-                                                <div v-for="userAllowed in usersAllowedToLogin" :key="userAllowed.id" class="flex mt-3 -space-x-2">
-                                                    <a :href="route('get-userPage', userAllowed.id)" target="_blank">
-                                                        <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userAllowed.profile_photo_url" :alt="userAllowed.name"/>
-                                                    </a>
+                                                <div class="flex mt-3">
+                                                    <div v-for="userAllowed in usersAllowedToLogin" :key="userAllowed.id">
+                                                        <a :href="route('get-userPage', userAllowed.id)" target="_blank">
+                                                            <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userAllowed.profile_photo_url" :alt="userAllowed.name"/>
+                                                        </a>
+                                                        <a :href="route('get-userPage', userAllowed.id)" target="_blank">
+                                                            <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userAllowed.profile_photo_url" :alt="userAllowed.name"/>
+                                                        </a>
+                                                    </div>
                                                 </div>
                                                 <a :href="route('admin.users.withAccess')" class="w-full p-3 my-2 shadow-lg rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
                                             </div>
