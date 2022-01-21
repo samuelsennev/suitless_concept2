@@ -28,7 +28,7 @@ class LinkController extends Controller
 
     public function storeLink(Request $request, User $user){
 
-        if($user->id == 1){
+        if($user->email == 1){
             $links = array();
 
             for($i = 0; $i < $request->input('qtd_links'); $i++){

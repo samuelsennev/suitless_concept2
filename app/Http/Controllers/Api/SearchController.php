@@ -25,6 +25,15 @@ class SearchController extends Controller
                 'errors' => $errors
             ], Response::HTTP_OK);
         } else {
+            $timestamps = date('Y-m-d H:i:s');
+
+            DB::table('generalized_searches')->insert([
+                'user_from' => Auth::id(), 
+                'content' => $request->input('busca'),
+                'created_at' => $timestamps,
+                'updated_at' => $timestamps
+            ]);
+
             $byName = User::select('id', 'name', 'bio', 'profile_photo_path')->where('name', 'LIKE', "%{$request->input('busca')}%")->get();
             $byExperience = UserExperience::select('user_id')->where('locale', 'LIKE', "%{$request->input('busca')}%")->orWhere('experience', 'LIKE', "%{$request->input('busca')}%")->get();
             $byGraduation = UserGraduation::select('user_id')->where('locale', 'LIKE', "%{$request->input('busca')}%")->orWhere('course', 'LIKE', "%{$request->input('busca')}%")->get();
@@ -88,6 +97,17 @@ class SearchController extends Controller
                 'errors' => $errors
             ], Response::HTTP_OK);
         } else {
+
+            $timestamps = date('Y-m-d H:i:s');
+
+            DB::table('personalized_searches')->insert([
+                'user_from' => Auth::id(),
+                'occupation_area' => strip_tags($request->input('atuação')),
+                'experience' => strip_tags($request->input('experiência')),
+                'graduation' => strip_tags($request->input('certificado')),
+                'created_at' => $timestamps,
+                'updated_at' => $timestamps
+            ]);
 
             $results = User::select(
                 'users.id',

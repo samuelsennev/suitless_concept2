@@ -23,7 +23,7 @@ class SuggestionController extends Controller
         } else {
             $suggestion = new Suggestion();
             $suggestion->user_from = Auth::user()->id;
-            $suggestion->suggestion = $request->input('suggestion');
+            $suggestion->content = $request->input('suggestion');
 
             $suggestion->save();
             return response()->json([

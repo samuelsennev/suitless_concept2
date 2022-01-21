@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\Api\AdminController;
 use App\Http\Controllers\Api\FeedbackController;
 use App\Http\Controllers\Api\LinkController;
 use App\Http\Controllers\Api\MessageController;
@@ -27,6 +28,12 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::post('/check/link', [LinkController::class, 'isLinkValid'])->name('api.linkCheck');
+
+Route::middleware(['auth:sanctum', 'admin'])->group(function (){
+    Route::get('/admin/administradores', [AdminController::class, 'getAdmins'])->name('admin.get');
+
+    Route::delete('/admin/remover-administrador/{admin}', [AdminController::class, 'removeAdmin'])->name('admin.remove');
+});
 
 Route::middleware('auth:sanctum')->group(function(){
     // CHAT

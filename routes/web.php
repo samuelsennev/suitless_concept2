@@ -2,6 +2,7 @@
 
 // use Inertia\Inertia;
 
+use App\Http\Controllers\Admin\Api\AdminController;
 use App\Http\Controllers\Admin\Web\PageController as AdminPageController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\PageController;
@@ -35,4 +36,12 @@ Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(funct
 
 Route::middleware(['verified', 'auth:sanctum', 'admin'])->group(function(){
     Route::get('/admin', [AdminPageController::class, 'getIndexPage'])->name('admin.index');
+    Route::post('/admin/adicionar-administrador', [AdminController::class, 'addAdmin'])->name('admin.add');
+
+    Route::get('/admin/usuarios/com-acesso', [AdminPageController::class, 'getUsersWithAccessPage'])->name('admin.users.withAccess');
+    Route::get('/admin/usuarios/sem-acesso', [AdminPageController::class, 'getUsersWithouAccessPage'])->name('admin.users.withoutAccess');
+    Route::get('/admin/usuarios/pesquisas/generalizadas', [AdminPageController::class, 'getUserGeneralizedSearchesPage'])->name('admin.users.generalized.searches');
+    Route::get('/admin/usuarios/pesquisas/personalizadas', [AdminPageController::class, 'getUserPersonalizedSearchesPage'])->name('admin.users.personalized.searches');
+    Route::get('/admin/usuarios/feedbacks', [AdminPageController::class, 'getFeedbacksPage'])->name('admin.users.feedbacks');
+    Route::get('/admin/usuarios/sugestoes', [AdminPageController::class, 'getSuggestionsPage'])->name('admin.users.suggestions');
 });
