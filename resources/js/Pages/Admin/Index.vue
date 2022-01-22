@@ -436,6 +436,7 @@
                                                             </div>
                                                         </div>
                                                     </li>
+                                                    <hr>
                                                 </ul>
                                                 
                                                 <a :href="route('admin.users.feedbacks')" class="w-full p-3 my-2 shadow-lg rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
@@ -530,10 +531,10 @@
             suggestions: Object,
 
             //counters
-            usersAllowedCounter: Object,
-            usersOnQueueCounter: Object,
-            generalized_searches_counter: Object,
-            personalized_searches_counter: Object,
+            usersAllowedCounter: Number,
+            usersOnQueueCounter: Number,
+            generalized_searches_counter: Number,
+            personalized_searches_counter: Number,
         },
 
         data() {

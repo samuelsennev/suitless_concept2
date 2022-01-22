@@ -27,7 +27,7 @@
                 <hr class="my-5">
                 <div v-if="numberOfAvailableLinks.length > 0">
                     <div class="grid grid-cols-2">
-                        <jet-label name="link_label" class="text-base mt-2">Quantos links gostaria de gerar?</jet-label>
+                        <jet-label name="link_label" class="text-base mt-2">Quantos links?</jet-label>
                         <select name="qtd_links" id="qtd_links" class="bg-gray-100 border-none rounded-lg shadow-lg">
                             <option v-for="(text, index) in numberOfAvailableLinks" :key="text" :value="index + 1">
                                 {{ text }}

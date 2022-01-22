@@ -13,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
 class LinkController extends Controller
 {
     public function getLinks(){
-        $links = Auth::user()->friendsLink;
+        $links = Auth::user()->friendsLinks;
 
         if(count($links) > 0){
             return response()->json([
@@ -47,7 +47,7 @@ class LinkController extends Controller
             ], Response::HTTP_OK);
         } else {
             // How many links the user can generate
-            $numberOfLinksAvailable = 3 - (count($user->friendsLink) + $request->input('qtd_links'));
+            $numberOfLinksAvailable = 3 - (count($user->friendsLinks) + $request->input('qtd_links'));
     
             if($user && ($numberOfLinksAvailable <= 3 && $numberOfLinksAvailable >= 0)){
                 $links = array();

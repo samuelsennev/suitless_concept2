@@ -2,31 +2,56 @@
     <app-layout title="Admin">
         <template #header>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Administração / Pesquisas Generalizadas que os usuários fizeram
+                Administração / Pesquisas Generalizadas dos usuários
             </h2>
         </template>
 
-        <div class="py-12 mx-2">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-xl rounded-lg">
-                    <div>
-                        <div class="p-6 sm:px-20 bg-white border-b border-gray-200">
-                            <div>
-                                <jet-application-logo class="block h-12 w-auto" />
+        <div class="mx-2">
+            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+                <div class="flex items-start justify-between">
+                    <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
+                        <div class="pb-3 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="mb-1">
+                                <div class="w-full px-2 flex items-center font-semibold text-md text-gray-500">
+                                    Pesquisas feitas - ({{ searchCounter }})
+                                </div>
                             </div>
 
-                            <div class="mt-8 text-2xl">
-                                Administrativo
-                            </div>
-
-                            <div class="mt-3 grid grid-cols-3">
-                                
+                            <div class="flex flex-col">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 inline-flex">
+                                    <!-- USERS CARD -->
+                                    <div v-for="user in usersLoaded.data" :key="user.id" class="my-2 mx-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                        <div class="shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                            <div class="flex items-center justify-between mb-6">
+                                                <div class="flex items-center">
+                                                    <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                            {{ user.name }}
+                                                        </span>
+                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ user.bio }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-4">
+                                                <p class="px-2 flex items-center font-semibold text-sm rounded-md text-gray-500">
+                                                    {{ user.search }}
+                                                </p>
+                                            </div>
+                                            <span class=" text-sm text-gray-500 dark:text-white ml-2">
+                                                {{ formatDate(user.search_date) }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-
                     </div>
                 </div>
-            </div>
+            </main>
         </div>
     </app-layout>
 </template>
@@ -35,11 +60,54 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
+    import moment from 'moment';
+    import { debounce } from 'lodash/function';
 
     export default defineComponent({
         components: {
             AppLayout,
             JetApplicationLogo,
+        },
+
+        props: {
+            users: Object, // paginated
+            searchCounter: Number
+        },
+
+        data() {
+            return {
+                usersLoaded: this.users
+            }
+        },
+
+        methods: {
+            formatDate: function(value) {
+                moment.locale('pt-br');
+                if(value) {
+                    return moment(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:s");
+                }
+            },
+        },
+
+        mounted() {
+
+            // // INFINITE SCROLL
+            window.addEventListener('scroll', debounce((e) => {
+                let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
+
+                if(pixelsFromBottom < 1){
+                    if(this.usersLoaded.next_page_url !== null){
+                        axios.get(this.usersLoaded.next_page_url).then(response => {
+                            this.usersLoaded = {
+                                ...response.data,
+                                data: [...this.usersLoaded.data, ...response.data.data]
+                            }
+                        })
+                    } else {
+                        window.removeEventListener('scroll', this.usersLoaded)
+                    }
+                }
+            }), 100)
         },
     })
 </script>

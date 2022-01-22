@@ -81,7 +81,7 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Feedback::class, 'user_from', 'id');
     }
 
-    public function friendsLink() {
+    public function friendsLinks() {
         return $this->hasMany(FriendLink::class, 'user_from', 'id');
     }
 
@@ -97,7 +97,7 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Partnership::class, 'user_from' || 'user_to', 'id');
     }
 
-    public function suggestion() {
+    public function suggestions() {
         return $this->hasMany(Suggestion::class, 'user_from', 'id');
     }
 
