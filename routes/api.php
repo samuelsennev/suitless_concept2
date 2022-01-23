@@ -48,8 +48,7 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::get('/chat/notification/get/{userId}', [NotificationController::class, 'getChatNotific'])->name('api.getChatNotification');
     Route::delete('/chat/notification/destroy/{user_from}/{user_to}', [NotificationController::class, 'destroyChatNotific'])->name('api.destroyChatNotification');
 
-    // SHOW PARTNERSHIP / PARTNERSHIP STATUS
-    Route::get('/minhas-parcerias', [PartnershipController::class, 'getPartners'])->name('api.getMyPartners');
+    // PARTNERSHIP
     Route::get('/convites/enviados/parcerias', [PartnershipController::class, 'getInvitesSent'])->name('api.getInvitesSent');
     Route::get('/convites/recebidos/parcerias', [PartnershipController::class, 'getInvitesReceived'])->name('api.getInvitesReceived');
 

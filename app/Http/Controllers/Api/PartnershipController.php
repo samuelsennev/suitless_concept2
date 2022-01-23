@@ -14,42 +14,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PartnershipController extends Controller
 {
-    public function getPartners(Request $request){
-        $partners = User::with(
-            'experiences',
-            'graduations',
-            'occupationAreas'
-        )->select(
-            'users.id',
-            'users.name',
-            'users.profile_photo_path',
-            'users.bio'
-        )->join('partnerships', function ($join) {
-            $join->on('users.id', '=', 'partnerships.user_from')->orOn('users.id', '=', 'partnerships.user_to');
-        })->where(function ($query) {
-            $query->where('partnerships.user_from', '=', Auth::user()->id)
-                ->orWhere('partnerships.user_to', '=', Auth::user()->id);
-        })->where(
-            'status', '=', "0"
-        )->where(
-            'users.id', '!=', Auth::user()->id
-        )->paginate(5);
-
-        if($request->wantsJson()){
-            return $partners;
-        }
-
-        if(count($partners) > 0){
-            return response()->json([
-                'partners' => $partners
-            ], Response::HTTP_OK);
-        } else {
-            return response()->json([
-                'message' => 'Você ainda não tem nenhuma parceria fechada :('
-            ], Response::HTTP_OK);
-        }
-    }
-
     public function getInvitesSent(){
         $invites = User::select(
             'users.id',
