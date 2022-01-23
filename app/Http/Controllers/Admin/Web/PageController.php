@@ -234,7 +234,7 @@ class PageController extends Controller
             'users.isAdmin', '=', '0'
         )->orderBy(
             'generalized_searches.created_at', 'DESC'
-        )->paginate(4);
+        )->paginate(5);
 
         if($request->wantsJson()){
             return $users;
@@ -265,7 +265,7 @@ class PageController extends Controller
             'users.isAdmin', '=', '0'
         )->orderBy(
             'personalized_searches.created_at', 'DESC'
-        )->paginate(4);
+        )->paginate(5);
 
         if($request->wantsJson()){
             return $users;
@@ -299,7 +299,7 @@ class PageController extends Controller
             'users.isAdmin', '=', '0'
         )->orderBy(
             'feedback.created_at', 'DESC'
-        )->paginate(4);
+        )->paginate(5);
 
         if($request->wantsJson()){
             return $users;
@@ -328,7 +328,7 @@ class PageController extends Controller
             'users.isAdmin', '=', '0'
         )->orderBy(
             'suggestions.created_at', 'DESC'
-        )->paginate(4);
+        )->paginate(5);
 
         if($request->wantsJson()){
             return $users;

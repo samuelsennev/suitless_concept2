@@ -6,7 +6,7 @@
             </h2>
         </template>
 
-        <div class="mx-2">
+        <div class="max-w-md mx-auto">
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
@@ -18,7 +18,7 @@
                             </div>
 
                             <div class="flex flex-col">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 inline-flex">
+                                <div class="grid grid-cols-1">
                                     <!-- USERS CARD -->
                                     <div v-for="user in usersLoaded.data" :key="user.id" class="my-2 mx-2 sm:mx-3 md:mx-3 lg:mx-3">
                                         <div class="shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
@@ -84,14 +84,14 @@
             formatDate: function(value) {
                 moment.locale('pt-br');
                 if(value) {
-                    return moment(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:s");
+                    return moment(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:ss");
                 }
             },
         },
 
         mounted() {
 
-            // // INFINITE SCROLL
+            // INFINITE SCROLL
             window.addEventListener('scroll', debounce((e) => {
                 let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
 

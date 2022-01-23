@@ -14,8 +14,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PartnershipController extends Controller
 {
-    public function getPartners(){
-        $partners = User::select(
+    public function getPartners(Request $request){
+        $partners = User::with(
+            'experiences',
+            'graduations',
+            'occupationAreas'
+        )->select(
             'users.id',
             'users.name',
             'users.profile_photo_path',
@@ -29,7 +33,11 @@ class PartnershipController extends Controller
             'status', '=', "0"
         )->where(
             'users.id', '!=', Auth::user()->id
-        )->get();
+        )->paginate(5);
+
+        if($request->wantsJson()){
+            return $partners;
+        }
 
         if(count($partners) > 0){
             return response()->json([

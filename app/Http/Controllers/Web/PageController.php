@@ -39,8 +39,31 @@ class PageController extends Controller
         return Inertia::render('FindPartner');
     }
 
-    public function showPartners(){
-        return Inertia::render('ShowPartners');
+    public function showPartners(Request $request){
+        $partners = User::select(
+            'users.id',
+            'users.name',
+            'users.profile_photo_path',
+            'users.bio',
+            'partnerships.created_at as partners_since'
+        )->join('partnerships', function ($join) {
+            $join->on('users.id', '=', 'partnerships.user_from')->orOn('users.id', '=', 'partnerships.user_to');
+        })->where(function ($query) {
+            $query->where('partnerships.user_from', '=', Auth::user()->id)
+                ->orWhere('partnerships.user_to', '=', Auth::user()->id);
+        })->where(
+            'status', '=', "0"
+        )->where(
+            'users.id', '!=', Auth::user()->id
+        )->paginate(6);
+
+        if($request->wantsJson()){
+            return $partners;
+        }
+
+        return Inertia::render('ShowPartners', [
+            'partners' => $partners,
+        ]);
     }
 
     public function myProfile(){

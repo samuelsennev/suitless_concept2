@@ -20592,7 +20592,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       moment__WEBPACK_IMPORTED_MODULE_3___default().locale('pt-br');
 
       if (value) {
-        return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:s");
+        return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:ss");
       }
     }
   },
@@ -20804,14 +20804,14 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       moment__WEBPACK_IMPORTED_MODULE_3___default().locale('pt-br');
 
       if (value) {
-        return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:s");
+        return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:ss");
       }
     }
   },
   mounted: function mounted() {
     var _this = this;
 
-    // // INFINITE SCROLL
+    // INFINITE SCROLL
     window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
       var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
@@ -20893,7 +20893,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       moment__WEBPACK_IMPORTED_MODULE_3___default().locale('pt-br');
 
       if (value) {
-        return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:s");
+        return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:ss");
       }
     }
   },
@@ -20982,7 +20982,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       moment__WEBPACK_IMPORTED_MODULE_3___default().locale('pt-br');
 
       if (value) {
-        return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:s");
+        return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:ss");
       }
     }
   },
@@ -21078,7 +21078,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   mounted: function mounted() {
     var _this = this;
 
-    // // INFINITE SCROLL
+    // INFINITE SCROLL
     window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
       var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
@@ -23500,6 +23500,30 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Layouts_AppLayout_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Layouts/AppLayout.vue */ "./resources/js/Layouts/AppLayout.vue");
 /* harmony import */ var _Jetstream_ApplicationLogo_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Jetstream/ApplicationLogo.vue */ "./resources/js/Jetstream/ApplicationLogo.vue");
 /* harmony import */ var _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Jetstream/InputError.vue */ "./resources/js/Jetstream/InputError.vue");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var lodash_function__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! lodash/function */ "./node_modules/lodash/function.js");
+/* harmony import */ var lodash_function__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(lodash_function__WEBPACK_IMPORTED_MODULE_5__);
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
+
+
 
 
 
@@ -23510,36 +23534,26 @@ __webpack_require__.r(__webpack_exports__);
     JetApplicationLogo: _Jetstream_ApplicationLogo_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     JetInputError: _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
   },
+  props: {
+    partners: Object // paginated
+
+  },
   data: function data() {
     return {
-      partners: {},
-      invitesSent: {},
-      invitesReceived: {},
+      partnersLoaded: this.partners,
       searchPartnerMessage: {
         message: "",
         error: ""
       },
-      searchPendentInvitesMessage: {
-        message: "",
-        error: ""
-      },
-      searchReceivedInvitesMessage: {
-        message: "",
-        error: ""
-      },
-      partnersFound: [],
-      pendentInvitesFound: [],
-      receivedInvitesFound: []
+      partnersFound: []
     };
   },
   methods: {
-    myPartners: function myPartners() {
-      if (document.getElementById('myPartners').style.display == 'none') {
-        document.getElementById('myPartners').style.display = '';
-        document.getElementById('sentInvites').style.display = 'none';
-        document.getElementById('receivedInvites').style.display = 'none';
-      } else {
-        document.getElementById('myPartners').style.display = 'none';
+    formatDate: function formatDate(value) {
+      moment__WEBPACK_IMPORTED_MODULE_4___default().locale('pt-br');
+
+      if (value) {
+        return moment__WEBPACK_IMPORTED_MODULE_4___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY");
       }
     },
     searchPartners: function searchPartners() {
@@ -23552,7 +23566,7 @@ __webpack_require__.r(__webpack_exports__);
       if (userName == "") {
         this.searchPartnerMessage.error = "Você precisa digitar alguma coisa";
       } else {
-        var user = this.partners.available.filter(function (user) {
+        var user = this.partnersLoaded.filter(function (user) {
           if (user.name.includes(userName)) {
             document.getElementById('search_partner').value = "";
 
@@ -23565,109 +23579,27 @@ __webpack_require__.r(__webpack_exports__);
         });
         this.searchPartnerMessage.error = "";
       }
-    },
-    sentInvites: function sentInvites() {
-      if (document.getElementById('sentInvites').style.display == 'none') {
-        document.getElementById('sentInvites').style.display = '';
-        document.getElementById('myPartners').style.display = 'none';
-        document.getElementById('receivedInvites').style.display = 'none';
-      } else {
-        document.getElementById('sentInvites').style.display = 'none';
-      }
-    },
-    searchPendentInvites: function searchPendentInvites() {
-      var _this2 = this;
-
-      this.pendentInvitesFound = [];
-      var userName = document.getElementById('search_pendent_invites').value;
-      userName = userName.trim();
-
-      if (userName == "") {
-        this.searchPendentInvitesMessage.error = "Você precisa digitar alguma coisa";
-      } else {
-        var user = this.invitesSent.invites.filter(function (user) {
-          if (user.name.includes(userName)) {
-            document.getElementById('search_pendent_invites').value = "";
-
-            _this2.pendentInvitesFound.push(user);
-
-            _this2.searchPendentInvitesMessage.message = "Encontrei essas pessoas com: \"".concat(userName, "\"");
-          } else {
-            _this2.searchPendentInvitesMessage.message = "N\xE3o encontrei ningu\xE9m com: \"".concat(userName, "\"");
-          }
-        });
-        this.searchPendentInvitesMessage.error = "";
-      }
-    },
-    receivedInvites: function receivedInvites() {
-      var _this3 = this;
-
-      if (document.getElementById('receivedInvites').style.display == 'none') {
-        document.getElementById('receivedInvites').style.display = '';
-        document.getElementById('sentInvites').style.display = 'none';
-        document.getElementById('myPartners').style.display = 'none';
-        axios["delete"](route('api.destroyPartnerNotification', this.$page.props.user.id)).then(function () {
-          _this3.$page.props.user.partner_notifications = false;
-        });
-      } else {
-        document.getElementById('receivedInvites').style.display = 'none';
-      }
-    },
-    searchReceivedInvites: function searchReceivedInvites() {
-      var _this4 = this;
-
-      this.receivedInvitesFound = [];
-      var userName = document.getElementById('search_received_invites').value;
-      userName = userName.trim();
-
-      if (userName == "") {
-        this.searchReceivedInvitesMessage.error = "Você precisa digitar alguma coisa";
-      } else {
-        var user = this.invitesReceived.invites.filter(function (user) {
-          if (user.name.includes(userName)) {
-            document.getElementById('search_received_invites').value = "";
-
-            _this4.receivedInvitesFound.push(user);
-
-            _this4.searchReceivedInvitesMessage.message = "Encontrei essas pessoas com: \"".concat(userName, "\"");
-          } else {
-            _this4.searchReceivedInvitesMessage.message = "N\xE3o encontrei ningu\xE9m com: \"".concat(userName, "\"");
-          }
-        });
-        this.searchReceivedInvitesMessage.error = "";
-      }
     }
   },
   mounted: function mounted() {
-    var _this5 = this;
+    var _this2 = this;
 
-    axios.get(route('api.getMyPartners')).then(function (response) {
-      if (response.data.partners) {
-        _this5.partners.available = response.data.partners;
-      }
+    // INFINITE SCROLL
+    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_5__.debounce)(function (e) {
+      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
-      if (response.data.message) {
-        _this5.partners.message = response.data.message;
+      if (pixelsFromBottom < 1) {
+        if (_this2.partnersLoaded.next_page_url !== null) {
+          axios.get(_this2.partnersLoaded.next_page_url).then(function (response) {
+            _this2.partnersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
+              data: [].concat(_toConsumableArray(_this2.partnersLoaded.data), _toConsumableArray(response.data.data))
+            });
+          });
+        } else {
+          window.removeEventListener('scroll', _this2.partnersLoaded);
+        }
       }
-    });
-    axios.get(route('api.getInvitesSent')).then(function (response) {
-      if (response.data.invites) {
-        _this5.invitesSent.invites = response.data.invites;
-      }
-
-      if (response.data.message) {
-        _this5.invitesSent.message = response.data.message;
-      }
-    });
-    axios.get(route('api.getInvitesReceived')).then(function (response) {
-      if (response.data.invites) {
-        _this5.invitesReceived.invites = response.data.invites;
-      }
-
-      if (response.data.message) {
-        _this5.invitesReceived.message = response.data.message;
-      }
-    });
+    }), 100);
   }
 }));
 
@@ -26375,7 +26307,7 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "mx-2"
+  "class": "max-w-7xl mx-auto"
 };
 var _hoisted_3 = {
   "class": "dark:bg-gray-800 rounded-2xl overflow-hidden relative"
@@ -26399,7 +26331,7 @@ var _hoisted_9 = {
   "class": "flex flex-col"
 };
 var _hoisted_10 = {
-  "class": "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 inline-flex"
+  "class": "grid grid-cols-1"
 };
 var _hoisted_11 = {
   "class": "shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
@@ -27577,7 +27509,7 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "mx-2"
+  "class": "max-w-md mx-auto"
 };
 var _hoisted_3 = {
   "class": "dark:bg-gray-800 rounded-2xl overflow-hidden relative"
@@ -27601,7 +27533,7 @@ var _hoisted_9 = {
   "class": "flex flex-col"
 };
 var _hoisted_10 = {
-  "class": "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 inline-flex"
+  "class": "grid grid-cols-1"
 };
 var _hoisted_11 = {
   "class": "shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
@@ -27695,7 +27627,7 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "mx-2"
+  "class": "max-w-md mx-auto"
 };
 var _hoisted_3 = {
   "class": "dark:bg-gray-800 rounded-2xl overflow-hidden relative"
@@ -27719,7 +27651,7 @@ var _hoisted_9 = {
   "class": "flex flex-col"
 };
 var _hoisted_10 = {
-  "class": "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 inline-flex"
+  "class": "grid grid-cols-1"
 };
 var _hoisted_11 = {
   "class": "shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
@@ -27813,7 +27745,7 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "mx-2"
+  "class": "max-w-md"
 };
 var _hoisted_3 = {
   "class": "dark:bg-gray-800 rounded-2xl overflow-hidden relative"
@@ -27837,7 +27769,7 @@ var _hoisted_9 = {
   "class": "flex flex-col"
 };
 var _hoisted_10 = {
-  "class": "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 inline-flex"
+  "class": "grid grid-cols-1"
 };
 var _hoisted_11 = {
   "class": "shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
@@ -27944,7 +27876,7 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "mx-2"
+  "class": "max-w-md mx-auto"
 };
 var _hoisted_3 = {
   "class": "dark:bg-gray-800 rounded-2xl overflow-hidden relative"
@@ -27968,7 +27900,7 @@ var _hoisted_9 = {
   "class": "flex flex-col"
 };
 var _hoisted_10 = {
-  "class": "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 inline-flex"
+  "class": "grid grid-cols-1"
 };
 var _hoisted_11 = {
   "class": "shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
@@ -28116,7 +28048,7 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "mx-2"
+  "class": "max-w-md"
 };
 var _hoisted_3 = {
   "class": "dark:bg-gray-800 rounded-2xl overflow-hidden relative"
@@ -28140,7 +28072,7 @@ var _hoisted_9 = {
   "class": "flex flex-col"
 };
 var _hoisted_10 = {
-  "class": "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 inline-flex"
+  "class": "grid grid-cols-1"
 };
 var _hoisted_11 = {
   "class": "shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
@@ -33233,88 +33165,44 @@ var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_2 = {
-  "class": "py-12 mx-2"
+  "class": "max-w-lg mx-auto mt-4"
 };
 var _hoisted_3 = {
-  "class": "max-w-7xl mx-auto sm:px-6 lg:px-8"
+  "class": "dark:bg-gray-800 rounded-2xl overflow-hidden relative"
 };
 var _hoisted_4 = {
-  "class": "bg-white overflow-hidden shadow-xl rounded-lg"
+  "class": "flex items-start justify-between"
 };
 var _hoisted_5 = {
-  "class": "p-6 sm:px-20 bg-white"
+  "class": "flex flex-col w-full pl-0 md:p-4 md:space-y-4"
 };
-
-var _hoisted_6 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "mt-8 text-2xl"
-}, " Ambiente das parcerias ", -1
-/* HOISTED */
-);
-
-var _hoisted_7 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "mt-6 text-gray-500"
-}, " Aqui é onde você terá o controle dos seus parceiros, dos convites enviados por você, assim como os convites enviados à você! ", -1
-/* HOISTED */
-);
-
+var _hoisted_6 = {
+  "class": "pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0"
+};
+var _hoisted_7 = {
+  "class": "flex flex-col"
+};
 var _hoisted_8 = {
-  "class": "max-w-7xl mx-auto sm:px-6 lg:px-8"
+  "class": "grid grid-cols-1"
 };
 var _hoisted_9 = {
-  "class": "overflow-hidden"
+  "class": "mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-6"
 };
 var _hoisted_10 = {
-  "class": "grid grid-cols-3 mt-8"
+  "class": "shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full"
 };
-
-var _hoisted_11 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "flex items-center text-center"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "mx-auto text-lg leading-7 font-semibold"
-}, "Minhas Parcerias")], -1
-/* HOISTED */
-);
-
-var _hoisted_12 = [_hoisted_11];
-
-var _hoisted_13 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "flex items-center text-center"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "mx-auto text-lg leading-7 font-semibold"
-}, "Convites Enviados")], -1
-/* HOISTED */
-);
-
-var _hoisted_14 = [_hoisted_13];
-var _hoisted_15 = {
-  "class": "flex items-center text-center"
+var _hoisted_11 = {
+  "class": "flex items-center justify-between"
 };
-var _hoisted_16 = {
-  "class": "py-8"
+var _hoisted_12 = {
+  "class": "flex items-center"
 };
-var _hoisted_17 = {
-  "class": "bg-white rounded-lg shadow-lg"
-};
-var _hoisted_18 = {
-  "class": "p-6 sm:px-20",
-  id: "myPartners"
-};
-
-var _hoisted_19 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "mt-8 text-2xl"
-}, " Suas parcerias ", -1
-/* HOISTED */
-);
-
-var _hoisted_20 = {
-  key: 0
-};
-var _hoisted_21 = {
+var _hoisted_13 = {
   key: 0,
-  "class": "my-3 my-auto text-lg text-center font-semibold rounded-full text-red-600"
+  "class": "mb-3 my-auto text-center font-semibold rounded-full text-red-600"
 };
 
-var _hoisted_22 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_14 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "flex inline-block grid grid-cols-2"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "border-b-2 mr-2 border-gray-200"
@@ -33333,253 +33221,70 @@ var _hoisted_22 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_23 = {
+var _hoisted_15 = {
   id: "partnersFound"
+};
+var _hoisted_16 = {
+  key: 0,
+  "class": "w-full px-2 flex items-center font-semibold text-md text-gray-500 mb-1"
+};
+var _hoisted_17 = {
+  key: 1
+};
+var _hoisted_18 = ["href"];
+var _hoisted_19 = {
+  "class": "shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full"
+};
+var _hoisted_20 = {
+  "class": "flex items-center justify-between"
+};
+var _hoisted_21 = {
+  "class": "flex items-center"
+};
+var _hoisted_22 = ["src", "alt"];
+var _hoisted_23 = {
+  "class": "flex flex-col"
 };
 var _hoisted_24 = {
-  key: 0,
-  "class": "my-3 my-auto text-lg text-center font-semibold rounded-full"
+  "class": "font-bold text-md text-black dark:text-white ml-2"
 };
 var _hoisted_25 = {
-  key: 1
+  "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
 var _hoisted_26 = {
-  "class": "grid grid-cols-1 md:grid-cols-3"
-};
-var _hoisted_27 = ["href"];
-var _hoisted_28 = ["src"];
-var _hoisted_29 = {
-  "class": "flex mx-auto",
-  style: {
-    "word-wrap": "break-word"
-  }
+  "class": "text-xs mt-3 text-gray-500 dark:text-white ml-2"
 };
 
-var _hoisted_30 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
-  "class": "my-3"
+var _hoisted_27 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
+  "class": "my-3 border"
 }, null, -1
 /* HOISTED */
 );
 
-var _hoisted_31 = {
-  "class": "grid grid-cols-1 md:grid-cols-3"
+var _hoisted_28 = ["href"];
+var _hoisted_29 = {
+  "class": "shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:bg-gray-50"
 };
-var _hoisted_32 = ["href"];
-var _hoisted_33 = ["src"];
+var _hoisted_30 = {
+  "class": "flex items-center justify-between"
+};
+var _hoisted_31 = {
+  "class": "flex items-center"
+};
+var _hoisted_32 = ["src", "alt"];
+var _hoisted_33 = {
+  "class": "flex flex-col"
+};
 var _hoisted_34 = {
-  "class": "flex mx-auto",
-  style: {
-    "word-wrap": "break-word"
-  }
+  "class": "font-bold text-md text-black dark:text-white ml-2"
 };
 var _hoisted_35 = {
-  key: 1
+  "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
 var _hoisted_36 = {
-  "class": "p-3"
-};
-var _hoisted_37 = {
-  "class": "text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-base bg-gray-50 rounded-lg shadow-lg text-center"
-};
-var _hoisted_38 = {
-  "class": "flex mx-auto",
-  style: {
-    "word-wrap": "break-word"
-  }
-};
-var _hoisted_39 = {
-  "class": "p-6 sm:px-20",
-  id: "sentInvites",
-  style: {
-    "display": "none"
-  }
-};
-
-var _hoisted_40 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "mt-8 text-2xl"
-}, " Convites enviados ", -1
-/* HOISTED */
-);
-
-var _hoisted_41 = {
-  key: 0
-};
-var _hoisted_42 = {
-  key: 0,
-  "class": "my-3 my-auto text-lg text-center font-semibold rounded-full text-red-600"
-};
-
-var _hoisted_43 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "flex inline-block grid grid-cols-2"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "border-b-2 mr-2 border-gray-200"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-  "class": "w-full outline-none border-none rounded-lg bg-transparent focus:outline-none",
-  type: "text",
-  name: "search_pendent_invites",
-  id: "search_pendent_invites",
-  placeholder: "Nome"
-})]), /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-  "class": "bg-gray-200 rounded-lg shadow-lg hover:bg-gray-400 hover:text-white",
-  type: "submit"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "font-semibold"
-}, "Procurar")])], -1
-/* HOISTED */
-);
-
-var _hoisted_44 = {
-  id: "partnersFound"
-};
-var _hoisted_45 = {
-  key: 0,
-  "class": "my-3 my-auto text-lg text-center font-semibold rounded-full"
-};
-var _hoisted_46 = {
-  "class": "grid grid-cols-1 md:grid-cols-3"
-};
-var _hoisted_47 = ["href"];
-var _hoisted_48 = ["src"];
-var _hoisted_49 = {
-  "class": "flex mx-auto",
-  style: {
-    "word-wrap": "break-word"
-  }
-};
-
-var _hoisted_50 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
-  "class": "my-3"
-}, null, -1
-/* HOISTED */
-);
-
-var _hoisted_51 = {
-  "class": "grid grid-cols-1 md:grid-cols-3"
-};
-var _hoisted_52 = {
-  key: 0
-};
-var _hoisted_53 = ["href"];
-var _hoisted_54 = ["src"];
-var _hoisted_55 = {
-  "class": "flex mx-auto",
-  style: {
-    "word-wrap": "break-word"
-  }
-};
-var _hoisted_56 = {
-  key: 1
-};
-var _hoisted_57 = {
-  "class": "p-3"
-};
-var _hoisted_58 = {
-  "class": "text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center"
-};
-var _hoisted_59 = {
-  "class": "flex mx-auto",
-  style: {
-    "word-wrap": "break-word"
-  }
-};
-var _hoisted_60 = {
-  "class": "p-6 sm:px-20",
-  id: "receivedInvites",
-  style: {
-    "display": "none"
-  }
-};
-
-var _hoisted_61 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "mt-8 text-2xl"
-}, " Convites recebidos ", -1
-/* HOISTED */
-);
-
-var _hoisted_62 = {
-  key: 0
-};
-var _hoisted_63 = {
-  key: 0,
-  "class": "my-3 my-auto text-lg text-center font-semibold rounded-full text-red-600"
-};
-
-var _hoisted_64 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "flex inline-block grid grid-cols-2"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "border-b-2 mr-2 border-gray-200"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-  "class": "w-full outline-none border-none rounded-lg bg-transparent focus:outline-none",
-  type: "text",
-  name: "search_received_invites",
-  id: "search_received_invites",
-  placeholder: "Nome"
-})]), /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-  "class": "bg-gray-200 rounded-lg shadow-lg hover:bg-gray-400 hover:text-white",
-  type: "submit"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "font-semibold"
-}, "Procurar")])], -1
-/* HOISTED */
-);
-
-var _hoisted_65 = {
-  id: "partnersFound"
-};
-var _hoisted_66 = {
-  key: 0,
-  "class": "my-3 my-auto text-lg text-center font-semibold rounded-full"
-};
-var _hoisted_67 = {
-  key: 1
-};
-var _hoisted_68 = {
-  "class": "grid grid-cols-1 md:grid-cols-3"
-};
-var _hoisted_69 = ["href"];
-var _hoisted_70 = ["src"];
-var _hoisted_71 = {
-  "class": "flex mx-auto",
-  style: {
-    "word-wrap": "break-word"
-  }
-};
-
-var _hoisted_72 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
-  "class": "my-3"
-}, null, -1
-/* HOISTED */
-);
-
-var _hoisted_73 = {
-  "class": "grid grid-cols-1 md:grid-cols-3"
-};
-var _hoisted_74 = ["href"];
-var _hoisted_75 = ["src"];
-var _hoisted_76 = {
-  "class": "flex mx-auto",
-  style: {
-    "word-wrap": "break-word"
-  }
-};
-var _hoisted_77 = {
-  key: 1
-};
-var _hoisted_78 = {
-  "class": "p-3"
-};
-var _hoisted_79 = {
-  "class": "text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center"
-};
-var _hoisted_80 = {
-  "class": "flex mx-auto",
-  style: {
-    "word-wrap": "break-word"
-  }
+  "class": "text-xs mt-3 text-gray-500 dark:text-white ml-2"
 };
 function render(_ctx, _cache, $props, $setup, $data, $options) {
-  var _component_jet_application_logo = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-application-logo");
-
   var _component_app_layout = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("app-layout");
 
   return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_app_layout, {
@@ -33589,188 +33294,66 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       return [_hoisted_1];
     }),
     "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_4, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_5, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_application_logo, {
-        "class": "block h-12 w-auto"
-      })]), _hoisted_6, _hoisted_7])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_8, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_9, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_10, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-        onClick: _cache[0] || (_cache[0] = function ($event) {
-          return _ctx.myPartners();
-        }),
-        "class": "p-3 bg-white mx-auto my-auto border-r rounded-lg shadow-lg hover:cursor-pointer hover:bg-gray-400 hover:text-white"
-      }, _hoisted_12), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-        onClick: _cache[1] || (_cache[1] = function ($event) {
-          return _ctx.sentInvites();
-        }),
-        "class": "p-3 md:mt-0 bg-white mx-auto border-r my-auto rounded-lg shadow-lg hover:cursor-pointer hover:bg-gray-400 hover:text-white"
-      }, _hoisted_14), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-        onClick: _cache[2] || (_cache[2] = function ($event) {
-          return _ctx.receivedInvites();
-        }),
-        "class": "p-3 md:mt-0 bg-white mx-auto my-auto rounded-lg shadow-lg hover:cursor-pointer hover:bg-gray-400 hover:text-white"
-      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_15, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-        style: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeStyle)(_ctx.$page.props.user.partner_notifications ? 'color: #FF7247' : ''),
-        "class": "mx-auto text-lg leading-7 font-semibold"
-      }, " Convites Recebidos ", 4
-      /* STYLE */
-      )])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_16, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_17, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, [_hoisted_19, _ctx.partners.available ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_20, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" SEARCH PARTNERS FORM "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
-        "class": "my-3 p-3 mx-1",
-        onSubmit: _cache[3] || (_cache[3] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("main", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_4, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_5, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_6, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_7, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_8, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_9, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_10, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_11, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_12, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" SEARCH PARTNERS FORM "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
+        "class": "p-2 mx-1 text-md",
+        onSubmit: _cache[0] || (_cache[0] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function () {
           return _ctx.searchPartners && _ctx.searchPartners.apply(_ctx, arguments);
         }, ["prevent"]))
-      }, [_ctx.searchPartnerMessage.error ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_21, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.searchPartnerMessage.error), 1
+      }, [_ctx.searchPartnerMessage.error ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_13, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.searchPartnerMessage.error), 1
       /* TEXT */
-      )) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _hoisted_22], 32
+      )) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _hoisted_14], 32
       /* HYDRATE_EVENTS */
-      ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PARTNERS FOUND "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_23, [_ctx.searchPartnerMessage.message ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_24, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.searchPartnerMessage.message), 1
+      )])])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PARTNERS FOUND CARD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_15, [_ctx.searchPartnerMessage.message ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("p", _hoisted_16, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.searchPartnerMessage.message), 1
       /* TEXT */
-      )) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.partnersFound.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_25, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_26, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.partnersFound, function (partner) {
+      )) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.partnersFound.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_17, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.partnersFound, function (partner) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-          "class": "p-3",
-          key: partner.id
+          key: partner.id,
+          "class": "mx-2 sm:mx-3 md:mx-3 lg:mx-3"
         }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
           href: _ctx.route('get-userPage', partner.id),
-          target: "_blank",
-          "class": "text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
-          "class": "flex h-12 w-12 mx-auto rounded-full object-cover",
-          src: partner.profile_photo_url
+          target: "_blank"
+        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_19, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_20, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_21, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+          src: partner.profile_photo_url,
+          alt: partner.name,
+          "class": "h-12 w-12 rounded-full mx-auto inline-block"
         }, null, 8
         /* PROPS */
-        , _hoisted_28), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_29, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(partner.name), 1
+        , _hoisted_22), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_23, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_24, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(partner.name), 1
         /* TEXT */
-        )], 8
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_25, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(partner.bio), 1
+        /* TEXT */
+        )])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_26, " Parceiros desde: " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(partner.partners_since)), 1
+        /* TEXT */
+        )])], 8
         /* PROPS */
-        , _hoisted_27)]);
+        , _hoisted_18)]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))]), _hoisted_30])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PARTNERS OUT OF SEARCH RESULT "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_31, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.partners.available, function (partner) {
+      )), _hoisted_27])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PARTNERS CARD "), ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.partnersLoaded.data, function (partner) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-          "class": "p-3",
-          key: partner.id
+          key: partner.id,
+          "class": "mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4"
         }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
           href: _ctx.route('get-userPage', partner.id),
-          target: "_blank",
-          "class": "text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
-          "class": "flex h-12 w-12 mx-auto rounded-full object-cover",
-          src: partner.profile_photo_url
+          target: "_blank"
+        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_29, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_30, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_31, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+          src: partner.profile_photo_url,
+          alt: partner.name,
+          "class": "h-12 w-12 rounded-full mx-auto inline-block"
         }, null, 8
         /* PROPS */
-        , _hoisted_33), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_34, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(partner.name), 1
+        , _hoisted_32), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_33, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_34, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(partner.name), 1
         /* TEXT */
-        )], 8
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_35, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(partner.bio), 1
+        /* TEXT */
+        )])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_36, " Parceiros desde: " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(partner.partners_since)), 1
+        /* TEXT */
+        )])], 8
         /* PROPS */
-        , _hoisted_32)]);
+        , _hoisted_28)]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.partners.message ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_35, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_36, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_37, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_38, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.partners.message), 1
-      /* TEXT */
-      )])])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_39, [_hoisted_40, _ctx.invitesSent.invites ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_41, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" SEARCH PARTNERS FORM "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
-        "class": "my-3 p-3 mx-1",
-        onSubmit: _cache[4] || (_cache[4] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function () {
-          return _ctx.searchPendentInvites && _ctx.searchPendentInvites.apply(_ctx, arguments);
-        }, ["prevent"]))
-      }, [_ctx.searchPendentInvitesMessage.error ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_42, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.searchPendentInvitesMessage.error), 1
-      /* TEXT */
-      )) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _hoisted_43], 32
-      /* HYDRATE_EVENTS */
-      ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PENDENT INVITES FOUND "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_44, [_ctx.searchPendentInvitesMessage.message ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_45, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.searchPendentInvitesMessage.message), 1
-      /* TEXT */
-      )) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_46, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.pendentInvitesFound, function (partner) {
-        return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-          "class": "p-3",
-          key: partner.id
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
-          href: _ctx.route('get-userPage', partner.id),
-          target: "_blank",
-          "class": "text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
-          "class": "flex h-12 w-12 mx-auto rounded-full object-cover",
-          src: partner.profile_photo_url
-        }, null, 8
-        /* PROPS */
-        , _hoisted_48), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_49, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(partner.name), 1
-        /* TEXT */
-        )], 8
-        /* PROPS */
-        , _hoisted_47)]);
-      }), 128
-      /* KEYED_FRAGMENT */
-      ))]), _hoisted_50]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PENDENT INVITES OUT OF SEARCH RESULT "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_51, [_ctx.invitesSent.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_52, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.invitesSent.invites, function (partner_sent) {
-        return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-          "class": "p-3",
-          key: partner_sent.id
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
-          href: _ctx.route('get-userPage', partner_sent.id),
-          target: "_blank",
-          "class": "text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
-          "class": "flex h-12 w-12 mx-auto rounded-full object-cover",
-          src: partner_sent.profile_photo_url
-        }, null, 8
-        /* PROPS */
-        , _hoisted_54), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_55, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(partner_sent.name), 1
-        /* TEXT */
-        )], 8
-        /* PROPS */
-        , _hoisted_53)]);
-      }), 128
-      /* KEYED_FRAGMENT */
-      ))])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.invitesSent.message ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_56, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_57, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_58, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_59, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.invitesSent.message), 1
-      /* TEXT */
-      )])])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_60, [_hoisted_61, _ctx.invitesReceived.invites ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_62, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" SEARCH RECEIVED INVITES FORM "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
-        "class": "my-3 p-3 mx-1",
-        onSubmit: _cache[5] || (_cache[5] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function () {
-          return _ctx.searchReceivedInvites && _ctx.searchReceivedInvites.apply(_ctx, arguments);
-        }, ["prevent"]))
-      }, [_ctx.searchReceivedInvitesMessage.error ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_63, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.searchReceivedInvitesMessage.error), 1
-      /* TEXT */
-      )) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _hoisted_64], 32
-      /* HYDRATE_EVENTS */
-      ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" RECEIVED INVITES FOUND "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_65, [_ctx.searchReceivedInvitesMessage.message ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_66, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.searchReceivedInvitesMessage.message), 1
-      /* TEXT */
-      )) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.receivedInvitesFound.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_67, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_68, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.receivedInvitesFound, function (partner) {
-        return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-          "class": "p-3",
-          key: partner.id
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
-          href: _ctx.route('get-userPage', partner.id),
-          target: "_blank",
-          "class": "text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
-          "class": "flex h-12 w-12 mx-auto rounded-full object-cover",
-          src: partner.profile_photo_url
-        }, null, 8
-        /* PROPS */
-        , _hoisted_70), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_71, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(partner.name), 1
-        /* TEXT */
-        )], 8
-        /* PROPS */
-        , _hoisted_69)]);
-      }), 128
-      /* KEYED_FRAGMENT */
-      ))]), _hoisted_72])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" RECEIVED INVITES OUT OF SEARCH RESULT "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_73, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.invitesReceived.invites, function (partner_received) {
-        return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-          "class": "p-3",
-          key: partner_received.id
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
-          href: _ctx.route('get-userPage', partner_received.id),
-          target: "_blank",
-          "class": "text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
-          "class": "flex h-12 w-12 mx-auto rounded-full object-cover",
-          src: partner_received.profile_photo_url
-        }, null, 8
-        /* PROPS */
-        , _hoisted_75), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_76, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(partner_received.name), 1
-        /* TEXT */
-        )], 8
-        /* PROPS */
-        , _hoisted_74)]);
-      }), 128
-      /* KEYED_FRAGMENT */
-      ))])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.invitesReceived.message ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_77, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_78, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_79, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_80, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.invitesReceived.message), 1
-      /* TEXT */
-      )])])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])])])])])];
+      ))])])])])])])])];
     }),
     _: 1
     /* STABLE */
