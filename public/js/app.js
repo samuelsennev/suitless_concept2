@@ -23566,7 +23566,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (userName == "") {
         this.searchPartnerMessage.error = "Você precisa digitar alguma coisa";
       } else {
-        var user = this.partnersLoaded.filter(function (user) {
+        var user = this.partnersLoaded.data.filter(function (user) {
           if (user.name.includes(userName)) {
             document.getElementById('search_partner').value = "";
 
