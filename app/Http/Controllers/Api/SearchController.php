@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class SearchController extends Controller
 {
-    public function getGenericResults(Request $request){
+    public function search(Request $request){
         $errors = Validator::make($request->all(), [
             'busca' => ['required', 'string', 'max:40'],
         ])->errors();
@@ -43,7 +43,7 @@ class SearchController extends Controller
                 'name', 'LIKE', "%{$request->input('busca')}%"
             )->where(
                 'id', '!=', Auth::user()->id
-            )->paginate(10);
+            )->paginate(8);
 
             $experiences = User::select(
                 'users.id',
@@ -57,7 +57,9 @@ class SearchController extends Controller
                 'user_experiences', 'user_experiences.user_id', '=', 'users.id'
             )->where(
                 'user_experiences.experience', 'LIKE', "%{$request->input('busca')}%"
-            )->paginate(10);
+            )->where(
+                'users.id', '!=', Auth::user()->id
+            )->paginate(8);
 
             $occupation_areas = User::select(
                 'users.id',
@@ -69,13 +71,15 @@ class SearchController extends Controller
                 'user_occupation_areas', 'user_occupation_areas.user_id', '=', 'users.id'
             )->where(
                 'user_occupation_areas.area', 'LIKE', "%{$request->input('busca')}%"
-            )->paginate(10);
+            )->where(
+                'users.id', '!=', Auth::user()->id
+            )->paginate(8);
             
             return response()->json([
                 'results' => [
                     'users' => $users,
                     'experiences' => $experiences,
-                    'occupation_areas' => $occupation_areas
+                    'occupation_areas' => $occupation_areas,
                 ]
             ]);
         }

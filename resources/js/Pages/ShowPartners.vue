@@ -42,7 +42,7 @@
                                         <div v-if="partnersFound.length > 0">
                                             <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3">
                                                 <a :href="route('get-userPage', partner.id)" target="_blank">
-                                                    <div class="shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                    <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">
                                                                 <img :src="partner.profile_photo_url" :alt="partner.name" class="h-12 w-12 rounded-full mx-auto inline-block">
@@ -69,7 +69,7 @@
                                     <!-- PARTNERS CARD -->
                                     <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                         <a :href="route('get-userPage', partner.id)" target="_blank">
-                                            <div class="shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:bg-gray-50">
+                                            <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:bg-gray-50">
                                                 <div class="flex items-center justify-between">
                                                     <div class="flex items-center">
                                                         <img :src="partner.profile_photo_url" :alt="partner.name" class="h-12 w-12 rounded-full mx-auto inline-block">

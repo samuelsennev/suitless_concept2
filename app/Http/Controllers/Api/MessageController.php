@@ -39,6 +39,38 @@ class MessageController extends Controller
         ], Response::HTTP_OK);
     }
 
+    public function lastMessages(User $user)
+    {
+        $user_from = Auth::user()->id;
+        $user_to = $user->id;
+
+        $last_message = Message::where(
+            function($query) use ($user_from, $user_to) {
+                $query->where([
+                    'user_from' => $user_from,
+                    'user_to' => $user_to,
+                ]);
+            }
+        )->orWhere(
+            function($query) use ($user_from, $user_to) {
+                $query->where([
+                    'user_from' => $user_to,
+                    'user_to' => $user_from,
+                ]);
+            }
+        )->orderBy('created_at', 'DESC')->first();
+
+        if($last_message){
+            return response()->json([
+                'last_message' => $last_message
+            ], Response::HTTP_OK);
+        } else {
+            return response()->json([
+                'last_message' => null
+            ], Response::HTTP_OK);
+        }
+    }
+
     /**
      * Display a listing of the resource.
      *

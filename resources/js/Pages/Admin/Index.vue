@@ -24,7 +24,7 @@
 
                                     <!-- ADD ADMIN -->
                                     <div class="mb-4" id="admin">
-                                        <div class="shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                             <div class="mb-2">
                                                 <div class="flex flex-col">
                                                     <div class="font-bold text-md text-black dark:text-white mt-3 ml-2">
@@ -101,7 +101,7 @@
 
                                     <!-- USERS WITH LOGIN ACCESS CARD -->
                                     <div class="mb-4" id="usersWithAccessCard">
-                                        <div class="shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                             <div class="flex items-center justify-between mb-6">
                                                 <div class="flex items-center">
                                                     <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block">
@@ -146,7 +146,7 @@
                                                         </a>
                                                     </div>
                                                 </div>
-                                                <a :href="route('admin.users.withAccess')" class="w-full p-3 my-2 shadow-lg rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
+                                                <a :href="route('admin.users.withAccess')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
                                             </div>
                                             <div v-else>
                                                 <div class="block m-auto">
@@ -172,7 +172,7 @@
 
                                     <!-- USERS ON REGISTER QUEUE CARD -->
                                     <div class="mb-4" id="usersWithoutAccessCard">
-                                        <div class="shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                             <div class="flex items-center justify-between mb-6">
                                                 <div class="flex items-center">
                                                     <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block">
@@ -216,7 +216,7 @@
                                                         </a>
                                                     </div>
                                                 </div>
-                                                <a :href="route('admin.users.withoutAccess')" class="w-full p-3 my-2 shadow-lg rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
+                                                <a :href="route('admin.users.withoutAccess')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
                                             </div>
                                             <div v-else>
                                                 <div class="flex items-center justify-between mb-4 space-x-12">
@@ -252,7 +252,7 @@
 
                                     <!-- GENERAL SEARCHES CARD -->
                                     <div class="mb-4 mx-0 xl:mx-4" id="generalizedSearchCard">
-                                        <div class="shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                             <div v-if="user_generalized_searches.length > 0">
                                                 <p class="font-bold text-md p-4 text-black dark:text-white">
                                                     Pesquisas generalizadas feitas
@@ -284,7 +284,7 @@
                                                     </li>
                                                 </ul>
 
-                                                <a :href="route('admin.users.generalized.searches')" class="w-full p-3 my-2 shadow-lg rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todas</a>
+                                                <a :href="route('admin.users.generalized.searches')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todas</a>
                                             </div>
                                             <div v-else>
                                                 <p class="font-bold text-md p-4 text-black dark:text-white">
@@ -302,7 +302,7 @@
 
                                     <!-- PSERSONALIZED SEARCHES CARD -->
                                     <div class="mb-4 mx-0 xl:mx-4" id="personalizedSearchCard">
-                                        <div class="shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                             <div v-if="user_personalized_searches.length > 0">
                                                 <p class="font-bold text-md p-4 text-black dark:text-white">
                                                     Pesquisas personalizadas feitas
@@ -338,7 +338,7 @@
                                                     </li>
                                                 </ul>
 
-                                                <a :href="route('admin.users.personalized.searches')" class="w-full p-3 my-2 shadow-lg rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todas</a>
+                                                <a :href="route('admin.users.personalized.searches')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todas</a>
                                             </div>
                                             <div v-else>
                                                 <p class="font-bold text-md p-4 text-black dark:text-white">
@@ -358,7 +358,7 @@
 
                                     <!-- FEEDBACKS CARD -->
                                     <div class="mb-4" id="feedbackCard">
-                                        <div class="shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                             <p class="font-bold text-md text-black dark:text-white">
                                                 Feedbacks
                                             </p>
@@ -388,7 +388,7 @@
                                                             </div>
 
                                                             <div class="w-full">
-                                                                <button class="block relative mx-auto p-3 my-2 shadow-lg rounded-2xl bg-gray-100 text-center text-sm font-semibold" @click="seeFeedback">
+                                                                <button class="block relative mx-auto p-3 my-2 shadow-md rounded-2xl bg-gray-100 text-center text-sm font-semibold" @click="seeFeedback">
                                                                     Ver Feedback Completo
                                                                 </button>
                                                             </div>
@@ -439,7 +439,7 @@
                                                     <hr>
                                                 </ul>
                                                 
-                                                <a :href="route('admin.users.feedbacks')" class="w-full p-3 my-2 shadow-lg rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
+                                                <a :href="route('admin.users.feedbacks')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
                                             </div>
                                             <div v-else>
                                                 <span class="w-full px-2 py-1 mt-3 flex items-center rounded-md bg-gray-100">
@@ -451,7 +451,7 @@
 
                                     <!-- SUGGESTIONS CARD -->
                                     <div class="mb-4" id="suggestionCard">
-                                        <div class="shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                             <p class="font-bold text-md text-black dark:text-white">
                                                 Sugestões
                                             </p>
@@ -481,7 +481,7 @@
                                                     </li>
                                                 </ul>
                                                 
-                                                <a :href="route('admin.users.suggestions')" class="w-full p-3 my-2 shadow-lg rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
+                                                <a :href="route('admin.users.suggestions')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
                                             </div>
                                             <div v-else>
                                                 <span class="w-full px-2 py-1 mt-3 flex items-center rounded-md bg-gray-100">

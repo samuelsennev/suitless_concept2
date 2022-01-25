@@ -27,7 +27,7 @@ class UserController extends Controller
     }
 
     //For CHAT feature
-    public function index()
+    public function index(Request $request)
     {
         $users = User::select(
             'users.id',
@@ -42,25 +42,20 @@ class UserController extends Controller
             'status', '=', "0"
         )->where(
             'users.id', '!=', Auth::user()->id
-        )->get();
+        )->paginate(7);
+
+        if($request->has('loadMoreUsers') && $request->wantsJson()){
+            return $users;
+        }
 
         $chat_notification = Notification::select('user_from', 'created_at')->where('user_to', '=', Auth::user()->id)->where('content', '=', 'chat')->get();
         $partner_notification = Notification::select('user_from')->where('user_to', '=', Auth::user()->id)->where('content', '=', 'partner request')->get();
 
-        if(count($users) > 0){
-            return response()->json([
-                'users' => $users,
-                'chat_notification' => $chat_notification,
-                'partner_notification' => $partner_notification,
-            ], Response::HTTP_OK);
-        } else {
-            return response()->json([
-                'users' => null,
-                'message' => "Você ainda não possui nenhuma parceria...",
-                'chat_notification' => null,
-                'partner_notification' => $partner_notification,
-            ]);
-        }
+        return response()->json([
+            'users' => $users,
+            'chat_notification' => $chat_notification,
+            'partner_notification' => $partner_notification,
+        ], Response::HTTP_OK);
     }
 
     public function show(User $user)

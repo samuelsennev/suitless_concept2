@@ -14,7 +14,9 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
+use Symfony\Component\HttpFoundation\Response;
 
 class PageController extends Controller
 {
@@ -35,8 +37,84 @@ class PageController extends Controller
         return Inertia::render('Chat');
     }
 
-    public function findPartner(){
-        return Inertia::render('FindPartner');
+    public function findPartner(Request $request){
+        if($request->has('busca')){
+            Validator::make($request->all(), [
+                'busca' => ['required', 'string', 'max:40'],
+            ])->validate();
+
+            $timestamps = date('Y-m-d H:i:s');
+    
+            DB::table('generalized_searches')->insert([
+                'user_from' => Auth::id(), 
+                'content' => $request->input('busca'),
+                'created_at' => $timestamps,
+                'updated_at' => $timestamps
+            ]);
+
+            $users = User::select(
+                'id',
+                'name',
+                'bio',
+                'profile_photo_path',
+            )->where(
+                'name', 'LIKE', "%{$request->input('busca')}%"
+            )->paginate(7);
+
+            if($request->has('users') && $request->wantsJson()){
+                return $users;
+            }
+
+            $experiences = User::select(
+                'users.id',
+                'users.name',
+                'users.bio',
+                'users.profile_photo_path',
+                'user_experiences.locale',
+                'user_experiences.experience',
+                'user_experiences.experience_date',
+            )->join(
+                'user_experiences', 'user_experiences.user_id', '=', 'users.id'
+            )->where(
+                'user_experiences.experience', 'LIKE', "%{$request->input('busca')}%"
+            )->where(
+                'users.id', '!=', Auth::user()->id
+            )->paginate(7);
+
+            if($request->has('experiences') && $request->wantsJson()){
+                return $experiences;
+            }
+
+            $occupation_areas = User::select(
+                'users.id',
+                'users.name',
+                'users.bio',
+                'users.profile_photo_path',
+                'user_occupation_areas.area',
+            )->join(
+                'user_occupation_areas', 'user_occupation_areas.user_id', '=', 'users.id'
+            )->where(
+                'user_occupation_areas.area', 'LIKE', "%{$request->input('busca')}%"
+            )->where(
+                'users.id', '!=', Auth::user()->id
+            )->paginate(7);
+
+            if($request->has('occupation_areas') && $request->wantsJson()){
+                return $occupation_areas;
+            }
+
+            return Inertia::render('FindPartner', [
+                'users' => $users,
+                'experiences' => $experiences,
+                'occupation_areas' => $occupation_areas,
+            ]);
+        }
+
+        return Inertia::render('FindPartner', [
+            'users' => null,
+            'experiences' => null,
+            'occupation_areas' => null,
+        ]);
     }
 
     public function showPartners(Request $request){

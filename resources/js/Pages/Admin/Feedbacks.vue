@@ -21,7 +21,7 @@
                                 <div class="grid grid-cols-1">
                                     <!-- USERS CARD -->
                                     <div v-for="user in usersLoaded.data" :key="user.id" class="my-2 mx-2 sm:mx-3 md:mx-3 lg:mx-3">
-                                        <div class="shadow-lg rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                             <div class="flex items-center justify-between mb-6">
                                                 <div class="flex items-center">
                                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block">

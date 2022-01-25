@@ -41,6 +41,7 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::get('/users', [UserController::class, 'index'])->name('api.getUsers');
     Route::get('/users/{user}', [UserController::class, 'show'])->name('api.showUsers');
     Route::get('/messages/{user}', [MessageController::class, 'listMessages'])->name('api.getMessages');
+    Route::get('/messages/ultima-mensagem/{user}', [MessageController::class, 'lastMessages'])->name('api.getUserLastMessage');
     Route::post('/messages/store', [MessageController::class, 'store'])->name('api.storeMessage');
 
     // CHAT NOTIFICATION
@@ -79,8 +80,7 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::delete('/occupation/destroy/{occupationArea}', [UserController::class, 'destroyOccupationArea'])->name('api.destroyOccupation');
 
     // FIND PARTNER FEATURE
-    Route::post('/buscar/pessoas/generalizado', [SearchController::class, 'getGenericResults'])->name('api.getGenericResults');
-    Route::post('/buscar/pessoas/personalizado', [SearchController::class, 'getCustomResults'])->name('api.getCustomResults');
+    Route::post('/buscar/pessoas', [SearchController::class, 'search'])->name('api.search');
 
     // SUGGESTIONS
     Route::post('/sugestao/salvar', [SuggestionController::class, 'store'])->name('api.storeSuggestion');

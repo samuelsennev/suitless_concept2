@@ -6,7 +6,155 @@
             </h2>
         </template>
 
-        <div class="mainDiv">
+        <div class="max-w-lg mx-auto mt-4">
+            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+                <div class="flex items-start justify-between">
+                    <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col">
+                                <div class="grid grid-cols-1">
+                                    <div v-if="users.data != []">
+                                        <div id="searchDiv">
+                                            <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-6">
+                                                <div class="w-full bg-white rounded-2xl shadow-md">
+                                                    <!-- SEARCH PARTNERS FORM -->
+                                                    <form class="p-2 text-md" v-on:submit.prevent="searchUser">
+                                                        <p v-if="searchUserMessage.error" class="mb-3 my-auto text-center font-semibold rounded-full text-red-600"> {{ searchUserMessage.error }} </p>
+                                                        <div class="mt-1 w-full inline-flex border-2 rounded-full mr-2 border-gray-200">
+                                                            <div class="bg-gray-200 rounded-l-full">
+                                                                <div class="py-2 px-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#6b7280">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                                                    </svg>
+                                                                </div>
+                                                            </div>
+                                                            <div class="w-full">
+                                                                <input class="w-full border-none focus:outline-none rounded-r-full bg-gray-200" type="text" name="search_user" id="search_user" placeholder="Nome">
+                                                            </div>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- PARTNERS FOUND CARD -->
+                                        <div id="partnersFound">
+                                            <p v-if="searchUserMessage.message" class="w-full px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                                {{ searchUserMessage.message }}
+                                            </p>
+                                            <div v-if="usersFound.length > 0">
+                                                <div v-for="userFound in usersFound" :key="userFound.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                                    <div @click="() => {loadMessages(userFound.id)}">
+                                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                            <div class="flex items-center justify-between">
+                                                                <div class="flex items-center">
+                                                                    <img :src="userFound.profile_photo_url" :alt="userFound.name" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                                    <div class="flex flex-col">
+                                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                            {{ userFound.name }}
+                                                                        </span>
+                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                            {{ userFound.bio }}
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <hr class="my-3 border">
+                                            </div>
+                                        </div>
+
+                                        <!-- PARTNERS OUT OF SEARCH CARD -->
+                                        <div id="partners">
+                                            <div v-for="user in users.data" :key="user.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
+                                                <div @click="() => {loadMessages(user.id)}">
+                                                    <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:bg-gray-50">
+                                                        <div class="flex items-center justify-between">
+                                                            <div class="flex items-center">
+                                                                <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                                <div class="flex flex-col">
+                                                                    <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                        {{ user.name }}
+                                                                    </span>
+                                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        {{ user.last_message }}
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="w-full bg-white shadow-md rounded-2xl flex flex-col justify-between" id="messageBox" style="display: none">
+                                            <button @click="exitChat()" class="font-semibold pl-3 pt-3">
+                                                <p class="float-left bg-gray-200 rounded shadow-lg p-2">Voltar</p>
+                                            </button>
+                                            <div class="w-6/12 mx-auto inline-flex flex flex-col">
+                                                <div v-if="this.userActive != null" class="p-2 w-full border-b-2">
+                                                    <a :href="route('get-userPage', this.userActive.id)" target="_blank">
+                                                        <p class="text-center"><img class="h-10 mx-auto rounded-full object-cover" :src="this.userActive.profile_photo_url">{{ this.userActive.name }}</p>
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            <!-- Messages -->
+                                            <div class="messages w-full p-6 flex flex-col overflow-y-auto overflow-hidden">
+                                                <div 
+                                                    v-for="message in messages" :key="message.id"
+                                                    :class="(message.user_from == auth.user.id) ? 'text-right' : ''"
+                                                    class="w-full mb-3 message">
+                                                    <p 
+                                                        :class="(message.user_from == auth.user.id) ? 'messageFromMe' : 'messageToMe'"
+                                                        class="inline-block p-2 rounded-md overflow-hidden" style="max-width: 75%; word-wrap: break-word">
+                                                        {{ message.content }}
+                                                    </p>
+                                                    <span class="block mt-1 text-xs text-gray-400">{{ formatDate(message.created_at) }}</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- SEND MESSAGE FORM -->
+                                            <div v-if="userActive" class="w-full bg-gray-200 bg-opacity-25 p-6 border-t border-gray-200">
+                                                <span class="mb-3 font-semibold">{{ error.message }}</span>
+                                                <form v-on:submit.prevent="sendMessage">
+                                                    <div class="flex rounded-md overflow-hidden border border-gray-100">
+                                                        <input v-model="message" type="text" class="flex-1 px-4 py-2 text-sm border-gray-300 focus:outline-none rounded-l-md">
+                                                        <button type="submit" class="px-6 bg-indigo-500 hover:bg-indigo-600 text-white py-2">></button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div v-else>
+                                        <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                            <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                <div class="flex items-center justify-between">
+                                                    <div class="flex items-center">
+                                                        <div class="flex flex-col">
+                                                            <div class="ml-2">
+                                                                <p class="text-md text-black dark:text-white">
+                                                                    Você não tem nenhuma parceria :(
+                                                                </p>
+                                                                <hr class="my-2">
+                                                                <p class="text-sm mt-3 text-gray-400">Entre em <a :href="route('find-partners')" style="color: #FF7247">encontrar parceiros</a>, procure por alguém, envie um pedido de parceria e acelera!</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- <div class="mainDiv">
             <div v-if="noneUserMessage">
                 <div class="max-w-7xl mx-auto">
                     <div class="mx-auto my-auto bg-white rounded-lg shadow-lg" id="searchDiv">
@@ -21,95 +169,10 @@
             </div>
             <div v-else>
                 <div class="max-w-7xl mx-auto">
-                    <div class="mx-auto my-auto bg-white rounded-lg shadow-lg" id="searchDiv">
-                        <form class="my-3 p-3 mx-1" v-on:submit.prevent="searchUser">
-                            <span v-if="searchUserMessage.error" class="my-3 my-auto text-lg text-center font-semibold rounded-full text-red-600"> {{ searchUserMessage.error }} </span>
-                            <div class="flex inline-block grid grid-cols-2">
-                                <div class="border-b-2 mr-2 border-gray-200">
-                                    <input class="w-full outline-none border-none rounded-lg bg-transparent focus:outline-none" type="text" name="search_user" id="search_user" placeholder="Nome">
-                                </div>
-                                <button class="bg-gray-200 rounded-lg shadow-lg hover:bg-gray-400 hover:text-white" type="submit"><p class="font-semibold">Procurar</p></button>
-                            </div>
-                        </form>
-                    </div>
-                    <!-- Users Found -->
-                    <div id="chatUsersFound">
-                        <span v-if="searchUserMessage.message" class="my-3 my-auto text-lg text-center font-semibold rounded-full"> {{ searchUserMessage.message }} </span>
-                        <div v-if="usersFound.length > 0">
-                            <div class="mb-5 mx-auto bg-white shadow-xl rounded-lg overflow-y-auto">
-                                <ul>
-                                    <li 
-                                        v-for="userFound in usersFound" :key="userFound.id"
-                                        @click="() => {loadMessages(userFound.id)}"
-                                        class="flex p-6 text-lg text-gray-600 leading-7 font-semibold border-b border-gray-200 overflow-auto hover:bg-gray-200 hover:bg-opacity-50 hover:cursor-pointer">
-                                        <img class="flex h-20 rounded-full object-cover" :src="userFound.profile_photo_url">
-                                        <p class="flex my-auto ml-3 overflow-hidden" style="word-wrap: break-word">
-                                            {{ userFound.name }}
-                                            <span v-if="userFound.chatNotificationCounter" class="ml-2 px-2 my-auto text-sm text-center text-white newMessageAlert rounded-full"> {{ userFound.chatNotificationCounter }} </span>
-                                        </p>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- List users -->
-                    <div class="partners mx-auto bg-white shadow-xl rounded-lg overflow-y-auto" id="partners">
-                        <ul>
-                            <li 
-                                v-for="user in users" :key="user.id"
-                                @click="() => {loadMessages(user.id)}"
-                                class="flex p-6 text-lg text-gray-600 leading-7 font-semibold border-b border-gray-200 overflow-auto hover:bg-gray-200 hover:bg-opacity-50 hover:cursor-pointer">
-                                <img class="flex h-20 rounded-full object-cover" :src="user.profile_photo_url">
-                                <p class="flex my-auto ml-3 overflow-hidden" style="word-wrap: break-word">
-                                    {{ user.name }}
-                                    <span v-if="user.chatNotificationCounter" class="ml-2 px-2 my-auto text-sm text-center text-white newMessageAlert rounded-full"> {{ user.chatNotificationCounter }} </span>
-                                </p>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- Message box -->
-                    <div class="w-full bg-white shadow-xl sm:rounded-lg flex flex-col justify-between" id="messageBox" style="display: none">
-                        <button @click="exitChat()" class="font-semibold pl-3 pt-3">
-                            <p class="float-left bg-gray-200 rounded shadow-lg p-2">Voltar</p>
-                        </button>
-                        <div class="w-6/12 mx-auto inline-flex flex flex-col">
-                            <div v-if="this.userActive != null" class="p-2 w-full border-b-2">
-                                <a :href="route('get-userPage', this.userActive.id)" target="_blank">
-                                    <p class="text-center"><img class="h-10 mx-auto rounded-full object-cover" :src="this.userActive.profile_photo_url">{{ this.userActive.name }}</p>
-                                </a>
-                            </div>
-                        </div>
-                        <!-- Messages -->
-                        <div class="messages w-full p-6 flex flex-col overflow-y-auto overflow-hidden">
-                            <div 
-                                v-for="message in messages" :key="message.id"
-                                :class="(message.user_from == auth.user.id) ? 'text-right' : ''"
-                                class="w-full mb-3 message">
-                                <p 
-                                    :class="(message.user_from == auth.user.id) ? 'messageFromMe' : 'messageToMe'"
-                                    class="inline-block p-2 rounded-md overflow-hidden" style="max-width: 75%; word-wrap: break-word">
-                                    {{ message.content }}
-                                </p>
-                                <span class="block mt-1 text-xs text-gray-400">{{ formatDate(message.created_at) }}</span>
-                            </div>
-                        </div>
-
-                        <!-- Form -->
-                        <div v-if="userActive" class="w-full bg-gray-200 bg-opacity-25 p-6 border-t border-gray-200">
-                            <span class="mb-3 font-semibold">{{ error.message }}</span>
-                            <form v-on:submit.prevent="sendMessage">
-                                <div class="flex rounded-md overflow-hidden border border-gray-100">
-                                    <input v-model="message" type="text" class="flex-1 px-4 py-2 text-sm border-gray-300 focus:outline-none rounded-l-md">
-                                    <button type="submit" class="px-6 bg-indigo-500 hover:bg-indigo-600 text-white py-2">></button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
+                    
                 </div>
             </div>
-        </div>
+        </div> -->
     </app-layout>
 </template>
 
@@ -119,11 +182,13 @@
     import axios from 'axios'
     import moment from 'moment';
     import store from '../store';
+    import { debounce } from 'lodash/function';
 
     export default defineComponent({
         components: {
             AppLayout,
         },
+
         data() {
             return {
                 users: [],
@@ -152,11 +217,13 @@
                 usersFound: []
             }
         },
+
         computed: {
             user() {
                 return store.state.user;
             }
         },
+        
         methods: {
             formatDate: function(value) {
                 moment.locale('pt-br');
@@ -166,7 +233,7 @@
             },
 
             orderedByNotificDesc: function(){
-                return this.users.sort(function (a, b) {
+                return this.users.data.sort(function (a, b) {
                     return new Date(b.last_notification) - new Date(a.last_notification);
                 });
             },
@@ -178,7 +245,7 @@
                 if(userName == ""){
                     this.searchUserMessage.error = "Você precisa digitar alguma coisa"
                 } else {
-                    const user = this.users.filter((user) => {
+                    const user = this.users.data.filter((user) => {
                         if(user.name.includes(userName)) {
                             document.getElementById('search_user').value = ""
                             this.usersFound.push(user)
@@ -203,7 +270,7 @@
                 document.getElementById('header').style.display = 'none';
                 document.getElementById('partners').style.display = 'none';
                 document.getElementById('searchDiv').style.display = 'none';
-                document.getElementById('chatUsersFound').style.display = 'none';
+                document.getElementById('partnersFound').style.display = 'none';
                 document.getElementById('messageBox').style.display = '';
 
                 // GET THE OTHER USER
@@ -217,7 +284,7 @@
                 })
 
                 // FIND THE OTHER USER INSIDE USER'S ARRAY
-                const user = this.users.filter((user) => {
+                const user = this.users.data.filter((user) => {
                     if(user.id === userId) {
                         return user;
                     }
@@ -276,7 +343,7 @@
                     document.getElementById('header').style.display = '';
                     document.getElementById('partners').style.display = '';
                     document.getElementById('searchDiv').style.display = '';
-                    document.getElementById('chatUsersFound').style.display = '';
+                    document.getElementById('partnersFound').style.display = '';
                     document.getElementById('messageBox').style.display = 'none';
     
                     this.searchUserMessage.message = ""
@@ -288,12 +355,12 @@
 
         mounted() {
             axios.get('api/users').then(response => {
-                if(response.data.users != null){
+                if(response.data.users.data != null){
                     this.users = response.data.users
                     this.chat_notification = response.data.chat_notification
 
                     if(window.location.href.split('=')[1] != this.auth.user.name.split(' ')[0]){
-                        this.users.filter((user) => {
+                        this.users.data.filter((user) => {
                             if(user.name.split(' ')[0] === window.location.href.split('=')[1]){
                                 this.loadMessages(user.id)
                             }
@@ -301,7 +368,15 @@
                     }
 
                     let counter = 1;
-                    this.users.filter((user) => {
+                    this.users.data.filter((user) => {
+                        axios.get(route('api.getUserLastMessage', user.id)).then(response => {
+                            if(response.data.last_message != null){
+                                user.last_message = response.data.last_message
+                            } else {
+                                user.last_message = `Dê um salve para o ${user.name}!`
+                            }
+                        })
+
                         this.chat_notification.forEach(notific => {
                             if(user.id === notific.user_from ){
                                 user.chat_notification = true
@@ -314,11 +389,31 @@
                     })
 
                     this.orderedByNotificDesc();
-
-                } else {
-                    this.noneUserMessage = response.data.message
                 }
             })
+
+            window.addEventListener('scroll', debounce((e) => {
+                let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
+
+                if(pixelsFromBottom < 1){
+
+                    // If the logged user is seeing a specific div and this div has more than 10 results (set by pagination), load more content for this div
+                    if(document.getElementById('partners').style.display == '' && this.users.total > 7){
+                        if(this.users.next_page_url !== null){
+
+                            axios.get(this.users.next_page_url + '&loadMore=true').then(response => {
+                                this.users = {
+                                    ...response.data,
+                                    data: [...this.users.data, ...response.data.data]
+                                }
+                            })
+
+                        } else {
+                            window.removeEventListener('scroll', this.users)
+                        }
+                    }
+                }
+            }), 100)
 
             Echo.private(`user.${this.user.id}`).listen('.SendMessage', async (e) => {
                 if(this.userActive && this.userActive.id === e.message.user_from) {
@@ -328,7 +423,7 @@
                         await this.messages.push(e.message)
                         this.scrollToBottom()
                     } else {
-                        const user = this.users.filter((user) => {
+                        const user = this.users.data.filter((user) => {
                             if(user.id === e.message.user_from) {
                                 return user;
                             }
@@ -356,7 +451,7 @@
                     }
                 } else {
                     // other user sending messages to this->user
-                    const user = this.users.filter((user) => {
+                    const user = this.users.data.filter((user) => {
                         if(user.id === e.message.user_from) {
                             return user;
                         }
