@@ -44,7 +44,10 @@ class MessageController extends Controller
         $user_from = Auth::user()->id;
         $user_to = $user->id;
 
-        $last_message = Message::where(
+        $last_message = Message::select(
+            'user_from',
+            'content'
+        )->where(
             function($query) use ($user_from, $user_to) {
                 $query->where([
                     'user_from' => $user_from,
@@ -61,8 +64,12 @@ class MessageController extends Controller
         )->orderBy('created_at', 'DESC')->first();
 
         if($last_message){
+            if($last_message->user_from == Auth::user()->id){
+                $last_message->content = "Você: " . $last_message->content;
+            }
+
             return response()->json([
-                'last_message' => $last_message
+                'last_message' => $last_message->content
             ], Response::HTTP_OK);
         } else {
             return response()->json([
