@@ -6,182 +6,217 @@
             </h2>
         </template>
 
-        <div class="py-12 mx-2">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-xl rounded-lg" id="mainContent">
-                    <div class="p-6 sm:px-20 bg-white border-b border-gray-200">
-                        <div>
-                            <jet-application-logo class="block h-12 w-auto" />
-                        </div>
-
-                        <div class="mt-8 text-2xl">
-                            Olá, {{getFirstName(this.$page.props.user.name)}}! <br><br> Como você gostaria fazer a pesquisa?
-                        </div>
-
-                        <div class="mt-6 text-gray-500">
-                            Você pode optar por pesquisar de maneira mais generalizada, ou você pode pesquisar de uma maneira mais precisa! ;)
-                        </div>
-                    </div>
-
-                    <div class="bg-gray-200 bg-opacity-25 grid grid-cols-1 md:grid-cols-2">
-                        <div class="p-6">
-                            <div class="flex items-center">
-                                <div class="ml-12 text-lg text-gray-600 leading-7 font-semibold">Pesquisa Generalizada</div>
-                            </div>
-
-                            <div class="ml-12">
-                                <div class="mt-2 text-sm text-gray-500">
-                                    Aqui você poderá pesquisar por alguém usando qualquer palavra. Pode ser por áreas de atuações, experiências, formações/graduações, nome de usuário... tudo!
-                                </div>
-                            </div>
-
-                            <div class="w-10/12 mt-3 bg-white mx-auto p-3 shadow-lg rounded-lg hover:bg-gray-400 hover:text-white">
-                                <a href="#" @click="genericSearchDiv()" class="text-center">
-                                    <div class="flex items-center font-semibold">
-                                        <div class="mx-auto">Pesquisar</div>
-
-                                        <div class="ml-1">
-                                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+        <div class="max-w-lg mx-auto mt-4">
+            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+                <div class="flex items-start justify-between">
+                    <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col">
+                                <div class="grid grid-cols-1">
+                                    <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
+                                        <div class="w-full">
+                                            <div class="w-full bg-white rounded-2xl shadow-md">
+                                                <!-- SEARCH PARTNERS FORM -->
+                                                <div class="w-full mx-auto">
+                                                    <jet-input-error :message="errorFormat(searchForm.errors.busca)" class="pt-2 pl-3 font-semibold" />
+                                                </div>
+                                                <form class="p-2 text-md" v-on:submit.prevent="search()">
+                                                    <div class="mt-1 w-full inline-flex border-2 rounded-full mr-2 border-gray-200">
+                                                        <div class="bg-gray-200 rounded-l-full">
+                                                            <div class="py-2 px-2">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#6b7280">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                                                </svg>
+                                                            </div>
+                                                        </div>
+                                                        <div class="w-full">
+                                                            <input class="w-full border-none focus:outline-none rounded-r-full bg-gray-200" type="text" name="busca" id="busca" placeholder="Sua Pesquisa">
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
                                         </div>
                                     </div>
-                                </a>
-                            </div>
-                        </div>
-                        
-                        <div class="p-6 border-t border-gray-200 md:border-t-0 md:border-l sm:border-t sm:border-l">
-                            <div class="flex items-center">
-                                <div class="ml-12 text-lg text-gray-600 leading-7 font-semibold"><a href="#">Pesquisa Personalizada</a></div>
-                            </div>
 
-                            <div class="ml-12">
-                                <div class="mt-2 text-sm text-gray-500">
-                                    Caso você queira fazer uma pesquisa um pouco mais precisa, de acordo com o seu contexto, você pode também, e é tão simples quanto a generalizada!
-                                </div>
-                            </div>
-                            <div class="w-10/12 mt-3 bg-white mx-auto p-3 shadow-lg rounded-lg hover:bg-gray-400 hover:text-white">
-                                <a href="#" @click="customSearchDiv()" class="text-center">
-                                    <div class="flex items-center font-semibold">
-                                        <div class="mx-auto">Pesquisar</div>
+                                    <!-- USERS FOUND CARD -->
+                                    <div id="usersFound">
+                                        <p v-if="searchResponse.message" class="w-full mx-auto px-3 mb-2 flex items-center font-semibold text-md text-gray-500" style="word-wrap: break-word">
+                                            {{ searchResponse.message }}
+                                        </p>
+                                        <div v-if="searchResults.subAreas">
+                                            <div class="mx-2 mb-4 sm:mx-3 md:mx-3 lg:mx-3">
+                                                <div class="bg-white rounded-2xl shadow-md grid grid-cols-3">
+                                                    <button
+                                                        @click="showUsersDiv()" 
+                                                        class="py-3 text-center rounded-l-2xl hover:cursor-pointer hover:bg-gray-100 focus:border-b-2">
+                                                        <p>Pessoas <span class="text-sm text-gray-500">({{ searchResults.subAreas.users.data.length }})</span></p>
+                                                    </button>
+                                                    <button
+                                                        @click="showExperiencesDiv()"
+                                                        class="py-3 text-center hover:cursor-pointer hover:bg-gray-100 focus:border-b-2"> 
+                                                        <p>Experiências <span class="text-sm text-gray-500">({{ searchResults.subAreas.experiences.data.length }})</span></p>
+                                                    </button>
+                                                    <button
+                                                        @click="showOccupationAreasDiv()"
+                                                        class="py-3 text-center rounded-r-2xl hover:cursor-pointer hover:bg-gray-100 focus:border-b-2">
+                                                        <p>Interesses <span class="text-sm text-gray-500">({{ searchResults.subAreas.occupation_areas.data.length }})</span></p>
+                                                    </button>
+                                                </div>
+                                            </div>
 
-                                        <div class="ml-1">
-                                            <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                                            <div id="users">
+                                                <div v-if="searchResults.subAreas.users.data.length > 0">
+                                                    <div v-for="user in searchResults.subAreas.users.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                                        <a :href="route('get-userPage', user.id)" target="_blank">
+                                                            <div class="shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                                <div class="flex items-center justify-between">
+                                                                    <div class="flex items-center">
+                                                                        <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                                        <div class="flex flex-col">
+                                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                                {{ user.name }}
+                                                                            </span>
+                                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                                {{ user.bio }}
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div v-else>
+                                                    <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                                        <div class="shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                            <div class="flex items-center justify-between">
+                                                                <div class="flex items-center">
+                                                                    <div class="flex flex-col">
+                                                                        <p class="text-md text-black dark:text-white ml-2">
+                                                                            Nenhum usuário encontrado :(
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="experiences" style="display: none;">
+                                                <div v-if="searchResults.subAreas.experiences.data.length > 0">
+                                                    <div v-for="user in searchResults.subAreas.experiences.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                                        <a :href="route('get-userPage', user.id)" target="_blank">
+                                                            <div class="shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                                <div class="flex items-center justify-between">
+                                                                    <div class="flex items-center">
+                                                                        <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                                        <div class="flex flex-col">
+                                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                                {{ user.name }}
+                                                                            </span>
+                                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                                {{ user.bio }}
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="mt-2 p-2 bg-gray-100 rounded-2xl shadow-md items-center justify-between space-x-12">
+                                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        Esse usuário tem experiência em: <strong>{{ user.experience }}</strong>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div v-else>
+                                                    <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                                        <div class="shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                            <div class="flex items-center justify-between">
+                                                                <div class="flex items-center">
+                                                                    <div class="flex flex-col">
+                                                                        <span class="text-md text-black dark:text-white ml-2">
+                                                                            Nenhuma experiência encontrada :(
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div id="occupation_areas" style="display: none;">
+                                                <div v-if="searchResults.subAreas.occupation_areas.data.length > 0">
+                                                    <div v-for="user in searchResults.subAreas.occupation_areas.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                                        <a :href="route('get-userPage', user.id)" target="_blank">
+                                                            <div class="shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                                <div class="flex items-center justify-between">
+                                                                    <div class="flex items-center">
+                                                                        <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                                        <div class="flex flex-col">
+                                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                                {{ user.name }}
+                                                                            </span>
+                                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                                {{ user.bio }}
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="mt-2 p-2 bg-gray-100 rounded-2xl shadow-md items-center justify-between space-x-12">
+                                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        Esse usuário tem interesse em: <strong>{{ user.area }}</strong>
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                                <div v-else>
+                                                    <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                                        <div class="shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                            <div class="flex items-center justify-between">
+                                                                <div class="flex items-center">
+                                                                    <div class="flex flex-col">
+                                                                        <span class="text-md text-black dark:text-white ml-2">
+                                                                            Nenhum interesse encontrado :(
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div v-else>
+                                            <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                                <div class="shadow-lg rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                    <div class="flex items-center justify-between">
+                                                        <div class="flex items-center">
+                                                            <div class="flex flex-col">
+                                                                <div class="ml-2">
+                                                                    <p class="text-md text-black dark:text-white">
+                                                                        Pesquise por qualquer coisa!
+                                                                    </p>
+                                                                    <hr class="my-2">
+                                                                    <p class="text-sm mt-3 text-gray-400">Mostre a Suitless para as pessoas :)</p>
+                                                                    <p class="text-sm mt-3 text-gray-400">Encontrar alguém para o seu projeto ficará mais fácil e você não se frustrará com os resultados, além de estar ajudando outras pessoas que estão no mesmo barco.</p>
+                                                                    <p class="text-sm mt-3 text-gray-400">É só gerar um convite dentro das <a :href="route('my-profile')" style="color: #FF7247">configurações do seu perfil</a> e convidar alguém...</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                </a>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <!-- Generic Search -->
-                <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg" id="genericSearchDiv" style="display:none">
-                    <div class="p-6 sm:px-20 bg-white border-b border-gray-200">
-                        <button @click="backToMainContent()" class="font-semibold">
-                            <p class="bg-gray-200 rounded shadow-lg p-2">Voltar</p>
-                        </button>
-
-                        <div class="mt-8 text-2xl">
-                            Perfeito!
-                        </div>
-
-                        <div class="mt-6 text-gray-500">
-                            Como eu disse, pode ser qualquer coisa, o nome de algum usuário, alguma experiência... é só digitar alguma palavra abaixo e pronto!
-                        </div>
-
-                        <div class="bg-gray-100 rounded-lg shadow-lg p-5 my-3">
-                            <form v-on:submit.prevent="genericSearch()">
-                                <div class="w-full mx-auto">
-                                    <label for="busca">Por o quê gostaria de procurar?</label>
-                                    <jet-input-error :message="errorFormat(genericSearchAreaForm.errors.busca)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full my-3 mx-auto border-b-2 border-gray-200">
-                                    <input type="text" name="busca" id="busca" max-length="40" placeholder="Ex.: Desenvolvimento WEB" class="w-full bg-transparent border-none focus:outline-none rounded-lg">
-                                </div>
-                                <button type="submit" class="w-full text-center items-right ml-auto bg-white rounded-lg shadow-lg p-3 hover:bg-gray-300 hover:text-white font-semibold">
-                                    <div class="flex items-center font-semibold">
-                                        <div class="mx-auto">Pesquisar</div>
-                                    </div>
-                                </button>
-                            </form>
-                        </div>
-
-                        <div class="mt-8">
-                            <span class="my-3 text-xl">{{ genericSearchAreaResponse.message }}</span>
-
-                            <div v-for="user in genericResults.results" :key="user.id">
-                                <a :href="route('get-userPage', user.id)" target="_blank" class="flex bg-gray-100 rounded-lg p-3 my-3 shadow-lg lg:max-w-xl lg:mx-auto hover:bg-gray-200">
-                                    <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 lg:h-20 lg:w-20 my-auto rounded-full flex-shrink-0">
-                                    <p class="text-lg my-auto ml-2 lg:text-xl lg:ml-5  overflow-hidden" style="word-wrap: break-word">
-                                        {{ user.name }}
-                                        <br>
-                                        <span class="text-sm text-gray-500">{{ user.bio }}</span>
-                                    </p>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Custom Search -->
-                <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg" id="customSearchDiv" style="display:none">
-                    <div class="p-6 sm:px-20 bg-white border-b border-gray-200">
-                        <button @click="backToMainContent()" class="font-semibold">
-                            <p class="bg-gray-200 rounded shadow-lg p-2">Voltar</p>
-                        </button>
-
-                        <div class="mt-8 text-2xl">
-                            Boa!
-                        </div>
-
-                        <div class="mt-6 text-gray-500">
-                            Bom, abaixo deixei alguns campos para te situar melhor nessa pesquisa...
-                        </div>
-
-                        <div class="bg-gray-100 rounded-lg shadow-lg p-5 my-3">
-                            <form v-on:submit.prevent="customSearch()">
-                                <div class="w-full mx-auto">
-                                    <label for="atuação">Alguma área de atuação em específco?</label>
-                                    <jet-input-error :message="errorFormat(customSearchAreaForm.errors.atuação)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full my-3 mx-auto border-b-2 border-gray-200">
-                                    <input type="text" name="atuação" id="atuação" max-length="40" placeholder="Ex.: Desenvolvimento WEB" class="w-full bg-transparent border-none focus:outline-none rounded-lg">
-                                </div>
-                                <div class="w-full mx-auto">
-                                    <label for="experiência">Alguma experiência em específco?</label>
-                                    <jet-input-error :message="errorFormat(customSearchAreaForm.errors.experiência)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full my-3 mx-auto border-b-2 border-gray-200">
-                                    <input type="text" name="experiência" id="experiência" max-length="40" placeholder="Ex.: Experiência em Vendas" class="w-full bg-transparent border-none focus:outline-none rounded-lg">
-                                </div>
-                                <div class="w-full mx-auto">
-                                    <label for="certificado">Alguma formação/certificado em específco?</label>
-                                    <jet-input-error :message="errorFormat(customSearchAreaForm.errors.certificado)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full my-3 mx-auto border-b-2 border-gray-200">
-                                    <input type="text" name="certificado" id="certificado" max-length="40" placeholder="Ex.: Certificado em Marketing..." class="w-full bg-transparent border-none focus:outline-none rounded-lg">
-                                </div>
-                                <button type="submit" class="w-full text-center items-right ml-auto bg-white rounded-lg shadow-lg p-3 hover:bg-gray-300 hover:text-white font-semibold">
-                                    <div class="flex items-center font-semibold">
-                                        <div class="mx-auto">Pesquisar</div>
-                                    </div>
-                                </button>
-                            </form>
-                        </div>
-                        <div class="mt-8">
-                            <span class="my-3 text-xl">{{ customSearchAreaResponse.message }}</span>
-
-                            <div v-for="user in customResults.results" :key="user.id">
-                                <a :href="route('get-userPage', user.id)" target="_blank" class="flex bg-gray-100 rounded-lg p-3 my-3 shadow-lg lg:max-w-xl lg:mx-auto hover:bg-gray-200">
-                                    <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 lg:h-20 lg:w-20 my-auto rounded-full flex-shrink-0">
-                                    <p class="text-lg my-auto ml-2 lg:text-xl lg:ml-5  overflow-hidden" style="word-wrap: break-word">
-                                        {{ user.name }}
-                                        <br>
-                                        <span class="text-sm text-gray-500">{{ user.bio }}</span>
-                                    </p>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </main>
         </div>
     </app-layout>
 </template>
@@ -199,52 +234,24 @@
             JetInputError,
         },
 
-        mounted() {
-            // window.addEventListener('scroll', (e) => {
-            //     let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-                
-            //     // if(pixelsFromBottom < 200){
-            //     //     this.$inertia.get(this.)
-            //     // }
-            // });
-        },
-
         data() {
             return {
-                genericResults: {},
-                customResults: {},
+                searchForm: this.$inertia.form({
+                    _method: 'POST',
+                    busca: '',
+                }),
 
-                genericSearchAreaResponse: {
+                searchResponse: {
                     message: ""
                 },
 
-                genericSearchAreaForm: this.$inertia.form({
-                    _method: 'POST',
-                    busca: '',
-                    errors: [],
-                }),
-
-                customSearchAreaResponse: {
-                    message: ""
-                },
-
-                customSearchAreaForm: this.$inertia.form({
-                    _method: 'POST',
-                    busca: '',
-                    errors: [],
-                }),
+                searchResults: {},
             }
         },
 
         methods: {
             getFirstName: function(value){
                 return value.split('|')[0]
-            },
-
-            backToMainContent: function(){
-                document.getElementById('mainContent').style.display = ''
-                document.getElementById('genericSearchDiv').style.display = 'none'
-                document.getElementById('customSearchDiv').style.display = 'none'
             },
 
             errorFormat: function(errors) {
@@ -256,68 +263,46 @@
                 return error
             },
 
-            genericSearchDiv: function(){
-                document.getElementById('mainContent').style.display = 'none'
-                document.getElementById('genericSearchDiv').style.display = ''
-            },
-
-            genericSearch: function() {
-                this.genericSearchAreaForm.busca = document.getElementById('busca').value
+            search: function(){
+                this.searchForm.busca = document.getElementById('busca').value
 
                 axios.post(route('api.getGenericResults'), {
-                    'busca': this.genericSearchAreaForm.busca
+                    'busca': this.searchForm.busca
                 }).then(response => {
-
+                    
                     if(response.data.errors){
-                        this.genericSearchAreaForm.errors = response.data.errors
-                        document.getElementById('busca').value = ''
+                        this.searchForm.errors = response.data.errors
                     } else {
-                        if(response.data.results != null || response.data.results != []){
-                            document.getElementById('busca').value = ''
-
-                            this.genericSearchAreaResponse.message = response.data.message
-                            this.genericResults.results = response.data.results
+                        if(response.data.subAreas != null || response.data.subAreas != {}){
+                            this.searchResults.subAreas = {
+                                users: response.data.results.users,
+                                experiences: response.data.results.experiences,
+                                occupation_areas: response.data.results.occupation_areas
+                            }
                         } else {
-                            this.genericSearchAreaResponse.message = response.data.message
+                            this.searchResponse.message = response.data.message
                         }
                     }
                 })
             },
 
-            customSearchDiv: function(){
-                document.getElementById('mainContent').style.display = 'none'
-                document.getElementById('customSearchDiv').style.display = ''
+            showUsersDiv: function(){
+                document.getElementById('users').style.display = ''
+                document.getElementById('experiences').style.display = 'none'
+                document.getElementById('occupation_areas').style.display = 'none'
             },
 
-            customSearch: function(){
-                this.customSearchAreaForm.atuação = document.getElementById('atuação').value
-                this.customSearchAreaForm.experiência = document.getElementById('experiência').value
-                this.customSearchAreaForm.certificado = document.getElementById('certificado').value
+            showExperiencesDiv: function(){
+                document.getElementById('users').style.display = 'none'
+                document.getElementById('experiences').style.display = ''
+                document.getElementById('occupation_areas').style.display = 'none'
+            },
 
-                axios.post(route('api.getCustomResults'), {
-                    'atuação': this.customSearchAreaForm.atuação,
-                    'experiência': this.customSearchAreaForm.experiência,
-                    'certificado': this.customSearchAreaForm.certificado
-                }).then(response => {
-                    if(response.data.errors){
-                        this.customSearchAreaForm.errors = response.data.errors
-                        document.getElementById('atuação').value = ''
-                        document.getElementById('experiência').value = ''
-                        document.getElementById('certificado').value = ''
-                    } else {
-                        if(response.data.results != null || response.data.results != []){
-                            document.getElementById('atuação').value = ''
-                            document.getElementById('experiência').value = ''
-                            document.getElementById('certificado').value = ''
-
-                            this.customSearchAreaResponse.message = response.data.message
-                            this.customResults.results = response.data.results
-                        } else {
-                            this.customSearchAreaResponse.message = response.data.message
-                        }
-                    }
-                })
+            showOccupationAreasDiv: function(){
+                document.getElementById('users').style.display = 'none'
+                document.getElementById('experiences').style.display = 'none'
+                document.getElementById('occupation_areas').style.display = ''
             }
-        }
+        },
     })
 </script>
