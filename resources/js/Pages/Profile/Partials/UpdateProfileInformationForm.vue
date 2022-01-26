@@ -61,6 +61,14 @@
                 <jet-input-error :message="form.errors.bio" class="mt-2" />
             </div>
 
+            <!-- ROLE FIELD -->
+            <div class="col-span-6 sm:col-span-4">
+                <jet-label for="role" value="Com qual papel você mais se identifica?" />
+                <select name="role" id="role" class="w-full mt-1 border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm" required>
+                    <option v-for="value in this_form_option_tags_value" :key="value" :value="value" name="user_role">{{ value }}</option>
+                </select>
+            </div>
+
             <!-- Phone -->
             <div class="col-span-6 sm:col-span-4">
                 <jet-label for="phone" value="Seu celular - Apenas os números" />
@@ -75,7 +83,6 @@
                         id="phone_area_cod" 
                         type="number" 
                         class="mt-1 ml-2 w-4/12" 
-                        oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
                         min="11"
                         maxlength="2" 
                         v-model="form.cod_area" 
@@ -111,7 +118,6 @@
                     <div class="mr-2">
                         <jet-input 
                             id="birthday_day" 
-                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
                             type="number"
                             min="1"
                             max="31"
@@ -128,7 +134,6 @@
                     <div class="mr-2">
                         <jet-input 
                             id="birthday_month" 
-                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
                             type="number"
                             min="1"
                             max="12"
@@ -145,7 +150,6 @@
                     <div>
                         <jet-input 
                             id="birthday_year" 
-                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
                             type="number"
                             min="1920"
                             max="2010"
@@ -203,6 +207,7 @@
                     name: this.user.name,
                     email: this.user.email,
                     bio: this.user.bio,
+                    atuacao: this.user.role,
                     cod_area: this.user.phone.slice(0, 2),
                     numero_celular: this.user.phone.slice(2, (this.user.phone.length)),
                     dia_nascimento: this.user.birthday.split("-")[2],
@@ -210,6 +215,16 @@
                     ano_nascimento: this.user.birthday.split("-")[0],
                     photo: null,
                 }),
+
+                this_form_option_tags_value: [
+                    'Executivo',
+                    'Programação',
+                    'Design',
+                    'Produto',
+                    'Marketing',
+                    'Financeiro',
+                    'Jurídico',
+                ],
 
                 photoPreview: null,
             }
@@ -262,5 +277,110 @@
                 }
             },
         },
+
+        mounted() {
+            document.getElementsByName('user_role').forEach(option => {
+                if(option._value == this.user.role){
+                    option.selected = true
+                }
+            });
+
+            // PHONE AREA CODE LISTENER
+            document.getElementById('phone_area_cod').addEventListener("input", function() {
+                if (this.value.length > 3) {
+                    document.getElementById('phone_message').style.display = ""
+                    document.getElementById('phone_message').style.color = "red"
+                    document.getElementById('phone_message').innerHTML = "Precisa ser um DDD válido!"
+                }
+
+                var ddd_list = [
+                    11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 27, 28, 31, 32, 33, 34, 35, 37, 38, 41, 42, 43, 44, 45, 46, 47, 48, 49, 51,
+                    53, 54, 55, 61, 62, 63, 64, 65, 66, 67, 68, 69, 71, 73, 74, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 
+                    95, 96, 97, 98, 99,
+                ]
+
+                if(!ddd_list.includes(parseInt(this.value))){
+                    document.getElementById('phone_message').style.display = ""
+                    document.getElementById('phone_message').style.color = "red"
+                    document.getElementById('phone_message').innerHTML = "Precisa ser um DDD válido!"
+                } else {
+                    document.getElementById('phone_message').style.display = ""
+                    document.getElementById('phone_message').style.color = "green"
+                    document.getElementById('phone_message').innerHTML = "DDD válido!"
+                }
+            }, false)
+            
+            // PHONE LISTENER
+            document.getElementById('phone_number').addEventListener("input", function() {
+                if (this.value.length > 9) {
+                    // this.value = this.value.slice(0, 9)
+                    document.getElementById('phone_message').style.display = ""
+                    document.getElementById('phone_message').style.color = "red"
+                    document.getElementById('phone_message').innerHTML = "Número inválido! Precisa ter menos que 9 dígitos"
+                } else {
+                    document.getElementById('phone_message').style.display = ""
+                    document.getElementById('phone_message').style.color = "green"
+                    document.getElementById('phone_message').innerHTML = "Número válido!"
+                }
+            }, false)
+
+            // BIRTHDAY DAY LISTENER
+            document.getElementById('birthday_day').addEventListener("input", function() {
+                if (this.value.length > 2) {
+                    // this.value = this.value.slice(0, 9)
+                    document.getElementById('birthday_day_message').style.display = ""
+                    document.getElementById('birthday_day_message').style.color = "red"
+                    document.getElementById('birthday_day_message').innerHTML = `Precisa estar entre 01 e 31!`
+                }
+
+                if (this.value === '' || this.value > 31 || parseInt(this.value.split(0)[1]) < 1 || (this.value.endsWith(0) && this.value.split(0)[0] === '')){
+                    document.getElementById('birthday_day_message').style.display = ""
+                    document.getElementById('birthday_day_message').style.color = "red"
+                    document.getElementById('birthday_day_message').innerHTML = `Precisa estar entre 01 e 31!`
+                } else {
+                    document.getElementById('birthday_day_message').style.display = ""
+                    document.getElementById('birthday_day_message').style.color = "green"
+                    document.getElementById('birthday_day_message').innerHTML = "Dia válido!"
+                }
+            }, false)
+            
+            // BIRTHDAY MONTH LISTENER
+            document.getElementById('birthday_month').addEventListener("input", function() {
+                if (this.value.length > 2) {
+                    document.getElementById('birthday_month_message').style.display = ""
+                    document.getElementById('birthday_month_message').style.color = "red"
+                    document.getElementById('birthday_month_message').innerHTML = `Precisa estar entre 01 e 12!`
+                }
+
+                if (this.value === '' || this.value > 12 || parseInt(this.value.split(0)[1]) < 1 || (this.value.endsWith(0) && this.value.split(0)[0] === '')){
+                    document.getElementById('birthday_month_message').style.display = ""
+                    document.getElementById('birthday_month_message').style.color = "red"
+                    document.getElementById('birthday_month_message').innerHTML = `Precisa estar entre 01 e 12!`
+                } else {
+                    document.getElementById('birthday_month_message').style.display = ""
+                    document.getElementById('birthday_month_message').style.color = "green"
+                    document.getElementById('birthday_month_message').innerHTML = "Mês válido!"
+                }
+            }, false)
+            
+            // BIRTHDAY YEAR LISTENER
+            document.getElementById('birthday_year').addEventListener("input", function() {
+                if (this.value.length > 4) {
+                    document.getElementById('birthday_year_message').style.display = ""
+                    document.getElementById('birthday_year_message').style.color = "red"
+                    document.getElementById('birthday_year_message').innerHTML = `Precisa estar entre 1920 e 2010!`
+                }
+
+                if (this.value > 2010 || this.value < 1920){
+                    document.getElementById('birthday_year_message').style.display = ""
+                    document.getElementById('birthday_year_message').style.color = "red"
+                    document.getElementById('birthday_year_message').innerHTML = `Precisa estar entre 1920 e 2010!`
+                } else {
+                    document.getElementById('birthday_year_message').style.display = ""
+                    document.getElementById('birthday_year_message').style.color = "green"
+                    document.getElementById('birthday_year_message').innerHTML = "Ano válido!"
+                }
+            }, false);
+        }
     })
 </script>

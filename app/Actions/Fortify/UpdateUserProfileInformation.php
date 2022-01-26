@@ -22,6 +22,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'bio' => ['string', 'max:255'],
+            'atuacao' => ['string', 'max: 11'],
             'cod_area' => ['required', 'numeric', 'min:11'],
             'numero_celular' => ['required', 'numeric', 'max:999999999'],
             'dia_nascimento' => ['required', 'numeric', 'min:1', 'max:31'],
@@ -41,6 +42,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 'name' => $input['name'],
                 'email' => $input['email'],
                 'bio' => $input['bio'],
+                'role' => $input['atuacao'],
                 'phone' => $input['cod_area'] . $input['numero_celular'],
                 'birthday' => $input['ano_nascimento'] . "-" . $input['mes_nascimento'] . "-" .$input['dia_nascimento'],
             ])->save();

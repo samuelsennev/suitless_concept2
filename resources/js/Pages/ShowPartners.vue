@@ -18,7 +18,7 @@
                                             <!-- SEARCH PARTNERS FORM -->
                                             <form class="p-2 text-md" v-on:submit.prevent="searchPartners">
                                                 <p v-if="searchPartnerMessage.error" class="mb-3 my-auto text-center font-semibold rounded-full text-red-600"> {{ searchPartnerMessage.error }} </p>
-                                                <div class="mt-1 w-full inline-flex border-2 rounded-full mr-2 border-gray-200">
+                                                <div class="mt-1 w-full inline-flex rounded-full mr-2">
                                                     <div class="bg-gray-200 rounded-l-full">
                                                         <div class="py-2 px-2">
                                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#6b7280">
@@ -42,7 +42,7 @@
                                         <div v-if="partnersFound.length > 0">
                                             <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3">
                                                 <a :href="route('get-userPage', partner.id)" target="_blank">
-                                                    <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                    <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">
                                                                 <img :src="partner.profile_photo_url" :alt="partner.name" class="h-12 w-12 rounded-full mx-auto inline-block">
@@ -53,6 +53,13 @@
                                                                     <span class="text-sm text-gray-500 dark:text-white ml-2">
                                                                         {{ partner.bio }}
                                                                     </span>
+                                                                </div>
+                                                            </div>
+                                                            <div v-if="user.role != null">
+                                                                <div class="flex items-center">
+                                                                    <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base">
+                                                                        {{ user.role }}
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -69,7 +76,7 @@
                                     <!-- PARTNERS CARD -->
                                     <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                         <a :href="route('get-userPage', partner.id)" target="_blank">
-                                            <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:bg-gray-50">
+                                            <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                 <div class="flex items-center justify-between">
                                                     <div class="flex items-center">
                                                         <img :src="partner.profile_photo_url" :alt="partner.name" class="h-12 w-12 rounded-full mx-auto inline-block">

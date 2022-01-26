@@ -19,6 +19,7 @@ class RegisterQueueController extends Controller
             'nome' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'bio' => ['required', 'string', 'max:255'],
+            'atuacao' => ['required', 'string', 'max: 11'],
             'cod_area' => ['required', 'numeric', 'min:11'],
             'numero_celular' => ['required', 'numeric', 'max:999999999'],
             'dia_nascimento' => ['required', 'numeric', 'min:1', 'max:31'],
@@ -27,12 +28,13 @@ class RegisterQueueController extends Controller
             'password' => ['required', 'string', new Password, 'confirmed'],
             'password_confirmation' => ['required', 'string', 'min:8']
             // 'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['required', 'accepted'] : '',
-        ])->validated();
+        ])->validate();
  
         User::create([
             'name' => $request->input('nome'),
             'email' => $request->input('email'),
             'bio' => $request->input('bio'),
+            'role' => $request->input('role'),
             'phone' => $request->input('cod_area') . $request->input('numero_celular'),
             'birthday' => $request->input('ano_nascimento') . "-" . $request->input('mes_nascimento') . "-" .$request->input('dia_nascimento'),
             'password' => Hash::make($request->input('password')),
@@ -41,5 +43,9 @@ class RegisterQueueController extends Controller
         ]);
 
         return redirect()->route('register.queue.page');
+    }
+
+    public function getRegisterQueuePage(){
+        return Inertia::render('RegisterQueue');
     }
 }

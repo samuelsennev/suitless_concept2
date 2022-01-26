@@ -56,6 +56,7 @@ class PageController extends Controller
                 'id',
                 'name',
                 'bio',
+                'role',
                 'profile_photo_path',
             )->where(
                 'name', 'LIKE', "%{$request->input('busca')}%"
@@ -69,6 +70,7 @@ class PageController extends Controller
                 'users.id',
                 'users.name',
                 'users.bio',
+                'users.role',
                 'users.profile_photo_path',
                 'user_experiences.locale',
                 'user_experiences.experience',
@@ -89,6 +91,7 @@ class PageController extends Controller
                 'users.id',
                 'users.name',
                 'users.bio',
+                'users.role',
                 'users.profile_photo_path',
                 'user_occupation_areas.area',
             )->join(
@@ -123,6 +126,7 @@ class PageController extends Controller
             'users.name',
             'users.profile_photo_path',
             'users.bio',
+            'users.role',
             'partnerships.created_at as partners_since'
         )->join('partnerships', function ($join) {
             $join->on('users.id', '=', 'partnerships.user_from')->orOn('users.id', '=', 'partnerships.user_to');
@@ -156,43 +160,21 @@ class PageController extends Controller
         if($userId == Auth::user()->id){
             return redirect()->route('my-profile');
         } else {
-            $userFound = User::select(
+            $userFound = User::with(
+                'experiences', 'graduations', 'occupation_areas'
+            )->select(
                 'id',
                 'name',
                 'profile_photo_path',
-                'bio'
+                'bio',
+                'role'
             )->where(
                 'users.id', '=', $userId
             )->first();
     
-            if($userFound){
-                $userFoundOccupationAreas = UserOccupationArea::select(
-                    'area',
-                )->where(
-                    'user_id', '=', $userId
-                )->get();
-    
-                $userFoundExperiences = UserExperience::select(
-                    'locale',
-                    'experience',
-                    'experience_date',
-                )->where(
-                    'user_id', '=', $userId
-                )->get();
-    
-                $userFoundGraduations = UserGraduation::select(
-                    'locale',
-                    'course',
-                    'graduation_date',
-                )->where(
-                    'user_id', '=', $userId
-                )->get();
-    
+            if($userFound){    
                 return Inertia::render('Users/UserProfile', [
                     'userFound' => $userFound,
-                    'userFoundOccupationAreas' => $userFoundOccupationAreas,
-                    'userFoundExperiences' => $userFoundExperiences,
-                    'userFoundGraduations' => $userFoundGraduations,
                 ]);
             } else {
                 return 'esse usuário não existe...';

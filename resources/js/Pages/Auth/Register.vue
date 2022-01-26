@@ -47,6 +47,34 @@
                 <jet-input id="bio" type="text" class="mt-1 block w-full" v-model="form.bio" required autocomplete="bio" placeholder="Pode ser qualquer coisa!"/>
             </div>
 
+            <!-- ROLE FIELD -->
+            <div class="mt-4">
+                <jet-label for="role" value="Com qual papel você mais se identifica?" />
+                <div class="w-full">
+                    <div class="shadow-md rounded-2xl mt-2 mb-3 p-2 bg-gray-100 dark:bg-gray-700 w-full">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="flex flex-col">
+                                    <p class="text-sm text-black dark:text-white ml-2">
+                                        Nesse campo você dirá com qual setor você mais se identifica dentro da área de startups/projetos. Podendo mudar quando quiser ;)
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- <jet-input id="role" type="text" class="mt-1 block w-full" v-model="form.atuacao" required autocomplete="role" placeholder="Ex.: Desenvolvedor"/> -->
+                <select name="role" id="role" class="w-full border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm" required>
+                    <option value="Executivo" selected>Executivo</option>
+                    <option value="Programação">Programação</option>
+                    <option value="Design">Design</option>
+                    <option value="Produto">Produto</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Financeiro">Financeiro</option>
+                    <option value="Jurídico">Jurídico</option>
+                </select>
+            </div>
+
             <!-- PHONE FIELD -->
             <div class="mt-4">
                 <jet-label for="phone" value="Seu celular - Apenas os números" />
@@ -59,7 +87,6 @@
                         id="phone_area_cod" 
                         type="number" 
                         class="mt-1 ml-2 w-4/12" 
-                        oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
                         min="11"
                         maxlength="2" 
                         v-model="form.cod_area" 
@@ -89,7 +116,6 @@
                     <div class="mr-2">
                         <jet-input 
                             id="birthday_day" 
-                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
                             type="number"
                             min="1"
                             max="31"
@@ -105,7 +131,6 @@
                     <div class="mr-2">
                         <jet-input 
                             id="birthday_month" 
-                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
                             type="number"
                             min="1"
                             max="12"
@@ -121,7 +146,6 @@
                     <div>
                         <jet-input 
                             id="birthday_year" 
-                            oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);" 
                             type="number"
                             min="1920"
                             max="2010"
@@ -204,6 +228,7 @@
                     nome: '',
                     email: '',
                     bio: '',
+                    atuacao: '',
                     cod_area: '',
                     numero_celular: '',
                     dia_nascimento: '',
@@ -268,6 +293,15 @@
             },
 
             submit() {
+                this.form.atuacao = document.getElementById('role').value
+
+                document.getElementById('phone_message').style.display = 'none'
+                document.getElementById('birthday_day_message').style.display = 'none'
+                document.getElementById('birthday_month_message').style.display = 'none'
+                document.getElementById('birthday_year_message').style.display = 'none'
+                document.getElementById('password_message').style.display = 'none'
+                document.getElementById('confirm_password_message').style.display = 'none'
+
                 if(this.submitEvent == 1){
                     this.form.isAllowedToLogin = 1
                     this.form.linkId = this.validLink.id
@@ -289,7 +323,9 @@
             // PHONE AREA CODE LISTENER
             document.getElementById('phone_area_cod').addEventListener("input", function() {
                 if (this.value.length > 3) {
-                    this.value = this.value.slice(0, 9)
+                    document.getElementById('phone_message').style.display = ""
+                    document.getElementById('phone_message').style.color = "red"
+                    document.getElementById('phone_message').innerHTML = "Precisa ser um DDD válido!"
                 }
 
                 var ddd_list = [
@@ -312,13 +348,10 @@
             // PHONE LISTENER
             document.getElementById('phone_number').addEventListener("input", function() {
                 if (this.value.length > 9) {
-                    this.value = this.value.slice(0, 9)
-                }
-
-                if(!this.value.startsWith(9)){
+                    // this.value = this.value.slice(0, 9)
                     document.getElementById('phone_message').style.display = ""
                     document.getElementById('phone_message').style.color = "red"
-                    document.getElementById('phone_message').innerHTML = "Número inválido!"
+                    document.getElementById('phone_message').innerHTML = "Número inválido! Precisa ter menos que 9 dígitos"
                 } else {
                     document.getElementById('phone_message').style.display = ""
                     document.getElementById('phone_message').style.color = "green"
@@ -329,7 +362,10 @@
             // BIRTHDAY DAY LISTENER
             document.getElementById('birthday_day').addEventListener("input", function() {
                 if (this.value.length > 2) {
-                    this.value = this.value.slice(0, 9)
+                    // this.value = this.value.slice(0, 9)
+                    document.getElementById('birthday_day_message').style.display = ""
+                    document.getElementById('birthday_day_message').style.color = "red"
+                    document.getElementById('birthday_day_message').innerHTML = `Precisa estar entre 01 e 31!`
                 }
 
                 if (this.value === '' || this.value > 31 || parseInt(this.value.split(0)[1]) < 1 || (this.value.endsWith(0) && this.value.split(0)[0] === '')){
@@ -346,7 +382,9 @@
             // BIRTHDAY MONTH LISTENER
             document.getElementById('birthday_month').addEventListener("input", function() {
                 if (this.value.length > 2) {
-                    this.value = this.value.slice(0, 9)
+                    document.getElementById('birthday_month_message').style.display = ""
+                    document.getElementById('birthday_month_message').style.color = "red"
+                    document.getElementById('birthday_month_message').innerHTML = `Precisa estar entre 01 e 12!`
                 }
 
                 if (this.value === '' || this.value > 12 || parseInt(this.value.split(0)[1]) < 1 || (this.value.endsWith(0) && this.value.split(0)[0] === '')){
@@ -363,7 +401,9 @@
             // BIRTHDAY YEAR LISTENER
             document.getElementById('birthday_year').addEventListener("input", function() {
                 if (this.value.length > 4) {
-                    this.value = this.value.slice(0, 9)
+                    document.getElementById('birthday_year_message').style.display = ""
+                    document.getElementById('birthday_year_message').style.color = "red"
+                    document.getElementById('birthday_year_message').innerHTML = `Precisa estar entre 1920 e 2010!`
                 }
 
                 if (this.value > 2010 || this.value < 1920){
