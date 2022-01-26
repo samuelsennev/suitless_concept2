@@ -63,6 +63,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'name' => Str::title($input['name']),
             'email' => $input['email'],
             'bio' => Str::title($input['bio']),
+            'role' => Str::title($input['atuacao']),
             'phone' => $input['phone'],
             'birthday' => $input['birthday'],
             'email_verified_at' => null,
