@@ -161,7 +161,7 @@ class PageController extends Controller
             return redirect()->route('my-profile');
         } else {
             $userFound = User::with(
-                'experiences', 'graduations', 'occupation_areas'
+                'experiences', 'graduations', 'occupationAreas'
             )->select(
                 'id',
                 'name',

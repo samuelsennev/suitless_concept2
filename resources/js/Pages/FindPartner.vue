@@ -7,7 +7,7 @@
         </template>
 
         <div class="max-w-lg mx-auto mt-4">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">

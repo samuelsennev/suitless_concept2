@@ -1,7 +1,7 @@
 <template>
     <Head title="Sobre" />
 
-    <div class="relative flex items-top justify-center min-h-screen bg-gray-100 dark:bg-gray-900 sm:items-center sm:pt-0" style="background-color: rgba(243, 244, 246, var(--tw-bg-opacity))">
+    <div class="relative flex items-top justify-center min-h-screen bg-gray-100 sm:items-center sm:pt-0" style="background-color: rgba(243, 244, 246, var(--tw-bg-opacity))">
         <div class="max-w-6xl mx-auto sm:px-6 lg:px-8">
             <div class="flex mx-auto pt-8 sm:justify-start sm:pt-0">
                 <div class="w-full pt-4">
@@ -11,17 +11,17 @@
                 </div>
             </div>
             <h1 class="text-center my-3 text-base text-gray-600">Somente 3 coisas.</h1>
-            <div class="mt-3 mx-2 bg-white dark:bg-gray-800 overflow-hidden shadow-lg rounded-lg">
+            <div class="mt-3 mx-2 bg-white overflow-hidden shadow-lg rounded-lg">
                 <div class="grid grid-cols-1">
                     <div class="p-6">
                         <div class="flex items-center">
                             <div class="w-full text-lg leading-7 font-semibold">
-                                <p class="text-center text-gray-900 dark:text-white">Networking</p>
+                                <p class="text-center text-gray-900">Networking</p>
                             </div>
                         </div>
 
                         <div>
-                            <div class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                            <div class="mt-2 text-gray-600 text-sm">
                                 <p class="text-center">
                                     Conecte-se com pessoas sedentas por inovação espalhadas pelo Brasil inteiro. 
                                     Crie parcerias e com os seus projetos, deixe a sua marca nesse mundo.
@@ -30,15 +30,15 @@
                         </div>
                     </div>
 
-                    <div class="p-6 border-t border-gray-200 dark:border-gray-700">
+                    <div class="p-6 border-t border-gray-200">
                         <div class="flex items-center">
                             <div class="w-full text-lg leading-7 font-semibold">
-                                <p class="text-center text-gray-900 dark:text-white">Discussão de ideias</p>
+                                <p class="text-center text-gray-900">Discussão de ideias</p>
                             </div>
                         </div>
 
                         <div>
-                            <div class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                            <div class="mt-2 text-gray-600 text-sm">
                                 <p class="text-center">
                                     O único ativo que ninguém consegue nos tirar, o conhecimento. 
                                     Obtido através da troca de informações, debates e discussões. 
@@ -48,15 +48,15 @@
                         </div>
                     </div>
 
-                    <div class="p-6 border-t border-gray-200 dark:border-gray-700">
+                    <div class="p-6 border-t border-gray-200">
                         <div class="flex items-center">
                             <div class="w-full text-lg leading-7 font-semibold">
-                                <p class="text-center text-gray-900 dark:text-white">Mão na massa</p>
+                                <p class="text-center text-gray-900">Mão na massa</p>
                             </div>
                         </div>
 
                         <div>
-                            <div class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                            <div class="mt-2 text-gray-600: text-sm">
                                 <p class="text-center">
                                     Trocas de informações e parcerias feitas? Ao contrário do conhecimento, o tempo é algo que podemos perder. 
                                     Portanto, não pense muito. Junte as informações adquiridas com o seu time e acelera.

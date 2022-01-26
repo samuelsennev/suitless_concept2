@@ -98,7 +98,7 @@
 
                                         <!-- CHAT ITSELF -->
                                         <div class="w-full rounded-2xl flex flex-col" id="messageBox" style="display: none">
-                                            <button @click="exitChat()" class="font-semibold pt-3">
+                                            <button @click="exitChat()" class="font-semibold pt-3 mb-2">
                                                 <p class="float-left bg-gray-200 rounded-2xl shadow-md p-2">Voltar</p>
                                             </button>
                                             <div v-if="this.userActive != null" class="mt-3 w-full">

@@ -1,150 +1,176 @@
 <template>
-    <app-layout title="My Profile">
+    <app-layout :title="userFound.name">
         <template #header>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 Perfil de {{ userFound.name }}
             </h2>
         </template>
-        <div class="py-12 mx-2">
-            <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white shadow-xl flex rounded">
-                    <div class="w-full text-center">
-                        <div class="w-full flex flex-col p-6">
-                            <img :src="userFound.profile_photo_url" :alt="userFound.name" class="rounded-full h-40 w-40 mx-auto">
-                        </div>
 
-                        <div class="w-full flex flex-col pb-6 mx-auto">
-                            <h1 class="font-semibold text-4xl">{{ userFound.name }}</h1>
-                            <span class="block mt-3 text-base text-gray-400">{{ userFound.bio }}</span>
+        <div class="max-w-lg mx-auto mt-4">
+            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+                <div class="flex items-start justify-between">
+                    <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col">
+                                <!-- PARTNER FOUND CARD -->
+                                <div id="partnersFound">
+                                    <div v-if="userFound">
+                                        <div class="shadow-md rounded-2xl mb-3 p-3 bg-white dark:bg-gray-700 mx-2">
+                                            <div class="w-full">
+                                                <div class="flex items-center">
+                                                    <img :src="userFound.profile_photo_url" :alt="userFound.name" class="h-20 w-20 rounded-full inline-block">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-xl text-black dark:text-white ml-2">
+                                                            {{ userFound.name }}
+                                                        </span>
+                                                        <div v-if="userFound.role != null">
+                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ userFound.role }}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="w-full my-4 mx-2">
+                                                    <p class="text-base text-gray-500 dark:text-white ml-2">
+                                                        "{{ userFound.bio }}" - {{ userFound.name }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="my-2 flex flex-center justify-between">
+                                                <div v-if="partnershipResponseMessage.message">
+                                                    <div class="mx-3">
+                                                        <div class="text-sm p-3 w-full my-auto inline-flex flex flex-col font-semibold text-sm bg-gray-50 rounded-lg shadow-lg text-center">
+                                                            <p class="flex mx-auto" style="word-wrap: break-word">
+                                                                {{ partnershipResponseMessage.message }}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="w-full grid grid-cols-2">
+                                                    <button class="mx-2 rounded-2xl shadow-md" v-if="receivedInvite == true" @click="acceptPartnership(partnershipId)">
+                                                        <div class="text-sm">
+                                                            <p 
+                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
+                                                                style="word-wrap: break-word; background-color: #ff7247; color: white">
+                                                                Aceitar Convite
+                                                            </p>
+                                                        </div>
+                                                    </button>
+                                                    <button class="mx-2 rounded-2xl shadow-md bg-gray-400 hover:bg-gray-300 hover:text-white" v-if="sentInvite == true" @click="destroyPartnership(partnershipId)">
+                                                        <div class="text-sm">
+                                                            <p 
+                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm  text-gray-100 text-center" 
+                                                                style="word-wrap: break-word;">
+                                                                Cancelar Convite
+                                                            </p>
+                                                        </div>
+                                                    </button>
+                                                    <button class="mx-2 rounded-2xl shadow-md bg-red-500 hover:bg-red-200 hover:text-white" v-if="partnership == true" @click="destroyPartnership(partnershipId)">
+                                                        <div class="text-sm">
+                                                            <p 
+                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
+                                                                style="word-wrap: break-word; color: white">
+                                                                Desfazer Parceria
+                                                            </p>
+                                                        </div>
+                                                    </button>
+                                                    <button class="mx-2 rounded-2xl shadow-md bg-white hover:bg-gray-200" v-if="partnership == null" @click="sendInvite(userFound.id)">
+                                                        <div class="text-sm">
+                                                            <p 
+                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
+                                                                style="word-wrap: break-word;">
+                                                                Enviar Convite
+                                                            </p>
+                                                        </div>
+                                                    </button>
+                                                    <a class="mx-2 rounded-2xl shadow-md bg-gray-200 hover:bg-gray-300 hover:text-white" v-if="partnership == true" :href="route('chat', {chat_with: userFound.name.split(' ')[0]})">
+                                                        <div class="text-sm">
+                                                            <p 
+                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
+                                                                style="word-wrap: break-word">
+                                                                Enviar Mensagem
+                                                            </p>
+                                                        </div>
+                                                    </a>
+                                                    <div v-else class="p-3">
+                                                        <div class="text-sm">
+                                                            <p 
+                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm bg-gray-200 rounded-lg shadow-lg text-center" 
+                                                                style="word-wrap: break-word">
+                                                                Inicie uma parceria com esse usuário para poder mandar uma mensagem
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3 mb-2 mx-2 inline-block">
+                                            <div class="flex flex-col">
+                                                <div class="w-full ml-2">
+                                                    <p class="text-base dark:text-white">
+                                                        Áreas de interesse
+                                                    </p>
+                                                </div>
+                                                <div class="grid grid-cols-3">
+                                                    <div 
+                                                        v-for="occupation_area in userFound.occupation_areas" :key="occupation_area.id" 
+                                                        class="p-3 my-2 mx-2 shadow-md rounded-2xl bg-white">
+                                                        <p class="text-base dark:text-white text-center font-semibold">{{ occupation_area.area }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <hr class="border border-gray-100">
+                                        <div class="w-full ml-4">
+                                            <p class="text-base dark:text-white">
+                                                Experiências
+                                            </p>
+                                        </div>
+                                        <div 
+                                            v-for="user_experience in userFound.experiences" :key="user_experience.id"
+                                            class="shadow-md rounded-2xl my-2 p-3 bg-white dark:bg-gray-700 mx-3">
+                                            <div class="w-full">
+                                                <div class="flex items-center">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-base text-black dark:text-white ml-2">
+                                                            {{ user_experience.experience }}
+                                                        </span>
+                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ user_experience.locale }} - {{ user_experience.experience_date }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <hr class="border border-gray-100">
+                                        <div class="w-full mt-3 ml-4">
+                                            <p class="text-base dark:text-white">
+                                                Certificados
+                                            </p>
+                                        </div>
+                                        <div 
+                                            v-for="user_graduation in userFound.graduations" :key="user_graduation.id" 
+                                            class="shadow-md rounded-2xl my-2 p-3 bg-white dark:bg-gray-700 mx-3">
+                                            <div class="w-full">
+                                                <div class="flex items-center">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-base text-black dark:text-white ml-2">
+                                                            {{ user_graduation.course }}
+                                                        </span>
+                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ user_graduation.locale }} - {{ user_graduation.graduation_date }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <div v-if="partnershipResponseMessage.message">
-                    <div class="pt-3">
-                        <div class="text-sm p-6 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-50 rounded-lg shadow-lg text-center">
-                            <p class="flex mx-auto" style="word-wrap: break-word">
-                                {{ partnershipResponseMessage.message }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 mt-3">
-                    <button v-if="receivedInvite == true" @click="acceptPartnership(partnershipId)">
-                        <div class="p-3">
-                            <div class="text-sm">
-                                <p 
-                                    class="p-3 w-full my-auto inline-flex flex flex-col font-semibold text-lg rounded-lg shadow-lg text-center hover:bg-gray-300 hover:text-white" 
-                                    style="word-wrap: break-word; background-color: #ff7247; color: white">
-                                    Aceitar Convite
-                                </p>
-                            </div>
-                        </div>
-                    </button>
-                    <button v-if="sentInvite == true" @click="destroyPartnership(partnershipId)">
-                        <div class="p-3">
-                            <div class="text-sm">
-                                <p 
-                                    class="p-3 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-400 text-gray-100 rounded-lg shadow-lg text-center hover:bg-gray-300 hover:text-white" 
-                                    style="word-wrap: break-word;">
-                                    Cancelar Convite
-                                </p>
-                            </div>
-                        </div>
-                    </button>
-                    <button v-if="partnership == true" @click="destroyPartnership(partnershipId)">
-                        <div class="p-3">
-                            <div class="text-sm">
-                                <p 
-                                    class="p-3 w-full my-auto inline-flex flex flex-col font-semibold text-lg rounded-lg shadow-lg text-center bg-red-500 hover:bg-red-400 hover:text-white" 
-                                    style="word-wrap: break-word; color: white">
-                                    Desfazer Parceria
-                                </p>
-                            </div>
-                        </div>
-                    </button>
-                    <button v-if="partnership == null" @click="sendInvite(userFound.id)">
-                        <div class="p-3">
-                            <div class="text-sm">
-                                <p 
-                                    class="p-3 w-full my-auto inline-flex flex flex-col font-semibold text-lg rounded-lg shadow-lg text-center bg-white hover:bg-gray-200" 
-                                    style="word-wrap: break-word;">
-                                    Enviar Convite
-                                </p>
-                            </div>
-                        </div>
-                    </button>
-                    <a v-if="partnership == true" :href="route('chat', {chat_with: userFound.name.split(' ')[0]})">
-                        <div class="p-3">
-                            <div class="text-sm">
-                                <p 
-                                    class="p-3 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-white rounded-lg shadow-lg text-center hover:bg-gray-300 hover:text-white" 
-                                    style="word-wrap: break-word">
-                                    Enviar Mensagem
-                                </p>
-                            </div>
-                        </div>
-                    </a>
-                    <div v-else class="p-3">
-                        <div class="text-sm">
-                            <p 
-                                class="p-3 w-full my-auto inline-flex flex flex-col font-semibold text-sm bg-gray-200 rounded-lg shadow-lg text-center" 
-                                style="word-wrap: break-word">
-                                Inicie uma parceria com esse usuário para poder mandar uma mensagem
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-                <div class="w-10/12 inline-flex flex flex-col">
-                    <p class="font-semibold text-base m-2 mt-5">Áreas que de interesse</p>
-                </div>
-                <hr class="my-3">
-                <!-- Occupation areas -->
-                <div v-if="userFoundOccupationAreas" class="grid grid-cols-2 md:grid-cols-4">
-                    <div class="p-3" v-for="area in userFoundOccupationAreas" :key="area.id" >
-                        <div class="text-sm">
-                            <p class="userOccupationAreas p-3 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-white rounded-lg shadow-lg text-center" style="word-wrap: break-word">
-                                {{ area.area }}
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="w-10/12 inline-flex flex flex-col">
-                    <p class="font-semibold text-base m-2 mt-5">Experiências</p>
-                </div>
-                <hr class="my-3">
-                <!-- Experiences -->
-                <div v-if="userFoundExperiences" class="grid grid-cols-2 md:grid-cols-4">
-                    <div class="p-3" v-for="experience in userFoundExperiences" :key="experience.id">
-                        <div class="text-sm p-3 bg-white rounded-lg shadow-lg" style="word-wrap: break-word">
-                            <div class="w-full p-1 overflow-hidden">
-                                <p class="font-semibold text-lg">{{ experience.experience }}</p>
-                            </div>
-                            <div class="w-full p-1 text-gray-500">
-                                <p class="font-medium text-sm">{{ experience.locale }} <br> {{ experience.experience_date }}</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="w-10/12 inline-flex flex flex-col">
-                    <p class="font-semibold text-base m-2 mt-5">Formações/Certificados</p>
-                </div>
-                <hr class="my-3">
-                <!-- Graduations -->
-                <div v-if="userFoundGraduations" class="grid grid-cols-2 md:grid-cols-4">
-                    <div class="p-3" v-for="graduation in userFoundGraduations" :key="graduation.id">
-                        <div class="text-sm p-3 bg-white rounded-lg shadow-lg" style="word-wrap: break-word">
-                            <div class="w-full p-1 overflow-hidden">
-                                <p class="font-semibold text-lg">{{ graduation.course }}</p>
-                            </div>
-                            <div class="w-full p-1 text-gray-500">
-                                <p class="font-medium text-sm">{{ graduation.locale }} <br> {{ graduation.graduation_date }}</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </main>
         </div>
     </app-layout>
 </template>

@@ -11,6 +11,7 @@ use App\Models\UserOccupationArea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -85,8 +86,8 @@ class UserController extends Controller
         } else {
             $experience = new UserExperience();
             $experience->user_id = Auth::user()->id;
-            $experience->locale = $request->onde;
-            $experience->experience = $request->experiência;
+            $experience->locale = Str::title($request->onde);
+            $experience->experience = Str::title($request->experiência);
             $experience->experience_date = $request->quando;
             $experience->save();
             return response()->json([
@@ -116,8 +117,8 @@ class UserController extends Controller
             ], Response::HTTP_OK);
         } else {
             if($experience->user_id == Auth::user()->id){
-                $experience->locale = $request->onde;
-                $experience->experience = $request->experiência;
+                $experience->locale = Str::title($request->onde);
+                $experience->experience = Str::title($request->experiência);
                 $experience->experience_date = $request->quando;
                 $experience->save();
                 return response()->json([
@@ -170,8 +171,8 @@ class UserController extends Controller
         } else {
             $graduation = new UserGraduation();
             $graduation->user_id = Auth::user()->id;
-            $graduation->locale = $request->instituição;
-            $graduation->course = $request->formação;
+            $graduation->locale = Str::title($request->instituição);
+            $graduation->course = Str::title($request->formação);
             $graduation->graduation_date = $request->data_da_formação;
 
             $graduation->save();
@@ -202,8 +203,8 @@ class UserController extends Controller
             ], Response::HTTP_OK);
         } else {
             if($graduation->user_id == Auth::user()->id){
-                $graduation->locale = $request->instituição;
-                $graduation->course = $request->formação;
+                $graduation->locale = Str::title($request->instituição);
+                $graduation->course = Str::title($request->formação);
                 $graduation->graduation_date = $request->data_da_formação;
 
                 $graduation->save();
@@ -255,7 +256,7 @@ class UserController extends Controller
         } else {
             $occupationArea = new UserOccupationArea();
             $occupationArea->user_id = Auth::user()->id;
-            $occupationArea->area = $request->área;
+            $occupationArea->area = Str::title($request->área);
 
             $occupationArea->save();
             return response()->json([

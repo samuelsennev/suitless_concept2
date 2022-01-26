@@ -4,6 +4,7 @@ namespace App\Actions\Fortify;
 
 use App\Models\FriendLink;
 use App\Models\User;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
@@ -44,10 +45,10 @@ class CreateNewUser implements CreatesNewUsers
         }
  
         return User::create([
-            'name' => $input['nome'],
+            'name' => Str::title($input['nome']),
             'email' => $input['email'],
-            'bio' => $input['bio'],
-            'role' => $input['atuacao'],
+            'bio' => Str::title($input['bio']),
+            'role' => Str::title($input['atuacao']),
             'phone' => $input['cod_area'] . $input['numero_celular'],
             'birthday' => $input['ano_nascimento'] . "-" . $input['mes_nascimento'] . "-" .$input['dia_nascimento'],
             'password' => Hash::make($input['password']),

@@ -5,6 +5,7 @@ namespace App\Actions\Fortify;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\UpdatesUserProfileInformation;
 
 class UpdateUserProfileInformation implements UpdatesUserProfileInformation
@@ -18,6 +19,8 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
      */
     public function update($user, array $input)
     {
+        dd($input);
+        
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
@@ -39,10 +42,10 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             $this->updateVerifiedUser($user, $input);
         } else {
             $user->forceFill([
-                'name' => $input['name'],
+                'name' => Str::title($input['name']),
                 'email' => $input['email'],
-                'bio' => $input['bio'],
-                'role' => $input['atuacao'],
+                'bio' => Str::title($input['bio']),
+                'role' => Str::title($input['atuacao']),
                 'phone' => $input['cod_area'] . $input['numero_celular'],
                 'birthday' => $input['ano_nascimento'] . "-" . $input['mes_nascimento'] . "-" .$input['dia_nascimento'],
             ])->save();
@@ -59,9 +62,9 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
     protected function updateVerifiedUser($user, array $input)
     {
         $user->forceFill([
-            'name' => $input['name'],
+            'name' => Str::title($input['name']),
             'email' => $input['email'],
-            'bio' => $input['bio'],
+            'bio' => Str::title($input['bio']),
             'phone' => $input['phone'],
             'birthday' => $input['birthday'],
             'email_verified_at' => null,

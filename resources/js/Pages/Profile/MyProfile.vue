@@ -5,264 +5,323 @@
                 Mas que belo ser humano, fala sério :)
             </h2>
         </template>
-        <div class="py-12 mx-2">
-            <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white mx-1 shadow-xl flex rounded-lg">
-                    <div class="w-full text-center">
-                        <div class="w-full flex flex-col p-6">
-                            <img :src="user.profile_photo_url" :alt="user.name" class="rounded-full h-40 w-40 mx-auto">
-                        </div>
 
-                        <div class="w-full flex flex-col pb-6 mx-auto">
-                            <h1 class="font-semibold text-2xl">{{ user.name }}</h1>
-                            <span class="block mt-3 text-base text-gray-400">{{ user.bio }}</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="max-w-3xl mt-3 mx-auto sm:px-6 lg:px-8">
-                <div class="w-10/12 inline-flex flex flex-col">
-                    <p class="font-semibold text-base m-2 mt-5">Áreas que você tem interesse em</p>
-                </div>
-                <div 
-                    @click="addOccupationArea = !addOccupationArea"
-                    class="w-2/12 inline-flex flex flex-col bg-white shadow-lg hover:bg-gray-600 hover:bg-opacity-50 hover:text-white hover:cursor-pointer rounded">
-                    <p class="w-full font-semibold text-base my-2 text-center" id="addText">Add</p>
-                </div>
-                <hr class="my-3">
-                <!-- Add Occupation Area Form -->
-                <div :class="{'hidden': !addOccupationArea}" class="w-full mb-3" id="addOccupationAreaForm">
-                    <div class="bg-white shadow-xl flex p-6 px-auto overflow-hidden rounded">
-                        <div class="w-full">
-                            <form v-on:submit.prevent="storeOccupationArea">
-                                <div class="w-full">
-                                    <label for="área">Qual a área de atuação você tem interesse em atuar?</label>
-                                    <jet-input-error :message="errorFormat(occupationAreaForm.errors.área)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full pt-3 border-b-2">
-                                    <input class="w-full rounded border-none" type="text" name="área" id="área" placeholder="Ex.: Tecnologia, Marketing, ..." maxlength="255">
-                                </div>
-                                <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-                <!-- Occupation areas -->
-                <span class="mb-2 ml-2 font-semibold">{{ occupationResponse.message }}</span>
-                <br>
-                <div v-if="userOccupationAreas.length > 0" class="grid grid-cols-2 md:grid-cols-4">
-                    <div class="p-3" v-for="area in userOccupationAreas" :key="area.id" >
-                        <div class="text-sm">
-                            <p class="userOccupationAreas p-3 w-full my-auto inline-flex flex flex-col font-semibold text-lg bg-gray-200 rounded-lg shadow-lg text-center" style="word-wrap: break-word">
-                                {{ area.area }}
-                                <a href="#" @click="destroyOccupation(area.id)" class="w-full p-1 mt-3 inline-flex flex flex-col text-center text-white bg-red-500 shadow-lg hover:bg-red-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">Apagar</a>
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="w-10/12 inline-flex flex flex-col">
-                    <p class="font-semibold text-base m-2 mt-5">Experiências</p>
-                </div>
-                <div 
-                    @click="addExp = !addExp"
-                    class="w-2/12 inline-flex flex flex-col bg-white shadow-lg hover:bg-gray-600 hover:bg-opacity-50 hover:text-white hover:cursor-pointer rounded">
-                    <p class="w-full font-semibold text-base my-2 text-center" id="addText">Add</p>
-                </div>
-                <hr class="my-3">
-                <!-- Add Exp Form -->
-                <div :class="{'hidden': !addExp}" class="w-full mb-3" id="addExpForm">
-                    <div class="bg-white shadow-xl flex p-6 px-auto overflow-hidden rounded">
-                        <div class="w-full">
-                            <form v-on:submit.prevent="storeExp">
-                                <div class="w-full">
-                                    <label for="onde">Onde adiquiriu essa experiência?</label>
-                                    <jet-input-error :message="errorFormat(expForm.errors.onde)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full pt-3 border-b-2">
-                                    <input class="w-full rounded border-none" type="text" name="onde" id="onde" placeholder="Ex.: Empresa X" maxlength="50">
-                                </div>
-                                <div class="w-full pt-3">
-                                    <label for="experiência">Qual foi a experiência adquirida?</label>
-                                    <jet-input-error :message="errorFormat(expForm.errors.experiência)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full pt-3 border-b-2">
-                                    <input class="w-full rounded border-none" type="text" name="experiência" id="experiência" placeholder="Ex.: Experiência em Programação Web" maxlength="100">
-                                </div>
-                                <div class="w-full pt-3">
-                                    <label for="quando">Quando foi?</label>
-                                    <jet-input-error :message="errorFormat(expForm.errors.quando)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full pt-3 border-b-2">
-                                    <input class="w-full rounded border-none" type="text" name="quando" id="quando" placeholder="Ex.: Fev de 2020" maxlength="30">
-                                </div>
-                                <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-                <!-- Experiences -->
-                <span class="mb-3 ml-2 font-semibold">{{ expResponse.message }}</span>
-                <div class="mx-2">
-                    <div 
-                        v-for="experience in userExperiences" :key="experience.id"
-                        class="w-full mb-3 bg-white shadow-xl p-6 px-auto overflow-hidden rounded-lg">
-                        <div class="w-full p-1 overflow-hidden break-all">
-                            <p class="font-semibold text-lg">{{ experience.experience }}</p>
-                        </div>
-                        <div class="w-full p-1 text-gray-500">
-                            <p class="font-medium text-sm">{{ experience.locale }} - {{ experience.experience_date }}</p>
-                        </div>
-                        <!-- Edit Exp Form -->
-                        <div class="w-full mb-3" :id="`editExpForm_${experience.id}`" style="display: none">
-                            <div class="bg-white shadow-xl flex p-6 px-auto overflow-hidden rounded">
-                                <div class="w-full">
-                                    <form v-on:submit.prevent="updateExp(experience.id)">
-                                        <span class="hidden" id="expId">{{ experience.id }}</span>
-                                        <div class="w-full">
-                                            <label for="update_onde">Onde adiquiriu essa experiência?</label>
-                                            <div >
-                                                <jet-input-error :message="editExpForm.forms[experience.id] ? errorFormat(editExpForm.forms[experience.id].errors.onde) : ''"  class="mt-2 font-semibold" />
+        <div class="max-w-lg mx-auto mt-4">
+            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+                <div class="flex items-start justify-between">
+                    <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col">
+                                <div class="shadow-md rounded-2xl mb-3 p-3 bg-white dark:bg-gray-700 mx-2">
+                                    <div class="w-full">
+                                        <div class="flex items-center">
+                                            <img :src="user.profile_photo_url" :alt="user.name" class="h-20 w-20 rounded-full inline-block">
+                                            <div class="flex flex-col">
+                                                <span class="font-bold text-xl text-black dark:text-white ml-2">
+                                                    {{ user.name }}
+                                                </span>
+                                                <div v-if="user.role != null">
+                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        {{ user.role }}
+                                                    </span>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="w-full pt-3 border-b-2">
-                                            <input class="w-full rounded border-none" type="text" name="update_onde" :id="`update_onde_${experience.id}`" placeholder="Ex.: Empresa X" maxlength="50" :value="experience.locale">
+                                        <div class="w-full mt-4 mx-2">
+                                            <p class="text-base text-gray-500 dark:text-white ml-2">
+                                                "{{ user.bio }}" - {{ user.name }}
+                                            </p>
                                         </div>
-                                        <div class="w-full pt-3">
-                                            <label for="update_experiência">Qual foi a experiência adquirida?</label>
-                                            <jet-input-error :message="editExpForm.forms[experience.id]? errorFormat(editExpForm.forms[experience.id].errors.experiência) : ''"  class="mt-2 font-semibold" />
-                                        </div>
-                                        <div class="w-full pt-3 border-b-2">
-                                            <input class="w-full rounded border-none" type="text" name="update_experiência" :id="`update_experiência_${experience.id}`" placeholder="Ex.: Programador Web" maxlength="100" :value="experience.experience">
-                                        </div>
-                                        <div class="w-full pt-3">
-                                            <label for="update_quando">Quando foi?</label>
-                                            <jet-input-error :message="editExpForm.forms[experience.id]? errorFormat(editExpForm.forms[experience.id].errors.quando) : ''"  class="mt-2 font-semibold" />
-                                        </div>
-                                        <div class="w-full pt-3 border-b-2">
-                                            <input class="w-full rounded border-none" type="text" name="update_quando" :id="`update_quando_${experience.id}`" placeholder="Ex.: Fev de 2020" maxlength="30" :value="experience.experience_date">
-                                        </div>
-                                        <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
-                                    </form>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="w-full flex mt-2">
-                            <!-- Edit button -->
-                            <div
-                                @click="hideSeekEditExpForm(experience.id)"
-                                class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-gray-400 mr-3 shadow-lg hover:bg-gray-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
-                                Editar
-                            </div>
-                            <!-- Destroy button -->
-                            <div
-                                @click="destroyExp(experience.id)" 
-                                class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-red-500 shadow-lg hover:bg-red-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
-                                Apagar
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="w-10/12 inline-flex flex flex-col">
-                    <p class="font-semibold text-base m-2 mt-5">Formações/Certificados</p>
-                </div>
-                <div 
-                    @click="addGrad = !addGrad"
-                    class="w-2/12 inline-flex flex flex-col bg-white shadow-lg hover:bg-gray-600 hover:bg-opacity-50 hover:text-white hover:cursor-pointer rounded">
-                    <p class="w-full font-semibold text-base my-2 text-center" id="addText">Add</p>
-                </div>
-                <hr class="my-3">
-                <!-- Add Grad Form -->
-                <div :class="{'hidden': ! addGrad}" class="w-full mb-3" id="addExpForm">
-                    <div class="bg-white shadow-xl flex p-6 px-auto overflow-hidden rounded">
-                        <div class="w-full">
-                            <form v-on:submit.prevent="storeGrad">
-                                <div class="w-full">
-                                    <label for="instituição">Qual a instituição?</label>
-                                    <jet-input-error :message="errorFormat(gradForm.errors.instituição)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full pt-3 border-b-2">
-                                    <input class="w-full rounded border-none" type="text" name="instituição" id="instituição" placeholder="Ex.: Empresa X" maxlength="50">
-                                </div>
-                                <div class="w-full pt-3">
-                                    <label for="formação">Qual é a formação?</label>
-                                    <jet-input-error :message="errorFormat(gradForm.errors.formação)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full pt-3 border-b-2">
-                                    <input class="w-full rounded border-none" type="text" name="formação" id="formação" placeholder="Ex.: Formação/Certificado em Marketing" maxlength="100">
-                                </div>
-                                <div class="w-full pt-3">
-                                    <label for="data_da_formação">Quando se formou/formará?</label>
-                                    <jet-input-error :message="errorFormat(gradForm.errors.data_da_formação)" class="mt-2 font-semibold" />
-                                </div>
-                                <div class="w-full pt-3 border-b-2">
-                                    <input class="w-full rounded border-none" type="text" name="data_da_formação" id="data_da_formação" placeholder="Ex.: Fev de 2020" maxlength="30">
-                                </div>
-                                <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-                <!-- Graduations -->
-                <span class="mb-3 ml-2 font-semibold">{{ gradResponse.message }}</span>
-                <div class="mx-2">
-                    <div 
-                        v-for="graduation in userGraduations" :key="graduation.id"
-                        class="w-full mb-3 bg-white shadow-xl p-6 px-auto overflow-hidden rounded-lg">
-                        <div class="w-full p-1 overflow-hidden break-all">
-                            <p class="font-semibold text-lg">{{ graduation.course }}</p>
-                        </div>
-                        <div class="w-full p-1 text-gray-500">
-                            <p class="font-medium text-sm">{{ graduation.locale }} - {{ graduation.graduation_date }}</p>
-                        </div>
-                        <!-- Edit Grad Form -->
-                        <div class="w-full mb-3" :id="`editGradForm_${graduation.id}`" style="display: none">
-                            <div class="bg-white shadow-xl flex p-6 px-auto overflow-hidden rounded">
-                                <div class="w-full">
-                                    <form v-on:submit.prevent="updateGrad(graduation.id)">
-                                        <span class="hidden" id="gradId">{{ graduation.id }}</span>
+
+                                <!-- OCCUPATION AREAS -->
+                                <div class="mt-3 mb-2 mx-2 inline-block">
+                                    <div class="flex flex-col">
                                         <div class="w-full">
-                                            <label for="update_instituição">Qual a instituição?</label>
-                                            <jet-input-error :message="editGradForm.forms[graduation.id]? errorFormat(editGradForm.forms[graduation.id].errors.instituição) : ''"  class="mt-2 font-semibold" />
+                                            <div class="flex items-center">
+                                                <p class="ml-2 text-base dark:text-white inline-block">
+                                                    Áreas de interesse
+                                                </p>
+                                                <div class="flex flex-col">
+                                                    <div 
+                                                        @click="addOccupationArea = !addOccupationArea"
+                                                        class="inline-flex ml-3 bg-white rounded-full shadow-md hover:bg-gray-600 hover:text-white hover:cursor-pointer">
+                                                        <p class="w-full font-bold text-xs p-1 mx-1 text-center" id="addText">
+                                                            +
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="w-full pt-3 border-b-2">
-                                            <input class="w-full rounded border-none" type="text" name="update_instituição" :id="`update_instituição_${graduation.id}`" placeholder="Ex.: Empresa X" :value="graduation.locale" maxlength="50">
+                                        <!-- Add Occupation Area Form -->
+                                        <div :class="{'hidden': !addOccupationArea}" class="w-full mt-2 mb-3" id="addOccupationAreaForm">
+                                            <div class="bg-white shadow-md flex p-6 px-auto overflow-hidden rounded-2xl">
+                                                <div class="w-full">
+                                                    <form v-on:submit.prevent="storeOccupationArea">
+                                                        <div class="w-full">
+                                                            <label for="área">Qual a área de atuação você tem interesse em atuar?</label>
+                                                            <jet-input-error :message="errorFormat(occupationAreaForm.errors.área)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="w-full pt-3 border-b-2">
+                                                            <input class="w-full rounded border-none" type="text" name="área" id="área" placeholder="Ex.: Tecnologia, Marketing, ..." maxlength="255">
+                                                        </div>
+                                                        <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
+                                                    </form>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="w-full pt-3">
-                                            <label for="update_formação">Qual é a formação?</label>
-                                            <jet-input-error :message="editGradForm.forms[graduation.id]? errorFormat(editGradForm.forms[graduation.id].errors.formação) : ''"  class="mt-2 font-semibold" />
+                                        <div class="grid grid-cols-3">
+                                            <div 
+                                                v-for="occupation_area in userOccupationAreas" :key="occupation_area.id" 
+                                                class="p-2 my-2 mx-2 shadow-md rounded-2xl bg-white">
+                                                <p class="text-base dark:text-white text-center font-semibold">{{ occupation_area.area }}</p>
+                                            </div>
                                         </div>
-                                        <div class="w-full pt-3 border-b-2">
-                                            <input class="w-full rounded border-none" type="text" name="update_formação" :id="`update_formação_${graduation.id}`" placeholder="Ex.: Programador Web" :value="graduation.course" maxlength="100">
-                                        </div>
-                                        <div class="w-full pt-3">
-                                            <label for="update_data_da_formação">Quando se formou/formará?</label>
-                                            <jet-input-error :message="editGradForm.forms[graduation.id]? errorFormat(editGradForm.forms[graduation.id].errors.data_da_formação) : ''"  class="mt-2 font-semibold" />
-                                        </div>
-                                        <div class="w-full pt-3 border-b-2">
-                                            <input class="w-full rounded border-none" type="text" name="update_data_da_formação" :id="`update_data_da_formação_${graduation.id}`" placeholder="Ex.: Fev de 2020" :value="graduation.graduation_date" maxlength="30">
-                                        </div>
-                                        <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
-                                    </form>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="w-full flex mt-2">
-                            <!-- Edit button -->
-                            <div
-                                @click="hideSeekEditGradForm(graduation.id)" 
-                                class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-gray-400 mr-3 shadow-lg hover:bg-gray-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
-                                Editar
-                            </div>
-                            <!-- Destroy button -->
-                            <div
-                                @click="destroyGrad(graduation.id)" 
-                                class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-red-500 shadow-lg hover:bg-red-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
-                                Apagar
+
+                                <hr class="border border-gray-100">
+
+                                <!-- EXPERIENCES -->
+                                <div class="mt-3 mb-2 mx-2 inline-block">
+                                    <div class="flex flex-col">
+                                        <div class="w-full">
+                                            <div class="flex items-center">
+                                                <p class="ml-2 text-base dark:text-white inline-block">
+                                                    Experiências
+                                                </p>
+                                                <div class="flex flex-col">
+                                                    <div 
+                                                        @click="addExp = !addExp"
+                                                        class="inline-flex ml-3 bg-white rounded-full shadow-md hover:bg-gray-600 hover:text-white hover:cursor-pointer">
+                                                        <p class="w-full font-bold text-xs p-1 mx-1 text-center" id="addText">
+                                                            +
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <p v-if="expResponse.message" class="my-2 ml-2 font-semibold">{{ expResponse.message }}</p>
+                                        </div>
+                                        <!-- Add Exp Form -->
+                                        <div :class="{'hidden': !addExp}" class="w-full mt-2 mb-3" id="addExpForm">
+                                            <div class="bg-white rounded-2xl shadow-md flex p-6 px-auto overflow-hidden">
+                                                <div class="w-full">
+                                                    <form v-on:submit.prevent="storeExp">
+                                                        <div class="w-full">
+                                                            <label for="onde">Onde adiquiriu essa experiência?</label>
+                                                            <jet-input-error :message="errorFormat(expForm.errors.onde)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="w-full pt-3 border-b-2">
+                                                            <input class="w-full rounded border-none" type="text" name="onde" id="onde" placeholder="Ex.: Empresa X" maxlength="50">
+                                                        </div>
+                                                        <div class="w-full pt-3">
+                                                            <label for="experiência">Qual foi a experiência adquirida?</label>
+                                                            <jet-input-error :message="errorFormat(expForm.errors.experiência)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="w-full pt-3 border-b-2">
+                                                            <input class="w-full rounded border-none" type="text" name="experiência" id="experiência" placeholder="Ex.: Experiência em Programação Web" maxlength="100">
+                                                        </div>
+                                                        <div class="w-full pt-3">
+                                                            <label for="quando">Quando foi?</label>
+                                                            <jet-input-error :message="errorFormat(expForm.errors.quando)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="w-full pt-3 border-b-2">
+                                                            <input class="w-full rounded border-none" type="text" name="quando" id="quando" placeholder="Ex.: Fev de 2020" maxlength="30">
+                                                        </div>
+                                                        <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div 
+                                        v-for="experience in userExperiences" :key="experience.id"
+                                        class="shadow-md rounded-2xl mt-2 p-3 bg-white dark:bg-gray-700 mx-2">
+                                        <div class="w-full">
+                                            <div class="flex items-center">
+                                                <div class="flex flex-col">
+                                                    <span class="font-bold text-lg text-black dark:text-white ml-2">
+                                                        {{ experience.experience }}
+                                                    </span>
+                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        {{ experience.locale }} - {{ experience.experience_date }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <!-- Edit Exp Form -->
+                                            <div class="w-full mb-3" :id="`editExpForm_${experience.id}`" style="display: none">
+                                                <div class="bg-white shadow-md rounded-2xl flex p-6 px-auto overflow-hidden">
+                                                    <div class="w-full">
+                                                        <form v-on:submit.prevent="updateExp(experience.id)">
+                                                            <span class="hidden" id="expId">{{ experience.id }}</span>
+                                                            <div class="w-full">
+                                                                <label for="update_onde">Onde adiquiriu essa experiência?</label>
+                                                                <div >
+                                                                    <jet-input-error :message="editExpForm.forms[experience.id] ? errorFormat(editExpForm.forms[experience.id].errors.onde) : ''"  class="mt-2 font-semibold" />
+                                                                </div>
+                                                            </div>
+                                                            <div class="w-full pt-3 border-b-2">
+                                                                <input class="w-full rounded border-none" type="text" name="update_onde" :id="`update_onde_${experience.id}`" placeholder="Ex.: Empresa X" maxlength="50" :value="experience.locale">
+                                                            </div>
+                                                            <div class="w-full pt-3">
+                                                                <label for="update_experiência">Qual foi a experiência adquirida?</label>
+                                                                <jet-input-error :message="editExpForm.forms[experience.id]? errorFormat(editExpForm.forms[experience.id].errors.experiência) : ''"  class="mt-2 font-semibold" />
+                                                            </div>
+                                                            <div class="w-full pt-3 border-b-2">
+                                                                <input class="w-full rounded border-none" type="text" name="update_experiência" :id="`update_experiência_${experience.id}`" placeholder="Ex.: Programador Web" maxlength="100" :value="experience.experience">
+                                                            </div>
+                                                            <div class="w-full pt-3">
+                                                                <label for="update_quando">Quando foi?</label>
+                                                                <jet-input-error :message="editExpForm.forms[experience.id]? errorFormat(editExpForm.forms[experience.id].errors.quando) : ''"  class="mt-2 font-semibold" />
+                                                            </div>
+                                                            <div class="w-full pt-3 border-b-2">
+                                                                <input class="w-full rounded border-none" type="text" name="update_quando" :id="`update_quando_${experience.id}`" placeholder="Ex.: Fev de 2020" maxlength="30" :value="experience.experience_date">
+                                                            </div>
+                                                            <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="w-full flex mt-2">
+                                                <!-- Edit button -->
+                                                <div
+                                                    @click="hideSeekEditExpForm(experience.id)"
+                                                    class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-gray-400 mr-3 shadow-lg hover:bg-gray-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
+                                                    Editar
+                                                </div>
+                                                <!-- Destroy button -->
+                                                <div
+                                                    @click="destroyExp(experience.id)" 
+                                                    class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-red-500 shadow-lg hover:bg-red-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
+                                                    Apagar
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <hr class="border border-gray-100">
+
+                                <div class="mt-3 mb-2 mx-2 inline-block">
+                                    <div class="flex flex-col">
+                                        <div class="w-full">
+                                            <div class="flex items-center">
+                                                <p class="ml-2 text-base dark:text-white inline-block">
+                                                    Certificados
+                                                </p>
+                                                <div class="flex flex-col">
+                                                    <div 
+                                                        @click="addGrad = !addGrad"
+                                                        class="inline-flex ml-3 bg-white rounded-full shadow-md hover:bg-gray-600 hover:text-white hover:cursor-pointer">
+                                                        <p class="w-full font-bold text-xs p-1 mx-1 text-center" id="addText">
+                                                            +
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <p v-if="gradResponse.message" class="my-2 ml-2 font-semibold">{{ gradResponse.message }}</p>
+                                        </div>
+                                        <!-- Add Grad Form -->
+                                        <div :class="{'hidden': ! addGrad}" class="w-full mt-2 mb-3" id="addExpForm">
+                                            <div class="bg-white rounded-2xl shadow-md flex p-6 px-auto overflow-hidden">
+                                                <div class="w-full">
+                                                    <form v-on:submit.prevent="storeGrad">
+                                                        <div class="w-full">
+                                                            <label for="instituição">Qual a instituição?</label>
+                                                            <jet-input-error :message="errorFormat(gradForm.errors.instituição)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="w-full pt-3 border-b-2">
+                                                            <input class="w-full rounded border-none" type="text" name="instituição" id="instituição" placeholder="Ex.: Empresa X" maxlength="50">
+                                                        </div>
+                                                        <div class="w-full pt-3">
+                                                            <label for="formação">Qual é a formação?</label>
+                                                            <jet-input-error :message="errorFormat(gradForm.errors.formação)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="w-full pt-3 border-b-2">
+                                                            <input class="w-full rounded border-none" type="text" name="formação" id="formação" placeholder="Ex.: Formação/Certificado em Marketing" maxlength="100">
+                                                        </div>
+                                                        <div class="w-full pt-3">
+                                                            <label for="data_da_formação">Quando se formou/formará?</label>
+                                                            <jet-input-error :message="errorFormat(gradForm.errors.data_da_formação)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="w-full pt-3 border-b-2">
+                                                            <input class="w-full rounded border-none" type="text" name="data_da_formação" id="data_da_formação" placeholder="Ex.: Fev de 2020" maxlength="30">
+                                                        </div>
+                                                        <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div 
+                                        v-for="graduation in userGraduations" :key="graduation.id"
+                                        class="shadow-md rounded-2xl mt-2 p-3 bg-white dark:bg-gray-700 mx-2">
+                                        <div class="w-full">
+                                            <div class="flex items-center">
+                                                <div class="flex flex-col">
+                                                    <span class="font-bold text-base text-black dark:text-white ml-2">
+                                                        {{ graduation.course }}
+                                                    </span>
+                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        {{ graduation.locale }} - {{ graduation.graduation_date }}
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <!-- Edit Grad Form -->
+                                            <div class="w-full mb-3" :id="`editGradForm_${graduation.id}`" style="display: none">
+                                                <div class="bg-white shadow-md rounded-2xl flex p-6 px-auto overflow-hidden">
+                                                    <div class="w-full">
+                                                        <form v-on:submit.prevent="updateGrad(graduation.id)">
+                                                            <span class="hidden" id="gradId">{{ graduation.id }}</span>
+                                                            <div class="w-full">
+                                                                <label for="update_instituição">Qual a instituição?</label>
+                                                                <jet-input-error :message="editGradForm.forms[graduation.id]? errorFormat(editGradForm.forms[graduation.id].errors.instituição) : ''"  class="mt-2 font-semibold" />
+                                                            </div>
+                                                            <div class="w-full pt-3 border-b-2">
+                                                                <input class="w-full rounded border-none" type="text" name="update_instituição" :id="`update_instituição_${graduation.id}`" placeholder="Ex.: Empresa X" :value="graduation.locale" maxlength="50">
+                                                            </div>
+                                                            <div class="w-full pt-3">
+                                                                <label for="update_formação">Qual é a formação?</label>
+                                                                <jet-input-error :message="editGradForm.forms[graduation.id]? errorFormat(editGradForm.forms[graduation.id].errors.formação) : ''"  class="mt-2 font-semibold" />
+                                                            </div>
+                                                            <div class="w-full pt-3 border-b-2">
+                                                                <input class="w-full rounded border-none" type="text" name="update_formação" :id="`update_formação_${graduation.id}`" placeholder="Ex.: Programador Web" :value="graduation.course" maxlength="100">
+                                                            </div>
+                                                            <div class="w-full pt-3">
+                                                                <label for="update_data_da_formação">Quando se formou/formará?</label>
+                                                                <jet-input-error :message="editGradForm.forms[graduation.id]? errorFormat(editGradForm.forms[graduation.id].errors.data_da_formação) : ''"  class="mt-2 font-semibold" />
+                                                            </div>
+                                                            <div class="w-full pt-3 border-b-2">
+                                                                <input class="w-full rounded border-none" type="text" name="update_data_da_formação" :id="`update_data_da_formação_${graduation.id}`" placeholder="Ex.: Fev de 2020" :value="graduation.graduation_date" maxlength="30">
+                                                            </div>
+                                                            <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="w-full flex mt-2">
+                                                <!-- Edit button -->
+                                                <div
+                                                    @click="hideSeekEditGradForm(graduation.id)"
+                                                    class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-gray-400 mr-3 shadow-lg hover:bg-gray-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
+                                                    Editar
+                                                </div>
+                                                <!-- Destroy button -->
+                                                <div
+                                                    @click="destroyGrad(graduation.id)" 
+                                                    class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-red-500 shadow-lg hover:bg-red-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
+                                                    Apagar
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </main>
         </div>
     </app-layout>
 </template>
@@ -297,6 +356,7 @@
                 expResponse: {
                     message: ""
                 },
+
                 gradResponse: {
                     message: ""
                 },

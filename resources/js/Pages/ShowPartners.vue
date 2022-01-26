@@ -36,11 +36,11 @@
 
                                     <!-- PARTNERS FOUND CARD -->
                                     <div id="partnersFound">
-                                        <p v-if="searchPartnerMessage.message" class="w-full px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                        <p v-if="searchPartnerMessage.message" class="w-full px-2 mx-2 flex items-center font-semibold text-md text-gray-500 mb-1">
                                             {{ searchPartnerMessage.message }}
                                         </p>
                                         <div v-if="partnersFound.length > 0">
-                                            <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                            <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                                 <a :href="route('get-userPage', partner.id)" target="_blank">
                                                     <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                         <div class="flex items-center justify-between">
@@ -55,10 +55,10 @@
                                                                     </span>
                                                                 </div>
                                                             </div>
-                                                            <div v-if="user.role != null">
+                                                            <div v-if="partner.role != null">
                                                                 <div class="flex items-center">
                                                                     <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base">
-                                                                        {{ user.role }}
+                                                                        {{ partner.role }}
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -87,6 +87,13 @@
                                                             <span class="text-sm text-gray-500 dark:text-white ml-2">
                                                                 {{ partner.bio }}
                                                             </span>
+                                                        </div>
+                                                    </div>
+                                                    <div v-if="partner.role != null">
+                                                        <div class="flex items-center">
+                                                            <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base">
+                                                                {{ partner.role }}
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
