@@ -72,6 +72,8 @@
                     <option value="Marketing">Marketing</option>
                     <option value="Financeiro">Financeiro</option>
                     <option value="Jurídico">Jurídico</option>
+                    <option value="Inovador">Inovador</option>
+                    <option value="Empreendedor">Empreendedor</option>
                 </select>
             </div>
 

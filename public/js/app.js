@@ -23427,7 +23427,7 @@ __webpack_require__.r(__webpack_exports__);
         ano_nascimento: this.user.birthday.split("-")[0],
         photo: null
       }),
-      this_form_option_tags_value: ['Executivo', 'Programação', 'Design', 'Produto', 'Marketing', 'Financeiro', 'Jurídico'],
+      this_form_option_tags_value: ['Executivo', 'Programação', 'Design', 'Produto', 'Marketing', 'Financeiro', 'Jurídico', 'Inovador', 'Empreendedor'],
       photoPreview: null
     };
   },
@@ -28885,7 +28885,11 @@ var _hoisted_19 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
   value: "Financeiro"
 }, "Financeiro"), /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", {
   value: "Jurídico"
-}, "Jurídico")], -1
+}, "Jurídico"), /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", {
+  value: "Inovador"
+}, "Inovador"), /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", {
+  value: "Empreendedor"
+}, "Empreendedor")], -1
 /* HOISTED */
 );
 

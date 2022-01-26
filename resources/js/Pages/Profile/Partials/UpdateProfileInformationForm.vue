@@ -226,6 +226,8 @@
                     'Marketing',
                     'Financeiro',
                     'Jurídico',
+                    'Inovador',
+                    'Empreendedor'
                 ],
 
                 photoPreview: null,
