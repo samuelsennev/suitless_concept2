@@ -63,7 +63,7 @@
                                         <div id="users">
                                             <div v-if="usersFound.data.length > 0">
                                                 <div v-for="user in usersFound.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
-                                                    <a :href="route('get-userPage', user.id)" target="_blank">
+                                                    <a :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
                                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
@@ -108,7 +108,7 @@
                                         <div id="experiences" style="display: none;">
                                             <div v-if="experiencesFound.data.length > 0">
                                                 <div v-for="user in experiencesFound.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
-                                                    <a :href="route('get-userPage', user.id)" target="_blank">
+                                                    <a :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
                                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
@@ -158,7 +158,7 @@
                                         <div id="occupation_areas" style="display: none;">
                                             <div v-if="occupation_areasFound.data.length > 0">
                                                 <div v-for="user in occupation_areasFound.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
-                                                    <a :href="route('get-userPage', user.id)" target="_blank">
+                                                    <a :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
                                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">

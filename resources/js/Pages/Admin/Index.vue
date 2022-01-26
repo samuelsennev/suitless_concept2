@@ -141,7 +141,7 @@
                                                 </div>
                                                 <div class="flex mt-3">
                                                     <div v-for="userAllowed in usersAllowedToLogin" :key="userAllowed.id">
-                                                        <a :href="route('get-userPage', userAllowed.id)" target="_blank">
+                                                        <a :href="route('get-userPage', userAllowed.name.replaceAll(' ', '_'))" target="_blank">
                                                             <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userAllowed.profile_photo_url" :alt="userAllowed.name"/>
                                                         </a>
                                                     </div>
@@ -211,7 +211,7 @@
                                                 </div>
                                                 <div class="flex mt-3 -space-x-2">
                                                     <div v-for="userOnQueue in usersOnRegisterQueue" :key="userOnQueue.id" class="flex mt-3 -space-x-2">
-                                                        <a :href="route('get-userPage', userOnQueue.id)" target="_blank">
+                                                        <a :href="route('get-userPage', userOnQueue.name.replaceAll(' ', '_'))" target="_blank">
                                                             <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userOnQueue.profile_photo_url" :alt="userOnQueue.name"/>
                                                         </a>
                                                     </div>

@@ -36,32 +36,47 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div class="my-2 flex flex-center justify-between">
-                                                <div v-if="partnershipResponseMessage.message">
-                                                    <div class="mx-3">
-                                                        <div class="text-sm p-3 w-full my-auto inline-flex flex flex-col font-semibold text-sm bg-gray-50 rounded-lg shadow-lg text-center">
-                                                            <p class="flex mx-auto" style="word-wrap: break-word">
-                                                                {{ partnershipResponseMessage.message }}
-                                                            </p>
-                                                        </div>
+                                            <div v-if="partnershipResponseMessage.message">
+                                                <div class="mx-3">
+                                                    <div class="text-sm p-3 mb-3 w-full my-auto inline-flex flex flex-col font-semibold text-sm bg-gray-100 rounded-lg shadow-lg text-center">
+                                                        <p class="flex mx-auto" style="word-wrap: break-word">
+                                                            {{ partnershipResponseMessage.message }}
+                                                        </p>
                                                     </div>
                                                 </div>
-                                                <div class="w-full grid grid-cols-2">
-                                                    <button class="mx-2 rounded-2xl shadow-md" v-if="receivedInvite == true" @click="acceptPartnership(partnershipId)">
+                                            </div>
+                                            <div class="my-2 flex flex-center justify-between">
+                                                <div v-if="partnership == null" class="w-full">
+                                                    <button class="w-full rounded-2xl shadow-md bg-gray-200 hover:bg-gray-400" @click="sendInvite(userFound.id)">
                                                         <div class="text-sm">
                                                             <p 
                                                                 class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
-                                                                style="word-wrap: break-word; background-color: #ff7247; color: white">
-                                                                Aceitar Convite
+                                                                style="word-wrap: break-word;">
+                                                                Enviar Convite
                                                             </p>
                                                         </div>
                                                     </button>
-                                                    <button class="mx-2 rounded-2xl shadow-md bg-gray-400 hover:bg-gray-300 hover:text-white" v-if="sentInvite == true" @click="destroyPartnership(partnershipId)">
+                                                </div>
+
+                                                <div v-else-if="sentInvite == true" class="w-full">
+                                                    <button class="w-full rounded-2xl shadow-md bg-gray-400 hover:bg-gray-300 hover:text-white" v-if="sentInvite == true" @click="destroyPartnership(partnershipId)">
                                                         <div class="text-sm">
                                                             <p 
                                                                 class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm  text-gray-100 text-center" 
                                                                 style="word-wrap: break-word;">
                                                                 Cancelar Convite
+                                                            </p>
+                                                        </div>
+                                                    </button>
+                                                </div>
+                                                
+                                                <div v-else class="w-full grid grid-cols-2">
+                                                    <button class="mx-2 rounded-2xl shadow-md" v-if="receivedInvite == null" @click="acceptPartnership(partnershipId)">
+                                                        <div class="text-sm">
+                                                            <p 
+                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
+                                                                style="word-wrap: break-word; background-color: #ff7247; color: white">
+                                                                Aceitar Convite
                                                             </p>
                                                         </div>
                                                     </button>
@@ -74,15 +89,6 @@
                                                             </p>
                                                         </div>
                                                     </button>
-                                                    <button class="mx-2 rounded-2xl shadow-md bg-white hover:bg-gray-200" v-if="partnership == null" @click="sendInvite(userFound.id)">
-                                                        <div class="text-sm">
-                                                            <p 
-                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
-                                                                style="word-wrap: break-word;">
-                                                                Enviar Convite
-                                                            </p>
-                                                        </div>
-                                                    </button>
                                                     <a class="mx-2 rounded-2xl shadow-md bg-gray-200 hover:bg-gray-300 hover:text-white" v-if="partnership == true" :href="route('chat', {chat_with: userFound.name.split(' ')[0]})">
                                                         <div class="text-sm">
                                                             <p 
@@ -92,15 +98,6 @@
                                                             </p>
                                                         </div>
                                                     </a>
-                                                    <div v-else class="p-3">
-                                                        <div class="text-sm">
-                                                            <p 
-                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm bg-gray-200 rounded-lg shadow-lg text-center" 
-                                                                style="word-wrap: break-word">
-                                                                Inicie uma parceria com esse usuário para poder mandar uma mensagem
-                                                            </p>
-                                                        </div>
-                                                    </div>
                                                 </div>
                                             </div>
                                         </div>

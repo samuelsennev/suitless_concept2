@@ -102,7 +102,7 @@
                                                 <p class="float-left bg-gray-200 rounded-2xl shadow-md p-2">Voltar</p>
                                             </button>
                                             <div v-if="this.userActive != null" class="mt-3 w-full">
-                                                <a :href="route('get-userPage', this.userActive.id)" target="_blank">
+                                                <a :href="route('get-userPage', this.userActive.name.replaceAll(' ', '_'))" target="_blank">
                                                     <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">

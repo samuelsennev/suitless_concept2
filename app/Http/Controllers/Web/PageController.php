@@ -156,8 +156,12 @@ class PageController extends Controller
         ]);
     }
 
-    public function getUserPage($userId){
-        if($userId == Auth::user()->id){
+    public function getUserPage($userName){
+
+        $userNameExploded = explode("_", $userName);
+        $userName = implode(" ", $userNameExploded);
+        
+        if($userName == Auth::user()->name){
             return redirect()->route('my-profile');
         } else {
             $userFound = User::with(
@@ -169,7 +173,7 @@ class PageController extends Controller
                 'bio',
                 'role'
             )->where(
-                'users.id', '=', $userId
+                'users.name', '=', $userName
             )->first();
     
             if($userFound){    
@@ -177,7 +181,7 @@ class PageController extends Controller
                     'userFound' => $userFound,
                 ]);
             } else {
-                return 'esse usuário não existe...';
+                return 'Esse usuário não existe...';
             }
         }
     }

@@ -29,7 +29,7 @@ Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(funct
     Route::get('/parcerias', [PageController::class, 'showPartners'])->name('show-partners');
 
     Route::get('/my-profile', [PageController::class, 'myProfile'])->name('my-profile');
-    Route::get('/usuario/{userId}', [PageController::class, 'getUserPage'])->name('get-userPage');
+    Route::get('/usuario/{userName}', [PageController::class, 'getUserPage'])->name('get-userPage');
 
     Route::get('/sugestoes', [PageController::class, 'getSuggestionsPage'])->name('get-suggestionsPage');
     Route::get('/nos-avalie', [PageController::class, 'getFeedbackPage'])->name('get-feedbackPage');

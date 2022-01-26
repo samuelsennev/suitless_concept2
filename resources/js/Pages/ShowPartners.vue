@@ -41,7 +41,7 @@
                                         </p>
                                         <div v-if="partnersFound.length > 0">
                                             <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
-                                                <a :href="route('get-userPage', partner.id)" target="_blank">
+                                                <a :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" target="_blank">
                                                     <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">
@@ -75,7 +75,7 @@
 
                                     <!-- PARTNERS CARD -->
                                     <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
-                                        <a :href="route('get-userPage', partner.id)" target="_blank">
+                                        <a :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" target="_blank">
                                             <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                 <div class="flex items-center justify-between">
                                                     <div class="flex items-center">
