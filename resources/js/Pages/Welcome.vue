@@ -56,7 +56,7 @@
                         </div>
 
                         <div>
-                            <div class="mt-2 text-gray-600: text-sm">
+                            <div class="mt-2 text-gray-600 text-sm">
                                 <p class="text-center">
                                     Trocas de informações e parcerias feitas? Ao contrário do conhecimento, o tempo é algo que podemos perder. 
                                     Portanto, não pense muito. Junte as informações adquiridas com o seu time e acelera.
