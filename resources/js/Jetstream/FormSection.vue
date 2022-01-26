@@ -7,13 +7,13 @@
 
         <div class="mt-5 md:mt-0 md:col-span-2">
             <form @submit.prevent="$emit('submitted')">
-                <div class="px-4 py-5 bg-white sm:p-6 shadow-lg rounded-tl-lg rounded-tr-lg">
+                <div class="px-4 mx-2 py-5 bg-white sm:p-6 shadow-md rounded-tl-2xl rounded-tr-2xl">
                     <div class="grid grid-cols-3 gap-6">
                         <slot name="form"></slot>
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end px-4 py-3 bg-gray-50 text-right sm:px-6 shadow-lg rounded-bl-md rounded-br-md" v-if="hasActions">
+                <div class="flex items-center mx-2 justify-end px-4 py-3 bg-gray-50 text-right sm:px-6 shadow-md rounded-bl-2xl rounded-br-2xl" v-if="hasActions">
                     <slot name="actions"></slot>
                 </div>
             </form>

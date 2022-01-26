@@ -15,20 +15,20 @@
             <div class="col-span-6 sm:col-span-4">
                 <div v-if="userLinks.generated" id="links-check">
                     <div v-for="link in userLinks.generated" :key="link.id" id="links">
-                        <div class="w-full p-3 bg-gray-100 inline-block rounded-lg shadow-md mb-2">
+                        <div class="w-full p-3 bg-gray-100 inline-block rounded-2xl shadow-md mb-2">
                             <p class="inline-flex">{{ link.url }}</p>
                             <p class="inline-flex float-right">({{ link.status }})</p>
                         </div>
                     </div>
                 </div>
-                <div v-else-if="userLinks.message" class="p-3 bg-gray-100 rounded-lg shadow-md">
+                <div v-else-if="userLinks.message" class="p-3 bg-gray-100 rounded-2xl shadow-md">
                     <p>{{ userLinks.message }}</p>
                 </div>
                 <hr class="my-5">
                 <div v-if="numberOfAvailableLinks.length > 0">
                     <div class="grid grid-cols-2">
                         <jet-label name="link_label" class="text-base mt-2">Quantos links?</jet-label>
-                        <select name="qtd_links" id="qtd_links" class="bg-gray-100 border-none rounded-lg shadow-lg">
+                        <select name="qtd_links" id="qtd_links" class="bg-gray-100 border-none rounded-2xl shadow-md">
                             <option v-for="(text, index) in numberOfAvailableLinks" :key="text" :value="index + 1">
                                 {{ text }}
                             </option>

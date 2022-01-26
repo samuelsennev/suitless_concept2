@@ -10,13 +10,13 @@
 
         <template #form>
             <!-- Profile Photo -->
-            <div class="col-span-6 sm:col-span-4 mx-auto bg-gray-50 rounded-lg p-3 shadow-lg">
+            <div class="w-full col-span-6 sm:col-span-4 mx-auto bg-gray-50 rounded-2xl p-3 shadow-md">
                 <!-- Profile Photo File Input -->
                 <input type="file" class="hidden"
                             ref="photo"
                             @change="updatePhotoPreview">
 
-                <jet-label for="photo" value="Foto de perfil"/>
+                <jet-label for="photo" class="text-center" value="Foto de perfil"/>
 
                 <!-- Current Profile Photo -->
                 <div class="mt-2" v-show="! photoPreview">
@@ -30,13 +30,15 @@
                     </span>
                 </div>
 
-                <jet-secondary-button class="mt-2 mr-2" type="button" @click.prevent="selectNewPhoto">
-                    Escolher
-                </jet-secondary-button>
+                <div class="flex flex-cols justify-center">
+                    <jet-secondary-button class="mt-2 mx-2" type="button" @click.prevent="selectNewPhoto">
+                        Escolher
+                    </jet-secondary-button>
 
-                <jet-secondary-button type="button" class="mt-2" @click.prevent="deletePhoto" v-if="user.profile_photo_path">
-                    Apagar
-                </jet-secondary-button>
+                    <jet-secondary-button type="button mx-2" class="mt-2" @click.prevent="deletePhoto" v-if="user.profile_photo_path">
+                        Apagar
+                    </jet-secondary-button>
+                </div>
 
                 <jet-input-error :message="form.errors.photo" class="mt-2" />
             </div>
@@ -64,7 +66,7 @@
             <!-- ROLE FIELD -->
             <div class="col-span-6 sm:col-span-4">
                 <jet-label for="role" value="Com qual papel você mais se identifica?" />
-                <select name="role" id="role" class="w-full mt-1 border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm" required>
+                <select name="role" v-model="form.role" id="role" class="w-full mt-1 border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm" required>
                     <option v-for="value in this_form_option_tags_value" :key="value" :value="value" name="user_role">{{ value }}</option>
                 </select>
             </div>
