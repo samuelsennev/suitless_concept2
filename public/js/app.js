@@ -34674,9 +34674,9 @@ window.Echo = new laravel_echo__WEBPACK_IMPORTED_MODULE_0__["default"]({
   broadcaster: 'pusher',
   key: "myappkey",
   cluster: "mt1",
-  forceTLS: false,
-  wsHost: window.location.hostname,
-  wsPort: 6001
+  forceTLS: true,
+  wsHost: window.location.hostname // wsPort: 6001,
+
 });
 
 /***/ }),
