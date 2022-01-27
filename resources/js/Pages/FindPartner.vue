@@ -21,7 +21,7 @@
                                                     <jet-input-error :message="searchForm.errors.busca" class="pt-2 pl-3 font-semibold" />
                                                 </div>
                                                 <form class="p-2 text-md" v-on:submit.prevent="search()">
-                                                    <div class="mt-1 w-full inline-flex rounded-full mr-2">
+                                                    <div class="mt-2 w-full inline-flex rounded-full mr-2">
                                                         <div class="bg-gray-200 rounded-l-full">
                                                             <div class="py-2 px-2">
                                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#6b7280">
@@ -219,7 +219,7 @@
                                                                 <hr class="my-2">
                                                                 <p class="text-sm mt-3 text-gray-400">Mostre a Suitless para as pessoas :)</p>
                                                                 <p class="text-sm mt-3 text-gray-400">Encontrar alguém para o seu projeto ficará mais fácil e você não se frustrará com os resultados, além de estar ajudando outras pessoas que estão no mesmo barco.</p>
-                                                                <p class="text-sm mt-3 text-gray-400">É só gerar um convite dentro das <a :href="route('my-profile')" style="color: #FF7247">configurações do seu perfil</a> e convidar alguém...</p>
+                                                                <p class="text-sm mt-3 text-gray-400">É só gerar um convite dentro das <a :href="route('profile.show')" style="color: #FF7247">configurações do seu perfil</a> e convidar alguém...</p>
                                                             </div>
                                                         </div>
                                                     </div>

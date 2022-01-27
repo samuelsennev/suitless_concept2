@@ -18,7 +18,7 @@
                                             <!-- SEARCH PARTNERS FORM -->
                                             <form class="p-2 text-md" v-on:submit.prevent="searchPartners">
                                                 <p v-if="searchPartnerMessage.error" class="mb-3 my-auto text-center font-semibold rounded-full text-red-600"> {{ searchPartnerMessage.error }} </p>
-                                                <div class="mt-1 w-full inline-flex rounded-full mr-2">
+                                                <div class="mt-2 w-full inline-flex rounded-full mr-2">
                                                     <div class="bg-gray-200 rounded-l-full">
                                                         <div class="py-2 px-2">
                                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#6b7280">

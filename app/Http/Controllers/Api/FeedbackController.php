@@ -39,7 +39,7 @@ class FeedbackController extends Controller
             $feedback->save();
 
             return response()->json([
-                'success_message' => 'Feedback enviado! Você é incrível, ' . explode(' ', Auth::user()->name)[0] . '!'
+                'message' => 'Deu bom!'
             ], Response::HTTP_OK);
         }
     }

@@ -27,7 +27,7 @@ class SuggestionController extends Controller
 
             $suggestion->save();
             return response()->json([
-                'message' => 'Sugestão salva! Agradecemos de coração, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
+                'message' => 'Deu bom!'
             ], Response::HTTP_OK);
         }
     }

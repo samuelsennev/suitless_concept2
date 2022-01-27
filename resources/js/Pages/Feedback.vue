@@ -6,88 +6,112 @@
             </h2>
         </template>
 
-        <div class="py-12 mx-2">
-            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-white overflow-hidden shadow-xl rounded-lg">
-                    <div>
-                        <div class="p-6 sm:px-20 bg-white border-b border-gray-200">
-                            <div>
-                                <jet-application-logo class="block h-12 w-auto" />
-                            </div>
+        <div class="max-w-lg mx-auto mt-4">
+            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+                <div class="flex items-start justify-between">
+                    <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col">
+                                <div class="grid grid-cols-1">
+                                    <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
+                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                            <div class="flex items-center justify-between p-3">
+                                                <div class="flex items-center">
+                                                    <jet-application-logo class="block h-12 w-auto" />
+                                                    <div class="flex flex-col">
+                                                        <p class="font-bold text-md text-black dark:text-white ml-2">
+                                                            Time Suitless
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center">
+                                                    <div class="px-3 mb-2 text-sm sm:text-base md:text-base lg:text-base text-gray-500">
+                                                        Gostaria de nos dizer como está sendo a sua experiência aqui dentro da plataforma?
+                                                        <br><br>
+                                                        Pode ser algo trivial para você, mas para nós é super importante! Não queremos te forçar. Se não estiver afim, não precisa fazer. Mas se fizer, por favor, seja sincero ;)
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
 
-                            <div class="mt-8 text-2xl">
-                                Oi rs!
-                            </div>
+                                    <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
+                                        <div class="flex items-center">
+                                            <div class="ml-4 mb-2 text-lg text-gray-600 leading-7 font-semibold">Diga pra nós:</div>
+                                        </div>
+                                        <div class="shadow-md rounded-2xl p-2 bg-white dark:bg-gray-700 w-full">
+                                            <div class="text-base text-gray-500">
+                                                <form v-on:submit.prevent="sendFeedback()">
+                                                    <div class="p-3">
+                                                        <div class="flex items-center">
+                                                            <div class="text-base text-gray-600 leading-7 font-semibold">Como está sendo a sua experiência aqui com a gente?</div>
+                                                        </div>
+                                                        <div class="w-full my-3">
+                                                            <input class="w-full px-4 border-none outline-none bg-gray-200 rounded-lg" type="text" max-length="100" name="experience" id="experience" placeholder="Sua resposta">
+                                                            <jet-input-error :message="errorFormat(feedbackForm.errors.experience)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="flex items-center">
+                                                            <div class="text-base text-gray-600 leading-7 font-semibold">Como foi a sua experiência no ambiente "Encontrar"?</div>
+                                                        </div>
+                                                        <div class="w-full my-3">
+                                                            <input class="w-full px-4 border-none outline-none bg-gray-200 rounded-lg" type="text" max-length="100" name="ambiente_encontrar" id="ambiente_encontrar" placeholder="Sua resposta">
+                                                            <jet-input-error :message="errorFormat(feedbackForm.errors.ambiente_encontrar)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="flex items-center">
+                                                            <div class="text-base text-gray-600 leading-7 font-semibold">Como foi a sua experiência no ambiente "Parcerias"?</div>
+                                                        </div>
+                                                        <div class="w-full my-3">
+                                                            <input class="w-full px-4 border-none outline-none bg-gray-200 rounded-lg" type="text" max-length="100" name="ambiente_parcerias" id="ambiente_parcerias" placeholder="Sua resposta">
+                                                            <jet-input-error :message="errorFormat(feedbackForm.errors.ambiente_parcerias)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="flex items-center">
+                                                            <div class="text-base text-gray-600 leading-7 font-semibold">Encontrou quem estava procurando?</div>
+                                                        </div>
+                                                        <div class="w-full my-3">
+                                                            <input class="w-full px-4 border-none outline-none bg-gray-200 rounded-lg" type="text" max-length="100" name="resultado" id="resultado" placeholder="Sua resposta">
+                                                            <jet-input-error :message="errorFormat(feedbackForm.errors.resultado)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="flex items-center">
+                                                            <div class="text-base text-gray-600 leading-7 font-semibold">Após realizar uma parceria, você entrou em contato com a pessoa? Se sim, foi pelo chat?</div>
+                                                        </div>
+                                                        <div class="w-full my-3">
+                                                            <input class="w-full px-4 border-none outline-none bg-gray-200 rounded-lg" type="text" max-length="100" name="contato" id="contato" placeholder="Sua resposta">
+                                                            <jet-input-error :message="errorFormat(feedbackForm.errors.contato)" class="mt-2 font-semibold" />
+                                                        </div>
+                                                        <div class="flex items-center">
+                                                            <div class="text-base text-gray-600 leading-7 font-semibold">De 1 a 5, quanto você recomendaria a Suitless para algum amigo ou familiar?</div>
+                                                        </div>
+                                                        <div class="w-full my-3">
+                                                            <select class="w-full px-4 border-none outline-none bg-gray-200 rounded-lg" id="nivel_recomendacao" name="nivel_recomendacao">
+                                                                <option value="1" selected>1 - Nunca!</option>
+                                                                <option value="2">2 - Improvável.</option>
+                                                                <option value="3">3 - Talvez...</option>
+                                                                <option value="4">4 - Provável.</option>
+                                                                <option value="5">5 - O mundo precisa ver isso!</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="flex items-center justify-end text-right">
+                                                            <jet-action-message :on="feedbackResponse.message" class="mr-3">
+                                                                Valeuuu... É realmente muito importante para nós!
+                                                            </jet-action-message>
 
-                            <div class="mt-6 text-gray-500">
-                                Gostaria de nos dizer como está sendo a sua experiência aqui dentro da plataforma?
-                                <br><br>
-                                Pode ser algo trivial para você, mas para nós é super importante! Não queremos te forçar. Se não estiver afim, não precisa fazer. Mas se fizer, por favor, seja sincero ;)
-                                <br><br>
-                                Atenciosamente,
-                                <br>
-                                <p class="font-semibold" style="color: #FF7247">Time Suitless.</p> 
-                            </div>
-                        </div>
-
-                        <div class="bg-gray-200 bg-opacity-25 grid grid-cols-1">
-                            <span v-if="feedbackResponse.message" class="mx-auto my-3 p-3 bg-white rounded-lg shadow-lg text-lg text-grenn-400">{{ feedbackResponse.message }}</span>
-                            <form v-on:submit.prevent="sendFeedback()">
-                                <div class="p-6">
-                                    <div class="flex items-center">
-                                        <div class="ml-4 text-lg text-gray-600 leading-7 font-semibold">Como está sendo a sua experiência aqui com a gente?</div>
+                                                            <jet-button :class="{ 'opacity-25': feedbackForm.processing }" class="my-2 shadow-md">
+                                                                Enviar
+                                                            </jet-button>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="w-full p-3 my-3 bg-white rounded-lg shadow-lg">
-                                        <input class="w-full border-none outline-none bg-transparent rounded-lg" type="text" max-length="100" name="experience" id="experience" placeholder="Sua resposta">
-                                        <jet-input-error :message="errorFormat(feedbackForm.errors.experience)" class="mt-2 font-semibold" />
-                                    </div>
-                                    <div class="flex items-center">
-                                        <div class="ml-4 text-lg text-gray-600 leading-7 font-semibold">Como foi a sua experiência no ambiente "Encontrar"?</div>
-                                    </div>
-                                    <div class="w-full p-3 my-3 bg-white rounded-lg shadow-lg">
-                                        <input class="w-full border-none outline-none bg-transparent rounded-lg" type="text" max-length="100" name="ambiente_encontrar" id="ambiente_encontrar" placeholder="Sua resposta">
-                                        <jet-input-error :message="errorFormat(feedbackForm.errors.ambiente_encontrar)" class="mt-2 font-semibold" />
-                                    </div>
-                                    <div class="flex items-center">
-                                        <div class="ml-4 text-lg text-gray-600 leading-7 font-semibold">Como foi a sua experiência no ambiente "Parcerias"?</div>
-                                    </div>
-                                    <div class="w-full p-3 my-3 bg-white rounded-lg shadow-lg">
-                                        <input class="w-full border-none outline-none bg-transparent rounded-lg" type="text" max-length="100" name="ambiente_parcerias" id="ambiente_parcerias" placeholder="Sua resposta">
-                                        <jet-input-error :message="errorFormat(feedbackForm.errors.ambiente_parcerias)" class="mt-2 font-semibold" />
-                                    </div>
-                                    <div class="flex items-center">
-                                        <div class="ml-4 text-lg text-gray-600 leading-7 font-semibold">Encontrou quem estava procurando?</div>
-                                    </div>
-                                    <div class="w-full p-3 my-3 bg-white rounded-lg shadow-lg">
-                                        <input class="w-full border-none outline-none bg-transparent rounded-lg" type="text" max-length="100" name="resultado" id="resultado" placeholder="Sua resposta">
-                                        <jet-input-error :message="errorFormat(feedbackForm.errors.resultado)" class="mt-2 font-semibold" />
-                                    </div>
-                                    <div class="flex items-center">
-                                        <div class="ml-4 text-lg text-gray-600 leading-7 font-semibold">Após realizar uma parceria, você entrou em contato com a pessoa? Se sim, foi pelo chat?</div>
-                                    </div>
-                                    <div class="w-full p-3 my-3 bg-white rounded-lg shadow-lg">
-                                        <input class="w-full border-none outline-none bg-transparent rounded-lg" type="text" max-length="100" name="contato" id="contato" placeholder="Sua resposta">
-                                        <jet-input-error :message="errorFormat(feedbackForm.errors.contato)" class="mt-2 font-semibold" />
-                                    </div>
-                                    <div class="flex items-center">
-                                        <div class="ml-4 text-lg text-gray-600 leading-7 font-semibold">De 1 a 5, quanto você recomendaria a Suitless para algum amigo ou familiar?</div>
-                                    </div>
-                                    <div class="w-full p-3 my-3 bg-white rounded-lg shadow-lg">
-                                        <select class="w-full border-none outline-none bg-transparent rounded-lg" id="nivel_recomendacao" name="nivel_recomendacao">
-                                            <option value="1" selected>1 - Nunca!</option>
-                                            <option value="2">2 - Improvável.</option>
-                                            <option value="3">3 - Talvez...</option>
-                                            <option value="4">4 - Provável.</option>
-                                            <option value="5">5 - O mundo precisa ver isso!</option>
-                                        </select>
-                                    </div>
-                                    <button class="w-full mt-4 mb-2 p-3 rounded-lg shadow-lg bg-gray-200 hover:bg-gray-300 hover:text-white font-semibold text-lg" type="submit">Enviar</button>
                                 </div>
-                            </form>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </main>
         </div>
     </app-layout>
 </template>
@@ -96,12 +120,16 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
+    import JetActionMessage from '@/Jetstream/ActionMessage.vue'
+    import JetButton from '@/Jetstream/Button.vue'
     import JetInputError from '@/Jetstream/InputError.vue'
 
     export default defineComponent({
         components: {
             AppLayout,
             JetApplicationLogo,
+            JetActionMessage,
+            JetButton,
             JetInputError,
         },
 
@@ -119,7 +147,7 @@
                 }),
 
                 feedbackResponse: {
-                    message: "",
+                    message: ""
                 }
             }
         },
@@ -143,16 +171,6 @@
                 }).then(response => {
                     if(response.data.errors){
                         this.feedbackForm.errors = response.data.errors
-                        document.getElementById('experience').value = ''
-                        document.getElementById('ambiente_encontrar').value = ''
-                        document.getElementById('ambiente_parcerias').value = ''
-                        document.getElementById('resultado').value = ''
-                        document.getElementById('contato').value = ''
-                        document.getElementById('nivel_recomendacao').value = 1
-
-                        this.feedbackResponse.message = response.data.error_message
-
-                        document.documentElement.scrollTop
                     } else {
                         if(response.data.message != null || response.data.message != []){
                             document.getElementById('experience').value = ''
@@ -162,9 +180,7 @@
                             document.getElementById('contato').value = ''
                             document.getElementById('nivel_recomendacao').value = 1
 
-                            this.feedbackResponse.message = response.data.success_message
-
-                            document.getElementById("navbar").scrollIntoView()
+                            this.feedbackResponse.message = response.data.message
                         }
                     }
                 })
