@@ -53,10 +53,18 @@
                                                                         <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                             {{ userFound.name }}
                                                                         </span>
-                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
-                                                                            {{ userFound.bio }}
+                                                                        <span v-if="userFound.chat_notification && userFound.chat_notification == true" class="text-sm font-semibold text-gray-500 dark:text-white ml-2">
+                                                                            {{ userFound.last_message }}
+                                                                        </span>
+                                                                        <span v-else class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                            {{ userFound.last_message }}
                                                                         </span>
                                                                     </div>
+                                                                </div>
+                                                            </div>
+                                                            <div v-if="userFound.chatNotificationCounter && userFound.chatNotificationCounter > 0" class="flex items-center justify-between">
+                                                                <div class="flex items-center mx-2">
+                                                                    <span class="rounded-full h-5 w-5 text-sm text-center font-semibold" style="background-color: #FF7247; color: white">{{ userFound.chatNotificationCounter }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -78,16 +86,17 @@
                                                                     <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                         {{ user.name }}
                                                                     </span>
-                                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                    <span v-if="user.chat_notification && user.chat_notification == true" class="text-sm font-semibold text-black dark:text-white ml-2">
+                                                                        {{ user.last_message }}
+                                                                    </span>
+                                                                    <span v-else class="text-sm text-gray-500 dark:text-white ml-2">
                                                                         {{ user.last_message }}
                                                                     </span>
                                                                 </div>
                                                             </div>
-                                                            <div v-if="user.role != null">
-                                                                <div class="flex items-center">
-                                                                    <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base">
-                                                                        {{ user.role }}
-                                                                    </div>
+                                                            <div v-if="user.chatNotificationCounter && user.chatNotificationCounter > 0" class="flex items-center justify-between">
+                                                                <div class="flex items-center mx-2">
+                                                                    <span class="rounded-full h-5 w-5 text-sm text-center font-semibold" style="background-color: #FF7247; color: white">{{ user.chatNotificationCounter }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -99,12 +108,12 @@
                                         <!-- CHAT ITSELF -->
                                         <div class="w-full rounded-2xl flex flex-col" id="messageBox" style="display: none">
                                             <button @click="exitChat()" class="font-semibold pt-3 mb-2">
-                                                <p class="float-left bg-gray-200 rounded-2xl shadow-md p-2">Voltar</p>
+                                                <p class="float-left bg-gray-200 rounded-2xl shadow-md hover:bg-gray-300 p-2">Voltar</p>
                                             </button>
                                             <div v-if="this.userActive != null" class="mt-3 w-full">
-                                                <a :href="route('get-userPage', this.userActive.name.replaceAll(' ', '_'))" target="_blank">
-                                                    <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
-                                                        <div class="flex items-center justify-between">
+                                                <div class="shadow-t-md rounded-t-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                    <div class="flex items-center justify-between">
+                                                        <a :href="route('get-userPage', this.userActive.name.replaceAll(' ', '_'))" target="_blank">
                                                             <div class="flex items-center">
                                                                 <img :src="this.userActive.profile_photo_url" :alt="this.userActive.name" class="h-12 w-12 rounded-full mx-auto inline-block">
                                                                 <div class="flex flex-col">
@@ -113,19 +122,19 @@
                                                                     </span>
                                                                 </div>
                                                             </div>
-                                                            <div v-if="this.userActive.role != null">
-                                                                <div class="flex items-center">
-                                                                    <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base">
-                                                                        {{ this.userActive.role }}
-                                                                    </div>
+                                                        </a>
+                                                        <div v-if="this.userActive.role != null">
+                                                            <div class="flex items-center">
+                                                                <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base">
+                                                                    {{ this.userActive.role }}
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </a>
+                                                </div>
                                             </div>
                                             <!-- Messages -->
-                                            <div class="messages mt-2 w-full p-6 flex flex-col bg-white rounded-t-2xl shadow-md overflow-y-auto overflow-hidden">
+                                            <div class="messages w-full flex flex-col bg-white border-t border-gray-200 overflow-y-auto p-6 overflow-y-auto overflow-hidden">
                                                 <div 
                                                     v-for="message in messages" :key="message.id"
                                                     :class="(message.user_from == auth.user.id) ? 'text-right' : ''"
@@ -273,7 +282,7 @@
 
             loadMessages: async function(userId) {
                 // THIS->USER JOINS THE CHAT
-                this.user.isChatOpen = TextTrackCueList
+                this.user.isChatOpen = true
 
                 document.getElementById('header').style.display = 'none';
                 document.getElementById('partners').style.display = 'none';
@@ -291,7 +300,7 @@
                     this.messages = response.data.messages;
                 })
 
-                // FIND THE OTHER USER INSIDE USER'S ARRAY
+                // FIND THE OTHER USER_TO INSIDE USER'S ARRAY
                 const user = this.users.data.filter((user) => {
                     if(user.id === userId) {
                         return user;
@@ -334,6 +343,14 @@
                             'content': this.message,
                             'created_at': new Date().toISOString(),
                             'updated_at': new Date().toISOString(),
+                        })
+
+                        this.users.data.filter((user) => {
+                            if(user.id == this.userActive.id) {
+                                user.last_message = "Você: " + this.message
+                            } else if(user.id == this.user.id) {
+                                user.last_message = this.message
+                            }
                         })
 
                         this.message = '';
@@ -379,7 +396,11 @@
                     this.users.data.filter((user) => {
                         axios.get(route('api.getUserLastMessage', user.id)).then(response => {
                             if(response.data.last_message != null){
-                                user.last_message = response.data.last_message
+                                if(response.data.last_message.user_from == user.id){
+                                    user.last_message = response.data.last_message.content
+                                } else {
+                                    user.last_message = "Você: " + response.data.last_message.content
+                                }
                             } else {
                                 user.last_message = `Dê um oi para ${user.name}!`
                             }
@@ -400,12 +421,12 @@
                 }
             })
 
+            // Load more partners result from search from
             window.addEventListener('scroll', debounce((e) => {
                 let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
 
                 if(pixelsFromBottom < 1){
 
-                    // If the logged user is seeing a specific div and this div has more than 10 results (set by pagination), load more content for this div
                     if(document.getElementById('partners').style.display == '' && this.users.total > 7){
                         if(this.users.next_page_url !== null){
 
@@ -425,10 +446,19 @@
 
             Echo.private(`user.${this.user.id}`).listen('.SendMessage', async (e) => {
                 if(this.userActive && this.userActive.id === e.message.user_from) {
-                    // userActive sending messages to this->user
-                    // userActive and this->user in the same chatbox
+                    // userActive sending messages to userLogged
                     if(this.user.isChatOpen == true){
+                        // userActive and userLogged in the same chatbox
                         await this.messages.push(e.message)
+
+                        this.users.data.filter((user) => {
+                            if(user.id == this.userActive.id) {
+                                user.last_message = e.message.content
+                            } else if(user.id == this.user.id) {
+                                user.last_message = e.message.content
+                            }
+                        })
+
                         this.scrollToBottom()
                     } else {
                         const user = this.users.data.filter((user) => {
@@ -445,6 +475,8 @@
                                 user[0].last_notification = response.data.last_notification
                             });
 
+                            user[0].last_message = e.message.content
+
                             user[0].chat_notification = true
                             if(user[0].chatNotificationCounter){
                                 user[0].chatNotificationCounter += 1
@@ -458,7 +490,7 @@
                         this.$page.props.user.chat_notifications = true
                     }
                 } else {
-                    // other user sending messages to this->user
+                    // a new user sending messages to userLogged
                     const user = this.users.data.filter((user) => {
                         if(user.id === e.message.user_from) {
                             return user;
@@ -472,6 +504,8 @@
                         }).then(response => {
                             user[0].last_notification = response.data.last_notification
                         });
+
+                        user[0].last_message = e.message.content
 
                         user[0].chat_notification = true
                         if(user[0].chatNotificationCounter){

@@ -1204,6 +1204,10 @@ select {
 	margin-left: 0.75rem;
 	margin-right: 0.75rem;
 }
+.mx-5 {
+	margin-left: 1.25rem;
+	margin-right: 1.25rem;
+}
 .ml-3 {
 	margin-left: 0.75rem;
 }
@@ -2151,8 +2155,17 @@ select {
 .ease-in {
 	transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }
+.hover\:mb-2:hover {
+	margin-bottom: 0.5rem;
+}
 .hover\:cursor-pointer:hover {
 	cursor: pointer;
+}
+.hover\:border-b:hover {
+	border-bottom-width: 1px;
+}
+.hover\:border-b-2:hover {
+	border-bottom-width: 2px;
 }
 .hover\:border-gray-300:hover {
 	--tw-border-opacity: 1;

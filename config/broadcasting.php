@@ -41,7 +41,7 @@ return [
                 'encrypted' => false,
                 'host' => env('APP_URL'),
                 'port' => 6001,
-                'scheme' => env('PUSHER_SCHEME')
+                'scheme' => 'http'
             ],
         ],
 

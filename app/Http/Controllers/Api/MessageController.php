@@ -64,12 +64,8 @@ class MessageController extends Controller
         )->orderBy('created_at', 'DESC')->first();
 
         if($last_message){
-            if($last_message->user_from == Auth::user()->id){
-                $last_message->content = "Você: " . $last_message->content;
-            }
-
             return response()->json([
-                'last_message' => $last_message->content
+                'last_message' => ['user_from' => $last_message->user_from, 'content' => $last_message->content]
             ], Response::HTTP_OK);
         } else {
             return response()->json([

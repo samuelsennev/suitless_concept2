@@ -21953,7 +21953,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context.prev = _context.next) {
               case 0:
                 // THIS->USER JOINS THE CHAT
-                this.user.isChatOpen = TextTrackCueList;
+                this.user.isChatOpen = true;
                 document.getElementById('header').style.display = 'none';
                 document.getElementById('partners').style.display = 'none';
                 document.getElementById('searchDiv').style.display = 'none';
@@ -21970,7 +21970,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 });
 
               case 9:
-                // FIND THE OTHER USER INSIDE USER'S ARRAY
+                // FIND THE OTHER USER_TO INSIDE USER'S ARRAY
                 user = this.users.data.filter(function (user) {
                   if (user.id === userId) {
                     return user;
@@ -22031,6 +22031,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                       'content': _this3.message,
                       'created_at': new Date().toISOString(),
                       'updated_at': new Date().toISOString()
+                    });
+
+                    _this3.users.data.filter(function (user) {
+                      if (user.id == _this3.userActive.id) {
+                        user.last_message = "Você: " + _this3.message;
+                      } else if (user.id == _this3.user.id) {
+                        user.last_message = _this3.message;
+                      }
                     });
 
                     _this3.message = '';
@@ -22110,7 +22118,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         _this4.users.data.filter(function (user) {
           axios__WEBPACK_IMPORTED_MODULE_3___default().get(route('api.getUserLastMessage', user.id)).then(function (response) {
             if (response.data.last_message != null) {
-              user.last_message = response.data.last_message;
+              if (response.data.last_message.user_from == user.id) {
+                user.last_message = response.data.last_message.content;
+              } else {
+                user.last_message = "Você: " + response.data.last_message.content;
+              }
             } else {
               user.last_message = "D\xEA um oi para ".concat(user.name, "!");
             }
@@ -22130,12 +22142,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
         _this4.orderedByNotificDesc();
       }
-    });
+    }); // Load more partners result from search from
+
     window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_6__.debounce)(function (e) {
       var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
       if (pixelsFromBottom < 1) {
-        // If the logged user is seeing a specific div and this div has more than 10 results (set by pagination), load more content for this div
         if (document.getElementById('partners').style.display == '' && _this4.users.total > 7) {
           if (_this4.users.next_page_url !== null) {
             axios__WEBPACK_IMPORTED_MODULE_3___default().get(_this4.users.next_page_url + '&loadMore=true').then(function (response) {
@@ -22158,12 +22170,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context4.prev = _context4.next) {
               case 0:
                 if (!(_this4.userActive && _this4.userActive.id === e.message.user_from)) {
-                  _context4.next = 17;
+                  _context4.next = 19;
                   break;
                 }
 
                 if (!(_this4.user.isChatOpen == true)) {
-                  _context4.next = 7;
+                  _context4.next = 8;
                   break;
                 }
 
@@ -22171,12 +22183,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 return _this4.messages.push(e.message);
 
               case 4:
+                _this4.users.data.filter(function (user) {
+                  if (user.id == _this4.userActive.id) {
+                    user.last_message = e.message.content;
+                  } else if (user.id == _this4.user.id) {
+                    user.last_message = e.message.content;
+                  }
+                });
+
                 _this4.scrollToBottom();
 
-                _context4.next = 15;
+                _context4.next = 17;
                 break;
 
-              case 7:
+              case 8:
                 user = _this4.users.data.filter(function (user) {
                   if (user.id === e.message.user_from) {
                     return user;
@@ -22184,11 +22204,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 });
 
                 if (!user) {
-                  _context4.next = 14;
+                  _context4.next = 16;
                   break;
                 }
 
-                _context4.next = 11;
+                _context4.next = 12;
                 return axios__WEBPACK_IMPORTED_MODULE_3___default().post(route('api.storeChatNotification'), {
                   'user_from': user[0].id,
                   'user_to': _this4.user.id
@@ -22196,7 +22216,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   user[0].last_notification = response.data.last_notification;
                 });
 
-              case 11:
+              case 12:
+                user[0].last_message = e.message.content;
                 user[0].chat_notification = true;
 
                 if (user[0].chatNotificationCounter) {
@@ -22209,15 +22230,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   'user_from': user[0].id
                 });
 
-              case 14:
+              case 16:
                 _this4.$page.props.user.chat_notifications = true;
 
-              case 15:
-                _context4.next = 25;
+              case 17:
+                _context4.next = 28;
                 break;
 
-              case 17:
-                // other user sending messages to this->user
+              case 19:
+                // a new user sending messages to userLogged
                 _user = _this4.users.data.filter(function (user) {
                   if (user.id === e.message.user_from) {
                     return user;
@@ -22225,11 +22246,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 });
 
                 if (!_user) {
-                  _context4.next = 24;
+                  _context4.next = 27;
                   break;
                 }
 
-                _context4.next = 21;
+                _context4.next = 23;
                 return axios__WEBPACK_IMPORTED_MODULE_3___default().post(route('api.storeChatNotification'), {
                   'user_from': _user[0].id,
                   'user_to': _this4.user.id
@@ -22237,7 +22258,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _user[0].last_notification = response.data.last_notification;
                 });
 
-              case 21:
+              case 23:
+                _user[0].last_message = e.message.content;
                 _user[0].chat_notification = true;
 
                 if (_user[0].chatNotificationCounter) {
@@ -22250,13 +22272,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   'user_from': _user[0].id
                 });
 
-              case 24:
+              case 27:
                 _this4.$page.props.user.chat_notifications = true;
 
-              case 25:
+              case 28:
                 _this4.orderedByNotificDesc();
 
-              case 26:
+              case 29:
               case "end":
                 return _context4.stop();
             }
@@ -29766,48 +29788,77 @@ var _hoisted_24 = {
   "class": "font-bold text-md text-black dark:text-white ml-2"
 };
 var _hoisted_25 = {
+  key: 0,
+  "class": "text-sm font-semibold text-gray-500 dark:text-white ml-2"
+};
+var _hoisted_26 = {
+  key: 1,
   "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
+var _hoisted_27 = {
+  key: 0,
+  "class": "flex items-center justify-between"
+};
+var _hoisted_28 = {
+  "class": "flex items-center mx-2"
+};
+var _hoisted_29 = {
+  "class": "rounded-full h-5 w-5 text-sm text-center font-semibold",
+  style: {
+    "background-color": "#FF7247",
+    "color": "white"
+  }
+};
 
-var _hoisted_26 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
+var _hoisted_30 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
   "class": "my-3 border"
 }, null, -1
 /* HOISTED */
 );
 
-var _hoisted_27 = {
+var _hoisted_31 = {
   id: "partners"
 };
-var _hoisted_28 = ["onClick"];
-var _hoisted_29 = {
+var _hoisted_32 = ["onClick"];
+var _hoisted_33 = {
   "class": "shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200"
 };
-var _hoisted_30 = {
+var _hoisted_34 = {
   "class": "flex items-center justify-between"
 };
-var _hoisted_31 = {
+var _hoisted_35 = {
   "class": "flex items-center"
 };
-var _hoisted_32 = ["src", "alt"];
-var _hoisted_33 = {
+var _hoisted_36 = ["src", "alt"];
+var _hoisted_37 = {
   "class": "flex flex-col"
 };
-var _hoisted_34 = {
+var _hoisted_38 = {
   "class": "font-bold text-md text-black dark:text-white ml-2"
 };
-var _hoisted_35 = {
+var _hoisted_39 = {
+  key: 0,
+  "class": "text-sm font-semibold text-black dark:text-white ml-2"
+};
+var _hoisted_40 = {
+  key: 1,
   "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
-var _hoisted_36 = {
-  key: 0
+var _hoisted_41 = {
+  key: 0,
+  "class": "flex items-center justify-between"
 };
-var _hoisted_37 = {
-  "class": "flex items-center"
+var _hoisted_42 = {
+  "class": "flex items-center mx-2"
 };
-var _hoisted_38 = {
-  "class": "p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base"
+var _hoisted_43 = {
+  "class": "rounded-full h-5 w-5 text-sm text-center font-semibold",
+  style: {
+    "background-color": "#FF7247",
+    "color": "white"
+  }
 };
-var _hoisted_39 = {
+var _hoisted_44 = {
   "class": "w-full rounded-2xl flex flex-col",
   id: "messageBox",
   style: {
@@ -29815,61 +29866,61 @@ var _hoisted_39 = {
   }
 };
 
-var _hoisted_40 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "float-left bg-gray-200 rounded-2xl shadow-md p-2"
+var _hoisted_45 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "float-left bg-gray-200 rounded-2xl shadow-md hover:bg-gray-300 p-2"
 }, "Voltar", -1
 /* HOISTED */
 );
 
-var _hoisted_41 = [_hoisted_40];
-var _hoisted_42 = {
+var _hoisted_46 = [_hoisted_45];
+var _hoisted_47 = {
   key: 0,
   "class": "mt-3 w-full"
 };
-var _hoisted_43 = ["href"];
-var _hoisted_44 = {
-  "class": "shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200"
-};
-var _hoisted_45 = {
-  "class": "flex items-center justify-between"
-};
-var _hoisted_46 = {
-  "class": "flex items-center"
-};
-var _hoisted_47 = ["src", "alt"];
 var _hoisted_48 = {
-  "class": "flex flex-col"
+  "class": "shadow-t-md rounded-t-2xl p-3 bg-white dark:bg-gray-700 w-full"
 };
 var _hoisted_49 = {
-  "class": "font-bold text-md text-black dark:text-white ml-2"
+  "class": "flex items-center justify-between"
 };
-var _hoisted_50 = {
-  key: 0
-};
+var _hoisted_50 = ["href"];
 var _hoisted_51 = {
   "class": "flex items-center"
 };
-var _hoisted_52 = {
-  "class": "p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base"
-};
+var _hoisted_52 = ["src", "alt"];
 var _hoisted_53 = {
-  "class": "messages mt-2 w-full p-6 flex flex-col bg-white rounded-t-2xl shadow-md overflow-y-auto overflow-hidden"
+  "class": "flex flex-col"
 };
 var _hoisted_54 = {
-  "class": "block mt-1 text-xs text-gray-400"
+  "class": "font-bold text-md text-black dark:text-white ml-2"
 };
 var _hoisted_55 = {
+  key: 0
+};
+var _hoisted_56 = {
+  "class": "flex items-center"
+};
+var _hoisted_57 = {
+  "class": "p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base"
+};
+var _hoisted_58 = {
+  "class": "messages w-full flex flex-col bg-white border-t border-gray-200 overflow-y-auto p-6 overflow-y-auto overflow-hidden"
+};
+var _hoisted_59 = {
+  "class": "block mt-1 text-xs text-gray-400"
+};
+var _hoisted_60 = {
   key: 1,
   "class": "w-full bg-white p-3 rounded-b-2xl shadow-md border-t border-gray-200"
 };
-var _hoisted_56 = {
+var _hoisted_61 = {
   "class": "mb-3 font-semibold"
 };
-var _hoisted_57 = {
+var _hoisted_62 = {
   "class": "flex overflow-hidden"
 };
 
-var _hoisted_58 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+var _hoisted_63 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
   type: "submit",
   "class": "px-6 rounded-md bg-indigo-500 hover:bg-indigo-600 text-white py-2"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
@@ -29887,49 +29938,49 @@ var _hoisted_58 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_59 = {
+var _hoisted_64 = {
   key: 1
 };
-var _hoisted_60 = {
+var _hoisted_65 = {
   "class": "mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3"
 };
-var _hoisted_61 = {
+var _hoisted_66 = {
   "class": "shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full"
 };
-var _hoisted_62 = {
+var _hoisted_67 = {
   "class": "flex items-center justify-between"
 };
-var _hoisted_63 = {
+var _hoisted_68 = {
   "class": "flex items-center"
 };
-var _hoisted_64 = {
+var _hoisted_69 = {
   "class": "flex flex-col"
 };
-var _hoisted_65 = {
+var _hoisted_70 = {
   "class": "ml-2"
 };
 
-var _hoisted_66 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_71 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "text-md text-black dark:text-white"
 }, " Você não tem nenhuma parceria :( ", -1
 /* HOISTED */
 );
 
-var _hoisted_67 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
+var _hoisted_72 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
   "class": "my-2"
 }, null, -1
 /* HOISTED */
 );
 
-var _hoisted_68 = {
+var _hoisted_73 = {
   "class": "text-sm mt-3 text-gray-400"
 };
 
-var _hoisted_69 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)("Entre em ");
+var _hoisted_74 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)("Entre em ");
 
-var _hoisted_70 = ["href"];
+var _hoisted_75 = ["href"];
 
-var _hoisted_71 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(", procure por alguém, envie um pedido de parceria e acelera!");
+var _hoisted_76 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(", procure por alguém, envie um pedido de parceria e acelera!");
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _this = this;
@@ -29970,14 +30021,18 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         /* PROPS */
         , _hoisted_22), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_23, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_24, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(userFound.name), 1
         /* TEXT */
-        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_25, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(userFound.bio), 1
+        ), userFound.chat_notification && userFound.chat_notification == true ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_25, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(userFound.last_message), 1
         /* TEXT */
-        )])])])])], 8
+        )) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_26, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(userFound.last_message), 1
+        /* TEXT */
+        ))])])]), userFound.chatNotificationCounter && userFound.chatNotificationCounter > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_27, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_28, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_29, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(userFound.chatNotificationCounter), 1
+        /* TEXT */
+        )])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])], 8
         /* PROPS */
         , _hoisted_18)]);
       }), 128
       /* KEYED_FRAGMENT */
-      )), _hoisted_26])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PARTNERS OUT OF SEARCH CARD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_27, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.users.data, function (user) {
+      )), _hoisted_30])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PARTNERS OUT OF SEARCH CARD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_31, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.users.data, function (user) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
           key: user.id,
           "class": "mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4"
@@ -29985,44 +30040,46 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           onClick: function onClick() {
             _ctx.loadMessages(user.id);
           }
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_29, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_30, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_31, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_33, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_34, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_35, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
           src: user.profile_photo_url,
           alt: user.name,
           "class": "h-12 w-12 rounded-full mx-auto inline-block"
         }, null, 8
         /* PROPS */
-        , _hoisted_32), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_33, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_34, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.name), 1
+        , _hoisted_36), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_37, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_38, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.name), 1
         /* TEXT */
-        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_35, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.last_message), 1
+        ), user.chat_notification && user.chat_notification == true ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_39, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.last_message), 1
         /* TEXT */
-        )])]), user.role != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_36, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_37, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_38, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.role), 1
+        )) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_40, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.last_message), 1
+        /* TEXT */
+        ))])]), user.chatNotificationCounter && user.chatNotificationCounter > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_41, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_42, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_43, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.chatNotificationCounter), 1
         /* TEXT */
         )])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])], 8
         /* PROPS */
-        , _hoisted_28)]);
+        , _hoisted_32)]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" CHAT ITSELF "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_39, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      ))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" CHAT ITSELF "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_44, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
         onClick: _cache[1] || (_cache[1] = function ($event) {
           return _ctx.exitChat();
         }),
         "class": "font-semibold pt-3 mb-2"
-      }, _hoisted_41), _this.userActive != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_42, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
+      }, _hoisted_46), _this.userActive != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_47, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_48, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_49, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
         href: _ctx.route('get-userPage', _this.userActive.name.replaceAll(' ', '_')),
         target: "_blank"
-      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_44, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_45, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_46, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_51, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
         src: _this.userActive.profile_photo_url,
         alt: _this.userActive.name,
         "class": "h-12 w-12 rounded-full mx-auto inline-block"
       }, null, 8
       /* PROPS */
-      , _hoisted_47), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_48, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_49, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_this.userActive.name), 1
+      , _hoisted_52), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_53, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_54, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_this.userActive.name), 1
       /* TEXT */
-      )])]), _this.userActive.role != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_50, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_51, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_52, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_this.userActive.role), 1
-      /* TEXT */
-      )])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])], 8
+      )])])], 8
       /* PROPS */
-      , _hoisted_43)])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Messages "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_53, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.messages, function (message) {
+      , _hoisted_50), _this.userActive.role != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_55, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_56, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_57, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_this.userActive.role), 1
+      /* TEXT */
+      )])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Messages "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_58, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.messages, function (message) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
           key: message.id,
           "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)([message.user_from == _ctx.auth.user.id ? 'text-right' : '', "w-full mb-3 message"])
@@ -30034,20 +30091,20 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           }
         }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(message.content), 3
         /* TEXT, CLASS */
-        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_54, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(message.created_at)), 1
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_59, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(message.created_at)), 1
         /* TEXT */
         )], 2
         /* CLASS */
         );
       }), 128
       /* KEYED_FRAGMENT */
-      ))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" SEND MESSAGE FORM "), _ctx.userActive ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_55, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_56, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.error.message), 1
+      ))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" SEND MESSAGE FORM "), _ctx.userActive ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_60, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_61, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.error.message), 1
       /* TEXT */
       ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
         onSubmit: _cache[3] || (_cache[3] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function () {
           return _ctx.sendMessage && _ctx.sendMessage.apply(_ctx, arguments);
         }, ["prevent"]))
-      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_57, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_62, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
         "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
           return _ctx.message = $event;
         }),
@@ -30055,16 +30112,16 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         "class": "flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-gray-300 focus:outline-none rounded-md"
       }, null, 512
       /* NEED_PATCH */
-      ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.message]]), _hoisted_58])], 32
+      ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.message]]), _hoisted_63])], 32
       /* HYDRATE_EVENTS */
-      )])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_59, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_60, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_61, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_62, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_63, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_64, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_65, [_hoisted_66, _hoisted_67, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_68, [_hoisted_69, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
+      )])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_64, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_65, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_66, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_67, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_68, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_69, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_70, [_hoisted_71, _hoisted_72, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_73, [_hoisted_74, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
         href: _ctx.route('find-partners'),
         style: {
           "color": "#FF7247"
         }
       }, "encontrar parceiros", 8
       /* PROPS */
-      , _hoisted_70), _hoisted_71])])])])])])])]))])])])])])])])];
+      , _hoisted_75), _hoisted_76])])])])])])])]))])])])])])])])];
     }),
     _: 1
     /* STABLE */
