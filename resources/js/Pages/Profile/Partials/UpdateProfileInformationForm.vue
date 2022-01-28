@@ -65,9 +65,9 @@
 
             <!-- ROLE FIELD -->
             <div class="col-span-6 sm:col-span-4">
-                <jet-label for="role" value="Com qual papel você mais se identifica?" />
-                <select name="role" v-model="form.role" id="role" class="w-full mt-1 border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm" required>
-                    <option v-for="value in this_form_option_tags_value" :key="value" :value="value" name="user_role">{{ value }}</option>
+                <jet-label for="atuacao" value="Com qual papel você mais se identifica?" />
+                <select name="atuacao" v-model="form.role" id="atuacao" class="w-full mt-1 border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm" required>
+                    <option v-for="value in form_option_tags_value" :key="value" name="atuacao_usuario" :value="value">{{ value }}</option>
                 </select>
             </div>
 
@@ -218,7 +218,7 @@
                     photo: null,
                 }),
 
-                this_form_option_tags_value: [
+                form_option_tags_value: [
                     'Executivo',
                     'Programação',
                     'Design',
@@ -239,6 +239,8 @@
                 if (this.$refs.photo) {
                     this.form.photo = this.$refs.photo.files[0]
                 }
+
+                this.form.atuacao = document.querySelector('#atuacao').value
 
                 this.form.post(route('user-profile-information.update'), {
                     errorBag: 'updateProfileInformation',
@@ -283,9 +285,10 @@
         },
 
         mounted() {
-            document.getElementsByName('user_role').forEach(option => {
+            document.getElementsByName('atuacao_usuario').forEach(option => {
                 if(option._value == this.user.role){
                     option.selected = true
+                    return
                 }
             });
 

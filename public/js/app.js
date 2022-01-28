@@ -21953,7 +21953,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             switch (_context.prev = _context.next) {
               case 0:
                 // THIS->USER JOINS THE CHAT
-                this.user.isChatOpen = true;
+                this.user.isWithChatOpen = true;
                 document.getElementById('header').style.display = 'none';
                 document.getElementById('partners').style.display = 'none';
                 document.getElementById('searchDiv').style.display = 'none';
@@ -22071,7 +22071,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 if (window.location.href != route('chat')) {
                   window.location.href = route('chat');
                 } else {
-                  this.user.isChatOpen = false;
+                  this.user.isWithChatOpen = false;
                   document.getElementById('header').style.display = '';
                   document.getElementById('partners').style.display = '';
                   document.getElementById('searchDiv').style.display = '';
@@ -22102,8 +22102,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
     axios__WEBPACK_IMPORTED_MODULE_3___default().get('api/users').then(function (response) {
       if (response.data.users.data != null) {
-        _this4.users = response.data.users;
-        _this4.chat_notification = response.data.chat_notification;
+        _this4.users = response.data.users; // if userLogged clicked on "send message" in UserProfile.vue -> generate a specific messageBox, passing the user_name as a parameter
 
         if (window.location.href.split('=')[1] != _this4.auth.user.name.split(' ')[0]) {
           _this4.users.data.filter(function (user) {
@@ -22113,6 +22112,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           });
         }
 
+        _this4.chat_notification = response.data.chat_notification;
         var counter = 1;
 
         _this4.users.data.filter(function (user) {
@@ -22163,7 +22163,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }), 100);
     Echo["private"]("user.".concat(this.user.id)).listen('.SendMessage', /*#__PURE__*/function () {
       var _ref = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee4(e) {
-        var user, _user;
+        var user, _user, _user2;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee4$(_context4) {
           while (1) {
@@ -22174,7 +22174,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   break;
                 }
 
-                if (!(_this4.user.isChatOpen == true)) {
+                if (!(_this4.user.isWithChatOpen == true)) {
                   _context4.next = 8;
                   break;
                 }
@@ -22234,11 +22234,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this4.$page.props.user.chat_notifications = true;
 
               case 17:
-                _context4.next = 28;
+                _context4.next = 47;
                 break;
 
               case 19:
-                // a new user sending messages to userLogged
+                if (!(_this4.userActive && _this4.userActive.id === e.message.user_to)) {
+                  _context4.next = 38;
+                  break;
+                }
+
+                if (!(_this4.user.isWithChatOpen == true)) {
+                  _context4.next = 27;
+                  break;
+                }
+
+                _context4.next = 23;
+                return _this4.messages.push(e.message);
+
+              case 23:
+                _this4.users.data.filter(function (user) {
+                  if (user.id == _this4.userActive.id) {
+                    user.last_message = e.message.content;
+                  } else if (user.id == _this4.user.id) {
+                    user.last_message = e.message.content;
+                  }
+                });
+
+                _this4.scrollToBottom();
+
+                _context4.next = 36;
+                break;
+
+              case 27:
                 _user = _this4.users.data.filter(function (user) {
                   if (user.id === e.message.user_from) {
                     return user;
@@ -22246,11 +22273,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 });
 
                 if (!_user) {
-                  _context4.next = 27;
+                  _context4.next = 35;
                   break;
                 }
 
-                _context4.next = 23;
+                _context4.next = 31;
                 return axios__WEBPACK_IMPORTED_MODULE_3___default().post(route('api.storeChatNotification'), {
                   'user_from': _user[0].id,
                   'user_to': _this4.user.id
@@ -22258,7 +22285,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _user[0].last_notification = response.data.last_notification;
                 });
 
-              case 23:
+              case 31:
                 _user[0].last_message = e.message.content;
                 _user[0].chat_notification = true;
 
@@ -22272,13 +22299,55 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   'user_from': _user[0].id
                 });
 
-              case 27:
+              case 35:
                 _this4.$page.props.user.chat_notifications = true;
 
-              case 28:
+              case 36:
+                _context4.next = 47;
+                break;
+
+              case 38:
+                // a defferent partner sending messages to userLogged
+                _user2 = _this4.users.data.filter(function (user) {
+                  if (user.id === e.message.user_from) {
+                    return user;
+                  }
+                });
+
+                if (!_user2) {
+                  _context4.next = 46;
+                  break;
+                }
+
+                _context4.next = 42;
+                return axios__WEBPACK_IMPORTED_MODULE_3___default().post(route('api.storeChatNotification'), {
+                  'user_from': _user2[0].id,
+                  'user_to': _this4.user.id
+                }).then(function (response) {
+                  _user2[0].last_notification = response.data.last_notification;
+                });
+
+              case 42:
+                _user2[0].last_message = e.message.content;
+                _user2[0].chat_notification = true;
+
+                if (_user2[0].chatNotificationCounter) {
+                  _user2[0].chatNotificationCounter += 1;
+                } else {
+                  _user2[0].chatNotificationCounter = 1;
+                }
+
+                _this4.chat_notification.push({
+                  'user_from': _user2[0].id
+                });
+
+              case 46:
+                _this4.$page.props.user.chat_notifications = true;
+
+              case 47:
                 _this4.orderedByNotificDesc();
 
-              case 29:
+              case 48:
               case "end":
                 return _context4.stop();
             }
@@ -23446,7 +23515,7 @@ __webpack_require__.r(__webpack_exports__);
         ano_nascimento: this.user.birthday.split("-")[0],
         photo: null
       }),
-      this_form_option_tags_value: ['Executivo', 'Programação', 'Design', 'Produto', 'Marketing', 'Financeiro', 'Jurídico', 'Inovador', 'Empreendedor'],
+      form_option_tags_value: ['Executivo', 'Programação', 'Design', 'Produto', 'Marketing', 'Financeiro', 'Jurídico', 'Inovador', 'Empreendedor'],
       photoPreview: null
     };
   },
@@ -23458,6 +23527,7 @@ __webpack_require__.r(__webpack_exports__);
         this.form.photo = this.$refs.photo.files[0];
       }
 
+      this.form.atuacao = document.querySelector('#atuacao').value;
       this.form.post(route('user-profile-information.update'), {
         errorBag: 'updateProfileInformation',
         preserveScroll: true,
@@ -23505,9 +23575,10 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     var _this4 = this;
 
-    document.getElementsByName('user_role').forEach(function (option) {
+    document.getElementsByName('atuacao_usuario').forEach(function (option) {
       if (option._value == _this4.user.role) {
         option.selected = true;
+        return;
       }
     }); // PHONE AREA CODE LISTENER
 
@@ -33313,21 +33384,21 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       }, null, 8
       /* PROPS */
       , ["message"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" ROLE FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_13, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
-        "for": "role",
+        "for": "atuacao",
         value: "Com qual papel você mais se identifica?"
       }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("select", {
-        name: "role",
+        name: "atuacao",
         "onUpdate:modelValue": _cache[4] || (_cache[4] = function ($event) {
           return _ctx.form.role = $event;
         }),
-        id: "role",
+        id: "atuacao",
         "class": "w-full mt-1 border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm",
         required: ""
-      }, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.this_form_option_tags_value, function (value) {
+      }, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.form_option_tags_value, function (value) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("option", {
           key: value,
-          value: value,
-          name: "user_role"
+          name: "atuacao_usuario",
+          value: value
         }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(value), 9
         /* TEXT, PROPS */
         , _hoisted_14);
@@ -34731,7 +34802,9 @@ window.Echo = new laravel_echo__WEBPACK_IMPORTED_MODULE_0__["default"]({
   broadcaster: 'pusher',
   key: "myappkey",
   cluster: "mt1",
+  // forceTLS: false, // For development
   forceTLS: true,
+  // For production
   wsHost: window.location.hostname,
   wsPort: 6001
 });

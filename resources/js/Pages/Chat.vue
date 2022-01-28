@@ -282,7 +282,7 @@
 
             loadMessages: async function(userId) {
                 // THIS->USER JOINS THE CHAT
-                this.user.isChatOpen = true
+                this.user.isWithChatOpen = true
 
                 document.getElementById('header').style.display = 'none';
                 document.getElementById('partners').style.display = 'none';
@@ -364,7 +364,7 @@
                 if(window.location.href != route('chat')){
                     window.location.href = route('chat')
                 } else {
-                    this.user.isChatOpen = false;
+                    this.user.isWithChatOpen = false;
                     document.getElementById('header').style.display = '';
                     document.getElementById('partners').style.display = '';
                     document.getElementById('searchDiv').style.display = '';
@@ -382,8 +382,8 @@
             axios.get('api/users').then(response => {
                 if(response.data.users.data != null){
                     this.users = response.data.users
-                    this.chat_notification = response.data.chat_notification
 
+                    // if userLogged clicked on "send message" in UserProfile.vue -> generate a specific messageBox, passing the user_name as a parameter
                     if(window.location.href.split('=')[1] != this.auth.user.name.split(' ')[0]){
                         this.users.data.filter((user) => {
                             if(user.name.split(' ')[0] === window.location.href.split('=')[1]){
@@ -391,6 +391,8 @@
                             }
                         })
                     }
+
+                    this.chat_notification = response.data.chat_notification
 
                     let counter = 1;
                     this.users.data.filter((user) => {
@@ -446,9 +448,13 @@
 
             Echo.private(`user.${this.user.id}`).listen('.SendMessage', async (e) => {
                 if(this.userActive && this.userActive.id === e.message.user_from) {
-                    // userActive sending messages to userLogged
-                    if(this.user.isChatOpen == true){
-                        // userActive and userLogged in the same chatbox
+
+                    // userActive (userLogged's partner) sending messages to userLogged
+
+                    if(this.user.isWithChatOpen == true){
+
+                        // userActive and userLogged at the same messageBox
+
                         await this.messages.push(e.message)
 
                         this.users.data.filter((user) => {
@@ -487,10 +493,60 @@
                             this.chat_notification.push({'user_from': user[0].id})
 
                         }
+
+                        this.$page.props.user.chat_notifications = true
+                    }
+                } else if(this.userActive && this.userActive.id === e.message.user_to) {
+
+                    // userLogged sending messages to his/her partner
+
+                    if(this.user.isWithChatOpen == true){
+
+                        // userActive and userLogged at the same messageBox
+
+                        await this.messages.push(e.message)
+
+                        this.users.data.filter((user) => {
+                            if(user.id == this.userActive.id) {
+                                user.last_message = e.message.content
+                            } else if(user.id == this.user.id) {
+                                user.last_message = e.message.content
+                            }
+                        })
+
+                        this.scrollToBottom()
+                    } else {
+                        const user = this.users.data.filter((user) => {
+                            if(user.id === e.message.user_from) {
+                                return user;
+                            }
+                        })
+
+                        if(user) {
+                            await axios.post(route('api.storeChatNotification'), {
+                                'user_from': user[0].id,
+                                'user_to': this.user.id,
+                            }).then(response => {
+                                user[0].last_notification = response.data.last_notification
+                            });
+
+                            user[0].last_message = e.message.content
+
+                            user[0].chat_notification = true
+                            if(user[0].chatNotificationCounter){
+                                user[0].chatNotificationCounter += 1
+                            } else {
+                                user[0].chatNotificationCounter = 1
+                            }
+
+                            this.chat_notification.push({'user_from': user[0].id})
+
+                        }
+
                         this.$page.props.user.chat_notifications = true
                     }
                 } else {
-                    // a new user sending messages to userLogged
+                    // a defferent partner sending messages to userLogged
                     const user = this.users.data.filter((user) => {
                         if(user.id === e.message.user_from) {
                             return user;
@@ -519,6 +575,7 @@
 
                     this.$page.props.user.chat_notifications = true
                 }
+
                 this.orderedByNotificDesc();
             })
         },

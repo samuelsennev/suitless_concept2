@@ -39,7 +39,8 @@ return [
                 'cluster' => env('PUSHER_APP_CLUSTER'),
                 'useTLS' => false,
                 'encrypted' => false,
-                'host' => env('APP_URL'),
+                // 'host' => 'localhost', // For development
+                'host' => env('APP_URL'), // For production
                 'port' => 6001,
                 'scheme' => 'http'
             ],
