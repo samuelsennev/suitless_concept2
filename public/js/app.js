@@ -20603,7 +20603,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
       var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
-      if (pixelsFromBottom < 1) {
+      if (pixelsFromBottom == 0) {
         if (_this.usersLoaded.next_page_url !== null) {
           axios.get(_this.usersLoaded.next_page_url).then(function (response) {
             _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
@@ -20813,7 +20813,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
       var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
-      if (pixelsFromBottom < 1) {
+      if (pixelsFromBottom == 0) {
         if (_this.usersLoaded.next_page_url !== null) {
           axios.get(_this.usersLoaded.next_page_url).then(function (response) {
             _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
@@ -20902,7 +20902,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
       var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
-      if (pixelsFromBottom < 1) {
+      if (pixelsFromBottom == 0) {
         if (_this.usersLoaded.next_page_url !== null) {
           axios.get(_this.usersLoaded.next_page_url).then(function (response) {
             _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
@@ -21080,7 +21080,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
       var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
-      if (pixelsFromBottom < 1) {
+      if (pixelsFromBottom == 0) {
         if (_this.usersLoaded.next_page_url != null) {
           axios.get(_this.usersLoaded.next_page_url).then(function (response) {
             _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
@@ -22056,7 +22056,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_6__.debounce)(function (e) {
       var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
-      if (pixelsFromBottom < 1) {
+      if (pixelsFromBottom == 0) {
         if (document.getElementById('partners').style.display == '' && _this4.users.total > 7) {
           if (_this4.users.next_page_url !== null) {
             axios__WEBPACK_IMPORTED_MODULE_3___default().get(_this4.users.next_page_url + '&loadMore=true').then(function (response) {
@@ -22496,7 +22496,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
       var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
-      if (pixelsFromBottom < 1) {
+      if (pixelsFromBottom == 0) {
         // If the logged user is seeing a specific div and this div has more than 10 results (set by pagination), load more content for this div
         if (document.getElementById('users').style.display == '' && _this2.usersFound.total > 7) {
           if (_this2.usersFound.next_page_url !== null) {
@@ -23776,7 +23776,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_5__.debounce)(function (e) {
       var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
 
-      if (pixelsFromBottom < 1) {
+      if (pixelsFromBottom == 0) {
         if (_this2.partnersLoaded.next_page_url !== null) {
           axios.get(_this2.partnersLoaded.next_page_url).then(function (response) {
             _this2.partnersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {

@@ -115,7 +115,7 @@
             window.addEventListener('scroll', debounce((e) => {
                 let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
 
-                if(pixelsFromBottom < 1){
+                if(pixelsFromBottom == 0){
                     if(this.usersLoaded.next_page_url !== null){
                         axios.get(this.usersLoaded.next_page_url).then(response => {
                             this.usersLoaded = {

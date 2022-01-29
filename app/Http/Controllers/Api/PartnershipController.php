@@ -140,7 +140,7 @@ class PartnershipController extends Controller
             $partnership->status = 0;
             $partnership->save();
 
-            $notification = Notification::where('partnership_id', '=', $partnershipId)->delete();
+            Notification::where('partnership_id', '=', $partnershipId)->delete();
 
             return response()->json([
                 'success' => [
