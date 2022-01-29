@@ -255,7 +255,7 @@
                                         <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                             <div v-if="user_generalized_searches.length > 0">
                                                 <p class="font-bold text-md p-4 text-black dark:text-white">
-                                                    Pesquisas generalizadas feitas
+                                                    Pesquisas feitas
                                                     <span class="text-sm text-gray-500 dark:text-gray-300 dark:text-white ml-2">
                                                         ({{ generalized_searches_counter }})
                                                     </span>
@@ -288,61 +288,7 @@
                                             </div>
                                             <div v-else>
                                                 <p class="font-bold text-md p-4 text-black dark:text-white">
-                                                    Pesquisas generalizadas feitas
-                                                    <span class="text-sm text-gray-500 dark:text-gray-300 dark:text-white ml-2">
-                                                        (00)
-                                                    </span>
-                                                </p>
-                                                <span class="w-full px-2 py-1 mt-3 flex items-center rounded-md bg-gray-100">
-                                                    <p class="text-gray-400 font-semibold text-base mx-auto">Nenhuma pesquisa feita</p>
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- PSERSONALIZED SEARCHES CARD -->
-                                    <div class="mb-4 mx-0 xl:mx-4" id="personalizedSearchCard">
-                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
-                                            <div v-if="user_personalized_searches.length > 0">
-                                                <p class="font-bold text-md p-4 text-black dark:text-white">
-                                                    Pesquisas personalizadas feitas
-                                                    <span class="text-sm text-gray-500 dark:text-gray-300 dark:text-white ml-2">
-                                                        ({{ personalized_searches_counter }})
-                                                    </span>
-                                                </p>
-                                                <ul>
-                                                    <li 
-                                                        v-for="personalized_search in user_personalized_searches" :key="personalized_search.id"
-                                                        class="text-gray-600 dark:text-gray-200 justify-between py-3 border-b-2 border-gray-100 dark:border-gray-800">
-                                                        <div class="text-sm">
-                                                            <div class="w-full">
-                                                                <img 
-                                                                    :src="personalized_search.profile_photo_url" 
-                                                                    :alt="personalized_search.user_name" 
-                                                                    class="mx-auto h-10 w-10 rounded-full object-cover ring-2 ring-white">
-                                                            </div>
-                                                            <div class="w-full text-base">
-                                                                <p class="mx-auto text-center"><strong>{{ personalized_search.user_name }}</strong></p>
-                                                            </div>
-                                                            <div class="w-full p-2 text-base">
-                                                                <p class="mx-auto text-center" style="word-wrap: break-word;">
-                                                                    {{ personalized_search.occupation_area }} <br> 
-                                                                    {{ personalized_search.experience }} <br>
-                                                                    {{ personalized_search.graduation }}
-                                                                </p>
-                                                            </div>
-                                                            <div class="w-full mt-2 text-base">
-                                                                <p class="mx-auto text-center text-gray-400 dark:text-gray-300 text-sm">{{ formatDate(personalized_search.created_at) }}</p>
-                                                            </div>
-                                                        </div>
-                                                    </li>
-                                                </ul>
-
-                                                <a :href="route('admin.users.personalized.searches')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todas</a>
-                                            </div>
-                                            <div v-else>
-                                                <p class="font-bold text-md p-4 text-black dark:text-white">
-                                                    Pesquisas personalizadas feitas
+                                                    Pesquisas feitas
                                                     <span class="text-sm text-gray-500 dark:text-gray-300 dark:text-white ml-2">
                                                         (00)
                                                     </span>
@@ -526,7 +472,6 @@
             usersAllowedToLogin: Object,
             usersOnRegisterQueue: Object,
             user_generalized_searches: Object,
-            user_personalized_searches: Object,
             feedbacks: Object,
             suggestions: Object,
 
@@ -534,7 +479,6 @@
             usersAllowedCounter: Number,
             usersOnQueueCounter: Number,
             generalized_searches_counter: Number,
-            personalized_searches_counter: Number,
         },
 
         data() {

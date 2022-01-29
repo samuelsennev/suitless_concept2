@@ -2,7 +2,7 @@
     <app-layout title="Admin">
         <template #header>
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Administração / Pesquisas Generalizadas dos usuários
+                Administração / Pesquisas dos usuários
             </h2>
         </template>
 

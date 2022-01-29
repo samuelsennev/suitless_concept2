@@ -73,35 +73,6 @@ class PageController extends Controller
             'users.isAdmin', '=', '0'
         )->count();
 
-        $user_personalized_searches = User::select(
-            'users.id as user_id',
-            'users.name as user_name',
-            'users.profile_photo_path as user_profile_photo_path',
-            'users.phone',
-            'personalized_searches.occupation_area',
-            'personalized_searches.experience',
-            'personalized_searches.graduation',
-            'personalized_searches.created_at'
-        )->join(
-            'personalized_searches', 'personalized_searches.user_from', '=', 'users.id'
-        )->where(
-            'users.isAllowedToLogin', '=', '1'
-        )->where(
-            'users.isAdmin', '=', '0'
-        )->orderBy(
-            'personalized_searches.created_at', 'DESC'
-        )->limit(
-            7
-        )->get();
-
-        $personalized_searches_counter = DB::table(
-            'personalized_searches'
-        )->join(
-            'users', 'users.id', '=', 'personalized_searches.user_from'
-        )->where(
-            'users.isAdmin', '=', '0'
-        )->count();
-
         $feedbacks = User::select(
             'users.id as user_id',
             'users.name as user_name',
@@ -152,8 +123,6 @@ class PageController extends Controller
             'usersOnQueueCounter' => $usersOnQueueCounter,
             'user_generalized_searches' => $user_generalized_searches,
             'generalized_searches_counter' => $generalized_searches_counter,
-            'user_personalized_searches' => $user_personalized_searches,
-            'personalized_searches_counter' => $personalized_searches_counter,
             'feedbacks' => $feedbacks,
             'suggestions' => $suggestions,
         ]);
@@ -218,11 +187,18 @@ class PageController extends Controller
     }
 
     public function getUserGeneralizedSearchesPage(Request $request){
-        $searchCounter = DB::table('generalized_searches')->count();
+
+        $searchCounter = DB::table(
+            'generalized_searches'
+        )->join(
+            'users', 'users.id', '=', 'generalized_searches.user_from'
+        )->where(
+            'users.isAdmin', '=', '0'
+        )->count();
 
         $users = User::select(
-            'users.id as user_id',
-            'users.name as user_name',
+            'users.id',
+            'users.name',
             'users.profile_photo_path',
             'generalized_searches.content as search',
             'generalized_searches.created_at as search_date'
@@ -241,37 +217,6 @@ class PageController extends Controller
         }
 
         return Inertia::render('Admin/UserGeneralizedSearches', [
-            'users' => $users,
-            'searchCounter' => $searchCounter
-        ]);
-    }
-
-    public function getUserPersonalizedSearchesPage(Request $request){
-        $searchCounter = DB::table('personalized_searches')->count();
-
-        $users = User::select(
-            'users.id',
-            'users.name',
-            'users.profile_photo_path',
-            'personalized_searches.occupation_area as search_occupation_areas',
-            'personalized_searches.experience as search_experiences',
-            'personalized_searches.graduation as search_graduations',
-            'personalized_searches.created_at as search_date'
-        )->join(
-            'personalized_searches', 'personalized_searches.user_from', '=', 'users.id'
-        )->where(
-            'users.isAllowedToLogin', '=', '1'
-        )->where(
-            'users.isAdmin', '=', '0'
-        )->orderBy(
-            'personalized_searches.created_at', 'DESC'
-        )->paginate(5);
-
-        if($request->wantsJson()){
-            return $users;
-        }
-
-        return Inertia::render('Admin/UserPersonalizedSearches', [
             'users' => $users,
             'searchCounter' => $searchCounter
         ]);
