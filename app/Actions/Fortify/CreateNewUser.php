@@ -26,7 +26,7 @@ class CreateNewUser implements CreatesNewUsers
             'nome' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'bio' => ['required', 'string', 'max:255'],
-            'atuacao' => ['required', 'string', 'max: 11'],
+            'atuacao' => ['required', 'string', 'max: 12'],
             'cod_area' => ['required', 'numeric', 'min:11'],
             'numero_celular' => ['required', 'numeric', 'max:999999999'],
             'dia_nascimento' => ['required', 'numeric', 'min:1', 'max:31'],
