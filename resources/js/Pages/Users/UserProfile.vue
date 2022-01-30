@@ -18,7 +18,7 @@
                                         <div class="shadow-md rounded-2xl mb-3 p-3 bg-white dark:bg-gray-700 mx-2">
                                             <div class="w-full">
                                                 <div class="flex items-center">
-                                                    <img :src="userFound.profile_photo_url" :alt="userFound.name" class="h-20 w-20 rounded-full inline-block object-cover shrink-0">
+                                                    <img :src="userFound.profile_photo_url" :alt="userFound.name" class="h-20 w-20 rounded-full inline-block object-cover flex-shrink-0">
                                                     <div class="flex flex-col">
                                                         <span class="font-bold text-xl text-black dark:text-white ml-2">
                                                             {{ userFound.name }}

@@ -42,7 +42,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             $user->forceFill([
                 'name' => Str::title($input['name']),
                 'email' => $input['email'],
-                'bio' => Str::title($input['bio']),
+                'bio' => $input['bio'],
                 'role' => Str::title($input['atuacao']),
                 'phone' => $input['cod_area'] . $input['numero_celular'],
                 'birthday' => $input['ano_nascimento'] . "-" . $input['mes_nascimento'] . "-" .$input['dia_nascimento'],
@@ -62,7 +62,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
         $user->forceFill([
             'name' => Str::title($input['name']),
             'email' => $input['email'],
-            'bio' => Str::title($input['bio']),
+            'bio' => $input['bio'],
             'role' => Str::title($input['atuacao']),
             'phone' => $input['phone'],
             'birthday' => $input['birthday'],
