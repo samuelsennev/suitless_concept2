@@ -26,9 +26,9 @@
                                                 <div class="flex items-center">
                                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                        <a :href="route('get-userPage', user.id)" class="font-bold text-md text-black dark:text-white ml-2">
                                                             {{ user.name }}
-                                                        </span>
+                                                        </a>
                                                         <span class="text-sm text-gray-500 dark:text-white ml-2">
                                                             {{ user.bio }}
                                                         </span>
@@ -113,7 +113,7 @@
             window.addEventListener('scroll', debounce((e) => {
                 let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
 
-                if(pixelsFromBottom == 0){
+                if(pixelsFromBottom == 10){
                     if(this.usersLoaded.next_page_url != null){
                         axios.get(this.usersLoaded.next_page_url).then(response => {
                             this.usersLoaded = {
@@ -122,6 +122,7 @@
                             }
                         })
                     } else {
+                        console.log('acabou')
                         window.removeEventListener('scroll', this.usersLoaded)
                     }
                 }

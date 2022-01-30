@@ -54,6 +54,7 @@
             <div class="col-span-6 sm:col-span-4">
                 <jet-label for="email" value="Email" />
                 <jet-input id="email" type="email" class="mt-1 block w-full" v-model="form.email" autocomplete="email" />
+                <jet-input-error :message="form.errors.email" class="mt-2" />
             </div>
 
             <!-- Bio -->
@@ -66,9 +67,10 @@
             <!-- ROLE FIELD -->
             <div class="col-span-6 sm:col-span-4">
                 <jet-label for="atuacao" value="Com qual papel você mais se identifica?" />
-                <select name="atuacao" v-model="form.role" id="atuacao" class="w-full mt-1 border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm" required>
+                <select name="atuacao" v-model="form.atuacao" id="atuacao" class="w-full mt-1 border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm" required>
                     <option v-for="value in form_option_tags_value" :key="value" name="atuacao_usuario" :value="value">{{ value }}</option>
                 </select>
+                <jet-input-error :message="form.errors.atuacao" class="mt-2" />
             </div>
 
             <!-- Phone -->
@@ -285,12 +287,6 @@
         },
 
         mounted() {
-            document.getElementsByName('atuacao_usuario').forEach(option => {
-                if(option._value == this.user.role){
-                    option.selected = true
-                    return
-                }
-            });
 
             // PHONE AREA CODE LISTENER
             document.getElementById('phone_area_cod').addEventListener("input", function() {

@@ -63,7 +63,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- <jet-input id="role" type="text" class="mt-1 block w-full" v-model="form.atuacao" required autocomplete="role" placeholder="Ex.: Desenvolvedor"/> -->
                 <select name="role" id="role" class="w-full border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm" required>
                     <option value="Executivo" selected>Executivo</option>
                     <option value="Programação">Programação</option>
@@ -238,8 +237,6 @@
                     ano_nascimento: '',
                     password: '',
                     password_confirmation: '',
-                    // 1 = yes and 0 = no
-                    isAllowedToLogin: 0,
                     // terms: false,
                     linkId: null
                 }),
@@ -305,7 +302,6 @@
                 document.getElementById('confirm_password_message').style.display = 'none'
 
                 if(this.submitEvent == 1){
-                    this.form.isAllowedToLogin = 1
                     this.form.linkId = this.validLink.id
 
                     this.form.post(this.route('register.with-link'), {

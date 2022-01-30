@@ -35,14 +35,24 @@
                                                         <div class="w-full flex items-center">
                                                             <img :src="$page.props.user.profile_photo_url" alt="users" class="h-10 w-10 rounded-full mx-auto inline-block">
                                                             <div class="w-full mx-2 flex inline-flex">
-                                                                <div class="w-full rounded-full bg-gray-200 flex items-center">
-                                                                    <input class="w-11/12 h-full border-none rounded-l-full bg-transparent focus:outline-none" type="text" name="search_partner" id="search_partner" placeholder="Fala mesmo, sem medo!">
-                                                                    <button class="w-1/12 h-full rounded-r-full hover:cursor-pointer">
+                                                                <form @submit.prevent="sendPost" class="w-full rounded-2xl bg-gray-200 flex items-center p-2">
+                                                                    <span 
+                                                                        contenteditable="true" 
+                                                                        class="w-full pl-1 max-w-xs outline-none text-gray-600" 
+                                                                        onclick="javascript: this.textContent = '' " 
+                                                                        onfocusout="javascript: if(this.textContent == '') this.textContent = 'Fala mesmo, sem dó!' " 
+                                                                        name="post_content" 
+                                                                        id="post_content" 
+                                                                        style="border: transparent"
+                                                                        value="null">
+                                                                        Fala mesmo, sem dó!
+                                                                    </span>
+                                                                    <button class="w-2/12 h-full rounded-r-full hover:cursor-pointer">
                                                                         <svg class="stroke-cyan-500 w-6 h-6 float-right mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                                                         </svg>
                                                                     </button>
-                                                                </div>
+                                                                </form>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -306,12 +316,11 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
 
-                                        <div class="w-full">
                                             <p class="w-full px-2 mx-2 flex items-center font-semibold text-md text-gray-500 mb-1">
                                                 Pessoas
                                             </p>
+
                                             <div class="mb-4 mx-2">
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
@@ -334,6 +343,7 @@
                                                     </div>
                                                 </div>
                                             </div>
+
                                             <div class="mb-4 mx-2">
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
@@ -489,5 +499,24 @@
             AppLayout,
             JetApplicationLogo,
         },
+
+        data() {
+            return {
+                postForm: this.$inertia.form({
+                    conteudo_post: '',
+                })
+            }
+        },
+
+        methods: {
+            sendPost() {
+                this.postForm.conteudo_post = document.getElementById('post_content')
+
+                if(this.postForm.conteudo_post == 'Fala mesmo, sem dó!'){
+
+                }
+                console.log(document.getElementById('post_content'))
+            }
+        }
     })
 </script>

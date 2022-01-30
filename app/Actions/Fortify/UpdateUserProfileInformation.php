@@ -23,7 +23,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'bio' => ['string', 'max:255'],
-            'atuacao' => ['string', 'max: 11'],
+            'atuacao' => ['string', 'max: 12'],
             'cod_area' => ['required', 'numeric', 'min:11'],
             'numero_celular' => ['required', 'numeric', 'max:999999999'],
             'dia_nascimento' => ['required', 'numeric', 'min:1', 'max:31'],

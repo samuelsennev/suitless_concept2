@@ -39,7 +39,7 @@ class RegisterQueueController extends Controller
             'birthday' => $request->input('ano_nascimento') . "-" . $request->input('mes_nascimento') . "-" .$request->input('dia_nascimento'),
             'password' => Hash::make($request->input('password')),
             'isAdmin' => 0,
-            'isAllowedToLogin' => $request->input('isAllowedToLogin')
+            'isAllowedToLogin' => 0
         ]);
 
         return redirect()->route('register.queue.page');
