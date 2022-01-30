@@ -33,7 +33,7 @@
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
                                                     <div class="w-full flex">
                                                         <div class="w-full flex items-center">
-                                                            <img :src="$page.props.user.profile_photo_url" alt="users" class="h-10 w-10 rounded-full mx-auto inline-block">
+                                                            <img :src="$page.props.user.profile_photo_url" alt="users" class="h-10 w-10 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                             <div class="w-full mx-2 flex inline-flex">
                                                                 <form @submit.prevent="sendPost" class="w-full rounded-2xl bg-gray-200 flex items-center p-2">
                                                                     <span 
@@ -231,7 +231,7 @@
                                                 <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                                     <div class="flex items-center justify-between mb-6">
                                                         <div class="flex items-center">
-                                                            <img :src="$page.props.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                            <img :src="$page.props.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                             <div class="flex flex-col">
                                                                 <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                     {{ $page.props.user.name }}
@@ -276,7 +276,7 @@
                                                 <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                                     <div class="flex items-center justify-between mb-6">
                                                         <div class="flex items-center">
-                                                            <img :src="$page.props.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                            <img :src="$page.props.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                             <div class="flex flex-col">
                                                                 <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                     {{ $page.props.user.name }}
@@ -325,7 +325,7 @@
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
                                                         <div class="flex items-center">
-                                                            <img :src="$page.props.user.profile_photo_url" :alt="$page.props.user.name" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                            <img :src="$page.props.user.profile_photo_url" :alt="$page.props.user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                             <div class="flex flex-col">
                                                                 <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                     {{ $page.props.user.name }}
@@ -348,7 +348,7 @@
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
                                                         <div class="flex items-center">
-                                                            <img :src="$page.props.user.profile_photo_url" :alt="$page.props.user.name" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                            <img :src="$page.props.user.profile_photo_url" :alt="$page.props.user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                             <div class="flex flex-col">
                                                                 <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                     {{ $page.props.user.name }}

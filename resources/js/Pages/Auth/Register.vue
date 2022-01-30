@@ -15,7 +15,7 @@
             <div v-if="validLink != null">
                 <p class="text-base">Você está usando o convite de:</p>
                 <div class="flex bg-gray-100 rounded-lg p-3 mt-2 mb-4 shadow-lg lg:max-w-xl lg:mx-auto">
-                    <img :src="validLink.user_from_profile_photo_url" :alt="validLink.user_from" class="h-12 w-12 my-auto rounded-full flex-shrink-0">
+                    <img :src="validLink.user_from_profile_photo_url" :alt="validLink.user_from" class="h-12 w-12 my-auto rounded-full  object-cover flex-shrink-0">
                     <p class="text-base my-auto ml-3 overflow-hidden" style="word-wrap: break-word">
                         {{ validLink.user_from }}
                     </p>
