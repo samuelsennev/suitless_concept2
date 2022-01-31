@@ -338,7 +338,7 @@
             window.addEventListener('scroll', debounce((e) => {
                 let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
 
-                if(pixelsFromBottom == 10){
+                if(pixelsFromBottom < 1){
 
                     // If the logged user is seeing a specific div and this div has more than 10 results (set by pagination), load more content for this div
                     if(document.getElementById('users').style.display == '' && this.usersFound.total > 7){

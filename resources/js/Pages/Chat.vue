@@ -433,7 +433,7 @@
             window.addEventListener('scroll', debounce((e) => {
                 let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
 
-                if(pixelsFromBottom == 10){
+                if(pixelsFromBottom < 1){
 
                     if(document.getElementById('partners').style.display == '' && this.users.total > 7){
                         if(this.users.next_page_url !== null){
