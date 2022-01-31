@@ -11,7 +11,7 @@
                 </div>
             </div>
             <h1 class="text-center my-3 text-base text-gray-600">Somente 3 coisas.</h1>
-            <div class="mt-3 mx-2 bg-white overflow-hidden shadow-md rounded-2xl">
+            <div class="mt-3 mx-4 bg-white overflow-hidden shadow-md rounded-2xl">
                 <div class="grid grid-cols-1">
                     <div class="p-6">
                         <div class="flex items-center">
