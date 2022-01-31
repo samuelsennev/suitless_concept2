@@ -2,7 +2,7 @@
     <Head title="Sobre" />
 
     <div class="relative flex items-top justify-center min-h-screen bg-gray-100 sm:items-center sm:pt-0" style="background-color: rgba(243, 244, 246, var(--tw-bg-opacity))">
-        <div class="max-w-6xl mx-auto sm:px-6 lg:px-8">
+        <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
             <div class="flex mx-auto pt-8 sm:justify-start sm:pt-0">
                 <div class="w-full pt-4">
                     <jet-application-logo class="block h-30 w-auto mx-auto" />
@@ -11,7 +11,7 @@
                 </div>
             </div>
             <h1 class="text-center my-3 text-base text-gray-600">Somente 3 coisas.</h1>
-            <div class="mt-3 mx-2 bg-white overflow-hidden shadow-lg rounded-lg">
+            <div class="mt-3 mx-2 bg-white overflow-hidden shadow-md rounded-2xl">
                 <div class="grid grid-cols-1">
                     <div class="p-6">
                         <div class="flex items-center">
