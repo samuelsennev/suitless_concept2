@@ -28,8 +28,13 @@
                                                                     </svg>
                                                                 </div>
                                                             </div>
-                                                            <div class="w-full">
-                                                                <input class="w-full border-none focus:outline-none rounded-r-full bg-gray-200" type="text" name="search_user" id="search_user" placeholder="Nome">
+                                                            <div class="w-full rounded-r-full bg-gray-200 flex items-center">
+                                                                <input class="w-10/12 border-transparent focus:border-transparent focus:ring-0 rounded-r-full bg-gray-200" type="text" name="search_user" id="search_user" placeholder="Sua Pesquisa" required>
+                                                                <button type="submit" class="w-2/12 h-full rounded-r-full hover:cursor-pointer">
+                                                                    <svg class="stroke-cyan-500 w-6 h-6 float-right mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                                    </svg>
+                                                                </button>
                                                             </div>
                                                         </div>
                                                     </form>
@@ -150,7 +155,7 @@
 
                                             <!-- SEND MESSAGE FORM -->
                                             <div v-if="userActive" class="w-full bg-white p-3 rounded-b-2xl shadow-md border-t border-gray-200">
-                                                <span class="mb-3 font-semibold">{{ error.message }}</span>
+                                                <span class="mb-3 text-red-400 font-semibold">{{ error.message }}</span>
                                                 <form v-on:submit.prevent="sendMessage">
                                                     <div class="flex overflow-hidden">
                                                         <input v-model="message" type="text" class="flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-gray-300 focus:outline-none rounded-md">
@@ -222,6 +227,7 @@
                 chat_notification: [],
 
                 searchPartner: false,
+                
                 error: {
                     message: ""
                 },

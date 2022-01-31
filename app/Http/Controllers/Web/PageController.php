@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Notification;
 use App\Models\Partnership;
 use App\Models\User;
 use App\Models\UserExperience;
@@ -13,10 +14,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
-use Symfony\Component\HttpFoundation\Response;
 
 class PageController extends Controller
 {
@@ -35,6 +36,87 @@ class PageController extends Controller
 
     public function chat(){
         return Inertia::render('Chat');
+    }
+
+    public function sendInvitePage($userName){
+        $userNameExploded = explode("_", $userName);
+        $userName = implode(" ", $userNameExploded);
+        
+        if($userName == Auth::user()->name){
+            return redirect()->route('my-profile');
+        } else {
+            $userFound = User::select(
+                'id',
+                'name',
+                'profile_photo_path',
+                'bio',
+                'role'
+            )->where(
+                'users.name', '=', $userName
+            )->first();
+    
+            if($userFound){    
+                $partnership = Partnership::where(
+                    function ($query) use ($userFound) {
+                        $query->where([
+                            'user_from' => $userFound->id,
+                            'user_to' => Auth::user()->id,
+                        ]);
+                    }
+                )->orWhere(
+                    function ($query) use ($userFound) {
+                        $query->where([
+                            'user_from' => Auth::user()->id,
+                            'user_to' => $userFound->id,
+                        ]);
+                    }
+                )->first();
+
+                if(!$partnership){
+                    return Inertia::render('PartnerInvites/SendInvitePage', [
+                        'userFound' => $userFound,
+                    ]);
+                } else {
+                    return redirect()->route('get-userPage', $userName);
+                }
+            } else {
+                return redirect()->route('home');
+            }
+        }
+    }
+
+    public function sendInvite($userId, Request $request){
+        Validator::make($request->all(), [
+            'invite_message' => ['required', 'string', 'max:255'],
+            // 'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['required', 'accepted'] : '',
+        ])->validate();
+
+        $user = User::find($userId);
+
+        if($user){
+            $partnership = new Partnership();
+            $partnership->user_from = Auth::user()->id;
+            $partnership->user_to = $userId;
+            $partnership->message = $request->input('invite_message');
+            $partnership->status = 1;
+
+            $partnership->save();
+
+            $notification = new Notification();
+            $notification->user_from = Auth::user()->id;
+            $notification->user_to = $userId;
+            $notification->partnership_id = $partnership->id;
+            $notification->content = 'partner request';
+
+            $notification->save();
+
+            $user_name = explode(" ", $user->name);
+            $user_name = implode("_", $user_name);
+
+            return redirect()->route('get-userPage', $user_name);
+        } else {
+            return redirect();
+        }
     }
 
     public function findPartner(Request $request){
@@ -145,6 +227,67 @@ class PageController extends Controller
 
         return Inertia::render('ShowPartners', [
             'partners' => $partners,
+        ]);
+    }
+
+    public function showReceivedInvites(Request $request){
+        Notification::where(
+            'content', '=', 'partner request'
+        )->where(
+            'user_to', '=', Auth::user()->id
+        )->delete();
+
+        $received_invites = User::select(
+            'users.id',
+            'users.name',
+            'users.profile_photo_path',
+            'users.bio',
+            'users.role',
+            'partnerships.created_at as received_at',
+            'partnerships.message as invite_message'
+        )->join('partnerships', function ($join) {
+            $join->on('users.id', '=', 'partnerships.user_from')->orOn('users.id', '=', 'partnerships.user_to');
+        })->where(function ($query) {
+            $query->where('partnerships.user_to', '=', Auth::user()->id);
+        })->where(
+            'status', '=', "1"
+        )->where(
+            'users.id', '!=', Auth::user()->id
+        )->paginate(6);
+
+        if($request->wantsJson()){
+            return $received_invites;
+        }
+
+        return Inertia::render('PartnerInvites/ReceivedInvites', [
+            'received_invites' => $received_invites,
+        ]);
+    }
+
+    public function showSentInvites(Request $request){
+        $sent_invites = User::select(
+            'users.id',
+            'users.name',
+            'users.profile_photo_path',
+            'users.bio',
+            'users.role',
+            'partnerships.created_at as sent_at'
+        )->join('partnerships', function ($join) {
+            $join->on('users.id', '=', 'partnerships.user_from')->orOn('users.id', '=', 'partnerships.user_to');
+        })->where(function ($query) {
+            $query->where('partnerships.user_from', '=', Auth::user()->id);
+        })->where(
+            'status', '=', "1"
+        )->where(
+            'users.id', '!=', Auth::user()->id
+        )->paginate(6);
+
+        if($request->wantsJson()){
+            return $sent_invites;
+        }
+
+        return Inertia::render('PartnerInvites/SentInvites', [
+            'sent_invites' => $sent_invites,
         ]);
     }
 

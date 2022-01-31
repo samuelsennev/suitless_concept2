@@ -14,59 +14,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PartnershipController extends Controller
 {
-    public function getInvitesSent(){
-        $invites = User::select(
-            'users.id',
-            'users.name',
-            'users.profile_photo_path',
-            'users.bio'
-        )->join('partnerships', function ($join) {
-            $join->on('users.id', '=', 'partnerships.user_to');
-        })->where(
-            'partnerships.user_from', '=', Auth::user()->id
-        )->where(
-            'users.id', '!=', Auth::user()->id
-        )->where(
-            'status', '=', "1"
-        )->get();
-
-        if(count($invites) > 0){
-            return response()->json([
-                'invites' => $invites
-            ], Response::HTTP_OK);
-        } else {
-            return response()->json([
-                'message' => 'Você ainda não enviou nenhum convite :('
-            ], Response::HTTP_OK);
-        }
-    }
-
-    public function getInvitesReceived(){
-        $invites = User::select(
-            'users.id',
-            'users.name',
-            'users.profile_photo_path',
-            'users.bio'
-        )->join('partnerships', function ($join) {
-            $join->on('users.id', '=', 'partnerships.user_from');
-        })->where(function ($query) {
-            $query->where('users.id', '!=', Auth::user()->id)
-                ->where('partnerships.user_to', '=', Auth::user()->id);
-        })->where(
-            'status', '=', "1"
-        )->get();
-
-        if(count($invites) > 0){
-            return response()->json([
-                'invites' => $invites
-            ], Response::HTTP_OK);
-        } else {
-            return response()->json([
-                'message' => 'Você ainda não recebeu nenhum convite :('
-            ], Response::HTTP_OK);
-        }
-    }
-
     public function getPartnership($userId) {
         $partnership = Partnership::select(
             'id',
@@ -100,38 +47,38 @@ class PartnershipController extends Controller
         }
     }
 
-    public function store($userId){
-        $user = User::find($userId);
+    // public function store($userId){
+    //     $user = User::find($userId);
 
-        if($user){
-            $partnership = new Partnership();
-            $partnership->user_from = Auth::user()->id;
-            $partnership->user_to = $userId;
-            $partnership->status = 1;
+    //     if($user){
+    //         $partnership = new Partnership();
+    //         $partnership->user_from = Auth::user()->id;
+    //         $partnership->user_to = $userId;
+    //         $partnership->status = 1;
 
-            $partnership->save();
+    //         $partnership->save();
 
-            $notification = new Notification();
-            $notification->user_from = Auth::user()->id;
-            $notification->user_to = $userId;
-            $notification->content = 'partner request';
+    //         $notification = new Notification();
+    //         $notification->user_from = Auth::user()->id;
+    //         $notification->user_to = $userId;
+    //         $notification->content = 'partner request';
 
-            $notification->save();
+    //         $notification->save();
 
-            return response()->json([
-                'success' => [
-                    'message' => 'É assim que parcerias se iniciam... com um convite ;)',
-                    'partnershipId' => $partnership->id
-                ]
-            ]);
-        } else {
-            return response()->json([
-                'error' => [
-                    'message' => 'Esse usuário não existe...'
-                ]
-            ], Response::HTTP_OK);
-        }
-    }
+    //         return response()->json([
+    //             'success' => [
+    //                 'message' => 'É assim que parcerias se iniciam... com um convite ;)',
+    //                 'partnershipId' => $partnership->id
+    //             ]
+    //         ]);
+    //     } else {
+    //         return response()->json([
+    //             'error' => [
+    //                 'message' => 'Esse usuário não existe...'
+    //             ]
+    //         ], Response::HTTP_OK);
+    //     }
+    // }
 
     public function update($partnershipId){
         $partnership = Partnership::find($partnershipId);

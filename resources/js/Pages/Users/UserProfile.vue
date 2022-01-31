@@ -47,15 +47,15 @@
                                             </div>
                                             <div class="my-2 flex flex-center justify-between">
                                                 <div v-if="partnership == null" class="w-full">
-                                                    <button class="w-full rounded-2xl shadow-md bg-gray-200 hover:bg-gray-400" @click="sendInvite(userFound.id)">
-                                                        <div class="text-sm">
+                                                    <a :href="route('send-invite-page', userFound.name.replaceAll(' ', '_'))" class="w-full rounded-2xl">
+                                                        <div class="w-full rounded-2xl text-sm shadow-md bg-gray-200 hover:bg-gray-300 hover:text-white">
                                                             <p 
                                                                 class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
                                                                 style="word-wrap: break-word;">
                                                                 Enviar Convite
                                                             </p>
                                                         </div>
-                                                    </button>
+                                                    </a>
                                                 </div>
 
                                                 <div v-else-if="sentInvite == true" class="w-full">
@@ -69,18 +69,21 @@
                                                         </div>
                                                     </button>
                                                 </div>
-                                                
-                                                <div v-else class="w-full grid grid-cols-2">
-                                                    <button class="mx-2 rounded-2xl shadow-md" v-if="receivedInvite == null" @click="acceptPartnership(partnershipId)">
+
+                                                <div v-else-if="receivedInvite != null && partnership != true" class="w-full">
+                                                    <button class="w-full rounded-2xl shadow-md bg-gray-400 hover:bg-gray-300 hover:text-white" v-if="sentInvite == true" @click="destroyPartnership(partnershipId)">
                                                         <div class="text-sm">
                                                             <p 
-                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
-                                                                style="word-wrap: break-word; background-color: #ff7247; color: white">
-                                                                Aceitar Convite
+                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm  text-gray-100 text-center" 
+                                                                style="word-wrap: break-word;">
+                                                                Cancelar Convite
                                                             </p>
                                                         </div>
                                                     </button>
-                                                    <button class="mx-2 rounded-2xl shadow-md bg-red-500 hover:bg-red-200 hover:text-white" v-if="partnership == true" @click="destroyPartnership(partnershipId)">
+                                                </div>
+
+                                                <div v-else class="w-full grid grid-cols-2">
+                                                    <button class="mx-2 rounded-2xl shadow-md bg-red-500 hover:bg-red-400 hover:text-white" v-if="partnership == true" @click="destroyPartnership(partnershipId)">
                                                         <div class="text-sm">
                                                             <p 
                                                                 class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
@@ -218,23 +221,6 @@
                 }
 
                 return error
-            },
-
-            sendInvite: function(userId){
-                axios.post(route('api.sendInvite', userId)).then(response => {
-                    if(response.data.success){
-                        this.partnership = false
-                        this.sentInvite = true
-                        this.receivedInvite = false
-                        this.partnershipId = response.data.success.partnershipId
-
-                        this.partnershipResponseMessage.message = response.data.success.message
-                    }
-
-                    if(response.data.error){
-                        this.partnershipResponseMessage.message = response.data.error.message
-                    }
-                })
             },
 
             acceptPartnership: function (partnershipId){

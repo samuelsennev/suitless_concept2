@@ -29,8 +29,13 @@
                                                                 </svg>
                                                             </div>
                                                         </div>
-                                                        <div class="w-full">
-                                                            <input class="w-full border-none focus:outline-none rounded-r-full bg-gray-200" type="text" name="busca" id="busca" placeholder="Sua Pesquisa" required>
+                                                        <div class="w-full rounded-r-full bg-gray-200 flex items-center">
+                                                            <input class="w-10/12 border-transparent focus:border-transparent focus:ring-0 rounded-r-full bg-gray-200" type="text" name="busca" id="busca" placeholder="Sua Pesquisa" required>
+                                                            <button type="submit" class="w-2/12 h-full rounded-r-full hover:cursor-pointer">
+                                                                <svg class="stroke-cyan-500 w-6 h-6 float-right mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                                </svg>
+                                                            </button>
                                                         </div>
                                                     </div>
                                                 </form>
