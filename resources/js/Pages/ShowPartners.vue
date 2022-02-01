@@ -127,6 +127,9 @@
                                                 </div>
                                             </a>
                                         </div>
+                                        <div v-if="partnersLoaded.data.length < partnersLoaded.total" class="mx-2">
+                                            <button @click="loadMorePartners" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                        </div>
                                     </div>
                                 </div>
                                 <div v-else>
@@ -198,6 +201,17 @@
                 }
             },
 
+            loadMorePartners: function(){
+                if(this.partnersLoaded.next_page_url !== null){
+                    axios.get(this.partnersLoaded.next_page_url).then(response => {
+                        this.partnersLoaded = {
+                            ...response.data,
+                            data: [...this.partnersLoaded.data, ...response.data.data]
+                        }
+                    })
+                }
+            },
+
             searchPartners: function(){
                 this.partnersFound = []
                 var userName = document.getElementById('search_partner').value
@@ -219,25 +233,5 @@
                 }
             },
         },
-
-        mounted() {
-            // INFINITE SCROLL
-            window.addEventListener('scroll', debounce((e) => {
-                let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
-
-                if(pixelsFromBottom == 0){
-                    if(this.partnersLoaded.next_page_url !== null){
-                        axios.get(this.partnersLoaded.next_page_url).then(response => {
-                            this.partnersLoaded = {
-                                ...response.data,
-                                data: [...this.partnersLoaded.data, ...response.data.data]
-                            }
-                        })
-                    } else {
-                        window.removeEventListener('scroll', this.partnersLoaded)
-                    }
-                }
-            }), 100)
-        }
     })
 </script>

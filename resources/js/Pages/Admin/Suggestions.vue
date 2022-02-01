@@ -87,27 +87,17 @@
                     return moment(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:ss");
                 }
             },
-        },
 
-        mounted() {
-
-            // INFINITE SCROLL
-            window.addEventListener('scroll', debounce((e) => {
-                let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
-
-                if(pixelsFromBottom == 0){
-                    if(this.usersLoaded.next_page_url !== null){
-                        axios.get(this.usersLoaded.next_page_url).then(response => {
-                            this.usersLoaded = {
-                                ...response.data,
-                                data: [...this.usersLoaded.data, ...response.data.data]
-                            }
-                        })
-                    } else {
-                        window.removeEventListener('scroll', this.usersLoaded)
-                    }
+            loadMoreUsers: function(){
+                if(this.usersLoaded.next_page_url !== null){
+                    axios.get(this.usersLoaded.next_page_url).then(response => {
+                        this.usersLoaded = {
+                            ...response.data,
+                            data: [...this.usersLoaded.data, ...response.data.data]
+                        }
+                    })
                 }
-            }), 100)
+            }
         },
     })
 </script>

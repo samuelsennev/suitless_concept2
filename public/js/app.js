@@ -20594,27 +20594,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (value) {
         return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:ss");
       }
-    }
-  },
-  mounted: function mounted() {
-    var _this = this;
+    },
+    loadMoreUsers: function loadMoreUsers() {
+      var _this = this;
 
-    // // INFINITE SCROLL
-    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
-      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-
-      if (pixelsFromBottom == 10) {
-        if (_this.usersLoaded.next_page_url !== null) {
-          axios.get(_this.usersLoaded.next_page_url).then(function (response) {
-            _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
-              data: [].concat(_toConsumableArray(_this.usersLoaded.data), _toConsumableArray(response.data.data))
-            });
+      if (this.usersLoaded.next_page_url !== null) {
+        axios.get(this.usersLoaded.next_page_url).then(function (response) {
+          _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this.usersLoaded.data), _toConsumableArray(response.data.data))
           });
-        } else {
-          window.removeEventListener('scroll', _this.usersLoaded);
-        }
+        });
       }
-    }), 100);
+    }
   }
 }));
 
@@ -20804,27 +20795,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (value) {
         return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:ss");
       }
-    }
-  },
-  mounted: function mounted() {
-    var _this = this;
+    },
+    loadMoreUsers: function loadMoreUsers() {
+      var _this = this;
 
-    // INFINITE SCROLL
-    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
-      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-
-      if (pixelsFromBottom == 10) {
-        if (_this.usersLoaded.next_page_url !== null) {
-          axios.get(_this.usersLoaded.next_page_url).then(function (response) {
-            _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
-              data: [].concat(_toConsumableArray(_this.usersLoaded.data), _toConsumableArray(response.data.data))
-            });
+      if (this.usersLoaded.next_page_url !== null) {
+        axios.get(this.usersLoaded.next_page_url).then(function (response) {
+          _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this.usersLoaded.data), _toConsumableArray(response.data.data))
           });
-        } else {
-          window.removeEventListener('scroll', _this.usersLoaded);
-        }
+        });
       }
-    }), 100);
+    }
   }
 }));
 
@@ -20893,27 +20875,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (value) {
         return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:ss");
       }
-    }
-  },
-  mounted: function mounted() {
-    var _this = this;
+    },
+    loadMoreUsers: function loadMoreUsers() {
+      var _this = this;
 
-    // // INFINITE SCROLL
-    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
-      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-
-      if (pixelsFromBottom == 10) {
-        if (_this.usersLoaded.next_page_url !== null) {
-          axios.get(_this.usersLoaded.next_page_url).then(function (response) {
-            _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
-              data: [].concat(_toConsumableArray(_this.usersLoaded.data), _toConsumableArray(response.data.data))
-            });
+      if (this.usersLoaded.next_page_url !== null) {
+        axios.get(this.usersLoaded.next_page_url).then(function (response) {
+          _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this.usersLoaded.data), _toConsumableArray(response.data.data))
           });
-        } else {
-          window.removeEventListener('scroll', _this.usersLoaded);
-        }
+        });
       }
-    }), 100);
+    }
   }
 }));
 
@@ -20982,28 +20955,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (value) {
         return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY");
       }
-    }
-  },
-  mounted: function mounted() {
-    var _this = this;
+    },
+    loadMoreUsers: function loadMoreUsers() {
+      var _this = this;
 
-    // INFINITE SCROLL
-    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
-      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-
-      if (pixelsFromBottom == 10) {
-        if (_this.usersLoaded.next_page_url != null) {
-          axios.get(_this.usersLoaded.next_page_url).then(function (response) {
-            _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
-              data: [].concat(_toConsumableArray(_this.usersLoaded.data), _toConsumableArray(response.data.data))
-            });
+      if (this.usersLoaded.next_page_url != null) {
+        axios.get(this.usersLoaded.next_page_url).then(function (response) {
+          _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this.usersLoaded.data), _toConsumableArray(response.data.data))
           });
-        } else {
-          console.log('acabou');
-          window.removeEventListener('scroll', _this.usersLoaded);
-        }
+        });
       }
-    }), 100);
+    }
   }
 }));
 
@@ -21072,27 +21035,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (value) {
         return moment__WEBPACK_IMPORTED_MODULE_3___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY");
       }
-    }
-  },
-  mounted: function mounted() {
-    var _this = this;
+    },
+    loadMoreUsers: function loadMoreUsers() {
+      var _this = this;
 
-    // // INFINITE SCROLL
-    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
-      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-
-      if (pixelsFromBottom == 10) {
-        if (_this.usersLoaded.next_page_url != null) {
-          axios.get(_this.usersLoaded.next_page_url).then(function (response) {
-            _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
-              data: [].concat(_toConsumableArray(_this.usersLoaded.data), _toConsumableArray(response.data.data))
-            });
+      if (this.usersLoaded.next_page_url != null) {
+        axios.get(this.usersLoaded.next_page_url).then(function (response) {
+          _this.usersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this.usersLoaded.data), _toConsumableArray(response.data.data))
           });
-        } else {
-          window.removeEventListener('scroll', _this.usersLoaded);
-        }
+        });
       }
-    }), 100);
+    }
   }
 }));
 
@@ -21751,6 +21705,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _store__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../store */ "./resources/js/store.js");
 /* harmony import */ var lodash_function__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! lodash/function */ "./node_modules/lodash/function.js");
 /* harmony import */ var lodash_function__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(lodash_function__WEBPACK_IMPORTED_MODULE_6__);
+
+
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
 
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -21768,12 +21728,6 @@ function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (O
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
-
-
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
 
 
@@ -21844,6 +21798,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.searchUserMessage.message = "Encontrei essa parceria com: \"".concat(userName, "\"");
       }
     },
+    loadMoreUsers: function loadMoreUsers() {
+      var _this2 = this;
+
+      if (this.users.next_page_url !== null) {
+        axios__WEBPACK_IMPORTED_MODULE_3___default().get(this.users.next_page_url + '&loadMore=true').then(function (response) {
+          _this2.users = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this2.users.data), _toConsumableArray(response.data.data))
+          });
+        });
+      }
+    },
     scrollToBottom: function scrollToBottom() {
       // FIND THE LAST MESSAGE AND SCROLL TO IT
       if (this.messages.length) {
@@ -21852,7 +21817,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     loadMessages: function () {
       var _loadMessages = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee(userId) {
-        var _this2 = this;
+        var _this3 = this;
 
         var user;
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee$(_context) {
@@ -21868,12 +21833,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 document.getElementById('messageBox').style.display = ''; // GET THE OTHER USER
 
                 axios__WEBPACK_IMPORTED_MODULE_3___default().get("api/users/".concat(userId)).then(function (response) {
-                  _this2.userActive = response.data.user;
+                  _this3.userActive = response.data.user;
                 }); // GET THE MESSAGES
 
                 _context.next = 9;
                 return axios__WEBPACK_IMPORTED_MODULE_3___default().get("api/messages/".concat(userId)).then(function (response) {
-                  _this2.messages = response.data.messages;
+                  _this3.messages = response.data.messages;
                 });
 
               case 9:
@@ -21887,9 +21852,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 if (user) {
                   this.chat_notification.forEach(function (notific) {
                     if (notific.user_from === user[0].id) {
-                      axios__WEBPACK_IMPORTED_MODULE_3___default()["delete"](route('api.destroyChatNotification', [user[0].id, _this2.user.id]));
+                      axios__WEBPACK_IMPORTED_MODULE_3___default()["delete"](route('api.destroyChatNotification', [user[0].id, _this3.user.id]));
 
-                      _this2.chat_notification.splice(notific, user[0].chatNotificationCounter);
+                      _this3.chat_notification.splice(notific, user[0].chatNotificationCounter);
                     }
                   });
                   user[0].chat_notification = false;
@@ -21918,7 +21883,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }(),
     sendMessage: function () {
       var _sendMessage = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee2() {
-        var _this3 = this;
+        var _this4 = this;
 
         return _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().wrap(function _callee2$(_context2) {
           while (1) {
@@ -21930,25 +21895,25 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   'user_to': this.userActive.id
                 }).then(function (response) {
                   if (response.data.error) {
-                    _this3.error.message = response.data.error;
+                    _this4.error.message = response.data.error;
                   } else {
-                    _this3.messages.push({
-                      'user_from': _this3.user.id,
-                      'user_to': _this3.userActive.id,
-                      'content': _this3.message,
+                    _this4.messages.push({
+                      'user_from': _this4.user.id,
+                      'user_to': _this4.userActive.id,
+                      'content': _this4.message,
                       'created_at': new Date().toISOString(),
                       'updated_at': new Date().toISOString()
                     });
 
-                    _this3.users.data.filter(function (user) {
-                      if (user.id == _this3.userActive.id) {
-                        user.last_message = "Você: " + _this3.message;
-                      } else if (user.id == _this3.user.id) {
-                        user.last_message = _this3.message;
+                    _this4.users.data.filter(function (user) {
+                      if (user.id == _this4.userActive.id) {
+                        user.last_message = "Você: " + _this4.message;
+                      } else if (user.id == _this4.user.id) {
+                        user.last_message = _this4.message;
                       }
                     });
 
-                    _this3.message = '';
+                    _this4.message = '';
                   }
                 });
 
@@ -22005,24 +21970,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }()
   },
   mounted: function mounted() {
-    var _this4 = this;
+    var _this5 = this;
 
     axios__WEBPACK_IMPORTED_MODULE_3___default().get('api/users').then(function (response) {
       if (response.data.users.data != null) {
-        _this4.users = response.data.users; // if userLogged clicked on "send message" in UserProfile.vue -> generate a specific messageBox, passing the user_name as a parameter
+        _this5.users = response.data.users; // if userLogged clicked on "send message" in UserProfile.vue -> generate a specific messageBox, passing the user_name as a parameter
 
-        if (window.location.href.split('=')[1] != _this4.auth.user.name.split(' ')[0]) {
-          _this4.users.data.filter(function (user) {
+        if (window.location.href.split('=')[1] != _this5.auth.user.name.split(' ')[0]) {
+          _this5.users.data.filter(function (user) {
             if (user.name.split(' ')[0] === window.location.href.split('=')[1]) {
-              _this4.loadMessages(user.id);
+              _this5.loadMessages(user.id);
             }
           });
         }
 
-        _this4.chat_notification = response.data.chat_notification;
+        _this5.chat_notification = response.data.chat_notification;
         var counter = 1;
 
-        _this4.users.data.filter(function (user) {
+        _this5.users.data.filter(function (user) {
           axios__WEBPACK_IMPORTED_MODULE_3___default().get(route('api.getUserLastMessage', user.id)).then(function (response) {
             if (response.data.last_message != null) {
               if (response.data.last_message.user_from == user.id) {
@@ -22035,7 +22000,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             }
           });
 
-          _this4.chat_notification.forEach(function (notific) {
+          _this5.chat_notification.forEach(function (notific) {
             if (user.id === notific.user_from) {
               user.chat_notification = true;
               user.chatNotificationCounter = counter;
@@ -22047,27 +22012,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           counter = 1;
         });
 
-        _this4.orderedByNotificDesc();
+        _this5.orderedByNotificDesc();
       }
-    }); // Load more partners result from search from
-
-    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_6__.debounce)(function (e) {
-      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-
-      if (pixelsFromBottom == 10) {
-        if (document.getElementById('partners').style.display == '' && _this4.users.total > 7) {
-          if (_this4.users.next_page_url !== null) {
-            axios__WEBPACK_IMPORTED_MODULE_3___default().get(_this4.users.next_page_url + '&loadMore=true').then(function (response) {
-              _this4.users = _objectSpread(_objectSpread({}, response.data), {}, {
-                data: [].concat(_toConsumableArray(_this4.users.data), _toConsumableArray(response.data.data))
-              });
-            });
-          } else {
-            window.removeEventListener('scroll', _this4.users);
-          }
-        }
-      }
-    }), 100);
+    });
     Echo["private"]("user.".concat(this.user.id)).listen('.SendMessage', /*#__PURE__*/function () {
       var _ref = _asyncToGenerator( /*#__PURE__*/_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default().mark(function _callee4(e) {
         var user, _user, _user2;
@@ -22076,35 +22023,35 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) {
             switch (_context4.prev = _context4.next) {
               case 0:
-                if (!(_this4.userActive && _this4.userActive.id === e.message.user_from)) {
+                if (!(_this5.userActive && _this5.userActive.id === e.message.user_from)) {
                   _context4.next = 19;
                   break;
                 }
 
-                if (!(_this4.user.isWithChatOpen == true)) {
+                if (!(_this5.user.isWithChatOpen == true)) {
                   _context4.next = 8;
                   break;
                 }
 
                 _context4.next = 4;
-                return _this4.messages.push(e.message);
+                return _this5.messages.push(e.message);
 
               case 4:
-                _this4.users.data.filter(function (user) {
-                  if (user.id == _this4.userActive.id) {
+                _this5.users.data.filter(function (user) {
+                  if (user.id == _this5.userActive.id) {
                     user.last_message = e.message.content;
-                  } else if (user.id == _this4.user.id) {
+                  } else if (user.id == _this5.user.id) {
                     user.last_message = e.message.content;
                   }
                 });
 
-                _this4.scrollToBottom();
+                _this5.scrollToBottom();
 
                 _context4.next = 17;
                 break;
 
               case 8:
-                user = _this4.users.data.filter(function (user) {
+                user = _this5.users.data.filter(function (user) {
                   if (user.id === e.message.user_from) {
                     return user;
                   }
@@ -22118,7 +22065,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context4.next = 12;
                 return axios__WEBPACK_IMPORTED_MODULE_3___default().post(route('api.storeChatNotification'), {
                   'user_from': user[0].id,
-                  'user_to': _this4.user.id
+                  'user_to': _this5.user.id
                 }).then(function (response) {
                   user[0].last_notification = response.data.last_notification;
                 });
@@ -22133,47 +22080,47 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   user[0].chatNotificationCounter = 1;
                 }
 
-                _this4.chat_notification.push({
+                _this5.chat_notification.push({
                   'user_from': user[0].id
                 });
 
               case 16:
-                _this4.$page.props.user.chat_notifications = true;
+                _this5.$page.props.user.chat_notifications = true;
 
               case 17:
                 _context4.next = 47;
                 break;
 
               case 19:
-                if (!(_this4.userActive && _this4.userActive.id === e.message.user_to)) {
+                if (!(_this5.userActive && _this5.userActive.id === e.message.user_to)) {
                   _context4.next = 38;
                   break;
                 }
 
-                if (!(_this4.user.isWithChatOpen == true)) {
+                if (!(_this5.user.isWithChatOpen == true)) {
                   _context4.next = 27;
                   break;
                 }
 
                 _context4.next = 23;
-                return _this4.messages.push(e.message);
+                return _this5.messages.push(e.message);
 
               case 23:
-                _this4.users.data.filter(function (user) {
-                  if (user.id == _this4.userActive.id) {
+                _this5.users.data.filter(function (user) {
+                  if (user.id == _this5.userActive.id) {
                     user.last_message = e.message.content;
-                  } else if (user.id == _this4.user.id) {
+                  } else if (user.id == _this5.user.id) {
                     user.last_message = e.message.content;
                   }
                 });
 
-                _this4.scrollToBottom();
+                _this5.scrollToBottom();
 
                 _context4.next = 36;
                 break;
 
               case 27:
-                _user = _this4.users.data.filter(function (user) {
+                _user = _this5.users.data.filter(function (user) {
                   if (user.id === e.message.user_from) {
                     return user;
                   }
@@ -22187,7 +22134,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context4.next = 31;
                 return axios__WEBPACK_IMPORTED_MODULE_3___default().post(route('api.storeChatNotification'), {
                   'user_from': _user[0].id,
-                  'user_to': _this4.user.id
+                  'user_to': _this5.user.id
                 }).then(function (response) {
                   _user[0].last_notification = response.data.last_notification;
                 });
@@ -22202,12 +22149,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _user[0].chatNotificationCounter = 1;
                 }
 
-                _this4.chat_notification.push({
+                _this5.chat_notification.push({
                   'user_from': _user[0].id
                 });
 
               case 35:
-                _this4.$page.props.user.chat_notifications = true;
+                _this5.$page.props.user.chat_notifications = true;
 
               case 36:
                 _context4.next = 47;
@@ -22215,7 +22162,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
               case 38:
                 // a defferent partner sending messages to userLogged
-                _user2 = _this4.users.data.filter(function (user) {
+                _user2 = _this5.users.data.filter(function (user) {
                   if (user.id === e.message.user_from) {
                     return user;
                   }
@@ -22229,7 +22176,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _context4.next = 42;
                 return axios__WEBPACK_IMPORTED_MODULE_3___default().post(route('api.storeChatNotification'), {
                   'user_from': _user2[0].id,
-                  'user_to': _this4.user.id
+                  'user_to': _this5.user.id
                 }).then(function (response) {
                   _user2[0].last_notification = response.data.last_notification;
                 });
@@ -22244,15 +22191,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _user2[0].chatNotificationCounter = 1;
                 }
 
-                _this4.chat_notification.push({
+                _this5.chat_notification.push({
                   'user_from': _user2[0].id
                 });
 
               case 46:
-                _this4.$page.props.user.chat_notifications = true;
+                _this5.$page.props.user.chat_notifications = true;
 
               case 47:
-                _this4.orderedByNotificDesc();
+                _this5.orderedByNotificDesc();
 
               case 48:
               case "end":
@@ -22474,11 +22421,42 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       document.getElementById('users').style.display = 'none';
       document.getElementById('experiences').style.display = 'none';
       document.getElementById('occupation_areas').style.display = '';
+    },
+    loadMoreUsers: function loadMoreUsers() {
+      var _this2 = this;
+
+      if (this.usersFound.next_page_url !== null) {
+        axios.get(this.usersFound.next_page_url + '&busca=' + window.location.href.split('?busca=')[1] + '&users=true').then(function (response) {
+          _this2.usersFound = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this2.usersFound.data), _toConsumableArray(response.data.data))
+          });
+        });
+      }
+    },
+    loadMoreExperiences: function loadMoreExperiences() {
+      var _this3 = this;
+
+      if (this.experiencesFound.next_page_url !== null) {
+        axios.get(this.experiencesFound.next_page_url + '&experiences=true').then(function (response) {
+          _this3.experiencesFound = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this3.experiencesFound.data), _toConsumableArray(response.data.data))
+          });
+        });
+      }
+    },
+    loadMoreAreas: function loadMoreAreas() {
+      var _this4 = this;
+
+      if (this.occupation_areasFound.next_page_url !== null) {
+        axios.get(this.occupation_areasFound.next_page_url + '&occupation_areas=true').then(function (response) {
+          _this4.occupation_areasFound = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this4.occupation_areasFound.data), _toConsumableArray(response.data.data))
+          });
+        });
+      }
     }
   },
   mounted: function mounted() {
-    var _this2 = this;
-
     if (this.users != null) {
       this.usersFound = this.users;
     }
@@ -22490,45 +22468,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     if (this.occupation_areas != null) {
       this.occupation_areasFound = this.occupation_areas;
     }
-
-    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_4__.debounce)(function (e) {
-      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-
-      if (pixelsFromBottom == 10) {
-        // If the logged user is seeing a specific div and this div has more than 10 results (set by pagination), load more content for this div
-        if (document.getElementById('users').style.display == '' && _this2.usersFound.total > 7) {
-          if (_this2.usersFound.next_page_url !== null) {
-            axios.get(_this2.usersFound.next_page_url + '&busca=' + window.location.href.split('?busca=')[1] + '&users=true').then(function (response) {
-              _this2.usersFound = _objectSpread(_objectSpread({}, response.data), {}, {
-                data: [].concat(_toConsumableArray(_this2.usersFound.data), _toConsumableArray(response.data.data))
-              });
-            });
-          } else {
-            window.removeEventListener('scroll', _this2.usersFound);
-          }
-        } else if (document.getElementById('experiences').style.display == '' && _this2.experiencesFound.total > 7) {
-          if (_this2.experiencesFound.next_page_url !== null) {
-            axios.get(_this2.experiencesFound.next_page_url + '&experiences=true').then(function (response) {
-              _this2.experiencesFound = _objectSpread(_objectSpread({}, response.data), {}, {
-                data: [].concat(_toConsumableArray(_this2.experiencesFound.data), _toConsumableArray(response.data.data))
-              });
-            });
-          } else {
-            window.removeEventListener('scroll', _this2.experiencesFound);
-          }
-        } else if (document.getElementById('occupation_areas').style.display == '' && _this2.occupation_areasFound.total > 7) {
-          if (_this2.occupation_areasFound.next_page_url !== null) {
-            axios.get(_this2.occupation_areasFound.next_page_url + '&occupation_areas=true').then(function (response) {
-              _this2.occupation_areasFound = _objectSpread(_objectSpread({}, response.data), {}, {
-                data: [].concat(_toConsumableArray(_this2.occupation_areasFound.data), _toConsumableArray(response.data.data))
-              });
-            });
-          } else {
-            window.removeEventListener('scroll', _this2.occupation_areasFound);
-          }
-        }
-      }
-    }), 100);
   }
 }));
 
@@ -22593,8 +22532,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Jetstream/InputError.vue */ "./resources/js/Jetstream/InputError.vue");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_4__);
-/* harmony import */ var lodash_function__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! lodash/function */ "./node_modules/lodash/function.js");
-/* harmony import */ var lodash_function__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(lodash_function__WEBPACK_IMPORTED_MODULE_5__);
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
 
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -22612,7 +22549,6 @@ function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (O
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
 
 function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-
 
 
 
@@ -22670,27 +22606,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
         this.searchPartnerReceivedInvitesMessage.error = "";
       }
-    }
-  },
-  mounted: function mounted() {
-    var _this2 = this;
+    },
+    loadMoreReceivedInvites: function loadMoreReceivedInvites() {
+      var _this2 = this;
 
-    // INFINITE SCROLL
-    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_5__.debounce)(function (e) {
-      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-
-      if (pixelsFromBottom == 10) {
-        if (_this2.loaded_received_invites.next_page_url !== null) {
-          axios.get(_this2.loaded_received_invites.next_page_url).then(function (response) {
-            _this2.loaded_received_invites = _objectSpread(_objectSpread({}, response.data), {}, {
-              data: [].concat(_toConsumableArray(_this2.loaded_received_invites.data), _toConsumableArray(response.data.data))
-            });
+      if (this.loaded_received_invites.next_page_url !== null) {
+        axios.get(this.loaded_received_invites.next_page_url).then(function (response) {
+          _this2.loaded_received_invites = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this2.loaded_received_invites.data), _toConsumableArray(response.data.data))
           });
-        } else {
-          window.removeEventListener('scroll', _this2.loaded_received_invites);
-        }
+        });
       }
-    }), 100);
+    }
   }
 }));
 
@@ -22868,27 +22795,18 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         });
         this.searchPartnerReceivedInvitesMessage.error = "";
       }
-    }
-  },
-  mounted: function mounted() {
-    var _this2 = this;
+    },
+    loadMoreSentInvites: function loadMoreSentInvites() {
+      var _this2 = this;
 
-    // INFINITE SCROLL
-    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_5__.debounce)(function (e) {
-      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-
-      if (pixelsFromBottom == 10) {
-        if (_this2.loaded_sent_invites.next_page_url !== null) {
-          axios.get(_this2.loaded_sent_invites.next_page_url).then(function (response) {
-            _this2.loaded_sent_invites = _objectSpread(_objectSpread({}, response.data), {}, {
-              data: [].concat(_toConsumableArray(_this2.loaded_sent_invites.data), _toConsumableArray(response.data.data))
-            });
+      if (this.loaded_sent_invites.next_page_url !== null) {
+        axios.get(this.loaded_sent_invites.next_page_url).then(function (response) {
+          _this2.loaded_sent_invites = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this2.loaded_sent_invites.data), _toConsumableArray(response.data.data))
           });
-        } else {
-          window.removeEventListener('scroll', _this2.loaded_sent_invites);
-        }
+        });
       }
-    }), 100);
+    }
   }
 }));
 
@@ -24068,8 +23986,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         return moment__WEBPACK_IMPORTED_MODULE_4___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY");
       }
     },
-    searchPartners: function searchPartners() {
+    loadMorePartners: function loadMorePartners() {
       var _this = this;
+
+      if (this.partnersLoaded.next_page_url !== null) {
+        axios.get(this.partnersLoaded.next_page_url).then(function (response) {
+          _this.partnersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this.partnersLoaded.data), _toConsumableArray(response.data.data))
+          });
+        });
+      }
+    },
+    searchPartners: function searchPartners() {
+      var _this2 = this;
 
       this.partnersFound = [];
       var userName = document.getElementById('search_partner').value;
@@ -24082,36 +24011,16 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           if (user.name.includes(userName)) {
             document.getElementById('search_partner').value = "";
 
-            _this.partnersFound.push(user);
+            _this2.partnersFound.push(user);
 
-            _this.searchPartnerMessage.message = "Encontrei essas pessoas com: \"".concat(userName, "\"");
+            _this2.searchPartnerMessage.message = "Encontrei essas pessoas com: \"".concat(userName, "\"");
           } else {
-            _this.searchPartnerMessage.message = "N\xE3o encontrei ningu\xE9m com: \"".concat(userName, "\"");
+            _this2.searchPartnerMessage.message = "N\xE3o encontrei ningu\xE9m com: \"".concat(userName, "\"");
           }
         });
         this.searchPartnerMessage.error = "";
       }
     }
-  },
-  mounted: function mounted() {
-    var _this2 = this;
-
-    // INFINITE SCROLL
-    window.addEventListener('scroll', (0,lodash_function__WEBPACK_IMPORTED_MODULE_5__.debounce)(function (e) {
-      var pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight;
-
-      if (pixelsFromBottom == 10) {
-        if (_this2.partnersLoaded.next_page_url !== null) {
-          axios.get(_this2.partnersLoaded.next_page_url).then(function (response) {
-            _this2.partnersLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
-              data: [].concat(_toConsumableArray(_this2.partnersLoaded.data), _toConsumableArray(response.data.data))
-            });
-          });
-        } else {
-          window.removeEventListener('scroll', _this2.partnersLoaded);
-        }
-      }
-    }), 100);
   }
 }));
 
@@ -26789,6 +26698,10 @@ var _hoisted_29 = {
 var _hoisted_30 = {
   "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
+var _hoisted_31 = {
+  key: 0,
+  "class": "mx-2"
+};
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_app_layout = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("app-layout");
 
@@ -26832,7 +26745,12 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         )])]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])])])])])])])];
+      )), _ctx.usersLoaded.data.length < _ctx.usersLoaded.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_31, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[0] || (_cache[0] = function () {
+          return _ctx.loadMorePartners && _ctx.loadMorePartners.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])])])])])])];
     }),
     _: 1
     /* STABLE */
@@ -27951,6 +27869,10 @@ var _hoisted_19 = {
 var _hoisted_20 = {
   "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
+var _hoisted_21 = {
+  key: 0,
+  "class": "mx-2"
+};
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_app_layout = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("app-layout");
 
@@ -27984,7 +27906,12 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         )])]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])])])])])])])];
+      )), _ctx.usersLoaded.data.length < _ctx.usersLoaded.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_21, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[0] || (_cache[0] = function () {
+          return _ctx.loadMoreUsers && _ctx.loadMoreUsers.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])])])])])])];
     }),
     _: 1
     /* STABLE */
@@ -28110,6 +28037,10 @@ var _hoisted_32 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNo
 var _hoisted_33 = {
   "class": "w-full h-2 bg-gray-200 rounded-full"
 };
+var _hoisted_34 = {
+  key: 0,
+  "class": "mx-2"
+};
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_app_layout = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("app-layout");
 
@@ -28157,7 +28088,12 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         )])])])]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])])])])])])])];
+      )), _ctx.usersLoaded.data.length < _ctx.usersLoaded.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_34, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[0] || (_cache[0] = function () {
+          return _ctx.loadMoreUsers && _ctx.loadMoreUsers.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])])])])])])];
     }),
     _: 1
     /* STABLE */
@@ -28285,6 +28221,10 @@ var _hoisted_32 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNo
 var _hoisted_33 = {
   "class": "w-full h-2 bg-gray-200 rounded-full"
 };
+var _hoisted_34 = {
+  key: 0,
+  "class": "mx-2"
+};
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_app_layout = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("app-layout");
 
@@ -28329,7 +28269,12 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         )])])])]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])])])])])])])];
+      )), _ctx.usersLoaded.data.length < _ctx.usersLoaded.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_34, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[0] || (_cache[0] = function () {
+          return _ctx.loadMoreUsers && _ctx.loadMoreUsers.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])])])])])])];
     }),
     _: 1
     /* STABLE */
@@ -29799,6 +29744,10 @@ var _hoisted_43 = {
   }
 };
 var _hoisted_44 = {
+  key: 0,
+  "class": "mx-2"
+};
+var _hoisted_45 = {
   "class": "w-full rounded-2xl flex flex-col",
   id: "messageBox",
   style: {
@@ -29806,61 +29755,61 @@ var _hoisted_44 = {
   }
 };
 
-var _hoisted_45 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_46 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "float-left bg-gray-200 rounded-2xl shadow-md hover:bg-gray-300 p-2"
 }, "Voltar", -1
 /* HOISTED */
 );
 
-var _hoisted_46 = [_hoisted_45];
-var _hoisted_47 = {
+var _hoisted_47 = [_hoisted_46];
+var _hoisted_48 = {
   key: 0,
   "class": "mt-3 w-full"
 };
-var _hoisted_48 = {
+var _hoisted_49 = {
   "class": "shadow-t-md rounded-t-2xl p-3 bg-white dark:bg-gray-700 w-full"
 };
-var _hoisted_49 = {
+var _hoisted_50 = {
   "class": "flex items-center justify-between"
 };
-var _hoisted_50 = ["href"];
-var _hoisted_51 = {
+var _hoisted_51 = ["href"];
+var _hoisted_52 = {
   "class": "flex items-center"
 };
-var _hoisted_52 = ["src", "alt"];
-var _hoisted_53 = {
+var _hoisted_53 = ["src", "alt"];
+var _hoisted_54 = {
   "class": "flex flex-col"
 };
-var _hoisted_54 = {
+var _hoisted_55 = {
   "class": "font-bold text-md text-black dark:text-white ml-2"
 };
-var _hoisted_55 = {
+var _hoisted_56 = {
   key: 0
 };
-var _hoisted_56 = {
+var _hoisted_57 = {
   "class": "flex items-center"
 };
-var _hoisted_57 = {
+var _hoisted_58 = {
   "class": "p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base"
 };
-var _hoisted_58 = {
+var _hoisted_59 = {
   "class": "messages w-full flex flex-col bg-white border-t border-gray-200 overflow-y-auto p-6 overflow-y-auto overflow-hidden"
 };
-var _hoisted_59 = {
+var _hoisted_60 = {
   "class": "block mt-1 text-xs text-gray-400"
 };
-var _hoisted_60 = {
+var _hoisted_61 = {
   key: 1,
   "class": "w-full bg-white p-3 rounded-b-2xl shadow-md border-t border-gray-200"
 };
-var _hoisted_61 = {
+var _hoisted_62 = {
   "class": "mb-3 text-red-400 font-semibold"
 };
-var _hoisted_62 = {
+var _hoisted_63 = {
   "class": "flex overflow-hidden"
 };
 
-var _hoisted_63 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+var _hoisted_64 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
   type: "submit",
   "class": "px-6 rounded-md bg-indigo-500 hover:bg-indigo-600 text-white py-2"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
@@ -29878,49 +29827,49 @@ var _hoisted_63 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_64 = {
+var _hoisted_65 = {
   key: 1
 };
-var _hoisted_65 = {
+var _hoisted_66 = {
   "class": "mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3"
 };
-var _hoisted_66 = {
+var _hoisted_67 = {
   "class": "shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full"
 };
-var _hoisted_67 = {
+var _hoisted_68 = {
   "class": "flex items-center justify-between"
 };
-var _hoisted_68 = {
+var _hoisted_69 = {
   "class": "flex items-center"
 };
-var _hoisted_69 = {
+var _hoisted_70 = {
   "class": "flex flex-col"
 };
-var _hoisted_70 = {
+var _hoisted_71 = {
   "class": "ml-2"
 };
 
-var _hoisted_71 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_72 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "text-md text-black dark:text-white"
 }, " Você não tem nenhuma parceria :( ", -1
 /* HOISTED */
 );
 
-var _hoisted_72 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
+var _hoisted_73 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
   "class": "my-2"
 }, null, -1
 /* HOISTED */
 );
 
-var _hoisted_73 = {
+var _hoisted_74 = {
   "class": "text-sm mt-3 text-gray-400"
 };
 
-var _hoisted_74 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)("Entre em ");
+var _hoisted_75 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)("Entre em ");
 
-var _hoisted_75 = ["href"];
+var _hoisted_76 = ["href"];
 
-var _hoisted_76 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(", procure por alguém, envie um pedido de parceria e acelera!");
+var _hoisted_77 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(", procure por alguém, envie um pedido de parceria e acelera!");
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _this = this;
@@ -29999,27 +29948,32 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_32)]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" CHAT ITSELF "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_44, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-        onClick: _cache[1] || (_cache[1] = function ($event) {
+      )), _ctx.users.data.length < _ctx.users.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_44, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[1] || (_cache[1] = function () {
+          return _ctx.loadMoreUsers && _ctx.loadMoreUsers.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" CHAT ITSELF "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_45, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[2] || (_cache[2] = function ($event) {
           return _ctx.exitChat();
         }),
         "class": "font-semibold pt-3 mb-2"
-      }, _hoisted_46), _this.userActive != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_47, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_48, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_49, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
+      }, _hoisted_47), _this.userActive != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_48, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_49, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_50, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
         href: _ctx.route('get-userPage', _this.userActive.name.replaceAll(' ', '_')),
         target: "_blank"
-      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_51, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_52, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
         src: _this.userActive.profile_photo_url,
         alt: _this.userActive.name,
         "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
       }, null, 8
       /* PROPS */
-      , _hoisted_52), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_53, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_54, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_this.userActive.name), 1
+      , _hoisted_53), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_54, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_55, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_this.userActive.name), 1
       /* TEXT */
       )])])], 8
       /* PROPS */
-      , _hoisted_50), _this.userActive.role != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_55, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_56, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_57, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_this.userActive.role), 1
+      , _hoisted_51), _this.userActive.role != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_56, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_57, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_58, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_this.userActive.role), 1
       /* TEXT */
-      )])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Messages "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_58, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.messages, function (message) {
+      )])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Messages "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_59, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.messages, function (message) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
           key: message.id,
           "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)([message.user_from == _ctx.auth.user.id ? 'text-right' : '', "w-full mb-3 message"])
@@ -30031,37 +29985,37 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           }
         }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(message.content), 3
         /* TEXT, CLASS */
-        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_59, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(message.created_at)), 1
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_60, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(message.created_at)), 1
         /* TEXT */
         )], 2
         /* CLASS */
         );
       }), 128
       /* KEYED_FRAGMENT */
-      ))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" SEND MESSAGE FORM "), _ctx.userActive ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_60, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_61, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.error.message), 1
+      ))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" SEND MESSAGE FORM "), _ctx.userActive ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_61, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_62, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.error.message), 1
       /* TEXT */
       ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
-        onSubmit: _cache[3] || (_cache[3] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function () {
+        onSubmit: _cache[4] || (_cache[4] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function () {
           return _ctx.sendMessage && _ctx.sendMessage.apply(_ctx, arguments);
         }, ["prevent"]))
-      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_62, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-        "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
+      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_63, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+        "onUpdate:modelValue": _cache[3] || (_cache[3] = function ($event) {
           return _ctx.message = $event;
         }),
         type: "text",
         "class": "flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-gray-300 focus:outline-none rounded-md"
       }, null, 512
       /* NEED_PATCH */
-      ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.message]]), _hoisted_63])], 32
+      ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.message]]), _hoisted_64])], 32
       /* HYDRATE_EVENTS */
-      )])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_64, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_65, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_66, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_67, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_68, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_69, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_70, [_hoisted_71, _hoisted_72, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_73, [_hoisted_74, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
+      )])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_65, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_66, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_67, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_68, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_69, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_70, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_71, [_hoisted_72, _hoisted_73, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_74, [_hoisted_75, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
         href: _ctx.route('find-partners'),
         style: {
           "color": "#FF7247"
         }
       }, "encontrar parceiros", 8
       /* PROPS */
-      , _hoisted_75), _hoisted_76])])])])])])])]))])])])])])])])];
+      , _hoisted_76), _hoisted_77])])])])])])])]))])])])])])])])];
     }),
     _: 1
     /* STABLE */
@@ -30566,10 +30520,14 @@ var _hoisted_36 = {
   "class": "p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base"
 };
 var _hoisted_37 = {
+  key: 0,
+  "class": "mx-2"
+};
+var _hoisted_38 = {
   key: 1
 };
 
-var _hoisted_38 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_39 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full"
@@ -30585,59 +30543,63 @@ var _hoisted_38 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_39 = [_hoisted_38];
-var _hoisted_40 = {
+var _hoisted_40 = [_hoisted_39];
+var _hoisted_41 = {
   id: "experiences",
   style: {
     "display": "none"
   }
 };
-var _hoisted_41 = {
+var _hoisted_42 = {
   key: 0
 };
-var _hoisted_42 = ["href"];
-var _hoisted_43 = {
+var _hoisted_43 = ["href"];
+var _hoisted_44 = {
   "class": "shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200"
 };
-var _hoisted_44 = {
+var _hoisted_45 = {
   "class": "flex items-center justify-between"
 };
-var _hoisted_45 = {
+var _hoisted_46 = {
   "class": "flex items-center"
 };
-var _hoisted_46 = ["src", "alt"];
-var _hoisted_47 = {
+var _hoisted_47 = ["src", "alt"];
+var _hoisted_48 = {
   "class": "flex flex-col"
 };
-var _hoisted_48 = {
+var _hoisted_49 = {
   "class": "font-bold text-md text-black dark:text-white ml-2"
 };
-var _hoisted_49 = {
-  "class": "text-sm text-gray-500 dark:text-white ml-2"
-};
 var _hoisted_50 = {
-  key: 0
+  "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
 var _hoisted_51 = {
-  "class": "flex items-center"
+  key: 0
 };
 var _hoisted_52 = {
-  "class": "bg-gray-200 rounded-full"
+  "class": "flex items-center"
 };
 var _hoisted_53 = {
-  "class": "mt-2 p-2 bg-gray-100 rounded-2xl shadow-md items-center justify-between space-x-12"
+  "class": "bg-gray-200 rounded-full"
 };
 var _hoisted_54 = {
+  "class": "mt-2 p-2 bg-gray-100 rounded-2xl shadow-md items-center justify-between space-x-12"
+};
+var _hoisted_55 = {
   "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
 
-var _hoisted_55 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Esse usuário tem experiência em: ");
+var _hoisted_56 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Esse usuário tem experiência em: ");
 
-var _hoisted_56 = {
+var _hoisted_57 = {
+  key: 0,
+  "class": "mx-2"
+};
+var _hoisted_58 = {
   key: 1
 };
 
-var _hoisted_57 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_59 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full"
@@ -30653,59 +30615,63 @@ var _hoisted_57 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_58 = [_hoisted_57];
-var _hoisted_59 = {
+var _hoisted_60 = [_hoisted_59];
+var _hoisted_61 = {
   id: "occupation_areas",
   style: {
     "display": "none"
   }
 };
-var _hoisted_60 = {
+var _hoisted_62 = {
   key: 0
 };
-var _hoisted_61 = ["href"];
-var _hoisted_62 = {
+var _hoisted_63 = ["href"];
+var _hoisted_64 = {
   "class": "shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200"
 };
-var _hoisted_63 = {
+var _hoisted_65 = {
   "class": "flex items-center justify-between"
 };
-var _hoisted_64 = {
+var _hoisted_66 = {
   "class": "flex items-center"
 };
-var _hoisted_65 = ["src", "alt"];
-var _hoisted_66 = {
+var _hoisted_67 = ["src", "alt"];
+var _hoisted_68 = {
   "class": "flex flex-col"
 };
-var _hoisted_67 = {
+var _hoisted_69 = {
   "class": "font-bold text-md text-black dark:text-white ml-2"
 };
-var _hoisted_68 = {
-  "class": "text-sm text-gray-500 dark:text-white ml-2"
-};
-var _hoisted_69 = {
-  key: 0
-};
 var _hoisted_70 = {
-  "class": "flex items-center"
+  "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
 var _hoisted_71 = {
-  "class": "bg-gray-200 rounded-full"
+  key: 0
 };
 var _hoisted_72 = {
-  "class": "mt-2 p-2 bg-gray-100 rounded-2xl shadow-md items-center justify-between space-x-12"
+  "class": "flex items-center"
 };
 var _hoisted_73 = {
+  "class": "bg-gray-200 rounded-full"
+};
+var _hoisted_74 = {
+  "class": "mt-2 p-2 bg-gray-100 rounded-2xl shadow-md items-center justify-between space-x-12"
+};
+var _hoisted_75 = {
   "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
 
-var _hoisted_74 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Esse usuário tem interesse em: ");
+var _hoisted_76 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Esse usuário tem interesse em: ");
 
-var _hoisted_75 = {
+var _hoisted_77 = {
+  key: 0,
+  "class": "mx-2"
+};
+var _hoisted_78 = {
   key: 1
 };
 
-var _hoisted_76 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_79 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full"
@@ -30721,62 +30687,62 @@ var _hoisted_76 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_77 = [_hoisted_76];
-var _hoisted_78 = {
+var _hoisted_80 = [_hoisted_79];
+var _hoisted_81 = {
   key: 1
 };
-var _hoisted_79 = {
+var _hoisted_82 = {
   "class": "mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3"
 };
-var _hoisted_80 = {
+var _hoisted_83 = {
   "class": "shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full"
 };
-var _hoisted_81 = {
+var _hoisted_84 = {
   "class": "flex items-center justify-between"
 };
-var _hoisted_82 = {
+var _hoisted_85 = {
   "class": "flex items-center"
 };
-var _hoisted_83 = {
+var _hoisted_86 = {
   "class": "flex flex-col"
 };
-var _hoisted_84 = {
+var _hoisted_87 = {
   "class": "ml-2"
 };
 
-var _hoisted_85 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_88 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "text-md text-black dark:text-white"
 }, " Pesquise por qualquer coisa! ", -1
 /* HOISTED */
 );
 
-var _hoisted_86 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
+var _hoisted_89 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
   "class": "my-2"
 }, null, -1
 /* HOISTED */
 );
 
-var _hoisted_87 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_90 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "text-sm mt-3 text-gray-400"
 }, "Mostre a Suitless para as pessoas :)", -1
 /* HOISTED */
 );
 
-var _hoisted_88 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_91 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "text-sm mt-3 text-gray-400"
 }, "Encontrar alguém para o seu projeto ficará mais fácil e você não se frustrará com os resultados, além de estar ajudando outras pessoas que estão no mesmo barco.", -1
 /* HOISTED */
 );
 
-var _hoisted_89 = {
+var _hoisted_92 = {
   "class": "text-sm mt-3 text-gray-400"
 };
 
-var _hoisted_90 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)("É só gerar um convite dentro das ");
+var _hoisted_93 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)("É só gerar um convite dentro das ");
 
-var _hoisted_91 = ["href"];
+var _hoisted_94 = ["href"];
 
-var _hoisted_92 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" e convidar alguém...");
+var _hoisted_95 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" e convidar alguém...");
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_jet_input_error = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-input-error");
@@ -30802,7 +30768,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         }, ["prevent"]))
       }, _hoisted_14, 32
       /* HYDRATE_EVENTS */
-      )])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" USERS FOUND CARD "), _ctx.usersFound && _ctx.experiencesFound && _ctx.occupation_areasFound ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_15, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_16, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_17, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      )])])]), _ctx.usersFound && _ctx.experiencesFound && _ctx.occupation_areasFound ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_15, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_16, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_17, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
         onClick: _cache[1] || (_cache[1] = function ($event) {
           return _ctx.showUsersDiv();
         }),
@@ -30847,66 +30813,81 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_26)]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_37, _hoisted_39))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_40, [_ctx.experiencesFound.data.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_41, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.experiencesFound.data, function (user) {
+      )), _ctx.usersFound.data.length < _ctx.usersFound.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_37, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[4] || (_cache[4] = function () {
+          return _ctx.loadMoreUsers && _ctx.loadMoreUsers.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_38, _hoisted_40))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_41, [_ctx.experiencesFound.data.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_42, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.experiencesFound.data, function (user) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
           key: user.id,
           "class": "mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4"
         }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
           href: _ctx.route('get-userPage', user.name.replaceAll(' ', '_')),
           target: "_blank"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_43, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_44, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_45, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_44, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_45, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_46, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
           src: user.profile_photo_url,
           alt: user.name,
           "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
         }, null, 8
         /* PROPS */
-        , _hoisted_46), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_47, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_48, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.name), 1
+        , _hoisted_47), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_48, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_49, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.name), 1
         /* TEXT */
-        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_49, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.bio), 1
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_50, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.bio), 1
         /* TEXT */
-        )])]), user.role != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_50, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_51, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_52, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.role), 1
+        )])]), user.role != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_51, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_52, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_53, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.role), 1
         /* TEXT */
-        )])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_53, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_54, [_hoisted_55, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.experience), 1
+        )])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_54, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_55, [_hoisted_56, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.experience), 1
         /* TEXT */
         )])])])], 8
         /* PROPS */
-        , _hoisted_42)]);
+        , _hoisted_43)]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_56, _hoisted_58))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_59, [_ctx.occupation_areasFound.data.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_60, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.occupation_areasFound.data, function (user) {
+      )), _ctx.experiencesFound.data.length < _ctx.experiencesFound.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_57, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[5] || (_cache[5] = function () {
+          return _ctx.loadMoreUsers && _ctx.loadMoreUsers.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_58, _hoisted_60))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_61, [_ctx.occupation_areasFound.data.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_62, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.occupation_areasFound.data, function (user) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
           key: user.id,
           "class": "mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4"
         }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
           href: _ctx.route('get-userPage', user.name.replaceAll(' ', '_')),
           target: "_blank"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_62, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_63, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_64, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_64, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_65, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_66, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
           src: user.profile_photo_url,
           alt: user.name,
           "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
         }, null, 8
         /* PROPS */
-        , _hoisted_65), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_66, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_67, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.name), 1
+        , _hoisted_67), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_68, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_69, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.name), 1
         /* TEXT */
-        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_68, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.bio), 1
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_70, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.bio), 1
         /* TEXT */
-        )])]), user.role != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_69, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_70, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_71, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.role), 1
+        )])]), user.role != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_71, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_72, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_73, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.role), 1
         /* TEXT */
-        )])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_72, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_73, [_hoisted_74, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.area), 1
+        )])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_74, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_75, [_hoisted_76, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.area), 1
         /* TEXT */
         )])])])], 8
         /* PROPS */
-        , _hoisted_61)]);
+        , _hoisted_63)]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_75, _hoisted_77))])])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_78, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_79, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_80, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_81, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_82, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_83, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_84, [_hoisted_85, _hoisted_86, _hoisted_87, _hoisted_88, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_89, [_hoisted_90, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
+      )), _ctx.occupation_areasFound.data.length < _ctx.occupation_areasFound.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_77, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[6] || (_cache[6] = function () {
+          return _ctx.loadMoreAreas && _ctx.loadMoreAreas.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_78, _hoisted_80))])])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_81, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_82, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_83, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_84, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_85, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_86, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_87, [_hoisted_88, _hoisted_89, _hoisted_90, _hoisted_91, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_92, [_hoisted_93, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
         href: _ctx.route('profile.show'),
         style: {
           "color": "#FF7247"
         }
       }, "configurações do seu perfil", 8
       /* PROPS */
-      , _hoisted_91), _hoisted_92])])])])])])])]))])])])])])])])];
+      , _hoisted_94), _hoisted_95])])])])])])])]))])])])])])])])];
     }),
     _: 1
     /* STABLE */
@@ -31838,19 +31819,23 @@ var _hoisted_53 = {
   "class": "text-xs mt-3 text-gray-500 dark:text-white ml-2"
 };
 var _hoisted_54 = {
-  key: 1
+  key: 0,
+  "class": "mx-2"
 };
 var _hoisted_55 = {
-  "class": "mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700"
+  key: 1
 };
 var _hoisted_56 = {
-  "class": "flex items-center justify-between mb-6"
+  "class": "mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700"
 };
 var _hoisted_57 = {
+  "class": "flex items-center justify-between mb-6"
+};
+var _hoisted_58 = {
   "class": "flex items-center"
 };
 
-var _hoisted_58 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_59 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "flex flex-col"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
   "class": "font-bold text-md text-black dark:text-white ml-2"
@@ -31858,7 +31843,7 @@ var _hoisted_58 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_59 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_60 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "flex items-center justify-between mb-4 mx-auto"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
   "class": "text-base text-gray-500 text-center"
@@ -31950,9 +31935,14 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_38)]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_54, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_55, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_56, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_57, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_application_logo, {
+      )), _ctx.loaded_received_invites.data.length < _ctx.loaded_received_invites.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_54, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[1] || (_cache[1] = function () {
+          return _ctx.loadMoreReceivedInvites && _ctx.loadMoreReceivedInvites.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_55, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_56, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_57, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_58, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_application_logo, {
         "class": "h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"
-      }), _hoisted_58])]), _hoisted_59])]))])])])])])])])];
+      }), _hoisted_59])]), _hoisted_60])]))])])])])])])])];
     }),
     _: 1
     /* STABLE */
@@ -32422,19 +32412,23 @@ var _hoisted_45 = {
   "class": "text-xs mt-3 text-gray-500 dark:text-white ml-2"
 };
 var _hoisted_46 = {
-  key: 1
+  key: 0,
+  "class": "mx-2"
 };
 var _hoisted_47 = {
-  "class": "mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700"
+  key: 1
 };
 var _hoisted_48 = {
-  "class": "flex items-center justify-between mb-6"
+  "class": "mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700"
 };
 var _hoisted_49 = {
+  "class": "flex items-center justify-between mb-6"
+};
+var _hoisted_50 = {
   "class": "flex items-center"
 };
 
-var _hoisted_50 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_51 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "flex flex-col"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
   "class": "font-bold text-md text-black dark:text-white ml-2"
@@ -32442,7 +32436,7 @@ var _hoisted_50 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_51 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_52 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "flex items-center justify-between mb-4 mx-auto"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
   "class": "text-base text-gray-500 text-center"
@@ -32530,9 +32524,14 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_34)]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_46, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_47, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_48, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_49, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_application_logo, {
+      )), _ctx.loaded_sent_invites.data.length < _ctx.loaded_sent_invites.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_46, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[1] || (_cache[1] = function () {
+          return _ctx.loadMoreSentInvites && _ctx.loadMoreSentInvites.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_47, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_48, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_49, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_50, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_application_logo, {
         "class": "h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"
-      }), _hoisted_50])]), _hoisted_51])]))])])])])])])])];
+      }), _hoisted_51])]), _hoisted_52])]))])])])])])])])];
     }),
     _: 1
     /* STABLE */
@@ -35252,19 +35251,23 @@ var _hoisted_49 = {
   "class": "text-xs mt-3 text-gray-500 dark:text-white ml-2"
 };
 var _hoisted_50 = {
-  key: 1
+  key: 0,
+  "class": "mx-2"
 };
 var _hoisted_51 = {
-  "class": "mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700"
+  key: 1
 };
 var _hoisted_52 = {
-  "class": "flex items-center justify-between mb-6"
+  "class": "mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700"
 };
 var _hoisted_53 = {
+  "class": "flex items-center justify-between mb-6"
+};
+var _hoisted_54 = {
   "class": "flex items-center"
 };
 
-var _hoisted_54 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_55 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "flex flex-col"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
   "class": "font-bold text-md text-black dark:text-white ml-2"
@@ -35272,7 +35275,7 @@ var _hoisted_54 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_55 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_56 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "flex items-center justify-between mb-4 mx-auto"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
   "class": "text-base text-gray-500 text-center"
@@ -35361,9 +35364,14 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_41)]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_50, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_51, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_52, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_53, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_application_logo, {
+      )), _ctx.partnersLoaded.data.length < _ctx.partnersLoaded.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_50, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[1] || (_cache[1] = function () {
+          return _ctx.loadMorePartners && _ctx.loadMorePartners.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_51, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_52, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_53, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_54, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_application_logo, {
         "class": "h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"
-      }), _hoisted_54])]), _hoisted_55])]))])])])])])])];
+      }), _hoisted_55])]), _hoisted_56])]))])])])])])])];
     }),
     _: 1
     /* STABLE */

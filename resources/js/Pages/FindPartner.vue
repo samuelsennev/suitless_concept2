@@ -43,7 +43,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- USERS FOUND CARD -->
                                     <div v-if="(usersFound && experiencesFound && occupation_areasFound)" id="usersFound">
                                         <div class="mx-2 mb-4 sm:mx-3 md:mx-3 lg:mx-3">
                                             <div class="bg-white rounded-2xl shadow-md grid grid-cols-3">
@@ -92,6 +91,9 @@
                                                             </div>
                                                         </div>
                                                     </a>
+                                                </div>
+                                                <div v-if="usersFound.data.length < usersFound.total" class="mx-2">
+                                                    <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                                 </div>
                                             </div>
                                             <div v-else>
@@ -143,6 +145,9 @@
                                                         </div>
                                                     </a>
                                                 </div>
+                                                <div v-if="experiencesFound.data.length < experiencesFound.total" class="mx-2">
+                                                    <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                                </div>
                                             </div>
                                             <div v-else>
                                                 <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
@@ -192,6 +197,9 @@
                                                             </div>
                                                         </div>
                                                     </a>
+                                                </div>
+                                                <div v-if="occupation_areasFound.data.length < occupation_areasFound.total" class="mx-2">
+                                                    <button @click="loadMoreAreas" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                                 </div>
                                             </div>
                                             <div v-else>
@@ -319,6 +327,41 @@
                 document.getElementById('users').style.display = 'none'
                 document.getElementById('experiences').style.display = 'none'
                 document.getElementById('occupation_areas').style.display = ''
+            },
+
+            loadMoreUsers: function(){
+                if(this.usersFound.next_page_url !== null){
+                    axios.get(this.usersFound.next_page_url+'&busca=' + window.location.href.split('?busca=')[1] + '&users=true').then(response => {
+                        this.usersFound = {
+                            ...response.data,
+                            data: [...this.usersFound.data, ...response.data.data]
+                        }
+                    })
+
+                }
+            },
+
+            loadMoreExperiences: function(){
+                if(this.experiencesFound.next_page_url !== null){
+                    axios.get(this.experiencesFound.next_page_url+'&experiences=true').then(response => {
+                        this.experiencesFound = {
+                            ...response.data,
+                            data: [...this.experiencesFound.data, ...response.data.data]
+                        }
+                    })
+                }
+            },
+
+            loadMoreAreas: function(){
+                if(this.occupation_areasFound.next_page_url !== null){
+                    axios.get(this.occupation_areasFound.next_page_url+'&occupation_areas=true').then(response => {
+                        this.occupation_areasFound = {
+                            ...response.data,
+                            data: [...this.occupation_areasFound.data, ...response.data.data]
+                        }
+                    })
+
+                }
             }
         },
 
@@ -333,56 +376,7 @@
 
             if(this.occupation_areas != null){
                 this.occupation_areasFound = this.occupation_areas
-            }
-
-            window.addEventListener('scroll', debounce((e) => {
-                let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
-
-                if(pixelsFromBottom == 0){
-
-                    // If the logged user is seeing a specific div and this div has more than 10 results (set by pagination), load more content for this div
-                    if(document.getElementById('users').style.display == '' && this.usersFound.total > 7){
-                        if(this.usersFound.next_page_url !== null){
-
-                            axios.get(this.usersFound.next_page_url+'&busca=' + window.location.href.split('?busca=')[1] + '&users=true').then(response => {
-                                this.usersFound = {
-                                    ...response.data,
-                                    data: [...this.usersFound.data, ...response.data.data]
-                                }
-                            })
-
-                        } else {
-                            window.removeEventListener('scroll', this.usersFound)
-                        }
-                    } else if(document.getElementById('experiences').style.display == '' && this.experiencesFound.total > 7){
-                        if(this.experiencesFound.next_page_url !== null){
-
-                            axios.get(this.experiencesFound.next_page_url+'&experiences=true').then(response => {
-                                this.experiencesFound = {
-                                    ...response.data,
-                                    data: [...this.experiencesFound.data, ...response.data.data]
-                                }
-                            })
-
-                        } else {
-                            window.removeEventListener('scroll', this.experiencesFound)
-                        }
-                    } else if(document.getElementById('occupation_areas').style.display == '' && this.occupation_areasFound.total > 7){
-                        if(this.occupation_areasFound.next_page_url !== null){
-
-                            axios.get(this.occupation_areasFound.next_page_url+'&occupation_areas=true').then(response => {
-                                this.occupation_areasFound = {
-                                    ...response.data,
-                                    data: [...this.occupation_areasFound.data, ...response.data.data]
-                                }
-                            })
-
-                        } else {
-                            window.removeEventListener('scroll', this.occupation_areasFound)
-                        }
-                    }
-                }
-            }), 100)
+            }   
         }
     })
 </script>

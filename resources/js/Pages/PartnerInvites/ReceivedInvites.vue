@@ -134,6 +134,9 @@
                                                 </div>
                                             </a>
                                         </div>
+                                        <div v-if="loaded_received_invites.data.length < loaded_received_invites.total" class="mx-2">
+                                            <button @click="loadMoreReceivedInvites" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                        </div>
                                     </div>
                                     <div v-else>
                                         <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
@@ -171,7 +174,6 @@
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetInputError from '@/Jetstream/InputError.vue'
     import moment from 'moment';
-    import { debounce } from 'lodash/function';
 
     export default defineComponent({
         components: {
@@ -225,26 +227,17 @@
                     this.searchPartnerReceivedInvitesMessage.error = ""
                 }
             },
-        },
 
-        mounted() {
-            // INFINITE SCROLL
-            window.addEventListener('scroll', debounce((e) => {
-                let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
-
-                if(pixelsFromBottom == 0){
-                    if(this.loaded_received_invites.next_page_url !== null){
-                        axios.get(this.loaded_received_invites.next_page_url).then(response => {
-                            this.loaded_received_invites = {
-                                ...response.data,
-                                data: [...this.loaded_received_invites.data, ...response.data.data]
-                            }
-                        })
-                    } else {
-                        window.removeEventListener('scroll', this.loaded_received_invites)
-                    }
+            loadMoreReceivedInvites: function(){
+                if(this.loaded_received_invites.next_page_url !== null){
+                    axios.get(this.loaded_received_invites.next_page_url).then(response => {
+                        this.loaded_received_invites = {
+                            ...response.data,
+                            data: [...this.loaded_received_invites.data, ...response.data.data]
+                        }
+                    })
                 }
-            }), 100)
-        }
+            }
+        },
     })
 </script>

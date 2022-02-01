@@ -108,6 +108,9 @@
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div v-if="users.data.length < users.total" class="mx-2">
+                                                <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                            </div>
                                         </div>
 
                                         <!-- CHAT ITSELF -->
@@ -279,6 +282,17 @@
                 }
             },
 
+            loadMoreUsers: function(){
+                if(this.users.next_page_url !== null){
+                    axios.get(this.users.next_page_url + '&loadMore=true').then(response => {
+                        this.users = {
+                            ...response.data,
+                            data: [...this.users.data, ...response.data.data]
+                        }
+                    })
+                }
+            },
+
             scrollToBottom: function() {
                 // FIND THE LAST MESSAGE AND SCROLL TO IT
                 if(this.messages.length) {
@@ -428,29 +442,6 @@
                     this.orderedByNotificDesc();
                 }
             })
-
-            // Load more partners result from search from
-            window.addEventListener('scroll', debounce((e) => {
-                let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
-
-                if(pixelsFromBottom == 0){
-
-                    if(document.getElementById('partners').style.display == '' && this.users.total > 7){
-                        if(this.users.next_page_url !== null){
-
-                            axios.get(this.users.next_page_url + '&loadMore=true').then(response => {
-                                this.users = {
-                                    ...response.data,
-                                    data: [...this.users.data, ...response.data.data]
-                                }
-                            })
-
-                        } else {
-                            window.removeEventListener('scroll', this.users)
-                        }
-                    }
-                }
-            }), 100)
 
             Echo.private(`user.${this.user.id}`).listen('.SendMessage', async (e) => {
                 if(this.userActive && this.userActive.id === e.message.user_from) {

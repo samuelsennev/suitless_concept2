@@ -46,6 +46,9 @@
                                             </span>
                                         </div>
                                     </div>
+                                    <div v-if="usersLoaded.data.length < usersLoaded.total" class="mx-2">
+                                        <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -87,27 +90,17 @@
                     return moment(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - H:m:ss");
                 }
             },
-        },
 
-        mounted() {
-
-            // // INFINITE SCROLL
-            window.addEventListener('scroll', debounce((e) => {
-                let pixelsFromBottom = document.documentElement.offsetHeight - document.documentElement.scrollTop - window.innerHeight
-
-                if(pixelsFromBottom < 1){
-                    if(this.usersLoaded.next_page_url !== null){
-                        axios.get(this.usersLoaded.next_page_url).then(response => {
-                            this.usersLoaded = {
-                                ...response.data,
-                                data: [...this.usersLoaded.data, ...response.data.data]
-                            }
-                        })
-                    } else {
-                        window.removeEventListener('scroll', this.usersLoaded)
-                    }
+            loadMoreUsers: function(){
+                if(this.usersLoaded.next_page_url !== null){
+                    axios.get(this.usersLoaded.next_page_url).then(response => {
+                        this.usersLoaded = {
+                            ...response.data,
+                            data: [...this.usersLoaded.data, ...response.data.data]
+                        }
+                    })
                 }
-            }), 100)
+            }
         },
     })
 </script>
