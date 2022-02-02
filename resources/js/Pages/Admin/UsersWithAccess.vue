@@ -38,6 +38,9 @@
                                             
                                             <div class="mb-4">
                                                 <p class="px-2 py-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
+                                                    Área de atuação: <br> {{ user.role }}
+                                                </p>
+                                                <p class="px-2 py-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
                                                     Email: <br> {{ user.email }}
                                                 </p>
                                                 <p class="px-2 py-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
@@ -64,7 +67,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div v-if="usersLoaded.data.length < usersLoaded.total" class="mx-2">
+                                    <div v-if="usersLoaded.data.length < usersLoaded.total" class="mx-2 mt-2">
                                         <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                     </div>
                                 </div>
@@ -82,7 +85,6 @@
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import moment from 'moment';
-    import { debounce } from 'lodash/function';
 
     export default defineComponent({
         components: {
