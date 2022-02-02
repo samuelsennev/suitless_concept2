@@ -12,7 +12,7 @@ class AdminController extends Controller
 {
     public function getAdmins(){
         $admins = User::select(
-            'id', 'name', 'profile_photo_path'
+            'id', 'name', 'bio', 'profile_photo_path'
         )->where(
             'isAdmin', '=', 1
         )->get();
@@ -33,9 +33,14 @@ class AdminController extends Controller
             $user->isAdmin = 1;
             $user->save();
 
-            return redirect()->back();
+            return response()->json([
+                'user' => $user
+            ], Response::HTTP_OK);
         } else {
-            return redirect()->back()->with('error', 'Esse usuário já é administrador');
+            // return response()->json([
+            //     'error' => 'Esse usuário já é administrador'
+            // ], Response::HTTP_OK);
+            return redirect()->back();
         }
     }
 
@@ -51,6 +56,15 @@ class AdminController extends Controller
             return response()->json([
                 'message' => 'Esse administrador não existe!'
             ]);
+        }
+    }
+
+    public function accetpQueuedUser(User $user){
+        if($user){
+            $user->isAllowedToLogin = 1;
+            $user->save();
+
+            return redirect()->back();
         }
     }
 }

@@ -49,4 +49,6 @@ Route::middleware(['verified', 'auth:sanctum', 'admin'])->group(function(){
     Route::get('/admin/usuarios/pesquisas/generalizadas', [AdminPageController::class, 'getUserGeneralizedSearchesPage'])->name('admin.users.generalized.searches');
     Route::get('/admin/usuarios/feedbacks', [AdminPageController::class, 'getFeedbacksPage'])->name('admin.users.feedbacks');
     Route::get('/admin/usuarios/sugestoes', [AdminPageController::class, 'getSuggestionsPage'])->name('admin.users.suggestions');
+
+    Route::post('/admin/usuario/{user}/permitir-acesso', [AdminController::class, 'accetpQueuedUser'])->name('admin.users.giveAccess');
 });
