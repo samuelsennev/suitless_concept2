@@ -34,7 +34,7 @@ class RegisterQueueController extends Controller
             'name' => $request->input('nome'),
             'email' => $request->input('email'),
             'bio' => $request->input('bio'),
-            'role' => $request->input('role'),
+            'role' => $request->input('atuacao'),
             'phone' => $request->input('cod_area') . $request->input('numero_celular'),
             'birthday' => $request->input('ano_nascimento') . "-" . $request->input('mes_nascimento') . "-" .$request->input('dia_nascimento'),
             'password' => Hash::make($request->input('password')),
