@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Forum;
 use App\Models\Notification;
 use App\Models\Partnership;
+use App\Models\Post;
 use App\Models\User;
 use App\Models\UserExperience;
 use App\Models\UserGraduation;
@@ -31,11 +33,48 @@ class PageController extends Controller
     }
 
     public function home(){
-        return Inertia::render('Home');
+        $posts = Post::with(
+            'user',
+            // 'likes',
+            // 'comments'
+        )->select(
+            'id',
+            'user_id',
+            'content',
+            'created_at',
+            'updated_at'
+        )->orderBy(
+            'created_at', 'DESC'
+        )->paginate(8);
+
+        return Inertia::render('Home', [
+            'posts' => $posts,
+        ]);
     }
 
-    public function chat(){
-        return Inertia::render('Chat');
+    public function chat(Request $request){
+        $users = User::select(
+            'users.id',
+            'users.name',
+            'users.profile_photo_path'
+        )->join('partnerships', function ($join) {
+            $join->on('users.id', '=', 'partnerships.user_from')->orOn('users.id', '=', 'partnerships.user_to');
+        })->where(function ($query) {
+            $query->where('partnerships.user_from', '=', Auth::user()->id)
+                ->orWhere('partnerships.user_to', '=', Auth::user()->id);
+        })->where(
+            'status', '=', "0"
+        )->where(
+            'users.id', '!=', Auth::user()->id
+        )->paginate(7);
+
+        if($request->wantsJson()){
+            return $users;
+        }
+
+        return Inertia::render('Chat', [
+            'users' => $users
+        ]);
     }
 
     public function sendInvitePage($userName){
@@ -82,40 +121,6 @@ class PageController extends Controller
             } else {
                 return redirect()->route('home');
             }
-        }
-    }
-
-    public function sendInvite($userId, Request $request){
-        Validator::make($request->all(), [
-            'invite_message' => ['required', 'string', 'max:255'],
-            // 'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['required', 'accepted'] : '',
-        ])->validate();
-
-        $user = User::find($userId);
-
-        if($user){
-            $partnership = new Partnership();
-            $partnership->user_from = Auth::user()->id;
-            $partnership->user_to = $userId;
-            $partnership->message = $request->input('invite_message');
-            $partnership->status = 1;
-
-            $partnership->save();
-
-            $notification = new Notification();
-            $notification->user_from = Auth::user()->id;
-            $notification->user_to = $userId;
-            $notification->partnership_id = $partnership->id;
-            $notification->content = 'partner request';
-
-            $notification->save();
-
-            $user_name = explode(" ", $user->name);
-            $user_name = implode("_", $user_name);
-
-            return redirect()->route('get-userPage', $user_name);
-        } else {
-            return redirect();
         }
     }
 
@@ -288,6 +293,18 @@ class PageController extends Controller
 
         return Inertia::render('PartnerInvites/SentInvites', [
             'sent_invites' => $sent_invites,
+        ]);
+    }
+
+    public function forumPage(){
+        $forums = Forum::select(
+            'id',
+            'name',
+            'created_at'
+        )->paginate(8);
+
+        return Inertia::render('Forum', [
+            'forums' => $forums
         ]);
     }
 

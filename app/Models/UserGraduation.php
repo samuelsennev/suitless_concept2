@@ -13,7 +13,9 @@ class UserGraduation extends Model
         'user_id',
         'locale',
         'course',
-        'graduation_date'
+        'graduation_date',
+        'created_at',
+        'updated_at'
     ];
 
     public function user()

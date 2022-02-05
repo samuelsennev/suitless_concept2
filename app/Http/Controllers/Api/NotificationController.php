@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Notification;
+use App\Models\Partnership;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -16,6 +17,24 @@ class NotificationController extends Controller
         $notification = new Notification();
         $notification->user_from = $request->user_from;
         $notification->user_to = $request->user_to;
+
+        $partnership = Partnership::select(
+            'id'
+        )->where(
+            function ($query) use ($request){
+                $query->where([
+                    'user_from' => $request->user_from,
+                    'user_to' => $request->user_to
+                ])->orWhere([
+                    'user_from' => $request->user_to,
+                    'user_to' => $request->user_from
+                ]);
+            }
+        )->where(
+            'status', '=', 0
+        )->first();
+
+        $notification->partnership_id = $partnership->id;
         $notification->content = 'chat';
         $notification->save();
 

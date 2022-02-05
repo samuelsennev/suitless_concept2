@@ -12,7 +12,8 @@ class Message extends Model
     protected $fillable = [
         'user_from', 
         'user_to', 
-        'content'
+        'content',
+        'partnership_id'
     ];
 
     public function user()

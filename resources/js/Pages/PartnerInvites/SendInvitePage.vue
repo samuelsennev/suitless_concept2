@@ -1,8 +1,23 @@
 <template>
     <app-layout title="Parcerias">
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Convite para {{ userFound.name }}
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex">
+                <a :href="route('home')" class="hover:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg> 
+                </a>
+                /
+                <a :href="route('get-userPage', userFound.name.replaceAll(' ', '_'))" class="hover:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </a>
+                /
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+                </svg>
+                <p class="ml-2">Convite para {{ userFound.name }}</p>
             </h2>
         </template>
 
@@ -11,7 +26,7 @@
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="w-full mx-2 p-2 flex inline-flex items-center">
-                            <a :href="route('show-partners')" class="bg-gray-200 p-2 rounded-2xl">
+                            <a :href="route('get-userPage', userFound.name.replaceAll(' ', '_'))" class="bg-gray-200 p-2 rounded-2xl">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                                 </svg>

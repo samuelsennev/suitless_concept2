@@ -1,8 +1,17 @@
 <template>
     <app-layout title="Meu Perfil">
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Mas que belo ser humano, fala sério :)
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex">
+                <a :href="route('home')" class="hover:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg> 
+                </a>
+                /
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <p class="ml-2">Fala sério, quanta perfeição...</p>
             </h2>
         </template>
 
@@ -35,7 +44,7 @@
                                     </div>
                                 </div>
 
-                                <!-- OCCUPATION AREAS -->
+                                <!-- OCCUPATION AREAS SECTION -->
                                 <div class="mt-3 mb-2 mx-2 inline-block">
                                     <div class="flex flex-col">
                                         <div class="w-full">
@@ -71,11 +80,18 @@
                                                 </div>
                                             </div>
                                         </div>
+
+                                        <!-- Occupation areas -->
                                         <div class="grid grid-cols-3">
-                                            <div 
-                                                v-for="occupation_area in userOccupationAreas" :key="occupation_area.id" 
-                                                class="p-2 my-2 mx-2 shadow-md rounded-2xl bg-white">
-                                                <p class="text-base dark:text-white text-center font-semibold">{{ occupation_area.area }}</p>
+                                            <div v-for="occupation_area in userOccupationAreas" :key="occupation_area.id" class="p-2 my-4 mx-2 shadow-md rounded-2xl bg-white">
+                                                <div class="w-full flex items-center justify-between px-2">
+                                                    <p class="text-base text-center font-semibold">{{ occupation_area.area }}</p>
+                                                    <button @click="destroyOccupation(occupation_area.id)" class="font-medium p-2 ml-1 text-red-600 rounded-md hover:bg-red-200 hover:shadow-md">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                        </svg>
+                                                    </button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -83,8 +99,8 @@
 
                                 <hr class="border border-gray-100">
 
-                                <!-- EXPERIENCES -->
-                                <div class="mt-3 mb-2 mx-2 inline-block">
+                                <!-- EXPERIENCES SECTION -->
+                                <div class="mb-2 mx-2 inline-block">
                                     <div class="flex flex-col">
                                         <div class="w-full">
                                             <div class="flex items-center">
@@ -101,7 +117,6 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <p v-if="expResponse.message" class="my-2 ml-2 font-semibold">{{ expResponse.message }}</p>
                                         </div>
                                         <!-- Add Exp Form -->
                                         <div :class="{'hidden': !addExp}" class="w-full mt-2 mb-3" id="addExpForm">
@@ -116,11 +131,11 @@
                                                             <input class="w-full rounded border-none" type="text" name="onde" id="onde" placeholder="Ex.: Empresa X" maxlength="50">
                                                         </div>
                                                         <div class="w-full pt-3">
-                                                            <label for="experiência">Qual foi a experiência adquirida?</label>
-                                                            <jet-input-error :message="errorFormat(expForm.errors.experiência)" class="mt-2 font-semibold" />
+                                                            <label for="experiencia">Qual foi a experiência adquirida?</label>
+                                                            <jet-input-error :message="errorFormat(expForm.errors.experiencia)" class="mt-2 font-semibold" />
                                                         </div>
                                                         <div class="w-full pt-3 border-b-2">
-                                                            <input class="w-full rounded border-none" type="text" name="experiência" id="experiência" placeholder="Ex.: Experiência em Programação Web" maxlength="100">
+                                                            <input class="w-full rounded border-none" type="text" name="experiencia" id="experiencia" placeholder="Ex.: Experiência em Programação Web" maxlength="100">
                                                         </div>
                                                         <div class="w-full pt-3">
                                                             <label for="quando">Quando foi?</label>
@@ -135,11 +150,106 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div 
-                                        v-for="experience in userExperiences" :key="experience.id"
-                                        class="shadow-md rounded-2xl mt-2 p-3 bg-white dark:bg-gray-700 mx-2">
-                                        <div class="w-full">
-                                            <div class="flex items-center">
+
+                                    <!-- EXPERIENCE SECTION -->
+                                    <div v-for="experience in userExperiences" :key="experience.id" class="my-4">
+                                        <!-- Alert "Destroy Post" -->
+                                        <div v-if="destroyExpActionResponse.message && destroyExpActionResponse.experience_id == experience.id" 
+                                            :id="`alert_destroy_exp_${experience.id}`" 
+                                            :class="'mb-4 rounded-2xl container ' + destroyExpActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" role="alert">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            <p>
+                                                {{ destroyExpActionResponse.message }}
+                                            </p>
+                                            <button @click="closeDestroyExpAlert(experience.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                                    <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                                    </path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <div :id="`experience_${experience.id}_card`" class="shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                            <!-- Alert "Edit Post" -->
+                                            <div v-if="editExpActionResponse.message && editExpActionResponse.experience_id == experience.id" 
+                                                :id="`alert_edit_exp_${experience.id}`" 
+                                                :class="'mb-4 rounded-2xl container ' + editExpActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" 
+                                                role="alert">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                <p>
+                                                    {{ editExpActionResponse.message }}
+                                                </p>
+                                                <button @click="closeEditExpAlert(experience.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                                        <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                                        </path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <!-- Experience Header -->
+                                            <div class="flex items-center justify-between mb-6">
+                                                <div class="flex items-center">
+                                                    <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                            {{ user.name }}
+                                                        </span>
+                                                        <span v-if="experience.created_at == experience.updated_at" :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }}
+                                                        </span>
+                                                        <span v-else :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }} (Editado)
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <div class="relative">
+                                                        <jet-dropdown width="48">
+                                                            <template #trigger>
+                                                                <button class="text-gray-200 hover:text-gray-500">
+                                                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
+                                                                        <path d="M1088 1248v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z">
+                                                                        </path>
+                                                                    </svg>
+                                                                </button>
+                                                            </template>
+
+                                                            <template #content>
+                                                                <div 
+                                                                    class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100" 
+                                                                    style="right: -7px; top: -1px">
+                                                                    <div class="block px-4 py-2 text-xs text-gray-400">
+                                                                        Seu certificado
+                                                                    </div>
+                                                                    <div class="grid grid-cols-1 px-4 pb-3">
+                                                                        <button @click="editExpCard(experience.id)" class="w-full pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-gray-200 border-none">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" class="mt-3 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                                                            </svg>
+                                                                            <p class="ml-2 my-2">Editar</p>
+                                                                        </button>
+                                                                        <div class="mt-3 rounded-2xl text-base border-none">
+                                                                            <button @click="destroyExpCard(experience.id)" class="w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-500 hover:text-white border-none">
+                                                                                <svg xmlns="http://www.w3.org/2000/svg" class="mt-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                                                </svg>
+                                                                                <p class="ml-2">Apagar</p>
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </template>
+                                                        </jet-dropdown>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Experience body -->
+                                            <div class="flex items-center justify-between mb-4 space-x-12">
                                                 <div class="flex flex-col">
                                                     <span class="font-bold text-lg text-black dark:text-white ml-2">
                                                         {{ experience.experience }}
@@ -149,52 +259,119 @@
                                                     </span>
                                                 </div>
                                             </div>
-                                            <!-- Edit Exp Form -->
-                                            <div class="w-full mb-3" :id="`editExpForm_${experience.id}`" style="display: none">
-                                                <div class="bg-white shadow-md rounded-2xl flex p-6 px-auto overflow-hidden">
-                                                    <div class="w-full">
+                                        </div>
+
+                                        <!-- Edit Exp Card -->
+                                        <div :id="`edit_experience_${experience.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                            <div class="flex justify-between">
+                                                <p class="text-gray-500 text-lg font-semibold">Editar Experiência</p>
+                                                <button @click="closeEditExpCard(experience.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 dark:bg-gray-700 w-full">
+                                                <div class="w-full flex mb-6">
+                                                    <div class="flex items-center">
+                                                        <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                        <div class="flex flex-col">
+                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                {{ user.name }}
+                                                            </span>
+                                                            <span v-if="experience.created_at == experience.updated_at" :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }}
+                                                            </span>
+                                                            <span v-else :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }} (Editado)
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="w-full"> 
+                                                    <div class="flex flex-col">
                                                         <form v-on:submit.prevent="updateExp(experience.id)">
-                                                            <span class="hidden" id="expId">{{ experience.id }}</span>
                                                             <div class="w-full">
                                                                 <label for="update_onde">Onde adiquiriu essa experiência?</label>
                                                                 <div >
-                                                                    <jet-input-error :message="editExpForm.forms[experience.id] ? errorFormat(editExpForm.forms[experience.id].errors.onde) : ''"  class="mt-2 font-semibold" />
+                                                                    <jet-input-error :message="errorFormat(editExpForm.errors.onde)"  class="mt-2 font-semibold" />
                                                                 </div>
                                                             </div>
                                                             <div class="w-full pt-3 border-b-2">
-                                                                <input class="w-full rounded border-none" type="text" name="update_onde" :id="`update_onde_${experience.id}`" placeholder="Ex.: Empresa X" maxlength="50" :value="experience.locale">
+                                                                <input class="w-full bg-transparent border-transparent focus:border-transparent focus:ring-0 rounded border-none" type="text" name="update_onde" :id="`update_onde_${experience.id}`" placeholder="Ex.: Empresa X" maxlength="50" :value="experience.locale">
                                                             </div>
                                                             <div class="w-full pt-3">
-                                                                <label for="update_experiência">Qual foi a experiência adquirida?</label>
-                                                                <jet-input-error :message="editExpForm.forms[experience.id]? errorFormat(editExpForm.forms[experience.id].errors.experiência) : ''"  class="mt-2 font-semibold" />
+                                                                <label for="update_experiencia">Qual foi a experiência adquirida?</label>
+                                                                <jet-input-error :message="errorFormat(editExpForm.errors.experiencia)"  class="mt-2 font-semibold" />
                                                             </div>
                                                             <div class="w-full pt-3 border-b-2">
-                                                                <input class="w-full rounded border-none" type="text" name="update_experiência" :id="`update_experiência_${experience.id}`" placeholder="Ex.: Programador Web" maxlength="100" :value="experience.experience">
+                                                                <input class="w-full bg-transparent border-transparent focus:border-transparent focus:ring-0 rounded border-none" type="text" name="update_experiencia" :id="`update_experiencia_${experience.id}`" placeholder="Ex.: Programador Web" maxlength="100" :value="experience.experience">
                                                             </div>
                                                             <div class="w-full pt-3">
                                                                 <label for="update_quando">Quando foi?</label>
-                                                                <jet-input-error :message="editExpForm.forms[experience.id]? errorFormat(editExpForm.forms[experience.id].errors.quando) : ''"  class="mt-2 font-semibold" />
+                                                                <jet-input-error :message="errorFormat(editExpForm.errors.quando)"  class="mt-2 font-semibold" />
                                                             </div>
                                                             <div class="w-full pt-3 border-b-2">
-                                                                <input class="w-full rounded border-none" type="text" name="update_quando" :id="`update_quando_${experience.id}`" placeholder="Ex.: Fev de 2020" maxlength="30" :value="experience.experience_date">
+                                                                <input class="w-full bg-transparent border-transparent focus:border-transparent focus:ring-0 rounded border-none" type="text" name="update_quando" :id="`update_quando_${experience.id}`" placeholder="Ex.: Fev de 2020" maxlength="30" :value="experience.experience_date">
                                                             </div>
-                                                            <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
+                                                            <div class="flex items-center justify-end mt-8">
+                                                                <jet-button class="ml-4 shadow-md" onclick="disabled">
+                                                                    Editar
+                                                                </jet-button>
+                                                            </div>
                                                         </form>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="w-full flex mt-2">
-                                                <!-- Edit button -->
-                                                <div
-                                                    @click="hideSeekEditExpForm(experience.id)"
-                                                    class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-gray-400 mr-3 shadow-lg hover:bg-gray-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
-                                                    Editar
+                                        </div>
+
+                                        <!-- Destroy Exp Card -->
+                                        <div :id="`destroy_experience_${experience.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                            <div class="flex justify-between">
+                                                <p class="text-gray-500 text-lg font-semibold">Apagar Experiência</p>
+                                                <button @click="closeDestroyGradCard(experience.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 dark:bg-gray-700 w-full">
+                                                <!-- Experience Header -->
+                                                <div class="flex items-center justify-between mb-6">
+                                                    <div class="flex items-center">
+                                                        <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                        <div class="flex flex-col">
+                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                {{ user.name }}
+                                                            </span>
+                                                            <span v-if="experience.created_at == experience.updated_at" :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }}
+                                                            </span>
+                                                            <span v-else :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }} (Editado)
+                                                            </span>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <!-- Destroy button -->
-                                                <div
-                                                    @click="destroyExp(experience.id)" 
-                                                    class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-red-500 shadow-lg hover:bg-red-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
-                                                    Apagar
+                                                
+                                                <!-- Experience body -->
+                                                <div class="flex items-center justify-between mb-4 space-x-12">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-lg text-black dark:text-white ml-2">
+                                                            {{ experience.experience }}
+                                                        </span>
+                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ experience.locale }} - {{ experience.experience_date }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center justify-end">
+                                                    <jet-button @click="destroyExp(experience.id)" class="ml-4 shadow-md" onclick="disabled">
+                                                        Apagar
+                                                    </jet-button>
                                                 </div>
                                             </div>
                                         </div>
@@ -203,7 +380,8 @@
                                 
                                 <hr class="border border-gray-100">
 
-                                <div class="mt-3 mb-2 mx-2 inline-block">
+                                <!-- GRADUATIONS SECTION -->
+                                <div class="mb-2 mx-2 inline-block">
                                     <div class="flex flex-col">
                                         <div class="w-full">
                                             <div class="flex items-center">
@@ -220,33 +398,33 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <p v-if="gradResponse.message" class="my-2 ml-2 font-semibold">{{ gradResponse.message }}</p>
                                         </div>
+
                                         <!-- Add Grad Form -->
                                         <div :class="{'hidden': ! addGrad}" class="w-full mt-2 mb-3" id="addExpForm">
                                             <div class="bg-white rounded-2xl shadow-md flex p-6 px-auto overflow-hidden">
                                                 <div class="w-full">
                                                     <form v-on:submit.prevent="storeGrad">
                                                         <div class="w-full">
-                                                            <label for="instituição">Qual a instituição?</label>
-                                                            <jet-input-error :message="errorFormat(gradForm.errors.instituição)" class="mt-2 font-semibold" />
+                                                            <label for="instituicao">Qual a instituição?</label>
+                                                            <jet-input-error :message="errorFormat(gradForm.errors.instituicao)" class="mt-2 font-semibold" />
                                                         </div>
                                                         <div class="w-full pt-3 border-b-2">
-                                                            <input class="w-full rounded border-none" type="text" name="instituição" id="instituição" placeholder="Ex.: Empresa X" maxlength="50">
+                                                            <input class="w-full rounded border-none" type="text" name="instituicao" id="instituicao" placeholder="Ex.: Empresa X" maxlength="50">
                                                         </div>
                                                         <div class="w-full pt-3">
-                                                            <label for="formação">Qual é a formação?</label>
-                                                            <jet-input-error :message="errorFormat(gradForm.errors.formação)" class="mt-2 font-semibold" />
+                                                            <label for="formacao">Qual é a formação?</label>
+                                                            <jet-input-error :message="errorFormat(gradForm.errors.formacao)" class="mt-2 font-semibold" />
                                                         </div>
                                                         <div class="w-full pt-3 border-b-2">
-                                                            <input class="w-full rounded border-none" type="text" name="formação" id="formação" placeholder="Ex.: Formação/Certificado em Marketing" maxlength="100">
+                                                            <input class="w-full rounded border-none" type="text" name="formacao" id="formacao" placeholder="Ex.: Formação/Certificado em Marketing" maxlength="100">
                                                         </div>
                                                         <div class="w-full pt-3">
-                                                            <label for="data_da_formação">Quando se formou/formará?</label>
-                                                            <jet-input-error :message="errorFormat(gradForm.errors.data_da_formação)" class="mt-2 font-semibold" />
+                                                            <label for="data_da_formacao">Quando se formou/formará?</label>
+                                                            <jet-input-error :message="errorFormat(gradForm.errors.data_da_formacao)" class="mt-2 font-semibold" />
                                                         </div>
                                                         <div class="w-full pt-3 border-b-2">
-                                                            <input class="w-full rounded border-none" type="text" name="data_da_formação" id="data_da_formação" placeholder="Ex.: Fev de 2020" maxlength="30">
+                                                            <input class="w-full rounded border-none" type="text" name="data_da_formacao" id="data_da_formacao" placeholder="Ex.: Fev de 2020" maxlength="30">
                                                         </div>
                                                         <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
                                                     </form>
@@ -254,11 +432,106 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div 
-                                        v-for="graduation in userGraduations" :key="graduation.id"
-                                        class="shadow-md rounded-2xl mt-2 p-3 bg-white dark:bg-gray-700 mx-2">
-                                        <div class="w-full">
-                                            <div class="flex items-center">
+
+                                    <!-- Graduations -->
+                                    <div v-for="graduation in userGraduations" :key="graduation.id" class="my-4">
+                                        <!-- Alert "Destroy Post" -->
+                                        <div v-if="destroyGradActionResponse.message && destroyGradActionResponse.graduation_id == graduation.id" 
+                                            :id="`alert_destroy_grad_${graduation.id}`" 
+                                            :class="'mb-4 rounded-2xl container ' + destroyGradActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" role="alert">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            <p>
+                                                {{ destroyGradActionResponse.message }}
+                                            </p>
+                                            <button @click="closeDestroyGradAlert(graduation.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                                    <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                                    </path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <div :id="`graduation_${graduation.id}_card`" class="shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                            <!-- Alert "Edit Post" -->
+                                            <div v-if="editGradActionResponse.message && editGradActionResponse.graduation_id == graduation.id" 
+                                                :id="`alert_edit_grad_${graduation.id}`" 
+                                                :class="'mb-4 rounded-2xl container ' + editGradActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" 
+                                                role="alert">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                <p>
+                                                    {{ editGradActionResponse.message }}
+                                                </p>
+                                                <button @click="closeEditAlert(graduation.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                                        <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                                        </path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <!-- Graduation Header -->
+                                            <div class="flex items-center justify-between mb-6">
+                                                <div class="flex items-center">
+                                                    <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                            {{ user.name }}
+                                                        </span>
+                                                        <span v-if="graduation.created_at == graduation.updated_at" :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }}
+                                                        </span>
+                                                        <span v-else :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }} (Editado)
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center">
+                                                    <div class="relative">
+                                                        <jet-dropdown width="48">
+                                                            <template #trigger>
+                                                                <button class="text-gray-200 hover:text-gray-500">
+                                                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
+                                                                        <path d="M1088 1248v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z">
+                                                                        </path>
+                                                                    </svg>
+                                                                </button>
+                                                            </template>
+
+                                                            <template #content>
+                                                                <div 
+                                                                    class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100" 
+                                                                    style="right: -7px; top: -1px">
+                                                                    <div class="block px-4 py-2 text-xs text-gray-400">
+                                                                        Seu certificado
+                                                                    </div>
+                                                                    <div class="grid grid-cols-1 px-4 pb-3">
+                                                                        <button @click="editGradCard(graduation.id)" class="w-full pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-gray-200 border-none">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" class="mt-3 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                                                            </svg>
+                                                                            <p class="ml-2 my-2">Editar</p>
+                                                                        </button>
+                                                                        <div class="mt-3 rounded-2xl text-base border-none">
+                                                                            <button @click="destroyGradCard(graduation.id)" class="w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-500 hover:text-white border-none">
+                                                                                <svg xmlns="http://www.w3.org/2000/svg" class="mt-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                                                </svg>
+                                                                                <p class="ml-2">Apagar</p>
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </template>
+                                                        </jet-dropdown>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- Graduation body -->
+                                            <div class="flex items-center justify-between mb-4 space-x-12">
                                                 <div class="flex flex-col">
                                                     <span class="font-bold text-base text-black dark:text-white ml-2">
                                                         {{ graduation.course }}
@@ -268,50 +541,121 @@
                                                     </span>
                                                 </div>
                                             </div>
-                                            <!-- Edit Grad Form -->
-                                            <div class="w-full mb-3" :id="`editGradForm_${graduation.id}`" style="display: none">
-                                                <div class="bg-white shadow-md rounded-2xl flex p-6 px-auto overflow-hidden">
-                                                    <div class="w-full">
+                                        </div>
+
+                                        <!-- Edit Grad Card -->
+                                        <div :id="`edit_graduation_${graduation.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                            <div class="flex justify-between">
+                                                <p class="text-gray-500 text-lg font-semibold">Editar Certificado</p>
+                                                <button @click="closeEditGradCard(graduation.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <!-- Graduation Header -->
+                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 dark:bg-gray-700 w-full">
+                                                <div class="w-full flex mb-6">
+                                                    <div class="flex items-center">
+                                                        <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                        <div class="flex flex-col">
+                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                {{ user.name }}
+                                                            </span>
+                                                            <span v-if="graduation.created_at == graduation.updated_at" :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }}
+                                                            </span>
+                                                            <span v-else :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }} (Editado)
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Graduation body -->
+                                                <div class="w-full"> 
+                                                    <div class="flex flex-col">
                                                         <form v-on:submit.prevent="updateGrad(graduation.id)">
-                                                            <span class="hidden" id="gradId">{{ graduation.id }}</span>
                                                             <div class="w-full">
-                                                                <label for="update_instituição">Qual a instituição?</label>
-                                                                <jet-input-error :message="editGradForm.forms[graduation.id]? errorFormat(editGradForm.forms[graduation.id].errors.instituição) : ''"  class="mt-2 font-semibold" />
+                                                                <label for="update_instituicao">Qual é a instituição?</label>
+                                                                <div >
+                                                                    <jet-input-error :message="errorFormat(editGradForm.errors.instituicao)"  class="mt-2 font-semibold" />
+                                                                </div>
                                                             </div>
                                                             <div class="w-full pt-3 border-b-2">
-                                                                <input class="w-full rounded border-none" type="text" name="update_instituição" :id="`update_instituição_${graduation.id}`" placeholder="Ex.: Empresa X" :value="graduation.locale" maxlength="50">
+                                                                <input class="w-full bg-transparent border-transparent focus:border-transparent focus:ring-0 rounded border-none" type="text" name="update_instituicao" :id="`update_instituicao_${graduation.id}`" placeholder="Ex.: Empresa X" maxlength="50" :value="graduation.locale">
                                                             </div>
                                                             <div class="w-full pt-3">
-                                                                <label for="update_formação">Qual é a formação?</label>
-                                                                <jet-input-error :message="editGradForm.forms[graduation.id]? errorFormat(editGradForm.forms[graduation.id].errors.formação) : ''"  class="mt-2 font-semibold" />
+                                                                <label for="update_formacao">Qual é a formação?</label>
+                                                                <jet-input-error :message="errorFormat(editGradForm.errors.formacao)"  class="mt-2 font-semibold" />
                                                             </div>
                                                             <div class="w-full pt-3 border-b-2">
-                                                                <input class="w-full rounded border-none" type="text" name="update_formação" :id="`update_formação_${graduation.id}`" placeholder="Ex.: Programador Web" :value="graduation.course" maxlength="100">
+                                                                <input class="w-full bg-transparent border-transparent focus:border-transparent focus:ring-0 rounded border-none" type="text" name="update_formacao" :id="`update_formacao_${graduation.id}`" placeholder="Ex.: Programador Web" maxlength="100" :value="graduation.course">
                                                             </div>
                                                             <div class="w-full pt-3">
-                                                                <label for="update_data_da_formação">Quando se formou/formará?</label>
-                                                                <jet-input-error :message="editGradForm.forms[graduation.id]? errorFormat(editGradForm.forms[graduation.id].errors.data_da_formação) : ''"  class="mt-2 font-semibold" />
+                                                                <label for="update_data_da_formacao">Quando se formou/formará?</label>
+                                                                <jet-input-error :message="errorFormat(editGradForm.errors.data_da_formacao)"  class="mt-2 font-semibold" />
                                                             </div>
                                                             <div class="w-full pt-3 border-b-2">
-                                                                <input class="w-full rounded border-none" type="text" name="update_data_da_formação" :id="`update_data_da_formação_${graduation.id}`" placeholder="Ex.: Fev de 2020" :value="graduation.graduation_date" maxlength="30">
+                                                                <input class="w-full bg-transparent border-transparent focus:border-transparent focus:ring-0 rounded border-none" type="text" name="update_data_da_formacao" :id="`update_data_da_formacao_${graduation.id}`" placeholder="Ex.: Fev de 2020" maxlength="30" :value="graduation.graduation_date">
                                                             </div>
-                                                            <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
+                                                            <div class="flex items-center justify-end mt-8">
+                                                                <jet-button class="ml-4 shadow-md" onclick="disabled">
+                                                                    Editar
+                                                                </jet-button>
+                                                            </div>
                                                         </form>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="w-full flex mt-2">
-                                                <!-- Edit button -->
-                                                <div
-                                                    @click="hideSeekEditGradForm(graduation.id)"
-                                                    class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-gray-400 mr-3 shadow-lg hover:bg-gray-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
-                                                    Editar
+                                        </div>
+
+                                        <!-- Destroy Grad Card -->
+                                        <div :id="`destroy_graduation_${graduation.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                            <div class="flex justify-between">
+                                                <p class="text-gray-500 text-lg font-semibold">Apagar Certificado</p>
+                                                <button @click="closeDestroyGradCard(graduation.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <!-- Graduation Header -->
+                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 dark:bg-gray-700 w-full">
+                                                <div class="w-full flex mb-6">
+                                                    <div class="flex items-center">
+                                                        <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                        <div class="flex flex-col">
+                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                {{ user.name }}
+                                                            </span>
+                                                            <span v-if="graduation.created_at == graduation.updated_at" :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }}
+                                                            </span>
+                                                            <span v-else :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }} (Editado)
+                                                            </span>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <!-- Destroy button -->
-                                                <div
-                                                    @click="destroyGrad(graduation.id)" 
-                                                    class="w-6/12 p-2 inline-flex flex flex-col text-center text-white bg-red-500 shadow-lg hover:bg-red-600 hover:bg-opacity-100 hover:text-white hover:cursor-pointer rounded-lg">
-                                                    Apagar
+                                                
+                                                <!-- Graduation body -->
+                                                <div class="flex items-center justify-between mb-4 space-x-12">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-base text-black dark:text-white ml-2">
+                                                            {{ graduation.course }}
+                                                        </span>
+                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ graduation.locale }} - {{ graduation.graduation_date }}
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex items-center justify-end">
+                                                    <jet-button @click="destroyGrad(graduation.id)" class="ml-4 shadow-md" onclick="disabled">
+                                                        Apagar
+                                                    </jet-button>
                                                 </div>
                                             </div>
                                         </div>
@@ -331,12 +675,16 @@
     import AppLayout from '@/Layouts/AppLayout.vue'
     import moment from 'moment';
     import JetInputError from '@/Jetstream/InputError.vue'
+    import JetDropdown from '@/Jetstream/Dropdown.vue'
+    import JetButton from '@/Jetstream/Button.vue'
     import axios from 'axios';
 
     export default defineComponent({
         components: {
             AppLayout,
             JetInputError,
+            JetDropdown,
+            JetButton
         },
         data() {
             return {
@@ -353,56 +701,126 @@
                     message: ""
                 },
 
-                expResponse: {
-                    message: ""
-                },
-
-                gradResponse: {
-                    message: ""
-                },
-
                 occupationAreaForm: this.$inertia.form({
                     _method: 'POST',
                     área: '',
                     errors: [],
                 }),
 
+                // EXPERIENCE SECTION
                 expForm: this.$inertia.form({
                     _method: 'POST',
                     onde: '',
-                    experiência: '',
+                    experiencia: '',
                     quando: '',
                     errors: []
                 }),
 
                 editExpForm: this.$inertia.form({
                     _method: 'PUT',
-                    forms: []
+                    onde: '',
+                    experiencia: '',
+                    quando: '',
+                    errors: []
                 }),
 
+                editExpActionResponse: {
+                    experience_id: '',
+                    message: '',
+                    color: '',
+                },
+
+                destroyExpActionResponse: {
+                    experience_id: '',
+                    message: '',
+                    color: '',
+                },
+
+                // GRADUATION SECTION
                 gradForm: this.$inertia.form({
                     _method: 'POST',
-                    instituição: '',
-                    formação: '',
-                    data_da_formação: '',
+                    instituicao: '',
+                    formacao: '',
+                    data_da_formacao: '',
                     errors: []
                 }),
 
                 editGradForm: this.$inertia.form({
                     _method: 'PUT',
-                    forms: []
-                })
+                    instituicao: '',
+                    formacao: '',
+                    data_da_formacao: '',
+                    errors: []
+                }),
+
+                editGradActionResponse: {
+                    graduation_id: '',
+                    message: '',
+                    color: '',
+                },
+
+                destroyGradActionResponse: {
+                    graduation_id: '',
+                    message: '',
+                    color: '',
+                },
             }
         },
         props: {
             user: Object,
             userProfilePhoto: String,
         },
+
         methods: { 
-            formatDate: function(value) {
+            formatDate: function(current, previous) {
                 moment.locale('pt-br');
-                if(value) {
-                    return moment(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY HH:mm");
+
+                moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
+                moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
+
+                var msPerMinute = 60 * 1000 
+                var msPerHour = msPerMinute * 60
+                var msPerDay = msPerHour * 24
+                var msPerMonth = msPerDay * 30
+                var msPerYear = msPerDay * 365
+                var elapsed = current - previous
+                
+                if(elapsed < msPerMinute){
+                    if(Math.round(elapsed/1000) > 1){
+                        return Math.round(elapsed/1000) + ' segundos atrás'
+                    } else {
+                        return 'Agora há pouco'
+                    }
+                } else if(elapsed < msPerHour){
+                    if(Math.round(elapsed/msPerMinute) > 1){
+                        return Math.round(elapsed/msPerMinute) + ' minutos atrás'
+                    } else {
+                        return Math.round(elapsed/msPerMinute) + ' minuto atrás'
+                    }
+                } else if(elapsed < msPerDay){
+                    if(Math.round(elapsed/msPerHour) > 1){
+                        return Math.round(elapsed/msPerHour) + ' horas atrás'
+                    } else {
+                        return Math.round(elapsed/msPerHour) + ' hora atrás'
+                    }
+                } else if(elapsed < msPerMonth){
+                    if(Math.round(elapsed/msPerDay) > 1){
+                        return Math.round(elapsed/msPerDay) + ' dias atrás'
+                    } else {
+                        return Math.round(elapsed/msPerDay) + ' dia atrás'
+                    }
+                } else if(elapsed < msPerYear){
+                    if(Math.round(elapsed/msPerMonth) > 1){
+                        return Math.round(elapsed/msPerMonth) + ' meses atrás'
+                    } else {
+                        return Math.round(elapsed/msPerMonth) + ' mês atrás'
+                    }
+                } else {
+                    if(Math.round(elapsed/msPerYear) > 1){
+                        return Math.round(elapsed/msPerYear) + ' anos atrás'
+                    } else {
+                        return Math.round(elapsed/msPerYear) + ' ano atrás'
+                    }
                 }
             },
 
@@ -413,12 +831,6 @@
                 }
 
                 return error
-            },
-
-            scrollToItem: function(value){
-                if(this.userOccupationAreas.length) {
-                    document.querySelectorAll(`.${value}:last-child`)[0].scrollIntoView();
-                }
             },
 
             storeOccupationArea: function(){
@@ -457,18 +869,17 @@
 
                     this.occupationResponse.message = response.data.message
                 })
-
-                this.scrollToItem('userOccupationAreas')
             },
 
+            // EXPERIENCE SECTION
             storeExp: function() {
                 this.expForm.onde = document.getElementById('onde').value
-                this.expForm.experiência = document.getElementById('experiência').value
+                this.expForm.experiencia = document.getElementById('experiencia').value
                 this.expForm.quando = document.getElementById('quando').value
 
                 axios.post(route('api.storeExp'), {
                     'onde': this.expForm.onde,
-                    'experiência': this.expForm.experiência,
+                    'experiencia': this.expForm.experiencia,
                     'quando': this.expForm.quando,
                     preserveScroll: true
                 }).then(response => {
@@ -476,156 +887,271 @@
                         this.expForm.errors = response.data.errors
                     } else {
                         document.getElementById('onde').value = ''
-                        document.getElementById('experiência').value = ''
+                        document.getElementById('experiencia').value = ''
                         document.getElementById('quando').value = ''
                         this.addExp = !this.addExp
                         this.userExperiences.unshift(response.data.experience)
-                        this.expResponse.message = response.data.message
                     }
                 })
             },
 
-            hideSeekEditExpForm: function(expId){
-                let tag = document.getElementById(`editExpForm_${expId}`)
-
-                if(tag.getAttribute('style') == 'display: none;'){
-                    tag.setAttribute('style', 'display: true;')
-                } else {
-                    tag.setAttribute('style', 'display: none;')
-                }
+            // Methods Related to "EDIT EXPERIENCE"
+            editExpCard(experienceId){
+                document.getElementById(`experience_${experienceId}_card`).classList.value += " transform translate-x-full transition duration-300"
+                
+                setTimeout(() => {
+                    document.getElementById(`experience_${experienceId}_card`).classList.value += " hidden"
+                    document.getElementById(`edit_experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                }, 300);
             },
 
             updateExp: function(expId){
-                this.editExpForm.onde = document.getElementById('update_onde_'+expId).value
-                this.editExpForm.experiência = document.getElementById('update_experiência_'+expId).value
-                this.editExpForm.quando = document.getElementById('update_quando_'+expId).value
+                this.editExpForm.onde = document.getElementById('update_onde_' + expId).value
+                this.editExpForm.experiencia = document.getElementById('update_experiencia_' + expId).value
+                this.editExpForm.quando = document.getElementById('update_quando_' + expId).value
 
                 axios.put(route('api.updateExp', expId), {
                     'onde': this.editExpForm.onde,
-                    'experiência': this.editExpForm.experiência,
+                    'experiencia': this.editExpForm.experiencia,
                     'quando': this.editExpForm.quando,
                     preserveScroll: true
                 }).then(response => {
-                    if(response.data.form){
-                        this.editExpForm.forms = response.data.form
+                    if(response.data.errors){
+                        this.editExpForm.errors = response.data.errors
                     } else {
-                        document.getElementById('update_onde_'+expId).value = ''
-                        document.getElementById('update_experiência_'+expId).value = ''
-                        document.getElementById('update_quando_'+expId).value = ''
+                        document.getElementById('update_onde_' + expId).value = ''
+                        document.getElementById('update_experiencia_' + expId).value = ''
+                        document.getElementById('update_quando_' + expId).value = ''
 
-                        for (var i = 0; i < this.userExperiences.length; i++) {
-                            if (this.userExperiences[i].id == expId) {
-                                this.userExperiences[i].locale = response.data.locale
-                                this.userExperiences[i].experience = response.data.experience
-                                this.userExperiences[i].experience_date = response.data.experience_date
-                                break
+                        this.userExperiences.filter(experience => {
+                            if(experience.id == expId){
+                                experience.locale = this.editExpForm.onde
+                                experience.experience = this.editExpForm.experiencia
+                                experience.experience_date = this.editExpForm.quando
                             }
-                        }
-                        this.hideSeekEditExpForm(expId)
-                        this.expResponse.message = response.data.message
+                        })
+
+                        this.editExpActionResponse.experience_id = expId
+                        this.editExpActionResponse.message = response.data.message
+                        this.editExpActionResponse.color = 'bg-green-400'
+                        this.closeEditExpCard(expId)
                     }
                 })
             },
 
-            destroyExp: function(value) {
-                axios.delete(route('api.destroyExp', value), {
+            closeEditExpCard(experienceId){
+                document.getElementById(`edit_experience_${experienceId}_card`).classList.value += " transform -translate-x-full transition duration-300"
+                
+                setTimeout(() => {
+                    document.getElementById(`edit_experience_${experienceId}_card`).classList.value += " hidden"
+                    document.getElementById(`experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                }, 300);
+            },
+
+            closeEditExpAlert(experienceId){
+                document.getElementById(`alert_edit_exp_${experienceId}`).classList.value += " transform -translate-y-full transition duration-300"
+                
+                setTimeout(() => {
+                    this.editExpActionResponse.experience_id = null
+                    this.editExpActionResponse.message = ''
+                    this.editExpActionResponse.color = ''
+                }, 150);
+            },
+
+            // Methods Related to "DESTROY EXPERIENCE"
+            destroyExpCard(experienceId){
+                document.getElementById(`experience_${experienceId}_card`).classList.value += " transform translate-x-full transition duration-300"
+                
+                setTimeout(() => {
+                    document.getElementById(`experience_${experienceId}_card`).classList.value += " hidden"
+                    document.getElementById(`destroy_experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                }, 300);
+            },
+
+            destroyExp: function(experienceId) {
+                axios.delete(route('api.destroyExp', experienceId), {
                     preserveScroll: true
                 }).then(response => {
-                    // Find the experience and remove from the array
-                    for (var i = 0; i < this.userExperiences.length; i++) {
-                        if (this.userExperiences[i].id === value) {
-                            this.userExperiences.splice(i,1);
-                            break;
-                        }
-                    }
+                    if(!response.data.errors){
+                        this.destroyExpActionResponse.experience_id = experienceId
+                        this.destroyExpActionResponse.message = response.data.message
+                        this.destroyExpActionResponse.color = 'bg-green-400'
 
-                    this.expResponse.message = response.data.message
+                        this.closeDestroyExpCard(experienceId, 'destroyPostMethod')
+                    } else {
+                        this.destroyExpActionResponse.experience_id = experienceId
+                        this.destroyExpActionResponse.message = response.data.errors
+                        this.destroyExpActionResponse.color = 'bg-red-400'
+
+                        this.closeDestroyExpCard(experienceId, 'profile')
+                    }
                 })
             },
 
+            closeDestroyExpCard(experienceId, origin = 'feed') {
+                document.getElementById(`destroy_experience_${experienceId}_card`).classList.value += " transform -translate-x-full transition duration-300"
+                
+                setTimeout(() => {
+                    document.getElementById(`destroy_experience_${experienceId}_card`).classList.value += " hidden"
+                    
+                    if(origin == 'profile'){
+                        document.getElementById(`experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                    }
+                }, 300);
+            },
+
+            closeDestroyExpAlert(experienceId){
+                document.getElementById(`alert_destroy_exp_${experienceId}`).classList.value += " transform -translate-y-full transition duration-300"
+                
+                setTimeout(() => {
+                    this.destroyExpActionResponse.experience_id = ''
+                    this.destroyExpActionResponse.message = ''
+                    this.destroyExpActionResponse.color = ''
+                }, 150);
+            },
+
+            // GRADUATION SECTION
             storeGrad: function() {
-                this.gradForm.instituição = document.getElementById('instituição').value
-                this.gradForm.formação = document.getElementById('formação').value
-                this.gradForm.data_da_formação = document.getElementById('data_da_formação').value
+                this.gradForm.instituicao = document.getElementById('instituicao').value
+                this.gradForm.formacao = document.getElementById('formacao').value
+                this.gradForm.data_da_formacao = document.getElementById('data_da_formacao').value
 
                 axios.post(route('api.storeGrad'), {
-                    'instituição': this.gradForm.instituição,
-                    'formação': this.gradForm.formação,
-                    'data_da_formação': this.gradForm.data_da_formação,
+                    'instituicao': this.gradForm.instituicao,
+                    'formacao': this.gradForm.formacao,
+                    'data_da_formacao': this.gradForm.data_da_formacao,
                     preserveScroll: true
                 }).then(response => {
                     if(response.data.errors){
                         this.gradForm.errors = response.data.errors
                     } else {
-                        document.getElementById('instituição').value = ''
-                        document.getElementById('formação').value = ''
-                        document.getElementById('data_da_formação').value = ''
+                        document.getElementById('instituicao').value = ''
+                        document.getElementById('formacao').value = ''
+                        document.getElementById('data_da_formacao').value = ''
 
                         this.addGrad = !this.addGrad
                         this.userGraduations.unshift(response.data.graduation)
-                        this.gradResponse.message = response.data.message
+                        this.editGradActionResponse.message = response.data.message
                     }
                 })
             },
 
-            hideSeekEditGradForm: function(gradId){
-                let tag = document.getElementById(`editGradForm_${gradId}`)
+            // Methods Related to "EDIT GRADUATION"
+            editGradCard(graduationId){
+                document.getElementById(`graduation_${graduationId}_card`).classList.value += " transform translate-x-full transition duration-300"
+                
+                setTimeout(() => {
+                    document.getElementById(`graduation_${graduationId}_card`).classList.value += " hidden"
+                    document.getElementById(`edit_graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                }, 300);
+            },
 
-                if(tag.getAttribute('style') == 'display: none;'){
-                    tag.setAttribute('style', 'display: true;')
-                } else {
-                    tag.setAttribute('style', 'display: none;')
-                }
+            closeEditGradCard(graduationId){
+                document.getElementById(`edit_graduation_${graduationId}_card`).classList.value += " transform -translate-x-full transition duration-300"
+                
+                setTimeout(() => {
+                    document.getElementById(`edit_graduation_${graduationId}_card`).classList.value += " hidden"
+                    document.getElementById(`graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                }, 300);
             },
 
             updateGrad: function(gradId) {
-                this.editGradForm.instituição = document.getElementById('update_instituição_'+gradId).value
-                this.editGradForm.formação = document.getElementById('update_formação_'+gradId).value
-                this.editGradForm.data_da_formação = document.getElementById('update_data_da_formação_'+gradId).value
+                this.editGradForm.instituicao = document.getElementById('update_instituicao_' + gradId).value
+                this.editGradForm.formacao = document.getElementById('update_formacao_' + gradId).value
+                this.editGradForm.data_da_formacao = document.getElementById('update_data_da_formacao_' + gradId).value
 
                 axios.put(route('api.updateGrad', gradId), {
-                    'instituição': this.editGradForm.instituição,
-                    'formação': this.editGradForm.formação,
-                    'data_da_formação': this.editGradForm.data_da_formação,
+                    'instituicao': this.editGradForm.instituicao,
+                    'formacao': this.editGradForm.formacao,
+                    'data_da_formacao': this.editGradForm.data_da_formacao,
                     preserveScroll: true
                 }).then(response => {
-                    if(response.data.form){
-                        this.editGradForm.forms = response.data.form
+                    if(response.data.errors){
+                        this.editGradForm.errors = response.data.errors
                     } else {
-                        document.getElementById('update_instituição_'+gradId).value = ''
-                        document.getElementById('update_formação_'+gradId).value = ''
-                        document.getElementById('update_data_da_formação_'+gradId).value = ''
+                        document.getElementById('update_instituicao_' + gradId).value = ''
+                        document.getElementById('update_formacao_' + gradId).value = ''
+                        document.getElementById('update_data_da_formacao_'+ gradId).value = ''
 
-                        for (var i = 0; i < this.userGraduations.length; i++) {
-                            if (this.userGraduations[i].id == gradId) {
-                                this.userGraduations[i].locale = response.data.locale
-                                this.userGraduations[i].course = response.data.course
-                                this.userGraduations[i].graduation_date = response.data.graduation_date
-                                break
+                        this.userGraduations.filter(graduation => {
+                            if(graduation.id == gradId){
+                                graduation.locale = this.editGradForm.instituicao
+                                graduation.course = this.editGradForm.formacao
+                                graduation.graduation_date = this.editGradForm.data_da_formacao
                             }
-                        }
-                        this.hideSeekEditGradForm(gradId)
-                        this.gradResponse.message = response.data.message
+                        })
+
+                        this.editGradActionResponse.graduation_id = gradId
+                        this.editGradActionResponse.message = response.data.message
+                        this.editGradActionResponse.color = 'bg-green-400'
+                        this.closeEditGradCard(gradId)
                     }
                 })
             },
 
-            destroyGrad: function(value) {
-                axios.delete(route('api.destroyGrad', value), {
+            closeEditAlert(graduationId){
+                document.getElementById(`alert_edit_grad_${graduationId}`).classList.value += " transform -translate-y-full transition duration-300"
+                
+                setTimeout(() => {
+                    this.editGradActionResponse.grduation_id = null
+                    this.editGradActionResponse.message = ''
+                    this.editGradActionResponse.color = ''
+                }, 150);
+            },
+
+            // Methods Related to "DESTROY GRADUATION"
+            destroyGradCard(graduationId){
+                document.getElementById(`graduation_${graduationId}_card`).classList.value += " transform translate-x-full transition duration-300"
+                
+                setTimeout(() => {
+                    document.getElementById(`graduation_${graduationId}_card`).classList.value += " hidden"
+                    document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                }, 300);
+            },
+
+            destroyGrad: function(gradId) {
+                axios.delete(route('api.destroyGrad', gradId), {
                     preserveScroll: true
                 }).then(response => {
-                    // Find the experience and remove from the array
-                    for (var i = 0; i < this.userGraduations.length; i++) {
-                        if (this.userGraduations[i].id === value) {
-                            this.userGraduations.splice(i,1);
-                            break;
-                        }
-                    }
+                    if(!response.data.errors){
+                        this.closeDestroyGradCard(gradId, 'destroyPostMethod')
 
-                    this.gradResponse.message = response.data.message
+                        this.destroyGradActionResponse.graduation_id = gradId
+                        this.destroyGradActionResponse.message = response.data.message
+                        this.destroyGradActionResponse.color = 'bg-green-400'
+                    } else {
+                        this.destroyGradActionResponse.graduation_id = gradId
+                        this.destroyGradActionResponse.message = response.data.errors
+                        this.destroyGradActionResponse.color = 'bg-red-400'
+
+                        this.closeDestroyGradCard(gradId, 'profile')
+                    }
                 })
+            },
+
+            closeDestroyGradCard(graduationId, origin = 'feed') {
+                document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value += " transform -translate-x-full transition duration-300"
+                
+                setTimeout(() => {
+                    document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value += " hidden"
+                    
+                    if(origin == 'profile'){
+                        document.getElementById(`graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                    }
+                }, 300);
+            },
+
+            closeDestroyGradAlert(graduationId){
+                document.getElementById(`alert_destroy_grad_${graduationId}`).classList.value += " transform -translate-y-full transition duration-300"
+                
+                setTimeout(() => {
+                    this.destroyGradActionResponse.graduation_id = null
+                    this.destroyGradActionResponse.message = ''
+                    this.destroyGradActionResponse.color = ''
+                }, 150);
             },
         },
+        
         mounted() {
             axios.get(route('api.getOccupation')).then(response => {
                 this.userOccupationAreas = response.data.userOccupationArea;

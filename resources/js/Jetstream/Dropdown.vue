@@ -20,7 +20,7 @@
                     :class="[widthClass, alignmentClasses]"
                     style="display: none;"
                     @click="open = false">
-                <div class="rounded-md ring-1 ring-black ring-opacity-5" :class="contentClasses">
+                <div :class="contentClasses">
                     <slot name="content"></slot>
                 </div>
             </div>
@@ -40,7 +40,10 @@ export default defineComponent({
             default: '48'
         },
         contentClasses: {
-            default: () => ['py-1', 'bg-white']
+            default: () => [
+                'py-1', 
+                // 'bg-white'
+            ]
         }
     },
 

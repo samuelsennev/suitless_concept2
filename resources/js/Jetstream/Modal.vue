@@ -41,6 +41,7 @@ export default defineComponent({
             maxWidth: {
                 default: '2xl'
             },
+            // id: null,
             closeable: {
                 default: true
             },

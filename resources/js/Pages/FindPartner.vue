@@ -1,8 +1,17 @@
 <template>
     <app-layout title="Encontrar">
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Encontrar pessoas
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex">
+                <a :href="route('home')" class="hover:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg> 
+                </a>
+                /
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <p class="ml-2">Encontrar pessoas</p>
             </h2>
         </template>
 
@@ -30,7 +39,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="w-full rounded-r-full bg-gray-200 flex items-center">
-                                                            <input class="w-10/12 border-transparent focus:border-transparent focus:ring-0 rounded-r-full bg-gray-200" type="text" name="busca" id="busca" placeholder="Sua Pesquisa" required>
+                                                            <input class="w-10/12 border-transparent focus:border-transparent focus:ring-0 rounded-r-full bg-gray-200" type="text" name="buscar_usuario" id="buscar_usuario" v-model="searchForm.busca" placeholder="Ex.: Marketing..." required>
                                                             <button type="submit" class="w-2/12 h-full rounded-r-full hover:cursor-pointer">
                                                                 <svg class="stroke-cyan-500 w-6 h-6 float-right mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -83,7 +92,7 @@
                                                                 </div>
                                                                 <div v-if="user.role != null">
                                                                     <div class="flex items-center">
-                                                                        <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base">
+                                                                        <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm">
                                                                             {{ user.role }}
                                                                         </div>
                                                                     </div>
@@ -131,7 +140,7 @@
                                                                 </div>
                                                                 <div v-if="user.role != null">
                                                                     <div class="flex items-center">
-                                                                        <div class="bg-gray-200 rounded-full">
+                                                                        <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm">
                                                                             {{ user.role }}
                                                                         </div>
                                                                     </div>
@@ -184,7 +193,7 @@
                                                                 </div>
                                                                 <div v-if="user.role != null">
                                                                     <div class="flex items-center">
-                                                                        <div class="bg-gray-200 rounded-full">
+                                                                        <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm">
                                                                             {{ user.role }}
                                                                         </div>
                                                                     </div>
@@ -255,7 +264,6 @@
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetInputError from '@/Jetstream/InputError.vue'
-    import { debounce } from 'lodash/function';
 
     export default defineComponent({
         components: {
@@ -268,7 +276,7 @@
             users: Object,
             experiences: Object,
             occupation_areas: Object
-        },
+        }, 
 
         data() {
             return {
@@ -279,12 +287,6 @@
                 usersFound: this.users,
                 experiencesFound: this.experiences,
                 occupation_areasFound: this.occupation_areas
-
-                // searchResponse: {
-                //     message: ""
-                // },
-
-                // searchResults: {},
             }
         },
 
@@ -303,9 +305,9 @@
             },
 
             search: function(){
-                this.searchForm.busca = document.getElementById('busca').value
+                this.searchForm.busca = document.getElementById('buscar_usuario').value
 
-                this.searchForm.get(route('find-partners', {'busca': this.searchForm.busca}), {
+                this.searchForm.get(route('find-partners', {'buscar_usuario': this.searchForm.busca}), {
                     preserveScroll: true,
                     onSuccess: () => this.searchForm.reset(),
                 });

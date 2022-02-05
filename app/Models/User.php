@@ -87,6 +87,14 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Feedback::class, 'user_from', 'id');
     }
 
+    public function forums(){
+        return $this->hasMany(Forum::class, 'user_id', 'id');
+    }
+
+    public function posts(){
+        return $this->hasMany(Post::class, 'user_id', 'id');
+    }
+
     public function friendsLinks() {
         return $this->hasMany(FriendLink::class, 'user_from', 'id');
     }

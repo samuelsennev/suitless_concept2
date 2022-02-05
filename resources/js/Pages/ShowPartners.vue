@@ -1,8 +1,17 @@
 <template>
     <app-layout title="Parcerias">
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Suas Parcerias
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex">
+                <a :href="route('home')" class="hover:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg> 
+                </a>
+                /
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <p class="ml-2">Suas Parcerias</p>
             </h2>
         </template>
 
@@ -21,7 +30,7 @@
                                         <div class="w-full inline-flex rounded-full">
                                             <a :href="route('show-received-invites')" class="w-full bg-white rounded-2xl shadow-md">
                                                 <div class="p-2 ml-2 w-full flex items-center justify-between">
-                                                    <p class="text-center">Recebidos</p>
+                                                    <p class="text-center mx-2">Recebidos</p>
                                                     <span v-if="$page.props.user.partner_notifications" class="mr-3 w-2 h-2 rounded-full" style="background-color: #FF7247"></span>
                                                 </div>
                                             </a>
@@ -32,8 +41,8 @@
                                     <div class="mx-2 sm:mx-2 md:mx-3 lg:mx-3 mb-5">
                                         <div class="w-full inline-flex rounded-full">
                                             <a :href="route('show-sent-invites')" class="w-full bg-white rounded-2xl shadow-md">
-                                                <div class="p-2 ml-2 w-full flex items-center justify-between">
-                                                    <p class="text-center">Enviados</p>
+                                                <div class="p-2 ml-2 w-full flex items-center">
+                                                    <p class="text-center mx-2">Enviados</p>
                                                 </div>
                                             </a>
                                         </div>
@@ -167,7 +176,6 @@
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetInputError from '@/Jetstream/InputError.vue'
     import moment from 'moment';
-    import { debounce } from 'lodash/function';
 
     export default defineComponent({
         components: {

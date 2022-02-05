@@ -1,8 +1,17 @@
 <template>
     <app-layout title="Sugestões">
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Sugestões para melhorar a plataforma
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex">
+                <a :href="route('home')" class="hover:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg> 
+                </a>
+                /
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                </svg>
+                <p class="ml-2">Sugestões para a plataforma</p>
             </h2>
         </template>
 
@@ -27,7 +36,7 @@
                                             </div>
                                             <div class="flex items-center justify-between">
                                                 <div class="flex items-center">
-                                                    <div class="px-3 text-sm sm:text-base md:text-base lg:text-base text-gray-500">
+                                                    <div class="px-3 mb-3 text-sm sm:text-base md:text-base lg:text-base text-gray-500">
                                                         <p class="my-1">
                                                             Nós da Suitless estamos trabalhando duro para fazer com que você consiga, com cada vez mais facilidade, realizar aquela parceria e mostrar o seu projeto para a humanidade!
                                                         </p>

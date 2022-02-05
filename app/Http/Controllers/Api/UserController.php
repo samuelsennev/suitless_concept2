@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Notification;
 use App\Models\User;
 use App\Models\UserExperience;
 use App\Models\UserGraduation;
@@ -27,38 +26,6 @@ class UserController extends Controller
         ], Response::HTTP_OK);
     }
 
-    //For CHAT feature
-    public function index(Request $request)
-    {
-        $users = User::select(
-            'users.id',
-            'users.name',
-            'users.profile_photo_path'
-        )->join('partnerships', function ($join) {
-            $join->on('users.id', '=', 'partnerships.user_from')->orOn('users.id', '=', 'partnerships.user_to');
-        })->where(function ($query) {
-            $query->where('partnerships.user_from', '=', Auth::user()->id)
-                ->orWhere('partnerships.user_to', '=', Auth::user()->id);
-        })->where(
-            'status', '=', "0"
-        )->where(
-            'users.id', '!=', Auth::user()->id
-        )->paginate(7);
-
-        if($request->has('loadMoreUsers') && $request->wantsJson()){
-            return $users;
-        }
-
-        $chat_notification = Notification::select('user_from', 'created_at')->where('user_to', '=', Auth::user()->id)->where('content', '=', 'chat')->get();
-        $partner_notification = Notification::select('user_from')->where('user_to', '=', Auth::user()->id)->where('content', '=', 'partner request')->get();
-
-        return response()->json([
-            'users' => $users,
-            'chat_notification' => $chat_notification,
-            'partner_notification' => $partner_notification,
-        ], Response::HTTP_OK);
-    }
-
     public function show(User $user)
     {
         return response()->json(['user' => $user], Response::HTTP_OK);
@@ -66,7 +33,8 @@ class UserController extends Controller
 
     // EXPERIENCE SECTION
     public function getExp() {
-        $userExperiences = DB::table('user_experiences')->select('id', 'locale', 'experience', 'experience_date')->where('user_id', '=', Auth::user()->id)->orderBy('created_at', 'DESC')->get();
+        $userExperiences = Auth::user()->experiences;
+
         return response()->json([
             'userExperiences' => $userExperiences
         ], Response::HTTP_OK);
@@ -75,7 +43,7 @@ class UserController extends Controller
     public function storeExp(Request $request){
         $errors = Validator::make($request->all(), [
             'onde' => ['required', 'string', 'max:50'],
-            'experiência' => ['required', 'string', 'max:100'],
+            'experiencia' => ['required', 'string', 'max:100'],
             'quando' => ['required', 'string', 'max:30']
         ])->errors();
 
@@ -87,15 +55,18 @@ class UserController extends Controller
             $experience = new UserExperience();
             $experience->user_id = Auth::user()->id;
             $experience->locale = Str::title($request->onde);
-            $experience->experience = Str::title($request->experiência);
+            $experience->experience = Str::title($request->experiencia);
             $experience->experience_date = $request->quando;
             $experience->save();
+
             return response()->json([
                 'experience' => [
                     'id' => $experience->id,
                     'locale' => $experience->locale,
                     'experience' => $experience->experience,
                     'experience_date' => $experience->experience_date,
+                    'created_at' => $experience->created_at,
+                    'updated_at' => $experience->updated_at
                 ], 
                 'message' => 'Experiência adicionada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
             ], Response::HTTP_OK);
@@ -105,7 +76,7 @@ class UserController extends Controller
     public function updateExp(UserExperience $experience, Request $request){
         $errors = Validator::make($request->all(), [
             'onde' => ['required', 'string', 'max:50'],
-            'experiência' => ['required', 'string', 'max:100'],
+            'experiencia' => ['required', 'string', 'max:100'],
             'quando' => ['required', 'string', 'max:30']
         ])->errors();
 
@@ -118,18 +89,15 @@ class UserController extends Controller
         } else {
             if($experience->user_id == Auth::user()->id){
                 $experience->locale = Str::title($request->onde);
-                $experience->experience = Str::title($request->experiência);
+                $experience->experience = Str::title($request->experiencia);
                 $experience->experience_date = $request->quando;
                 $experience->save();
+
                 return response()->json([
                     'locale' => $experience->locale,
                     'experience' => $experience->experience,
                     'experience_date' => $experience->experience_date,
                     'message' => 'Experiência atualizada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
-                ], Response::HTTP_OK);
-            } else {
-                return response()->json([
-                    'message' => 'Você não é o criador dessa experiência! Portanto, não poderá alterá-la...',
                 ], Response::HTTP_OK);
             }
         }
@@ -151,7 +119,8 @@ class UserController extends Controller
 
     // GRADUATION SECTION
     public function getGrad() {
-        $userGraduations = DB::table('user_graduations')->select('id', 'locale', 'course', 'graduation_date')->where('user_id', '=', Auth::user()->id)->orderBy('created_at', 'DESC')->get();
+        $userGraduations = Auth::user()->graduations;
+
         return response()->json([
             'userGraduations' => $userGraduations
         ], Response::HTTP_OK);
@@ -159,9 +128,9 @@ class UserController extends Controller
 
     public function storeGrad(Request $request){
         $errors = Validator::make($request->all(), [
-            'instituição' => ['required', 'string', 'max:50'],
-            'formação' => ['required', 'string', 'max:50'],
-            'data_da_formação' => ['required', 'string', 'max:30'],
+            'instituicao' => ['required', 'string', 'max:50'],
+            'formacao' => ['required', 'string', 'max:50'],
+            'data_da_formacao' => ['required', 'string', 'max:30'],
         ])->errors();
 
         if(json_decode($errors) != []) {
@@ -171,9 +140,9 @@ class UserController extends Controller
         } else {
             $graduation = new UserGraduation();
             $graduation->user_id = Auth::user()->id;
-            $graduation->locale = Str::title($request->instituição);
-            $graduation->course = Str::title($request->formação);
-            $graduation->graduation_date = $request->data_da_formação;
+            $graduation->locale = Str::title($request->instituicao);
+            $graduation->course = Str::title($request->formacao);
+            $graduation->graduation_date = $request->data_da_formacao;
 
             $graduation->save();
             return response()->json([
@@ -181,7 +150,9 @@ class UserController extends Controller
                     'id' => $graduation->id,
                     'locale' => $graduation->locale,
                     'course' => $graduation->course,
-                    'graduation_date' => $graduation->graduation_date
+                    'graduation_date' => $graduation->graduation_date,
+                    'created_at' => $graduation->created_at,
+                    'updated_at' => $graduation->updated_at
                 ], 
                 'message' => 'Formação adicionada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
             ], Response::HTTP_OK);
@@ -190,22 +161,20 @@ class UserController extends Controller
 
     public function updateGrad(UserGraduation $graduation, Request $request){
         $errors = Validator::make($request->all(), [
-            'instituição' => ['required', 'string', 'max:50'],
-            'formação' => ['required', 'string', 'max:50'],
-            'data_da_formação' => ['required', 'string', 'max:30'],
+            'instituicao' => ['required', 'string', 'max:50'],
+            'formacao' => ['required', 'string', 'max:50'],
+            'data_da_formacao' => ['required', 'string', 'max:30'],
         ])->errors();
 
         if(json_decode($errors) != []) {
             return response()->json([
-                'form' => [$graduation->id => [
-                    'errors' => $errors
-                ]]
+                'errors' => $errors
             ], Response::HTTP_OK);
         } else {
             if($graduation->user_id == Auth::user()->id){
-                $graduation->locale = Str::title($request->instituição);
-                $graduation->course = Str::title($request->formação);
-                $graduation->graduation_date = $request->data_da_formação;
+                $graduation->locale = $request->instituicao;
+                $graduation->course = $request->formacao;
+                $graduation->graduation_date = $request->data_da_formacao;
 
                 $graduation->save();
                 return response()->json([
@@ -213,10 +182,6 @@ class UserController extends Controller
                     'course' => $graduation->course,
                     'graduation_date' => $graduation->graduation_date,
                     'message' => 'Formação atualizada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
-                ], Response::HTTP_OK);
-            } else {
-                return response()->json([
-                    'message' => 'Essa formação não é sua!'
                 ], Response::HTTP_OK);
             }
         }
@@ -238,7 +203,8 @@ class UserController extends Controller
 
     // OCCUPATION AREA SECTION
     public function getOccupationArea(){
-        $userOccupationArea = DB::table('user_occupation_areas')->select('id', 'area')->where('user_id', '=', Auth::user()->id)->orderBy('created_at', 'DESC')->get();
+        $userOccupationArea = Auth::user()->occupationAreas;
+
         return response()->json([
             'userOccupationArea' => $userOccupationArea
         ], Response::HTTP_OK);
@@ -274,11 +240,11 @@ class UserController extends Controller
             $occupationArea->destroy($occupationArea->id);
 
             return response()->json([
-                'message' => 'Formação excluída com maestria!'
+                'message' => 'Área excluída com maestria!'
             ], Response::HTTP_OK);
         } else {
             return response()->json([
-                'message' => 'Epa epa, essa formação não é sua... não pode não!'
+                'message' => 'Epa epa, essa área de interesse não é sua... não pode não!'
             ], Response::HTTP_OK);
         }
     }

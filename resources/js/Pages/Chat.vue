@@ -1,8 +1,17 @@
 <template>
     <app-layout title="Conversas">
         <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                Suas conversas
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex">
+                <a :href="route('home')" class="hover:text-gray-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg> 
+                </a>
+                /
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                </svg>
+                <p class="ml-2">Suas conversas</p>
             </h2>
         </template>
 
@@ -13,7 +22,7 @@
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col">
                                 <div class="grid grid-cols-1">
-                                    <div v-if="users.data != []">
+                                    <div v-if="usersLoaded.data.length > 0">
                                         <div id="searchDiv">
                                             <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-6">
                                                 <div class="w-full bg-white rounded-2xl shadow-md">
@@ -29,7 +38,7 @@
                                                                 </div>
                                                             </div>
                                                             <div class="w-full rounded-r-full bg-gray-200 flex items-center">
-                                                                <input class="w-10/12 border-transparent focus:border-transparent focus:ring-0 rounded-r-full bg-gray-200" type="text" name="search_user" id="search_user" placeholder="Sua Pesquisa" required>
+                                                                <input class="w-10/12 border-transparent focus:border-transparent focus:ring-0 rounded-r-full bg-gray-200" type="text" name="search_user" id="search_user" placeholder="Pesquisar conversas" required>
                                                                 <button type="submit" class="w-2/12 h-full rounded-r-full hover:cursor-pointer">
                                                                     <svg class="stroke-cyan-500 w-6 h-6 float-right mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -81,7 +90,7 @@
 
                                         <!-- PARTNERS OUT OF SEARCH CARD -->
                                         <div id="partners">
-                                            <div v-for="user in users.data" :key="user.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
+                                            <div v-for="user in usersLoaded.data" :key="user.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                                 <div @click="() => {loadMessages(user.id)}">
                                                     <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                         <div class="flex items-center justify-between">
@@ -108,7 +117,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div v-if="users.data.length < users.total" class="mx-2">
+                                            <div v-if="usersLoaded.data.length < usersLoaded.total" class="mx-2">
                                                 <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                             </div>
                                         </div>
@@ -161,7 +170,7 @@
                                                 <span class="mb-3 text-red-400 font-semibold">{{ error.message }}</span>
                                                 <form v-on:submit.prevent="sendMessage">
                                                     <div class="flex overflow-hidden">
-                                                        <input v-model="message" type="text" class="flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-gray-300 focus:outline-none rounded-md">
+                                                        <input v-model="message" type="text" class="flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-transparent focus:border-transparent focus:ring-0 rounded-md">
                                                         <button type="submit" class="px-6 rounded-md bg-indigo-500 hover:bg-indigo-600 text-white py-2">
                                                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -207,16 +216,20 @@
     import axios from 'axios'
     import moment from 'moment';
     import store from '../store';
-    import { debounce } from 'lodash/function';
 
     export default defineComponent({
         components: {
             AppLayout,
         },
 
+        props: {
+            users: Object,
+            auth: Object,
+        },
+
         data() {
             return {
-                users: [],
+                usersLoaded: this.users,
 
                 noneUserMessage: "",
 
@@ -254,14 +267,12 @@
             formatDate: function(value) {
                 moment.locale('pt-br');
                 if(value) {
-                    return moment(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY HH:mm");
+                    return moment(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 }
             },
 
-            orderedByNotificDesc: function(){
-                return this.users.data.sort(function (a, b) {
-                    return new Date(b.last_notification) - new Date(a.last_notification);
-                });
+            orderedByLastMessage: function(){
+                return this.usersLoaded.data.sort((a,b) => Date.parse(b.last_message_created_at) - Date.parse(a.last_message_created_at))
             },
 
             searchUser: function(){
@@ -271,7 +282,7 @@
                 if(userName == ""){
                     this.searchUserMessage.error = "Você precisa digitar alguma coisa"
                 } else {
-                    const user = this.users.data.filter((user) => {
+                    const user = this.usersLoaded.data.filter((user) => {
                         if(user.name.includes(userName)) {
                             document.getElementById('search_user').value = ""
                             this.usersFound.push(user)
@@ -283,12 +294,45 @@
             },
 
             loadMoreUsers: function(){
-                if(this.users.next_page_url !== null){
-                    axios.get(this.users.next_page_url + '&loadMore=true').then(response => {
-                        this.users = {
+                if(this.usersLoaded.next_page_url !== null){
+                    axios.get(this.usersLoaded.next_page_url).then(response => {
+                        this.usersLoaded = {
                             ...response.data,
-                            data: [...this.users.data, ...response.data.data]
+                            data: [...this.usersLoaded.data, ...response.data.data]
                         }
+
+                        axios.get(route('api.getNotifications')).then(response => {
+                            if(response.data.chat_notification != null){
+                                this.chat_notification = response.data.chat_notification
+
+                                let counter = 1
+                                this.usersLoaded.data.filter((user) => {
+                                    this.chat_notification.forEach(notific => {
+                                        if(user.id === notific.user_from ){
+                                            user.chat_notification = true
+                                            user.chatNotificationCounter = counter
+                                            user.last_notification = notific.created_at
+                                            counter++
+                                        }
+                                    })
+                                    counter = 1
+                                })
+                            }
+                        })
+
+                        this.usersLoaded.data.forEach((user) => {
+                            axios.get(route('api.getUserLastMessage', user.id)).then(response => {
+                                if(response.data.last_message != null){
+                                    if(response.data.last_message.user_from == user.id){
+                                        user.last_message = response.data.last_message.content
+                                    } else {
+                                        user.last_message = "Você: " + response.data.last_message.content
+                                    }
+                                } else {
+                                    user.last_message = `Dê um oi para ${user.name}!`
+                                }
+                            })                
+                        })
                     })
                 }
             },
@@ -311,17 +355,17 @@
                 document.getElementById('messageBox').style.display = '';
 
                 // GET THE OTHER USER
-                axios.get(`api/users/${userId}`).then(response => {
+                axios.get(route('api.showUsers', userId)).then(response => {
                     this.userActive = response.data.user;
                 })
 
                 // GET THE MESSAGES
-                await axios.get(`api/messages/${userId}`).then(response => {
+                await axios.get(route('api.getMessages', userId)).then(response => {
                     this.messages = response.data.messages;
                 })
 
                 // FIND THE OTHER USER_TO INSIDE USER'S ARRAY
-                const user = this.users.data.filter((user) => {
+                const user = this.usersLoaded.data.filter((user) => {
                     if(user.id === userId) {
                         return user;
                     }
@@ -345,12 +389,11 @@
                     }
                 }
 
-
                 this.scrollToBottom();
             },
             
             sendMessage: async function() {
-                await axios.post('api/messages/store', {
+                await axios.post(route('api.storeMessage'), {
                     'content': this.message,
                     'user_to': this.userActive.id,
                 }).then(response => {
@@ -365,7 +408,7 @@
                             'updated_at': new Date().toISOString(),
                         })
 
-                        this.users.data.filter((user) => {
+                        this.usersLoaded.data.filter((user) => {
                             if(user.id == this.userActive.id) {
                                 user.last_message = "Você: " + this.message
                             } else if(user.id == this.user.id) {
@@ -399,48 +442,50 @@
         },
 
         mounted() {
-            axios.get('api/users').then(response => {
-                if(response.data.users.data != null){
-                    this.users = response.data.users
-
-                    // if userLogged clicked on "send message" in UserProfile.vue -> generate a specific messageBox, passing the user_name as a parameter
-                    if(window.location.href.split('=')[1] != this.auth.user.name.split(' ')[0]){
-                        this.users.data.filter((user) => {
-                            if(user.name.split(' ')[0] === window.location.href.split('=')[1]){
-                                this.loadMessages(user.id)
-                            }
-                        })
+            // if userLogged clicked on "send message" in UserProfile.vue -> generate a specific messageBox, passing the user_name as a parameter
+            if(window.location.href.split('=')[1] != this.auth.user.name.split(' ')[0]){
+                this.usersLoaded.data.filter((user) => {
+                    if(user.name.split(' ')[0] === window.location.href.split('=')[1]){
+                        this.loadMessages(user.id)
                     }
+                })
+            }
 
+            axios.get(route('api.getNotifications')).then(response => {
+                if(response.data.chat_notification != null){
                     this.chat_notification = response.data.chat_notification
 
-                    let counter = 1;
-                    this.users.data.filter((user) => {
-                        axios.get(route('api.getUserLastMessage', user.id)).then(response => {
-                            if(response.data.last_message != null){
-                                if(response.data.last_message.user_from == user.id){
-                                    user.last_message = response.data.last_message.content
-                                } else {
-                                    user.last_message = "Você: " + response.data.last_message.content
-                                }
-                            } else {
-                                user.last_message = `Dê um oi para ${user.name}!`
-                            }
-                        })
-
+                    let counter = 1
+                    this.usersLoaded.data.filter((user) => {
                         this.chat_notification.forEach(notific => {
                             if(user.id === notific.user_from ){
                                 user.chat_notification = true
-                                user.chatNotificationCounter = counter;
+                                user.chatNotificationCounter = counter
                                 user.last_notification = notific.created_at
-                                counter++;
+                                counter++
                             }
                         })
                         counter = 1
                     })
-
-                    this.orderedByNotificDesc();
                 }
+            })
+
+            this.usersLoaded.data.forEach((user) => {
+                axios.get(route('api.getUserLastMessage', user.id)).then(response => {
+                    if(response.data.last_message != null){
+                        if(response.data.last_message.user_from == user.id){
+                            user.last_message = response.data.last_message.content
+                            user.last_message_created_at = response.data.last_message.created_at
+                        } else {
+                            user.last_message = "Você: " + response.data.last_message.content
+                            user.last_message_created_at = response.data.last_message.created_at
+                        }
+                        
+                        this.orderedByLastMessage()
+                    } else {
+                        user.last_message = `Dê um oi para ${user.name}!`
+                    }
+                })                
             })
 
             Echo.private(`user.${this.user.id}`).listen('.SendMessage', async (e) => {
@@ -454,17 +499,19 @@
 
                         await this.messages.push(e.message)
 
-                        this.users.data.filter((user) => {
+                        this.usersLoaded.data.filter((user) => {
                             if(user.id == this.userActive.id) {
                                 user.last_message = e.message.content
+                                user.last_message.created_at = e.message.created_at
                             } else if(user.id == this.user.id) {
                                 user.last_message = e.message.content
+                                user.last_message.created_at = e.message.created_at
                             }
                         })
 
                         this.scrollToBottom()
                     } else {
-                        const user = this.users.data.filter((user) => {
+                        const user = this.usersLoaded.data.filter((user) => {
                             if(user.id === e.message.user_from) {
                                 return user;
                             }
@@ -479,6 +526,7 @@
                             });
 
                             user[0].last_message = e.message.content
+                            user[0].last_message_created_at = e.message.created_at
 
                             user[0].chat_notification = true
                             if(user[0].chatNotificationCounter){
@@ -503,18 +551,22 @@
 
                         await this.messages.push(e.message)
 
-                        this.users.data.filter((user) => {
+                        this.usersLoaded.data.filter((user) => {
                             if(user.id == this.userActive.id) {
                                 user.last_message = e.message.content
+                                user.last_message_created_at = e.message.created_at
                             } else if(user.id == this.user.id) {
                                 user.last_message = e.message.content
+                                user.last_message_created_at = e.message.created_at
                             }
                         })
 
                         this.scrollToBottom()
+                        this.orderedByLastMessage()
                     } else {
-                        const user = this.users.data.filter((user) => {
+                        const user = this.usersLoaded.data.filter((user) => {
                             if(user.id === e.message.user_from) {
+                                user.last_message_created_at = e.message.created_at
                                 return user;
                             }
                         })
@@ -528,6 +580,7 @@
                             });
 
                             user[0].last_message = e.message.content
+                            user[0].last_message_created_at = e.message.created_at
 
                             user[0].chat_notification = true
                             if(user[0].chatNotificationCounter){
@@ -541,10 +594,11 @@
                         }
 
                         this.$page.props.user.chat_notifications = true
+                        this.orderedByLastMessage()
                     }
                 } else {
                     // a defferent partner sending messages to userLogged
-                    const user = this.users.data.filter((user) => {
+                    const user = this.usersLoaded.data.filter((user) => {
                         if(user.id === e.message.user_from) {
                             return user;
                         }
@@ -559,6 +613,7 @@
                         });
 
                         user[0].last_message = e.message.content
+                        user[0].last_message_created_at = e.message.created_at
 
                         user[0].chat_notification = true
                         if(user[0].chatNotificationCounter){
@@ -571,15 +626,10 @@
                     }
 
                     this.$page.props.user.chat_notifications = true
+                    this.orderedByLastMessage()
                 }
-
-                this.orderedByNotificDesc();
             })
         },
-
-        props: {
-            auth: Object,
-        }
     })
 </script>
 

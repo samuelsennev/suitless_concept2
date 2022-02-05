@@ -13,7 +13,9 @@ class UserExperience extends Model
         'user_id',
         'locale',
         'experience',
-        'experience_date'
+        'experience_date',
+        'created_at',
+        'updated_at'
     ];
 
     public function user()

@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Api;
 use App\Events\Chat\SendMessage;
 use App\Http\Controllers\Controller;
 use App\Models\Message;
+use App\Models\Notification;
+use App\Models\Partnership;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -46,7 +48,8 @@ class MessageController extends Controller
 
         $last_message = Message::select(
             'user_from',
-            'content'
+            'content',
+            'created_at'
         )->where(
             function($query) use ($user_from, $user_to) {
                 $query->where([
@@ -65,13 +68,21 @@ class MessageController extends Controller
 
         if($last_message){
             return response()->json([
-                'last_message' => ['user_from' => $last_message->user_from, 'content' => $last_message->content]
+                'last_message' => ['user_from' => $last_message->user_from, 'content' => $last_message->content, 'created_at' => $last_message->created_at]
             ], Response::HTTP_OK);
         } else {
             return response()->json([
                 'last_message' => null
             ], Response::HTTP_OK);
         }
+    }
+
+    public function getNotifications(){
+        $chat_notification = Notification::select('user_from', 'created_at')->where('user_to', '=', Auth::user()->id)->where('content', '=', 'chat')->get();
+        
+        return response()->json([
+            'chat_notification' => $chat_notification,
+        ], Response::HTTP_OK);
     }
 
     /**

@@ -11,7 +11,9 @@ class UserOccupationArea extends Model
 
     protected $fillable = [
         'user_id', 
-        'area'
+        'area',
+        'created_at',
+        'updated_at'
     ];
 
     public function user()
