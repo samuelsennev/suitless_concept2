@@ -23418,10 +23418,6 @@ __webpack_require__.r(__webpack_exports__);
             break;
           }
         }
-
-        if (_this2.userOccupationAreas.length <= 0) {}
-
-        _this2.occupationResponse.message = response.data.message;
       });
     },
     // EXPERIENCE SECTION

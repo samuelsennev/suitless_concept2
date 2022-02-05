@@ -862,12 +862,6 @@
                             break;
                         }
                     }
-
-                    if(this.userOccupationAreas.length <= 0){
-                        
-                    }
-
-                    this.occupationResponse.message = response.data.message
                 })
             },
 
