@@ -24,7 +24,7 @@ class FeedController extends Controller
             $post = new Post();
             $post->user_id = Auth::user()->id;
             $post->content = $request->input('conteudo_post');
-            $post->forum_id = 0;
+            $post->forum_id = 1;
             $post->save();
 
             $post->push($post->user);
