@@ -20,17 +20,17 @@
 
                         <form v-on:submit.prevent="navSearch()" class="w-8/12 lg:w-4/12 flex items-center text-md hover:cursor-pointer">
                             <div class="w-full inline-flex rounded-full">
-                                <div class="bg-white rounded-l-full">
-                                    <div class="py-2 px-2">
+                                <!-- <div class="bg-white rounded-l-full">
+                                </div> -->
+                                <div class="w-full rounded-full bg-white flex items-center">
+                                    <div class="py-2 px-4">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#6b7280">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                         </svg>
                                     </div>
-                                </div>
-                                <div class="w-full rounded-r-full bg-white flex items-center">
                                     <input class="w-full border-transparent focus:border-transparent focus:ring-0 rounded-full bg-white" type="text" v-model="searchForm.busca"  name="busca" id="busca" placeholder="Sua pesquisa" required>
                                     <button type="submit" class="w-2/12 h-full rounded-r-full hover:cursor-pointer">
-                                        <svg class="stroke-cyan-500 w-6 h-6 float-right mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <svg class="w-6 h-6 float-right mr-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                                         </svg>
                                     </button>
@@ -180,7 +180,7 @@
                                                     </svg>
                                                     <p class="ml-2 my-2">Minhas parcerias</p>
                                                 </jet-nav-link>
-                                                <jet-nav-link :href="route('forum')" :active="route().current('forum')" class="mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none">
+                                                <jet-nav-link v-if="$page.props.user.isAdmin == 1" :href="route('forum')" :active="route().current('forum')" class="mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                                                     </svg>

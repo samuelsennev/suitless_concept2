@@ -83,13 +83,14 @@
 
                                         <!-- Occupation areas -->
                                         <div class="grid grid-cols-3">
-                                            <div v-for="occupation_area in userOccupationAreas" :key="occupation_area.id" class="p-2 my-4 mx-2 shadow-md rounded-2xl bg-white">
-                                                <div class="w-full flex items-center justify-between px-2">
-                                                    <p class="text-base text-center font-semibold">{{ occupation_area.area }}</p>
-                                                    <button @click="destroyOccupation(occupation_area.id)" class="font-medium p-2 ml-1 text-red-600 rounded-md hover:bg-red-200 hover:shadow-md">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                        </svg>
+                                            <div v-for="occupation_area in userOccupationAreas" :key="occupation_area.id" class="w-full p-2 my-4 shadow-md rounded-2xl bg-white">
+                                                <div class="w-full flex items-center">
+                                                    <p class="w-full text-base text-center font-semibold">{{ occupation_area.area }}</p>
+                                                </div>
+                                                <div class="my-1 border-b border-gray-100"></div>
+                                                <div class="w-full flex">
+                                                    <button @click="destroyOccupation(occupation_area.id)" class="w-full text-center font-medium text-red-600 rounded-md hover:bg-red-200 hover:shadow-md">
+                                                        Apagar
                                                     </button>
                                                 </div>
                                             </div>

@@ -152,7 +152,7 @@
                 if(this.sendInviteForm.invite_message.trim() == '' || this.sendInviteForm.invite_message.trim() == null){
                     this.sendInviteForm.error = 'Esse campo precisa ser preenchido'
                 } else {
-                    this.sendInviteForm.post(this.route('send-invite', this.userFound.id), {
+                    this.sendInviteForm.post(this.route('sendInvite', this.userFound.id), {
                         onFinish: () => this.sendInviteForm.reset(),
                     })
                 }
@@ -164,7 +164,7 @@
                     if (invite_message_value == '' || invite_message_value == null) {
                         document.getElementById('invite_message').style.display = ""
                         document.getElementById('invite_message').style.color = "red"
-                        document.getElementById('invite_message').innerHTML = "Precisa ser um DDD válido!"
+                        document.getElementById('invite_message').innerHTML = "Você precisa digitar algo..."
                     }
                 }, false)
             }
