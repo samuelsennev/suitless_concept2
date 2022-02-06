@@ -67,8 +67,8 @@
                                                     </a>
                                                 </div>
 
-                                                <div v-else-if="sentInvite == true" class="w-full">
-                                                    <button class="w-full rounded-2xl shadow-md bg-gray-400 hover:bg-gray-300 hover:text-white" v-if="sentInvite == true" @click="destroyPartnership(partnershipId)">
+                                                <div v-else-if="sentInvite == true && partnership != true" class="w-full">
+                                                    <button class="w-full rounded-2xl shadow-md bg-gray-400 hover:bg-gray-300 hover:text-white" @click="destroyPartnership(partnershipId)">
                                                         <div class="text-sm">
                                                             <p 
                                                                 class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm  text-gray-100 text-center" 
@@ -79,8 +79,14 @@
                                                     </button>
                                                 </div>
 
+                                                <div v-else-if="receivedInvite == true && partnership != true" class="w-full">
+                                                    <jet-button @click="acceptPartnership(partnershipId)" class="w-full rounded-2xl mt-2 shadow-md">
+                                                        <p class="w-full text-center">Aceitar Convite</p>
+                                                    </jet-button>
+                                                </div>
+
                                                 <div v-else-if="receivedInvite != null && partnership != true" class="w-full">
-                                                    <button class="w-full rounded-2xl shadow-md bg-gray-400 hover:bg-gray-300 hover:text-white" v-if="sentInvite == true" @click="destroyPartnership(partnershipId)">
+                                                    <button class="w-full rounded-2xl shadow-md bg-gray-400 hover:bg-gray-300 hover:text-white" v-if="sentInvite == true" @click="cancelPartnershipInvite(partnershipId)">
                                                         <div class="text-sm">
                                                             <p 
                                                                 class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm  text-gray-100 text-center" 
@@ -90,6 +96,7 @@
                                                         </div>
                                                     </button>
                                                 </div>
+
 
                                                 <div v-else class="w-full grid grid-cols-2">
                                                     <button class="mx-2 rounded-2xl shadow-md bg-red-500 hover:bg-red-400 hover:text-white" v-if="partnership == true" @click="destroyPartnership(partnershipId)">
@@ -188,12 +195,14 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import moment from 'moment';
+    import JetButton from '@/Jetstream/Button.vue'
     // import JetInputError from '@/Jetstream/InputError.vue'
     // import axios from 'axios';
 
     export default defineComponent({
         components: {
             AppLayout,
+            JetButton,
         },
 
         data() {
@@ -240,12 +249,37 @@
                         this.receivedInvite = false
 
                         this.partnershipResponseMessage.message = response.data.success.message
-                    }
 
-                    if(response.data.error){
+                        axios.post(route('api.storePartnerNotification'), {
+                            user_from: this.user.id,
+                            user_to: this.userFound.id,
+                            content: `${this.userFound.name.split(' ')[0]} aceitou o seu convite de parceria`,
+                            partnership_id: partnershipId
+                        })
+                    } else if(response.data.error){
                         this.partnershipResponseMessage.message = response.data.error.message
                     }
                 })
+            },
+
+            cancelPartnershipInvite: function(partnershipId){
+                axios.post(route('api.destroyPartnership', partnershipId)).then(response => {
+                    if(response.data.success){
+                        this.partnership = null
+                        this.sentInvite = false
+                        this.receivedInvite = false
+
+                        axios.post(route('api.destroyPartnerNotification', this.userFound.id), {
+                            action: 'cancelNotification',
+                            notification_content: 'partner request'
+                        })
+
+                        this.partnershipResponseMessage.message = response.data.success.message
+                    } else if(response.data.error){
+                        this.partnershipResponseMessage.message = response.data.error.message
+                    }
+                })
+                
             },
 
             destroyPartnership: function (partnershipId){
@@ -256,9 +290,7 @@
                         this.receivedInvite = false
 
                         this.partnershipResponseMessage.message = response.data.success.message
-                    }
-
-                    if(response.data.error){
+                    } else if(response.data.error){
                         this.partnershipResponseMessage.message = response.data.error.message
                     }
                 })
@@ -285,9 +317,7 @@
                             this.partnershipId = response.data.message.id
                         }
                     }
-                }
-
-                if(response.data.unknownPartnership){
+                } else if(response.data.unknownPartnership){
                     this.partnership = null;
                 }
             })

@@ -66,7 +66,8 @@ class NotificationController extends Controller
         $notification = new Notification();
         $notification->user_from = Auth::user()->id;
         $notification->user_to = $request->user_to;
-        $notification->content = 'partner request';
+        $notification->content = $request->content;
+        $notification->partnership_id = $request->partnership_id;
         $notification->save();
     }
 
@@ -80,8 +81,18 @@ class NotificationController extends Controller
         }
     }
 
-    public function destroyPartnerNotific(User $user_to){
-        $notification = Notification::where('user_to', '=', $user_to->id)->where('content', '=', 'partner request')->delete();
+    public function destroyPartnerNotific(User $user_to, Request $request){
+        if($request->action == 'cancelPartnershipNotification'){
+            $notification = Notification::where(
+                'user_to', '=', $user_to->id
+            )->where(
+                'user_from', '=', Auth::user()->id
+            )->where(
+                'content', '=', $request->notification_content
+            )->delete();
+        } else {
+            $notification = Notification::where('user_to', '=', $user_to->id)->where('content', '=', $request->notification_content)->delete();
+        }
 
         return response()->json([
             'partner_notification' => 'Notificação foi excluída'

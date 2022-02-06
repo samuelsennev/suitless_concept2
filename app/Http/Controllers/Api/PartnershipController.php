@@ -91,7 +91,7 @@ class PartnershipController extends Controller
 
             return response()->json([
                 'success' => [
-                    'message' => 'Boa!! Vocês são parceiros agora hehe...'
+                    'message' => 'Boa!! Vocês são parceiros agora hehe...',
                 ]
             ], Response::HTTP_OK);
         } else {
