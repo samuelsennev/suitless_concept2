@@ -23216,6 +23216,245 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/MyIdeas.vue?vue&type=script&lang=js":
+/*!****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/MyIdeas.vue?vue&type=script&lang=js ***!
+  \****************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var _Layouts_AppLayout_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Layouts/AppLayout.vue */ "./resources/js/Layouts/AppLayout.vue");
+/* harmony import */ var _Jetstream_ApplicationLogo_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Jetstream/ApplicationLogo.vue */ "./resources/js/Jetstream/ApplicationLogo.vue");
+/* harmony import */ var _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Jetstream/InputError.vue */ "./resources/js/Jetstream/InputError.vue");
+/* harmony import */ var _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Jetstream/Button.vue */ "./resources/js/Jetstream/Button.vue");
+/* harmony import */ var _Jetstream_SecondaryButton_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/Jetstream/SecondaryButton.vue */ "./resources/js/Jetstream/SecondaryButton.vue");
+
+
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+  components: {
+    AppLayout: _Layouts_AppLayout_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    JetApplicationLogo: _Jetstream_ApplicationLogo_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    JetInputError: _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    JetButton: _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+    JetSecondaryButton: _Jetstream_SecondaryButton_vue__WEBPACK_IMPORTED_MODULE_5__["default"]
+  },
+  props: {
+    ideas: Object
+  },
+  data: function data() {
+    return {
+      ideasLoaded: this.ideas,
+      storeIdeaResponse: {
+        errors: []
+      },
+      editIdeaResponse: {
+        message: {
+          idea_id: null,
+          content: '',
+          color: ''
+        },
+        errors: []
+      },
+      destroyIdeaResponse: {
+        message: {
+          idea_id: null,
+          content: '',
+          color: ''
+        },
+        errors: []
+      }
+    };
+  },
+  methods: {
+    errorFormat: function errorFormat(errors) {
+      var error = "";
+
+      for (var message in errors) {
+        error += errors[message];
+      }
+
+      return error;
+    },
+    // STORE IDEA SECTION
+    showAddCard: function showAddCard() {
+      document.getElementById('addIdea').classList.value += " transform translate-x-full transition duration-300";
+      var addIdeaButtonClassValue = document.getElementById('addIdeaButton').classList.value;
+      document.getElementById('addIdeaButton').classList.value += " hidden";
+      document.getElementById('storeIdeaButton').classList.value = addIdeaButtonClassValue;
+      addIdeaButtonClassValue.split('bg-suitless-orange');
+      document.getElementById('cancelIdeaButton').classList.value = addIdeaButtonClassValue[0] + " " + addIdeaButtonClassValue[2] + " bg-gray-50 py-1 px-4 text-gray-500 font-semibold rounded-md shadow-md hover:bg-gray-300";
+      setTimeout(function () {
+        document.getElementById('addIdea').classList.value += " hidden";
+        document.getElementById('addIdeaCard').classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full";
+      }, 300);
+    },
+    closeAddCard: function closeAddCard() {
+      this.storeIdeaResponse.errors = [];
+      document.getElementById('addIdeaCard').classList.value += " transform -translate-x-full transition duration-300";
+      var addIdeaButtonClassValue = document.getElementById('storeIdeaButton').classList.value;
+      document.getElementById('addIdeaButton').classList.value = addIdeaButtonClassValue;
+      document.getElementById('storeIdeaButton').classList.value = "hidden";
+      document.getElementById('cancelIdeaButton').classList.value = "hidden";
+      setTimeout(function () {
+        document.getElementById('addIdeaCard').classList.value = "hidden";
+        document.getElementById('addIdea').classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full";
+      }, 300);
+    },
+    storeIdea: function storeIdea() {
+      var _this = this;
+
+      axios.post(route('api.storeIdea'), {
+        title: document.getElementById('idea_title').value,
+        content: document.getElementById('idea_content').value,
+        showable: document.getElementById('idea_showable').value
+      }).then(function (response) {
+        if (!response.data.errors) {
+          document.getElementById('idea_title').value = '';
+          document.getElementById('idea_content').value = '';
+          document.getElementById('idea_showable').value = '0';
+
+          _this.closeAddCard();
+
+          _this.ideasLoaded.data.unshift(response.data.idea);
+        } else {
+          _this.storeIdeaResponse.errors = response.data.errors;
+        }
+      });
+    },
+    // EDIT IDEA SECTION
+    showEditCard: function showEditCard(ideaId) {
+      document.getElementById("ideaCard_".concat(ideaId)).classList.value += " transform translate-x-full transition duration-300";
+      setTimeout(function () {
+        document.getElementById("ideaCard_".concat(ideaId)).classList.value += " hidden";
+        document.getElementById("editIdeaCard_".concat(ideaId)).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full";
+      }, 300);
+    },
+    updateIdea: function updateIdea(ideaId) {
+      var _this2 = this;
+
+      axios.put(route('api.updateIdea', ideaId), {
+        title: document.getElementById("update_idea_".concat(ideaId, "_title")).value,
+        content: document.getElementById("update_idea_".concat(ideaId, "_content")).value,
+        showable: document.getElementById("update_idea_".concat(ideaId, "_showable")).value
+      }).then(function (response) {
+        if (!response.data.errors) {
+          _this2.ideasLoaded.data.filter(function (idea) {
+            if (idea.id == ideaId) {
+              idea.title = document.getElementById("update_idea_".concat(ideaId, "_title")).value;
+              idea.content = document.getElementById("update_idea_".concat(ideaId, "_content")).value;
+              idea.showable = document.getElementById("update_idea_".concat(ideaId, "_showable")).value;
+            }
+          });
+
+          document.getElementById("update_idea_".concat(ideaId, "_title")).value = '';
+          document.getElementById("update_idea_".concat(ideaId, "_content")).value = '';
+          document.getElementById("update_idea_".concat(ideaId, "_showable")).value = '0';
+          _this2.editIdeaResponse.message.idea_id = ideaId;
+          _this2.editIdeaResponse.message.content = response.data.message;
+          _this2.editIdeaResponse.message.color = 'bg-green-400';
+
+          _this2.closeEditCard(ideaId);
+        } else {
+          _this2.editIdeaResponse.errors = response.data.errors;
+        }
+      });
+    },
+    closeEditCard: function closeEditCard(ideaId) {
+      this.editIdeaResponse.errors = [];
+      document.getElementById("editIdeaCard_".concat(ideaId)).classList.value += " transform -translate-x-full transition duration-300";
+      setTimeout(function () {
+        document.getElementById("editIdeaCard_".concat(ideaId)).classList.value += " hidden";
+        document.getElementById("ideaCard_".concat(ideaId)).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full";
+      }, 300);
+    },
+    closeEditAlert: function closeEditAlert(ideaId) {
+      var _this3 = this;
+
+      document.getElementById("alert_edit_idea_".concat(ideaId)).classList.value += " transform -translate-y-full transition duration-300";
+      setTimeout(function () {
+        _this3.editIdeaResponse.message.idea_id = null;
+        _this3.editIdeaResponse.message.content = '';
+        _this3.editIdeaResponse.message.color = '';
+      }, 150);
+    },
+    // DESTROY IDEA SECTION
+    showDestroyCard: function showDestroyCard(ideaId) {
+      document.getElementById("ideaCard_".concat(ideaId)).classList.value += " transform translate-x-full transition duration-300";
+      setTimeout(function () {
+        document.getElementById("ideaCard_".concat(ideaId)).classList.value += " hidden";
+        document.getElementById("destroyIdeaCard_".concat(ideaId)).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full";
+      }, 300);
+    },
+    destroyIdea: function destroyIdea(ideaId) {
+      var _this4 = this;
+
+      axios["delete"](route('api.destroyIdea', ideaId)).then(function (response) {
+        if (!response.data.errors) {
+          _this4.destroyIdeaResponse.message.idea_id = ideaId;
+          _this4.destroyIdeaResponse.message.content = response.data.message;
+          _this4.destroyIdeaResponse.message.color = 'bg-green-400';
+
+          _this4.closeDestroyCard(ideaId, 'destroyIdeaMethod');
+        } else {
+          _this4.destroyIdeaResponse.message.idea_id = postId;
+          _this4.destroyIdeaResponse.message.content = response.data.errors;
+          _this4.destroyIdeaResponse.message.color = 'bg-red-400';
+
+          _this4.closeDestroyCard(ideaId, 'ideas_list');
+        }
+      });
+    },
+    closeDestroyCard: function closeDestroyCard(ideaId) {
+      var _this5 = this;
+
+      var origin = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'ideas_list';
+      document.getElementById("destroyIdeaCard_".concat(ideaId)).classList.value += " transform -translate-x-full transition duration-300";
+
+      if (origin == 'ideas_list') {
+        setTimeout(function () {
+          document.getElementById("destroyIdeaCard_".concat(ideaId)).classList.value += " hidden";
+          document.getElementById("ideaCard_".concat(ideaId)).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full";
+        }, 300);
+      } else {
+        setTimeout(function () {
+          document.getElementById("destroyIdeaCard_".concat(ideaId)).classList.value += " hidden";
+        }, 300);
+        setTimeout(function () {
+          _this5.ideasLoaded.data.filter(function (idea) {
+            if (idea.id == ideaId) {
+              _this5.ideasLoaded.data.splice(idea, 1);
+            }
+          });
+        }, 2000);
+      }
+    },
+    closeDestroyAlert: function closeDestroyAlert(ideaId) {
+      var _this6 = this;
+
+      document.getElementById("alert_destroy_idea_".concat(ideaId)).classList.value += " transform -translate-y-full transition duration-300";
+      setTimeout(function () {
+        _this6.destroyIdeaResponse.message.idea_id = null;
+        _this6.destroyIdeaResponse.message.content = '';
+        _this6.destroyIdeaResponse.message.color = '';
+      }, 2000);
+    },
+    loadMoreIdeas: function loadMoreIdeas() {
+      alert('carregar mais ideias');
+    }
+  }
+}));
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/MyProfile.vue?vue&type=script&lang=js":
 /*!******************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/MyProfile.vue?vue&type=script&lang=js ***!
@@ -26390,7 +26629,7 @@ var _hoisted_57 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 
 var _hoisted_58 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "ml-2 my-2"
-}, "Fóruns", -1
+}, "Fóruns (Soon)", -1
 /* HOISTED */
 );
 
@@ -26462,6 +26701,27 @@ var _hoisted_66 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
   "stroke-linecap": "round",
   "stroke-linejoin": "round",
   "stroke-width": "2",
+  d: "M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_67 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "ml-2 my-2"
+}, "Minhas Ideias", -1
+/* HOISTED */
+);
+
+var _hoisted_68 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-4 w-4",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
   d: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
 }), /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
   "stroke-linecap": "round",
@@ -26472,19 +26732,19 @@ var _hoisted_66 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_67 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_69 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "ml-2 my-2"
 }, "Configurações", -1
 /* HOISTED */
 );
 
-var _hoisted_68 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_70 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "ml-2 my-2"
 }, "API Tokens", -1
 /* HOISTED */
 );
 
-var _hoisted_69 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+var _hoisted_71 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
   type: "submit",
   "class": "w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-400 hover:text-white border-none"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
@@ -26504,13 +26764,13 @@ var _hoisted_69 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_70 = [_hoisted_69];
-var _hoisted_71 = {
+var _hoisted_72 = [_hoisted_71];
+var _hoisted_73 = {
   key: 0,
   "class": "pt-16 bg-white shadow w-full",
   id: "header"
 };
-var _hoisted_72 = {
+var _hoisted_74 = {
   "class": "max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8"
 };
 function render(_ctx, _cache, $props, $setup, $data, $options) {
@@ -26737,10 +26997,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
       }, 8
       /* PROPS */
-      , ["href", "active"]), _ctx.$page.props.user.isAdmin == 1 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_nav_link, {
-        key: 1,
-        href: _ctx.route('forum'),
-        active: _ctx.route().current('forum'),
+      , ["href", "active"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
         "class": "mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none"
       }, {
         "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
@@ -26749,9 +27006,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         _: 1
         /* STABLE */
 
-      }, 8
-      /* PROPS */
-      , ["href", "active"])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
+      }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
         href: _ctx.route('get-suggestionsPage'),
         active: _ctx.route().current('get-suggestionsPage'),
         "class": "mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none"
@@ -26778,12 +27033,25 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8
       /* PROPS */
       , ["href", "active"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
+        href: _ctx.route('my-ideas'),
+        active: _ctx.route().current('my-ideas'),
+        "class": "mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none"
+      }, {
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [_hoisted_66, _hoisted_67];
+        }),
+        _: 1
+        /* STABLE */
+
+      }, 8
+      /* PROPS */
+      , ["href", "active"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
         href: _ctx.route('profile.show'),
         active: _ctx.route().current('profile.show'),
         "class": "mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none"
       }, {
         "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-          return [_hoisted_66, _hoisted_67];
+          return [_hoisted_68, _hoisted_69];
         }),
         _: 1
         /* STABLE */
@@ -26797,7 +27065,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         "class": "mt-3 p-2 rounded-2xl text-base hover:bg-gray-200 border-none"
       }, {
         "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-          return [_hoisted_68];
+          return [_hoisted_70];
         }),
         _: 1
         /* STABLE */
@@ -26809,14 +27077,14 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           return _ctx.logout && _ctx.logout.apply(_ctx, arguments);
         }, ["prevent"])),
         "class": "mt-3 rounded-2xl text-base border-none"
-      }, _hoisted_70, 32
+      }, _hoisted_72, 32
       /* HYDRATE_EVENTS */
       )])])];
     }),
     _: 1
     /* STABLE */
 
-  })])])])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Page Heading "), _ctx.$slots.header ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("header", _hoisted_71, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_72, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "header")])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Page Content "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("main", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "default")])])]);
+  })])])])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Page Heading "), _ctx.$slots.header ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("header", _hoisted_73, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_74, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "header")])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Page Content "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("main", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "default")])])]);
 }
 
 /***/ }),
@@ -30925,7 +31193,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_38)]);
       }), 128
       /* KEYED_FRAGMENT */
-      )), _ctx.usersLoaded.data.length < _ctx.usersLoaded.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_50, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      )), _ctx.usersLoaded.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_50, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
         onClick: _cache[1] || (_cache[1] = function () {
           return _ctx.loadMoreUsers && _ctx.loadMoreUsers.apply(_ctx, arguments);
         }),
@@ -31913,7 +32181,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_34)]);
       }), 128
       /* KEYED_FRAGMENT */
-      )), _ctx.usersFound.data.length < _ctx.usersFound.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_45, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      )), _ctx.usersFound.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_45, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
         onClick: _cache[5] || (_cache[5] = function () {
           return _ctx.loadMoreUsers && _ctx.loadMoreUsers.apply(_ctx, arguments);
         }),
@@ -31944,7 +32212,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_51)]);
       }), 128
       /* KEYED_FRAGMENT */
-      )), _ctx.experiencesFound.data.length < _ctx.experiencesFound.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_65, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      )), _ctx.experiencesFound.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_65, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
         onClick: _cache[6] || (_cache[6] = function () {
           return _ctx.loadMoreUsers && _ctx.loadMoreUsers.apply(_ctx, arguments);
         }),
@@ -31975,7 +32243,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_71)]);
       }), 128
       /* KEYED_FRAGMENT */
-      )), _ctx.occupation_areasFound.data.length < _ctx.occupation_areasFound.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_85, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      )), _ctx.occupation_areasFound.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_85, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
         onClick: _cache[7] || (_cache[7] = function () {
           return _ctx.loadMoreAreas && _ctx.loadMoreAreas.apply(_ctx, arguments);
         }),
@@ -33904,7 +34172,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_48)]);
       }), 128
       /* KEYED_FRAGMENT */
-      )), _ctx.loaded_received_invites.data.length < _ctx.loaded_received_invites.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_64, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      )), _ctx.loaded_received_invites.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_64, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
         onClick: _cache[1] || (_cache[1] = function () {
           return _ctx.loadMoreReceivedInvites && _ctx.loadMoreReceivedInvites.apply(_ctx, arguments);
         }),
@@ -34492,7 +34760,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_24)]);
       }), 128
       /* KEYED_FRAGMENT */
-      )), _ctx.loaded_sent_invites.data.length < _ctx.loaded_sent_invites.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_36, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      )), _ctx.loaded_sent_invites.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_36, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
         onClick: _cache[0] || (_cache[0] = function () {
           return _ctx.loadMoreSentInvites && _ctx.loadMoreSentInvites.apply(_ctx, arguments);
         }),
@@ -34547,6 +34815,759 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
   , _hoisted_4)])])])], 64
   /* STABLE_FRAGMENT */
   );
+}
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/MyIdeas.vue?vue&type=template&id=535b901e":
+/*!********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/MyIdeas.vue?vue&type=template&id=535b901e ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+var _hoisted_1 = {
+  "class": "font-semibold text-xl text-gray-800 leading-tight flex"
+};
+var _hoisted_2 = ["href"];
+
+var _hoisted_3 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-6 w-6 mr-2",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_4 = [_hoisted_3];
+
+var _hoisted_5 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" / ");
+
+var _hoisted_6 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-6 w-6 ml-2",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_7 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "ml-2"
+}, "Minhas Ideias", -1
+/* HOISTED */
+);
+
+var _hoisted_8 = {
+  "class": "max-w-lg mx-auto mt-4"
+};
+var _hoisted_9 = {
+  "class": "rounded-2xl overflow-hidden relative"
+};
+var _hoisted_10 = {
+  "class": "flex items-start justify-between"
+};
+var _hoisted_11 = {
+  "class": "flex flex-col w-full pl-0 md:p-4 md:space-y-4"
+};
+var _hoisted_12 = {
+  "class": "pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0"
+};
+var _hoisted_13 = {
+  "class": "flex flex-col"
+};
+
+var _hoisted_14 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700",
+  id: "addIdea"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "flex items-center justify-between"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "flex items-center"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "flex flex-col"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+  "class": "font-bold text-md text-black dark:text-white ml-2"
+}, " Ja te disseram que ter ideias é de graça? "), /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+  "class": "text-sm mt-2 text-gray-500 dark:text-white ml-2"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Pois é verdade! Não perde tempo não... As melhores ideias sempre começam com um: "), /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, "\"Nossa... e se?\"")])])])])], -1
+/* HOISTED */
+);
+
+var _hoisted_15 = {
+  "class": "hidden",
+  id: "addIdeaCard"
+};
+
+var _hoisted_16 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "pl-2 mb-2"
+}, "Somente 3 coisas.", -1
+/* HOISTED */
+);
+
+var _hoisted_17 = {
+  "class": "flex items-center"
+};
+var _hoisted_18 = {
+  "class": "w-full"
+};
+
+var _hoisted_19 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+  type: "text",
+  name: "idea_title",
+  id: "idea_title",
+  "class": "w-full mb-2 text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md",
+  placeholder: "Dê um título à sua ideia",
+  required: ""
+}, null, -1
+/* HOISTED */
+);
+
+var _hoisted_20 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+  type: "text",
+  name: "idea_content",
+  id: "idea_content",
+  "class": "w-full mb-2 text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md",
+  placeholder: "Como você explicaria essa ideia para alguém?",
+  required: ""
+}, null, -1
+/* HOISTED */
+);
+
+var _hoisted_21 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("select", {
+  name: "idea_showable",
+  id: "idea_showable",
+  "class": "w-full text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", {
+  value: "0"
+}, "Pública"), /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", {
+  value: "1"
+}, "Manter somente pra mim")], -1
+/* HOISTED */
+);
+
+var _hoisted_22 = {
+  "class": "flex items-center justify-end mt-4 mx-2"
+};
+
+var _hoisted_23 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Nossa... e se? ");
+
+var _hoisted_24 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" É isso! ");
+
+var _hoisted_25 = {
+  "class": "grid grid-cols-1"
+};
+
+var _hoisted_26 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "mt-2 ml-4 w-full px-2 flex items-center font-semibold text-md text-gray-500 mb-1"
+}, " Ideias ", -1
+/* HOISTED */
+);
+
+var _hoisted_27 = {
+  key: 0
+};
+var _hoisted_28 = ["id"];
+
+var _hoisted_29 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-5 w-5 mr-2",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_30 = ["id"];
+var _hoisted_31 = ["id"];
+
+var _hoisted_32 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-5 w-5 mr-2",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_33 = ["onClick"];
+
+var _hoisted_34 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: "16",
+  height: "16",
+  fill: "currentColor",
+  "class": "h-6 w-6 text-white items-center",
+  viewBox: "0 0 1792 1792"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  d: "M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_35 = [_hoisted_34];
+var _hoisted_36 = {
+  "class": "flex items-center justify-between"
+};
+var _hoisted_37 = {
+  "class": "flex items-center"
+};
+var _hoisted_38 = {
+  "class": "flex flex-col"
+};
+var _hoisted_39 = {
+  "class": "font-bold max-w-xs break-all text-md flex items-center text-black dark:text-white ml-2"
+};
+var _hoisted_40 = {
+  "class": "text-sm max-w-xs break-all text-gray-500 dark:text-white ml-3"
+};
+var _hoisted_41 = {
+  "class": "text-sm max-w-xs break-all ml-3 flex items-center text-gray-500 dark:text-white"
+};
+
+var _hoisted_42 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Visibilidade: ");
+
+var _hoisted_43 = {
+  key: 0,
+  "class": "flex items-center"
+};
+
+var _hoisted_44 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "p-1 text-sm flex items-center"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-4 w-4",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+})])], -1
+/* HOISTED */
+);
+
+var _hoisted_45 = [_hoisted_44];
+var _hoisted_46 = {
+  key: 1,
+  "class": "flex items-center"
+};
+
+var _hoisted_47 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "p-1 text-sm flex items-center"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-4 w-4",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+})])], -1
+/* HOISTED */
+);
+
+var _hoisted_48 = [_hoisted_47];
+var _hoisted_49 = {
+  "class": "flex items-center"
+};
+var _hoisted_50 = ["onClick"];
+var _hoisted_51 = ["onClick"];
+var _hoisted_52 = ["id"];
+var _hoisted_53 = {
+  "class": "pl-2 mb-2 flex items-center justify-between"
+};
+
+var _hoisted_54 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "text-gray-500 text-lg font-semibold"
+}, "Editar Ideia", -1
+/* HOISTED */
+);
+
+var _hoisted_55 = ["onClick"];
+
+var _hoisted_56 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-5 w-5",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M6 18L18 6M6 6l12 12"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_57 = [_hoisted_56];
+var _hoisted_58 = {
+  "class": "flex items-center"
+};
+var _hoisted_59 = {
+  "class": "w-full"
+};
+var _hoisted_60 = ["name", "id", "value"];
+var _hoisted_61 = ["name", "id", "value"];
+var _hoisted_62 = ["name", "id"];
+var _hoisted_63 = ["value"];
+var _hoisted_64 = ["value"];
+var _hoisted_65 = {
+  "class": "mt-2 flex items-center justify-end"
+};
+
+var _hoisted_66 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Cancelar ");
+
+var _hoisted_67 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Editar ");
+
+var _hoisted_68 = ["id"];
+var _hoisted_69 = {
+  "class": "pl-2 mb-2 flex items-center justify-between"
+};
+
+var _hoisted_70 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "text-gray-500 text-lg font-semibold"
+}, "Apagar Ideia", -1
+/* HOISTED */
+);
+
+var _hoisted_71 = ["onClick"];
+
+var _hoisted_72 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-5 w-5",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M6 18L18 6M6 6l12 12"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_73 = [_hoisted_72];
+var _hoisted_74 = {
+  "class": "shadow-md rounded-2xl p-3 bg-gray-100 w-full"
+};
+var _hoisted_75 = {
+  "class": "flex items-center justify-between"
+};
+var _hoisted_76 = {
+  "class": "flex items-center"
+};
+var _hoisted_77 = {
+  "class": "flex flex-col"
+};
+var _hoisted_78 = {
+  "class": "font-bold max-w-xs break-all text-md flex items-center text-black dark:text-white ml-2"
+};
+var _hoisted_79 = {
+  "class": "text-sm max-w-xs break-all text-gray-500 dark:text-white ml-3"
+};
+var _hoisted_80 = {
+  "class": "text-sm max-w-xs break-all ml-3 flex items-center text-gray-500 dark:text-white"
+};
+
+var _hoisted_81 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Visibilidade: ");
+
+var _hoisted_82 = {
+  key: 0,
+  "class": "flex items-center"
+};
+
+var _hoisted_83 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "p-1 text-sm flex items-center"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-4 w-4",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+})])], -1
+/* HOISTED */
+);
+
+var _hoisted_84 = [_hoisted_83];
+var _hoisted_85 = {
+  key: 1,
+  "class": "flex items-center"
+};
+
+var _hoisted_86 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "p-1 text-sm flex items-center"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-4 w-4",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+})])], -1
+/* HOISTED */
+);
+
+var _hoisted_87 = [_hoisted_86];
+var _hoisted_88 = {
+  "class": "mt-3 flex items-center justify-end"
+};
+
+var _hoisted_89 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Cancelar ");
+
+var _hoisted_90 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Apagar ");
+
+var _hoisted_91 = {
+  key: 0,
+  "class": "mx-2"
+};
+var _hoisted_92 = {
+  key: 1
+};
+var _hoisted_93 = {
+  "class": "mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700"
+};
+var _hoisted_94 = {
+  "class": "flex items-center justify-between"
+};
+var _hoisted_95 = {
+  "class": "flex items-center"
+};
+
+var _hoisted_96 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "flex flex-col"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+  "class": "font-bold text-md text-black dark:text-white ml-2"
+}, " Time Suitless "), /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+  "class": "text-sm text-gray-500 text-center ml-2"
+}, " Já falei, não perde tempo não... ")], -1
+/* HOISTED */
+);
+
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_jet_input_error = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-input-error");
+
+  var _component_jet_button = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-button");
+
+  var _component_jet_secondary_button = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-secondary-button");
+
+  var _component_jet_application_logo = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-application-logo");
+
+  var _component_app_layout = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("app-layout");
+
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_app_layout, {
+    title: "Encontrar"
+  }, {
+    header: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("h2", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("a", {
+        href: _ctx.route('home'),
+        "class": "hover:text-gray-400"
+      }, _hoisted_4, 8
+      /* PROPS */
+      , _hoisted_2), _hoisted_5, _hoisted_6, _hoisted_7])];
+    }),
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_8, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("main", _hoisted_9, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_10, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_11, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_12, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_13, [_hoisted_14, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_15, [_hoisted_16, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_17, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, [_ctx.storeIdeaResponse.errors.title ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_input_error, {
+        key: 0,
+        message: _ctx.errorFormat(_ctx.storeIdeaResponse.errors.title),
+        "class": "font-semibold"
+      }, null, 8
+      /* PROPS */
+      , ["message"])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _hoisted_19, _ctx.storeIdeaResponse.errors.content ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_input_error, {
+        key: 1,
+        message: _ctx.errorFormat(_ctx.storeIdeaResponse.errors.content),
+        "class": "mt-2 font-semibold"
+      }, null, 8
+      /* PROPS */
+      , ["message"])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _hoisted_20, _ctx.storeIdeaResponse.errors.showable ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_input_error, {
+        key: 2,
+        message: _ctx.errorFormat(_ctx.storeIdeaResponse.errors.showable),
+        "class": "mt-2 font-semibold"
+      }, null, 8
+      /* PROPS */
+      , ["message"])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _hoisted_21])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_22, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_button, {
+        onClick: _ctx.showAddCard,
+        "class": "ml-4 shadow-md font-bold",
+        id: "addIdeaButton"
+      }, {
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [_hoisted_23];
+        }),
+        _: 1
+        /* STABLE */
+
+      }, 8
+      /* PROPS */
+      , ["onClick"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[0] || (_cache[0] = function () {
+          return _ctx.closeAddCard && _ctx.closeAddCard.apply(_ctx, arguments);
+        }),
+        "class": "hidden",
+        id: "cancelIdeaButton"
+      }, " Mais tarde eu faço isso "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_button, {
+        onClick: _ctx.storeIdea,
+        "class": "hidden",
+        id: "storeIdeaButton"
+      }, {
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [_hoisted_24];
+        }),
+        _: 1
+        /* STABLE */
+
+      }, 8
+      /* PROPS */
+      , ["onClick"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_25, [_hoisted_26, _ctx.ideasLoaded.data.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_27, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.ideasLoaded.data, function (idea) {
+        return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+          key: idea.id,
+          "class": "my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4"
+        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Alert \"Destroy Idea\" "), _ctx.destroyIdeaResponse.message && _ctx.destroyIdeaResponse.message.idea_id == idea.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+          key: 0,
+          id: "alert_destroy_idea_".concat(idea.id),
+          "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)('mb-4 rounded-2xl container ' + _ctx.destroyIdeaResponse.message.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'),
+          role: "alert"
+        }, [_hoisted_29, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.destroyIdeaResponse.message.content), 1
+        /* TEXT */
+        )], 10
+        /* CLASS, PROPS */
+        , _hoisted_28)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" IDEAS "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+          "class": "shadow-md rounded-2xl p-3 bg-white w-full",
+          id: "ideaCard_".concat(idea.id)
+        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Alert \"Edit Idea\" "), _ctx.editIdeaResponse.message && _ctx.editIdeaResponse.message.idea_id == idea.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+          key: 0,
+          id: "alert_edit_idea_".concat(idea.id),
+          "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)('mb-4 rounded-2xl container ' + _ctx.editIdeaResponse.message.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'),
+          role: "alert"
+        }, [_hoisted_32, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.editIdeaResponse.message.content), 1
+        /* TEXT */
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+          onClick: function onClick($event) {
+            return _ctx.closeEditAlert(idea.id);
+          },
+          "class": "absolute top-0 bottom-0 right-0 px-4 items-center"
+        }, _hoisted_35, 8
+        /* PROPS */
+        , _hoisted_33)], 10
+        /* CLASS, PROPS */
+        , _hoisted_31)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_36, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_37, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_38, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_39, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(idea.title), 1
+        /* TEXT */
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_40, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(idea.content), 1
+        /* TEXT */
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_41, [_hoisted_42, idea.showable == 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_43, _hoisted_45)) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_46, _hoisted_48))])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_49, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+          onClick: function onClick($event) {
+            return _ctx.showEditCard(idea.id);
+          },
+          "class": "bg-gray-100 p-2 rounded-md mx-2"
+        }, "Editar", 8
+        /* PROPS */
+        , _hoisted_50), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+          onClick: function onClick($event) {
+            return _ctx.showDestroyCard(idea.id);
+          },
+          "class": "bg-red-500 p-2 rounded-md text-white"
+        }, "Apagar", 8
+        /* PROPS */
+        , _hoisted_51)])])], 8
+        /* PROPS */
+        , _hoisted_30), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" EDIT IDEA SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+          "class": "hidden",
+          id: "editIdeaCard_".concat(idea.id)
+        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_53, [_hoisted_54, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+          onClick: function onClick($event) {
+            return _ctx.closeEditCard(idea.id);
+          },
+          "class": "bg-gray-200 rounded-full p-1 text-gray-500"
+        }, _hoisted_57, 8
+        /* PROPS */
+        , _hoisted_55)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_58, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_59, [_ctx.editIdeaResponse.errors.title ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_input_error, {
+          key: 0,
+          message: _ctx.errorFormat(_ctx.editIdeaResponse.errors.title),
+          "class": "font-semibold"
+        }, null, 8
+        /* PROPS */
+        , ["message"])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+          type: "text",
+          name: "update_idea_".concat(idea.id, "_title"),
+          id: "update_idea_".concat(idea.id, "_title"),
+          "class": "w-full mb-2 text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md",
+          placeholder: "Dê um título à sua ideia",
+          value: idea.title,
+          required: ""
+        }, null, 8
+        /* PROPS */
+        , _hoisted_60), _ctx.editIdeaResponse.errors.content ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_input_error, {
+          key: 1,
+          message: _ctx.errorFormat(_ctx.editIdeaResponse.errors.content),
+          "class": "font-semibold"
+        }, null, 8
+        /* PROPS */
+        , ["message"])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+          type: "text",
+          name: "update_idea_".concat(idea.id, "_content"),
+          id: "update_idea_".concat(idea.id, "_content"),
+          "class": "w-full mb-2 text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md",
+          placeholder: "Como você explicaria essa ideia para alguém?",
+          value: idea.content,
+          required: ""
+        }, null, 8
+        /* PROPS */
+        , _hoisted_61), _ctx.editIdeaResponse.errors.showable ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_input_error, {
+          key: 2,
+          message: _ctx.errorFormat(_ctx.editIdeaResponse.errors.showable),
+          "class": "font-semibold"
+        }, null, 8
+        /* PROPS */
+        , ["message"])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("select", {
+          name: "update_idea_".concat(idea.id, "_showable"),
+          id: "update_idea_".concat(idea.id, "_showable"),
+          "class": "w-full text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md"
+        }, [idea.showable == 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("option", {
+          key: 0,
+          value: idea.showable
+        }, "Pública", 8
+        /* PROPS */
+        , _hoisted_63)) : idea.showable == 1 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("option", {
+          key: 1,
+          value: idea.showable
+        }, "Manter só pra mim", 8
+        /* PROPS */
+        , _hoisted_64)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)], 8
+        /* PROPS */
+        , _hoisted_62)])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_65, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_secondary_button, {
+          onClick: function onClick($event) {
+            return _ctx.closeEditCard(idea.id);
+          },
+          "class": "border-none bg-gray-100 mx-2"
+        }, {
+          "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+            return [_hoisted_66];
+          }),
+          _: 2
+          /* DYNAMIC */
+
+        }, 1032
+        /* PROPS, DYNAMIC_SLOTS */
+        , ["onClick"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_button, {
+          onClick: function onClick($event) {
+            return _ctx.updateIdea(idea.id);
+          }
+        }, {
+          "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+            return [_hoisted_67];
+          }),
+          _: 2
+          /* DYNAMIC */
+
+        }, 1032
+        /* PROPS, DYNAMIC_SLOTS */
+        , ["onClick"])])], 8
+        /* PROPS */
+        , _hoisted_52), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" DESTROY IDEA SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+          "class": "hidden",
+          id: "destroyIdeaCard_".concat(idea.id)
+        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_69, [_hoisted_70, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+          onClick: function onClick($event) {
+            return _ctx.closeDestroyCard(idea.id);
+          },
+          "class": "bg-gray-200 rounded-full p-1 text-gray-500"
+        }, _hoisted_73, 8
+        /* PROPS */
+        , _hoisted_71)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_74, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_75, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_76, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_77, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_78, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(idea.title), 1
+        /* TEXT */
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_79, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(idea.content), 1
+        /* TEXT */
+        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_80, [_hoisted_81, idea.showable == 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_82, _hoisted_84)) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_85, _hoisted_87))])])])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_88, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_secondary_button, {
+          onClick: function onClick($event) {
+            return _ctx.closeDestroyCard(idea.id);
+          },
+          "class": "border-none bg-gray-100 mx-2"
+        }, {
+          "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+            return [_hoisted_89];
+          }),
+          _: 2
+          /* DYNAMIC */
+
+        }, 1032
+        /* PROPS, DYNAMIC_SLOTS */
+        , ["onClick"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_button, {
+          onClick: function onClick($event) {
+            return _ctx.destroyIdea(idea.id);
+          }
+        }, {
+          "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+            return [_hoisted_90];
+          }),
+          _: 2
+          /* DYNAMIC */
+
+        }, 1032
+        /* PROPS, DYNAMIC_SLOTS */
+        , ["onClick"])])], 8
+        /* PROPS */
+        , _hoisted_68)]);
+      }), 128
+      /* KEYED_FRAGMENT */
+      )), _ctx.ideasLoaded.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_91, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[1] || (_cache[1] = function () {
+          return _ctx.loadMoreIdeas && _ctx.loadMoreIdeas.apply(_ctx, arguments);
+        }),
+        "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_92, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_93, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_94, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_95, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_application_logo, {
+        "class": "h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"
+      }), _hoisted_96])])])]))])])])])])])])];
+    }),
+    _: 1
+    /* STABLE */
+
+  });
 }
 
 /***/ }),
@@ -38348,7 +39369,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_47)]);
       }), 128
       /* KEYED_FRAGMENT */
-      )), _ctx.partnersLoaded.data.length < _ctx.partnersLoaded.total ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_56, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      )), _ctx.partnersLoaded.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_56, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
         onClick: _cache[1] || (_cache[1] = function () {
           return _ctx.loadMorePartners && _ctx.loadMorePartners.apply(_ctx, arguments);
         }),
@@ -101538,6 +102559,34 @@ if (false) {}
 
 /***/ }),
 
+/***/ "./resources/js/Pages/Profile/MyIdeas.vue":
+/*!************************************************!*\
+  !*** ./resources/js/Pages/Profile/MyIdeas.vue ***!
+  \************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _MyIdeas_vue_vue_type_template_id_535b901e__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./MyIdeas.vue?vue&type=template&id=535b901e */ "./resources/js/Pages/Profile/MyIdeas.vue?vue&type=template&id=535b901e");
+/* harmony import */ var _MyIdeas_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./MyIdeas.vue?vue&type=script&lang=js */ "./resources/js/Pages/Profile/MyIdeas.vue?vue&type=script&lang=js");
+/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Suitless_2_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Suitless_2_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_MyIdeas_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_MyIdeas_vue_vue_type_template_id_535b901e__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Pages/Profile/MyIdeas.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
 /***/ "./resources/js/Pages/Profile/MyProfile.vue":
 /*!**************************************************!*\
   !*** ./resources/js/Pages/Profile/MyProfile.vue ***!
@@ -102669,6 +103718,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/Pages/Profile/MyIdeas.vue?vue&type=script&lang=js":
+/*!************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/MyIdeas.vue?vue&type=script&lang=js ***!
+  \************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_MyIdeas_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_MyIdeas_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./MyIdeas.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/MyIdeas.vue?vue&type=script&lang=js");
+ 
+
+/***/ }),
+
 /***/ "./resources/js/Pages/Profile/MyProfile.vue?vue&type=script&lang=js":
 /*!**************************************************************************!*\
   !*** ./resources/js/Pages/Profile/MyProfile.vue?vue&type=script&lang=js ***!
@@ -103705,6 +104770,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_PrivacyPolicy_vue_vue_type_template_id_41527301__WEBPACK_IMPORTED_MODULE_0__.render)
 /* harmony export */ });
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_PrivacyPolicy_vue_vue_type_template_id_41527301__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./PrivacyPolicy.vue?vue&type=template&id=41527301 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/PrivacyPolicy.vue?vue&type=template&id=41527301");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/MyIdeas.vue?vue&type=template&id=535b901e":
+/*!******************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/MyIdeas.vue?vue&type=template&id=535b901e ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_MyIdeas_vue_vue_type_template_id_535b901e__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_MyIdeas_vue_vue_type_template_id_535b901e__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./MyIdeas.vue?vue&type=template&id=535b901e */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/MyIdeas.vue?vue&type=template&id=535b901e");
 
 
 /***/ }),
@@ -105738,6 +106819,7 @@ var map = {
 	"./PartnerInvites/SendInvitePage.vue": "./resources/js/Pages/PartnerInvites/SendInvitePage.vue",
 	"./PartnerInvites/SentInvites.vue": "./resources/js/Pages/PartnerInvites/SentInvites.vue",
 	"./PrivacyPolicy.vue": "./resources/js/Pages/PrivacyPolicy.vue",
+	"./Profile/MyIdeas.vue": "./resources/js/Pages/Profile/MyIdeas.vue",
 	"./Profile/MyProfile.vue": "./resources/js/Pages/Profile/MyProfile.vue",
 	"./Profile/Partials/DeleteUserForm.vue": "./resources/js/Pages/Profile/Partials/DeleteUserForm.vue",
 	"./Profile/Partials/LogoutOtherBrowserSessionsForm.vue": "./resources/js/Pages/Profile/Partials/LogoutOtherBrowserSessionsForm.vue",

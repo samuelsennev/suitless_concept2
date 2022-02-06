@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Models\Forum;
+use App\Models\Idea;
 use App\Models\Notification;
 use App\Models\Partnership;
 use App\Models\Post;
@@ -313,6 +314,14 @@ class PageController extends Controller
 
         return Inertia::render('Profile/MyProfile', [
             'user' => $userLogged,
+        ]);
+    }
+
+    public function myIdeas(){
+        $ideas = Idea::where('user_id', '=', Auth::user()->id)->orderBy('created_at', 'DESC')->paginate(8);
+
+        return Inertia::render('Profile/MyIdeas', [
+            'ideas' => $ideas
         ]);
     }
 

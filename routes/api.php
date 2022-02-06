@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\Api\AdminController;
 use App\Http\Controllers\Api\FeedbackController;
 use App\Http\Controllers\Api\FeedController;
+use App\Http\Controllers\Api\IdeaController;
 use App\Http\Controllers\Api\LinkController;
 use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\NotificationController;
@@ -105,6 +106,12 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::put('/editar/{post_id}', [FeedController::class, 'editPost'])->name('api.feed.editPost');
             Route::delete('/apagar/{post_id}', [FeedController::class, 'destroyPost'])->name('api.feed.destroyPost');
         });
+    });
+
+    Route::prefix('ideia')->group(function(){
+        Route::post('/salvar', [IdeaController::class, 'store'])->name('api.storeIdea');
+        Route::put('/editar/{idea}', [IdeaController::class, 'update'])->name('api.updateIdea');
+        Route::delete('/apagar/{idea}', [IdeaController::class, 'destroy'])->name('api.destroyIdea');
     });
 
     // FIND PARTNER FEATURE

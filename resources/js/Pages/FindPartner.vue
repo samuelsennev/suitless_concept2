@@ -101,7 +101,7 @@
                                                         </div>
                                                     </a>
                                                 </div>
-                                                <div v-if="usersFound.data.length < usersFound.total" class="mx-2">
+                                                <div v-if="usersFound.next_page_url != null" class="mx-2">
                                                     <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                                 </div>
                                             </div>
@@ -154,7 +154,7 @@
                                                         </div>
                                                     </a>
                                                 </div>
-                                                <div v-if="experiencesFound.data.length < experiencesFound.total" class="mx-2">
+                                                <div v-if="experiencesFound.next_page_url != null" class="mx-2">
                                                     <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                                 </div>
                                             </div>
@@ -207,7 +207,7 @@
                                                         </div>
                                                     </a>
                                                 </div>
-                                                <div v-if="occupation_areasFound.data.length < occupation_areasFound.total" class="mx-2">
+                                                <div v-if="occupation_areasFound.next_page_url != null" class="mx-2">
                                                     <button @click="loadMoreAreas" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                                 </div>
                                             </div>

@@ -149,7 +149,7 @@
                                                 </div>
                                             </a>
                                         </div>
-                                        <div v-if="loaded_received_invites.data.length < loaded_received_invites.total" class="mx-2">
+                                        <div v-if="loaded_received_invites.next_page_url != null" class="mx-2">
                                             <button @click="loadMoreReceivedInvites" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                         </div>
                                     </div>

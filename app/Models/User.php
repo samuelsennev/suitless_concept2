@@ -83,6 +83,10 @@ class User extends Authenticatable implements MustVerifyEmail
         return asset('storage/profile-photos/default_no_gender.jpg');
     }
 
+    public function ideas() {
+        return $this->hasMany(Idea:: class, 'user_id', 'id');
+    }
+
     public function feedbacks() {
         return $this->hasMany(Feedback::class, 'user_from', 'id');
     }

@@ -45,6 +45,7 @@ Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(funct
     });
 
     Route::get('/meu-perfil', [PageController::class, 'myProfile'])->name('my-profile');
+    Route::get('/minhas-ideias', [PageController::class, 'myIdeas'])->name('my-ideas');
 
     Route::get('/sugestoes', [PageController::class, 'getSuggestionsPage'])->name('get-suggestionsPage');
     Route::get('/nos-avalie', [PageController::class, 'getFeedbackPage'])->name('get-feedbackPage');
