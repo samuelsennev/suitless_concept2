@@ -1,32 +1,11 @@
 <template>
     <app-layout title="Nos Avalie">
-        <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex">
-                <a :href="route('home')" class="hover:text-gray-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                    </svg> 
-                </a>
-                /
-                <a :href="route('get-suggestionsPage')" class="hover:text-gray-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-                    </svg> 
-                </a>
-                /
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                </svg>
-                <p class="ml-2">Você e a Suitless</p>
-            </h2>
-        </template>
-
-        <div class="max-w-lg mx-auto mt-4">
+        <div class="max-w-lg mx-auto">
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="flex flex-col">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-10 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col mt-8">
                                 <div class="grid grid-cols-1">
                                     <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
@@ -52,7 +31,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
+                                    <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-6">
                                         <div class="flex items-center">
                                             <div class="ml-4 mb-2 text-lg text-gray-600 leading-7 font-semibold">Diga pra nós:</div>
                                         </div>

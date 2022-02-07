@@ -1,26 +1,11 @@
 <template>
     <app-layout :title="userFound.name">
-        <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex">
-                <a :href="route('home')" class="hover:text-gray-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                    </svg> 
-                </a>
-                /
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                <p class="ml-2">Perfil de {{ userFound.name }}</p>
-            </h2>
-        </template>
-
-        <div class="max-w-lg mx-auto mt-4">
+        <div class="max-w-lg mx-auto">
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="flex flex-col">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-10 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col mt-8 mb-10">
                                 <!-- PARTNER FOUND CARD -->
                                 <div id="partnersFound">
                                     <div v-if="userFound">

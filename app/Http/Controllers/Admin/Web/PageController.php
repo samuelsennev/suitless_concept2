@@ -225,7 +225,11 @@ class PageController extends Controller
     }
 
     public function getFeedbacksPage(Request $request){
-        $feedbackCounter = Feedback::all()->count();
+        $feedbackCounter = Feedback::join(
+            'users', 'feedback.user_from', '=', 'users.id'
+        )->where(
+            'users.isAdmin', '!=', '1'
+        )->count();
 
         $users = User::select(
             'users.id',
@@ -259,7 +263,11 @@ class PageController extends Controller
     }
 
     public function getSuggestionsPage(Request $request){
-        $suggestionCounter = Suggestion::all()->count();
+        $suggestionCounter = Suggestion::join(
+            'users', 'suggestions.user_from', '=', 'users.id'
+        )->where(
+            'users.isAdmin', '!=', '1'
+        )->count();
 
         $users = User::select(
             'users.id as id',

@@ -1,21 +1,12 @@
 <template>
     <app-layout title="Home">
-        <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
-                <p class="ml-2">Home</p>
-            </h2>
-        </template>
-
-        <div class="max-w-lg mx-auto mt-4">
+        <div class="max-w-lg mx-auto">
             <main v-if="$page.props.user.isAdmin == 1" class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                        <div class="pb-3 mb-6 mt-10 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col">
-                                <div class="grid grid-cols-1">
+                                <div class="grid grid-cols-1 mt-8">
                                     <div class="mx-2 bg-white rounded-2xl shadow-md grid grid-cols-3">
                                         <button class="py-3 text-center rounded-l-2xl hover:cursor-pointer hover:bg-gray-100 focus:border-b-2">
                                             <p>Projetos</p>
@@ -169,23 +160,24 @@
 
                                                         <!-- Post Interactions Section -->
                                                         <div class="mt-3 mb-1 border-t border-gray-100">
-                                                            <div class="mt-3 grid grid-cols-2 items-center">
+                                                            <div class="my-3 grid grid-cols-2 items-center">
                                                                 <div class="mx-2">
-                                                                    <button class="w-full border-none rounded-lg hover:bg-gray-100">
-                                                                        <p class="text-center w-full">
-                                                                            Curtir
-                                                                        </p>
+                                                                    <button class="w-full p-2 text-gray-500 flex items-center border-none rounded-lg hover:bg-gray-100">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                                                        </svg>
                                                                     </button>
                                                                 </div>
                                                                 <div class="mx-2">
-                                                                    <button class="w-full items-center border-none rounded-lg hover:bg-gray-100">
-                                                                        <p class="text-center w-full">
-                                                                            Compartilhar
-                                                                        </p>
+                                                                    <button class="w-full p-2 text-gray-500 flex items-center border-none rounded-lg hover:bg-gray-100" style="transform:rotateY(180deg)">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+                                                                        </svg>
                                                                     </button>
                                                                 </div>
                                                             </div>
-                                                            <div class="p-2 mt-2 w-full bg-gray-100 rounded-full border">
+                                                            <div class="p-1 w-full bg-gray-100 rounded-full border flex inline-flex items-center">
+                                                                <img :src="$page.props.user.profile_photo_url" class="h-10 w-10 rounded-full" :alt="$page.props.user.name">
                                                                 <p class="pl-3 text-gray-400">Faça um comentário</p>
                                                             </div>
                                                         </div>
@@ -648,7 +640,7 @@
             </main>
         
             <div v-else class="py-12 mx-2">
-                <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
+                <div class="mx-2 shadow-md rounded-2xl mt-10 mb-4 p-4 bg-white dark:bg-gray-700">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center">
                             <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>

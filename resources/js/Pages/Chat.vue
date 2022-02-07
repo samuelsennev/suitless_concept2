@@ -1,27 +1,12 @@
 <template>
     <app-layout title="Conversas">
-        <template #header>
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight flex">
-                <a :href="route('home')" class="hover:text-gray-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                    </svg> 
-                </a>
-                /
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
-                </svg>
-                <p class="ml-2">Suas conversas</p>
-            </h2>
-        </template>
-
-        <div class="max-w-lg mx-auto mt-2">
+        <div class="max-w-lg mx-auto">
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="flex flex-col">
-                                <div class="grid grid-cols-1">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-10 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col mt-6">
+                                <div class="grid grid-cols-1 mb-6">
                                     <div v-if="usersLoaded.data.length > 0">
                                         <div id="searchDiv">
                                             <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-6">
@@ -123,8 +108,8 @@
                                         </div>
 
                                         <!-- CHAT ITSELF -->
-                                        <div class="w-full rounded-2xl flex flex-col" id="messageBox" style="display: none">
-                                            <button @click="exitChat()" class="font-semibold pt-3 mb-2">
+                                        <div class="w-full rounded-2xl flex flex-col -mb-1" id="messageBox" style="display: none">
+                                            <button @click="exitChat()" class="font-semibold mb-2">
                                                 <p class="float-left bg-gray-200 rounded-2xl shadow-md hover:bg-gray-300 p-2">Voltar</p>
                                             </button>
                                             <div v-if="this.userActive != null" class="mt-3 w-full">
@@ -348,7 +333,6 @@
                 // THIS->USER JOINS THE CHAT
                 this.user.isWithChatOpen = true
 
-                document.getElementById('header').style.display = 'none';
                 document.getElementById('partners').style.display = 'none';
                 document.getElementById('searchDiv').style.display = 'none';
                 document.getElementById('partnersFound').style.display = 'none';
@@ -428,7 +412,6 @@
                     window.location.href = route('chat')
                 } else {
                     this.user.isWithChatOpen = false;
-                    document.getElementById('header').style.display = '';
                     document.getElementById('partners').style.display = '';
                     document.getElementById('searchDiv').style.display = '';
                     document.getElementById('partnersFound').style.display = '';
