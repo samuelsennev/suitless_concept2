@@ -256,7 +256,7 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="p-2 mt-1 w-full flex inline-flex items-center">
-                                                                    <img :src="$page.props.user.profile_photo_url" class="h-8 w-8 rounded-full" :alt="$page.props.user.name">
+                                                                    <img :src="$page.props.user.profile_photo_url" class="h-8 w-8 rounded-full object-cover flex-shrink-0" :alt="$page.props.user.name">
                                                                     <div class="w-full rounded-2xl bg-gray-200 flex items-center ml-1">
                                                                         <input class="w-10/12 h-9 border-transparent focus:border-transparent focus:ring-0 rounded-full bg-gray-200" type="text" :name="`post_${post.id}_comment_input`" :id="`post_${post.id}_comment_input`" placeholder="Escreva alguma coisa..." required>
                                                                         <button @click="storeComment(post.id)" class="w-2/12 h-full rounded-r-full hover:cursor-pointer">

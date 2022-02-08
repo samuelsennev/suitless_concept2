@@ -33603,7 +33603,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         /* PROPS */
         , _hoisted_64), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_83, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
           src: _ctx.$page.props.user.profile_photo_url,
-          "class": "h-8 w-8 rounded-full",
+          "class": "h-8 w-8 rounded-full object-cover flex-shrink-0",
           alt: _ctx.$page.props.user.name
         }, null, 8
         /* PROPS */
