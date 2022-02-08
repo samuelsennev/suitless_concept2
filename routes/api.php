@@ -105,6 +105,8 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::post('/salvar', [FeedController::class, 'storePost'])->name('api.feed.storePost');
             Route::put('/editar/{post_id}', [FeedController::class, 'editPost'])->name('api.feed.editPost');
             Route::delete('/apagar/{post_id}', [FeedController::class, 'destroyPost'])->name('api.feed.destroyPost');
+
+            Route::post('/{post_id}/comentar', [FeedController::class, 'storeComment'])->name('api.feed.storeComment');
         });
     });
 

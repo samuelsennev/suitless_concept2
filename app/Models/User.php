@@ -99,6 +99,10 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Post::class, 'user_id', 'id');
     }
 
+    public function post_comments(){
+        return $this->hasMany(Comment::class, 'user_id', 'id');
+    }
+
     public function friendsLinks() {
         return $this->hasMany(FriendLink::class, 'user_from', 'id');
     }

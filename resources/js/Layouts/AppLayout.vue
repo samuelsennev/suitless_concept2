@@ -166,7 +166,13 @@
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                                                     </svg>
-                                                    <p class="ml-2 my-2">Fóruns (Soon)</p>
+                                                    <p class="ml-2 my-2">Comunidades (Soon)</p>
+                                                </jet-nav-link>
+                                                <jet-nav-link :href="route('get-suggestionsPage')" :active="route().current('get-suggestionsPage')" class="mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                                                    </svg>
+                                                    <p class="ml-2 my-2">Sugestões</p>
                                                 </jet-nav-link>
                                             </div>
 
@@ -193,13 +199,6 @@
                                                     <p class="ml-2 my-2">Configurações</p>
                                                 </jet-nav-link>
 
-                                                <jet-nav-link :href="route('get-suggestionsPage')" :active="route().current('get-suggestionsPage')" class="mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-                                                    </svg>
-                                                    <p class="ml-2 my-2">Sugestões</p>
-                                                </jet-nav-link>
-
                                                 <jet-nav-link :href="route('api-tokens.index')" v-if="$page.props.jetstream.hasApiFeatures" :active="route().current('api-tokens.index')" class="mt-3 p-2 rounded-2xl text-base hover:bg-gray-200 border-none">
                                                     <p class="ml-2 my-2">API Tokens</p>
                                                 </jet-nav-link>
@@ -223,7 +222,7 @@
                 </div>
             </nav>
 
-            <div class="fixed w-full rounded-t-2xl z-20 bg-white shadow-xl border border-gray-200 h-12 bottom-0">
+            <div class="fixed w-full rounded-t-2xl z-20 bg-white shadow-xl border border-gray-200 h-16 bottom-0">
                 <div class="h-full grid grid-cols-4">
                     <jet-nav-link :href="route('home')" :active="route().current('home')" class="w-full rounded-t-2xl text-base hover:bg-gray-200 border-none">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">

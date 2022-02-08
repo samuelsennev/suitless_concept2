@@ -1186,6 +1186,10 @@ select {
 	margin-top: 0.75rem;
 	margin-bottom: 0.75rem;
 }
+.mx-1 {
+	margin-left: 0.25rem;
+	margin-right: 0.25rem;
+}
 .my-4 {
 	margin-top: 1rem;
 	margin-bottom: 1rem;
@@ -1193,6 +1197,10 @@ select {
 .my-5 {
 	margin-top: 1.25rem;
 	margin-bottom: 1.25rem;
+}
+.my-8 {
+	margin-top: 2rem;
+	margin-bottom: 2rem;
 }
 .mx-4 {
 	margin-left: 1rem;
@@ -1202,21 +1210,9 @@ select {
 	margin-top: 1.5rem;
 	margin-bottom: 1.5rem;
 }
-.mx-1 {
-	margin-left: 0.25rem;
-	margin-right: 0.25rem;
-}
 .mx-3 {
 	margin-left: 0.75rem;
 	margin-right: 0.75rem;
-}
-.my-10 {
-	margin-top: 2.5rem;
-	margin-bottom: 2.5rem;
-}
-.my-8 {
-	margin-top: 2rem;
-	margin-bottom: 2rem;
 }
 .ml-3 {
 	margin-left: 0.75rem;
@@ -1296,11 +1292,14 @@ select {
 .mb-2 {
 	margin-bottom: 0.5rem;
 }
+.mb-1 {
+	margin-bottom: 0.25rem;
+}
 .mb-3 {
 	margin-bottom: 0.75rem;
 }
-.mb-1 {
-	margin-bottom: 0.25rem;
+.-mb-1 {
+	margin-bottom: -0.25rem;
 }
 .ml-0 {
 	margin-left: 0px;
@@ -1314,20 +1313,11 @@ select {
 .mb-12 {
 	margin-bottom: 3rem;
 }
-.mb-0 {
-	margin-bottom: 0px;
-}
-.mt-12 {
-	margin-top: 3rem;
-}
 .mb-10 {
 	margin-bottom: 2.5rem;
 }
 .mb-8 {
 	margin-bottom: 2rem;
-}
-.-mb-1 {
-	margin-bottom: -0.25rem;
 }
 .block {
 	display: block;
@@ -1383,11 +1373,11 @@ select {
 .h-2 {
 	height: 0.5rem;
 }
-.h-40 {
-	height: 10rem;
-}
 .h-7 {
 	height: 1.75rem;
+}
+.h-11 {
+	height: 2.75rem;
 }
 .min-h-screen {
 	min-height: 100vh;
@@ -1449,8 +1439,17 @@ select {
 .w-4\/12 {
 	width: 33.333333%;
 }
-.w-7 {
-	width: 1.75rem;
+.w-6\/12 {
+	width: 50%;
+}
+.w-9 {
+	width: 2.25rem;
+}
+.w-3\/12 {
+	width: 25%;
+}
+.w-1\/12 {
+	width: 8.333333%;
 }
 .min-w-0 {
 	min-width: 0px;
@@ -1545,14 +1544,11 @@ select {
 .grid-cols-3 {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.grid-cols-2 {
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.grid-cols-5 {
-	grid-template-columns: repeat(5, minmax(0, 1fr));
-}
 .grid-cols-4 {
 	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid-cols-2 {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .flex-col {
 	flex-direction: column;
@@ -1883,9 +1879,6 @@ select {
 }
 .p-4 {
 	padding: 1rem;
-}
-.p-10 {
-	padding: 2.5rem;
 }
 .px-4 {
 	padding-left: 1rem;
@@ -2350,6 +2343,13 @@ select {
 .hover\:text-white:hover {
 	--tw-text-opacity: 1;
 	color: rgba(255, 255, 255, var(--tw-text-opacity));
+}
+.hover\:text-gray-300:hover {
+	--tw-text-opacity: 1;
+	color: rgba(209, 213, 219, var(--tw-text-opacity));
+}
+.hover\:underline:hover {
+	text-decoration: underline;
 }
 .hover\:shadow-md:hover {
 	--tw-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);

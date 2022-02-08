@@ -24,6 +24,7 @@ Route::get('/sobre', [PageController::class, 'welcome'])->name('welcome');
 
 Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(function(){
     Route::get('/', [PageController::class, 'home'])->name('home');
+    Route::get('/post/{post_id}', [PageController::class, 'seePost'])->name('seePost');
 
     Route::get('/conversas', [PageController::class, 'chat'])->name('chat');
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Comment;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -27,7 +28,7 @@ class FeedController extends Controller
             $post->forum_id = 1;
             $post->save();
 
-            $post->push($post->user);
+            $post->push([$post->user, $post->comments]);
 
             return response()->json([
                 'post' => $post
@@ -67,6 +68,7 @@ class FeedController extends Controller
         $post = Post::where('id', '=', $post_id)->where('user_id', '=', Auth::user()->id)->first();
 
         if($post){
+            Comment::where('post_id', '=', $post_id)->delete();
             $post->delete();
 
             return response()->json([
@@ -83,9 +85,23 @@ class FeedController extends Controller
 
     // }
 
-    // public function storeComment(Request $request, $post_id){
+    public function storeComment(Request $request, $post_id){
+        $post = Post::find($post_id)->get();
 
-    // }
+        if($post){
+            $comment = new Comment();
+            $comment->post_id = $post_id;
+            $comment->user_id = Auth::user()->id;
+            $comment->content = $request->content;
+            $comment->save();
+
+            $comment->user = Auth::user();
+
+            return response()->json([
+                'comment' => $comment
+            ]);
+        }
+    }
 
     // public function editComment(Request $request, $comment_id){
 

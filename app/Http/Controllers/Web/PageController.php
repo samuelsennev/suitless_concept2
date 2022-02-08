@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Web;
 
+use Illuminate\Support\Collection;
 use App\Http\Controllers\Controller;
+use App\Models\Comment;
 use App\Models\Forum;
 use App\Models\Idea;
 use App\Models\Notification;
@@ -34,22 +36,47 @@ class PageController extends Controller
     }
 
     public function home(){
-        $posts = Post::with(
-            'user',
+        $posts = Post::with([
+            'user', 
             // 'likes',
-            // 'comments'
-        )->select(
+            'comments',
+            'comments.user'
+        ])->select(
             'id',
             'user_id',
             'content',
             'created_at',
-            'updated_at'
+            'updated_at',
         )->orderBy(
             'created_at', 'DESC'
         )->paginate(8);
 
+        $forums = Forum::select('id', 'name')->get();
+
         return Inertia::render('Home', [
             'posts' => $posts,
+            'forums' => $forums,
+        ]);
+    }
+
+    public function seePost($post_id){
+        $postFound = Post::with([
+            'user', 
+            // 'likes',
+            'comments',
+            'comments.user'
+        ])->select(
+            'id',
+            'user_id',
+            'content',
+            'created_at',
+            'updated_at',
+        )->where(
+            'id', '=', $post_id
+        )->first();
+
+        return Inertia::render('SeePost', [
+            'postFound' => $postFound
         ]);
     }
 

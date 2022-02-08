@@ -29,7 +29,11 @@ class Post extends Model
     //     return $this->hasMany(Like::class, 'post_id', 'id');
     // }
 
-    // public function comments(){
-    //     return $this->hasMany(Comment::class, 'post_id', 'id');
-    // }
+    public function comments(){
+        return $this->hasMany(Comment::class, 'post_id', 'id');
+    }
+
+    public function paginated_comments(){
+        return $this->comments()->paginate(3);
+    }
 }
