@@ -33574,7 +33574,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             "class": "p-1 mt-1"
           }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_68, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
             src: comment.user.profile_photo_url,
-            "class": "h-8 w-8 mt-1 rounded-full",
+            "class": "h-8 w-8 mt-1 rounded-full object-cover flex-shrink-0",
             alt: comment.user.name
           }, null, 8
           /* PROPS */
@@ -39395,7 +39395,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           "class": "p-1 mt-1"
         }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_49, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
           src: comment.user.profile_photo_url,
-          "class": "h-8 w-8 mt-1 rounded-full",
+          "class": "h-8 w-8 mt-1 rounded-full object-cover flex-shrink-0",
           alt: comment.user.name
         }, null, 8
         /* PROPS */

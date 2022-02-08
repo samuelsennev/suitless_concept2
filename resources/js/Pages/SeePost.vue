@@ -142,7 +142,7 @@
                                                                 </div>
                                                                 <div v-for="comment in postFound.comments" :key="comment.id" class="p-1 mt-1">
                                                                     <div class="w-full flex inline-flex">
-                                                                        <img :src="comment.user.profile_photo_url" class="h-8 w-8 mt-1 rounded-full" :alt="comment.user.name">
+                                                                        <img :src="comment.user.profile_photo_url" class="h-8 w-8 mt-1 rounded-full object-cover flex-shrink-0" :alt="comment.user.name">
                                                                         <div class="w-full p-2 ml-1 rounded-2xl bg-gray-100">
                                                                             <div class="flex items-center justify-between">
                                                                                 <p class="font-bold text-sm">{{ comment.user.name }}</p>
