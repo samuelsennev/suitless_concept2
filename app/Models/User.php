@@ -27,13 +27,13 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $fillable = [
         'name',
-        // 'email',
+        'email',
         'bio',
         'role',
         'intention',
         'foundUsFrom',
-        // 'phone',
-        // 'birthday',
+        'phone',
+        'birthday',
         'profile_photo_path',
         // 'email_verified_at',
     ];
@@ -53,9 +53,9 @@ class User extends Authenticatable implements MustVerifyEmail
         'stripe_id',
         'trial_ends_at',
         'current_team_id',
-        'email',
-        'phone',
-        'birthday',
+        // 'email',
+        // 'phone',
+        // 'birthday',
         'created_at',
         'updated_at',
     ];
