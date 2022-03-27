@@ -67,9 +67,9 @@
                                                 {{ searchPartnerMessage.message }}
                                             </p>
                                             <div v-if="partnersFound.length > 0">
-                                                <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 mb-4">
+                                                <div v-for="partner in partnersFound" :key="partner.id" class="mx-1 mb-4">
                                                     <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" class="w-full" target="_blank">
-                                                        <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
+                                                        <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
                                                                     <img :src="partner.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
@@ -96,12 +96,37 @@
                                                         </div>
                                                     </jet-nav-link> 
                                                 </div>
-                                                <hr class="my-3 border">
+                                                <hr class="mx-2 my-3 border">
+                                            </div>
+                                            <div v-else>
+                                                <div class="mx-2 mb-4 hidden" id="notFoundMessage">
+                                                    <div class="w-full">
+                                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700">
+                                                            <div class="flex items-center justify-between">
+                                                                <div class="flex items-center">
+                                                                    <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
+                                                                    <div class="flex flex-col">
+                                                                        <p class="font-bold text-md text-black dark:text-white ml-2">
+                                                                            Time Suitless
+                                                                        </p>
+                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                            Assistente Virtual
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex items-center">
+                                                                <span class="p-2 mt-1 text-sm text-gray-500">Lamentamos... não encontramos ninguém. Digitou certo?</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <hr class="mt-5 border">
+                                                </div>
                                             </div>
                                         </div>
 
                                         <!-- PARTNERS CARD -->
-                                        <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-2 mb-4">
+                                        <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-1 mb-4">
                                             <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" class="w-full" target="_blank">
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
@@ -136,7 +161,7 @@
                                     </div>
                                 </div>
                                 <div v-else>
-                                    <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
+                                    <div class="mx-1 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
                                         <div class="flex items-center justify-between mb-6">
                                             <div class="flex items-center">
                                                 <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
@@ -222,17 +247,24 @@
                 userName = userName.trim()
                 if(userName == ""){
                     this.searchPartnerMessage.error = "Você precisa digitar alguma coisa"
+                    this.searchPartnerMessage.message = ''
                 } else {
                     userName = userName.replace(userName[0], userName[0].toUpperCase())
                     const user = this.partnersLoaded.data.filter((user) => {
                         if(user.name.includes(userName)) {
                             document.getElementById('search_partner').value = ""
                             this.partnersFound.push(user)
-
-                            this.searchPartnerMessage.message = `Encontrei essas pessoas com: "${userName}"`
                         } else {
-                            this.searchPartnerMessage.message = `Não encontrei ninguém com: "${userName}"`
+                            this.partnersFound = []
+
+                            setTimeout(() => {
+                                if(document.getElementById('notFoundMessage').classList.contains('hidden')){
+                                    document.getElementById('notFoundMessage').classList.remove('hidden')
+                                }
+                            }, 1);
                         }
+
+                        this.searchPartnerMessage.message = `Resultados contendo: "${userName}"`
                     })
                     this.searchPartnerMessage.error = ""
                 }
