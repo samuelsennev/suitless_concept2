@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreatePostNotificationsTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -17,11 +17,14 @@ class CreatePostNotificationsTable extends Migration
             $table->id();
             $table->unsignedBigInteger('post_id');
             $table->unsignedBigInteger('user_from');
+            $table->unsignedBigInteger('user_to');
             $table->string('type');
+            $table->integer('readed');
             $table->timestamps();
-
+            
             $table->foreign('post_id')->references('id')->on('posts')->onDelete('cascade');
             $table->foreign('user_from')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('user_to')->references('id')->on('users')->onDelete('cascade');
         });
     }
 
@@ -34,4 +37,4 @@ class CreatePostNotificationsTable extends Migration
     {
         Schema::dropIfExists('post_notifications');
     }
-}
+};

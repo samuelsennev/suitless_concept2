@@ -91,37 +91,37 @@ class PageController extends Controller
                     break;
                 }
                 
-                // Looking for both
-                case 3: {
-                    $posts = Post::with([
-                        'user', 
-                        // 'join_requests',
-                    ])->select(
-                        'id',
-                        'user_id',
-                        'content',
-                        'created_at',
-                        'updated_at',
-                    )->orderBy(
-                        'posts.created_at', 'DESC'
-                    )->paginate(8);
+                // // Looking for both
+                // case 3: {
+                //     $posts = Post::with([
+                //         'user', 
+                //         // 'join_requests',
+                //     ])->select(
+                //         'id',
+                //         'user_id',
+                //         'content',
+                //         'created_at',
+                //         'updated_at',
+                //     )->orderBy(
+                //         'posts.created_at', 'DESC'
+                //     )->paginate(8);
     
-                    $users = User::select(
-                        'id',
-                        'name',
-                        'bio',
-                        'role',
-                        'intention',
-                        'profile_photo_path',
-                    )->paginate(8);
+                //     $users = User::select(
+                //         'id',
+                //         'name',
+                //         'bio',
+                //         'role',
+                //         'intention',
+                //         'profile_photo_path',
+                //     )->paginate(8);
     
-                    $data = [
-                        'posts' => $posts,
-                        'users' => $users,
-                    ];
+                //     $data = [
+                //         'posts' => $posts,
+                //         'users' => $users,
+                //     ];
     
-                    break;
-                }
+                //     break;
+                // }
             }
 
             $records = $data;

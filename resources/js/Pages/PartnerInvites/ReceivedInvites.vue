@@ -133,23 +133,10 @@
                                         </div>
                                     </div>
                                     <div v-else>
-                                        <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
-                                            <div class="flex items-center justify-between mb-6">
-                                                <div class="flex items-center">
-                                                    <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
-                                                    <div class="flex flex-col">
-                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
-                                                            Time Suitless
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            
-                                            <div class="flex items-center justify-between mb-4 mx-auto">
-                                                <span class="text-base text-gray-500 text-center">
-                                                    Não consegui encontrar nenhum convite :(
-                                                </span>
-                                            </div>
+                                        <div class="mb-4 mx-auto mt-2">
+                                            <p class="text-base text-gray-500 text-center">
+                                                Não consegui encontrar nenhum convite :(
+                                            </p>
                                         </div>
                                     </div>
                                 </div>

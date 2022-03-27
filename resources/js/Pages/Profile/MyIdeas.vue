@@ -71,25 +71,6 @@
 
                                             <!-- IDEAS -->
                                             <div class="shadow-md rounded-2xl p-4 bg-white w-full" :id="`ideaCard_${idea.id}`">
-                                                <!-- Alert "Edit Idea" -->
-                                                <div v-if="editIdeaResponse.message && editIdeaResponse.message.idea_id == idea.id" 
-                                                    :id="`alert_edit_idea_${idea.id}`" 
-                                                    :class="'mb-4 rounded-2xl container ' + editIdeaResponse.message.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" 
-                                                    role="alert">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                    </svg>
-                                                    <p>
-                                                        {{ editIdeaResponse.message.content }}
-                                                    </p>
-                                                    <button @click="closeEditAlert(idea.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
-                                                            <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
-                                                            </path>
-                                                        </svg>
-                                                    </button>
-                                                </div>
-
                                                 <!-- Idea -->
                                                 <div class="flex items-center justify-between mb-2">
                                                     <div class="flex items-center">
@@ -593,29 +574,27 @@
             },
 
             updateIdea: function(ideaId){
+                var idea_title = document.getElementById(`update_idea_${ideaId}_title`).value
+                var idea_content = document.getElementById(`update_idea_${ideaId}_content`).value
+                var idea_showable = document.getElementById(`update_idea_${ideaId}_showable`).value
+
                 axios.put(route('api.updateIdea', ideaId), {
-                    title: document.getElementById(`update_idea_${ideaId}_title`).value,
-                    content: document.getElementById(`update_idea_${ideaId}_content`).value,
-                    showable: document.getElementById(`update_idea_${ideaId}_showable`).value
+                    title: idea_title,
+                    content: idea_content,
+                    showable: idea_showable
                 }).then(response => {
                     if(!response.data.errors){
                         this.ideasLoaded.data.filter(idea => {
                             if(idea.id == ideaId){
-                                idea.title = document.getElementById(`update_idea_${ideaId}_title`).value
-                                idea.content = document.getElementById(`update_idea_${ideaId}_content`).value
-                                idea.showable = document.getElementById(`update_idea_${ideaId}_showable`).value
+                                idea.title = idea_title
+                                idea.content = idea_content
+                                idea.showable = idea_showable
                             }
                         })
 
-                        document.getElementById(`update_idea_${ideaId}_title`).value = ''
-                        document.getElementById(`update_idea_${ideaId}_content`).value = ''
-                        document.getElementById(`update_idea_${ideaId}_showable`).value = '0'
-
-                        this.editIdeaResponse.message.idea_id = ideaId
-                        this.editIdeaResponse.message.content = response.data.message
-                        this.editIdeaResponse.message.color = 'bg-green-400'
-
                         this.closeEditCard(ideaId)
+
+                        Inertia.get(route('my-ideas'))
                     } else {
                         this.editIdeaResponse.errors = response.data.errors
                     }

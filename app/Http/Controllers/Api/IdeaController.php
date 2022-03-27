@@ -72,7 +72,11 @@ class IdeaController extends Controller
 
                             break;
                         case "1":
-                            Post::where('idea_id', '=', $idea->id)->first()->delete();
+                            $post = Post::where('idea_id', '=', $idea->id)->first();
+
+                            if($post){
+                                $post->delete();
+                            }
                             break;
                     }
                 }

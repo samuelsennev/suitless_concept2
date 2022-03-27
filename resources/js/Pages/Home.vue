@@ -85,39 +85,19 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div v-for="post in recordsLoaded.data" :key="post.id" class="mt-4">
-                                            <!-- Alert "Destroy Post" -->
-                                            <div v-if="destroyPostActionResponse.message && destroyPostActionResponse.post_id == post.id" 
-                                                :id="`alert_destroy_post_${post.id}`" 
-                                                :class="'mb-4 rounded-2xl container ' + destroyPostActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" role="alert">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                </svg>
-                                                <p>
-                                                    {{ destroyPostActionResponse.message }}
-                                                </p>
-                                                <button @click="closeDestroyAlert(post.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
-                                                        <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                            </div>
-
-                                            <!-- Post -->
-                                            <div :id="`post_${post.id}_card`" class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
-                                                <!-- Alert "Edit Post" -->
-                                                <div v-if="editPostActionResponse.message && editPostActionResponse.post_id == post.id" 
-                                                    :id="`alert_edit_post_${post.id}`" 
-                                                    :class="'mb-4 rounded-2xl container ' + editPostActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" 
-                                                    role="alert">
+                                        <div v-if="recordsLoaded.data.length > 0">
+                                            <div v-for="post in recordsLoaded.data" :key="post.id" class="mt-4">
+                                                <!-- Alert "Destroy Post" -->
+                                                <div v-if="destroyPostActionResponse.message && destroyPostActionResponse.post_id == post.id" 
+                                                    :id="`alert_destroy_post_${post.id}`" 
+                                                    :class="'mb-4 rounded-2xl container ' + destroyPostActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" role="alert">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                     </svg>
                                                     <p>
-                                                        {{ editPostActionResponse.message }}
+                                                        {{ destroyPostActionResponse.message }}
                                                     </p>
-                                                    <button @click="closeEditAlert(post.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                                    <button @click="closeDestroyAlert(post.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
                                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
                                                             <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
                                                             </path>
@@ -125,224 +105,43 @@
                                                     </button>
                                                 </div>
 
-                                                <!-- Post Header -->
-                                                <div v-if="post.idea_id != null" class="ml-2 mb-4 mx-2">
-                                                    <p class="break-all text-base text-gray-500">
-                                                        {{ post.user.name.split(' ')[0] }} acabou de ter uma nova ideia...
-                                                    </p>
-                                                    <span class="text-gray-400 text-xs">
-                                                        Adicionada via <a :href="route('my-ideas')" class="hover:text-indigo-500"><u>minhas ideias</u></a>
-                                                    </span>
-                                                </div>
-                                                <div class="flex items-center justify-between mb-4">
-                                                    <div class="flex items-center">
-                                                        <img :src="post.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
-                                                        <div class="flex flex-col">
-                                                            <jet-nav-link :href="route('get-userPage', post.user.name.replaceAll(' ', '_'))" class="font-bold text-md text-black dark:text-white ml-2">
-                                                                {{ post.user.name }}
-                                                            </jet-nav-link>
-                                                            <span v-if="post.created_at == post.updated_at" :id="`post_${post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
-                                                                {{ formatDate(new Date().getTime(), new Date(post.created_at).getTime()) }}
-                                                            </span>
-                                                            <span v-else :id="`post_${post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
-                                                                {{ formatDate(new Date().getTime(), new Date(post.created_at).getTime()) }} (Editado)
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                    <div v-if="post.user_id == $page.props.user.id" class="flex items-center">
-                                                        <div class="relative">
-                                                            <jet-dropdown width="48">
-                                                                <template #trigger>
-                                                                    <button class="text-gray-200 hover:text-gray-500">
-                                                                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                            <path d="M1088 1248v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z">
-                                                                            </path>
-                                                                        </svg>
-                                                                    </button>
-                                                                </template>
-
-                                                                <template #content>
-                                                                    <div 
-                                                                        class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100" 
-                                                                        style="right: -7px; top: -1px">
-                                                                        <div class="block px-4 py-2 text-xs text-gray-400">
-                                                                            Seu post
-                                                                        </div>
-                                                                        <div class="grid grid-cols-1 px-4 pb-3">
-                                                                            <div v-if="!post.idea">
-                                                                                <button @click="showEditPostCard(post.id)" class="w-full pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-gray-200 border-none">
-                                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="mt-3 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                                                                                    </svg>
-                                                                                    <p class="ml-2 my-2">Editar</p>
-                                                                                </button>
-                                                                            </div>
-                                                                            <div class="mt-3 rounded-2xl text-base border-none">
-                                                                                <button @click="showDestroyPostCard(post.id)" class="w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-500 hover:text-white border-none">
-                                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="mt-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                                                    </svg>
-                                                                                    <p class="ml-2">Apagar</p>
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </template>
-                                                            </jet-dropdown>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                
-                                                <!-- Post body -->
-                                                <div class="flex items-center justify-between space-x-12">
-                                                    <div v-if="post.idea" class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2">
-                                                        <div class="flex inline-flex items-center">
-                                                            <p class="font-bold text-lg ml-2">{{ post.idea.title }}</p>
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                            </svg>
-                                                        </div>
-                                                        <p class="ml-2 text-sm">{{ post.idea.content }}</p>
-                                                    </div>
-                                                    <div v-else>
-                                                        <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2">
-                                                            {{ post.content }}
+                                                <!-- Post -->
+                                                <div :id="`post_${post.id}_card`" class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
+                                                    <!-- Alert "Edit Post" -->
+                                                    <div v-if="editPostActionResponse.message && editPostActionResponse.post_id == post.id" 
+                                                        :id="`alert_edit_post_${post.id}`" 
+                                                        :class="'mb-4 rounded-2xl container ' + editPostActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" 
+                                                        role="alert">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                        </svg>
+                                                        <p>
+                                                            {{ editPostActionResponse.message }}
                                                         </p>
-                                                    </div>
-                                                </div>
-
-                                                <div class="w-full mt-4 mb-2 flex inline-flex">
-                                                    <!-- JOIN REQUESTS -->
-                                                    <div class="flex inline-flex items-center mx-2">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                        </svg>
-                                                        <span class="h-3 w-3 ml-1 flex items-center text-base font-medium text-gray-400">{{ post.join_requests.length }}</span>
-                                                    </div>
-                                                </div>
-
-                                                <!-- Post Interactions Section -->
-                                                <div class="border-t border-gray-100">
-                                                    <div v-if="post.user_id != $page.props.user.id">
-                                                        <div class="mt-3 grid grid-cols-2 items-center">
-                                                            <div class="mx-1">
-                                                                <button 
-                                                                    @click="joinRequest(post)" 
-                                                                    class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-green-400"
-                                                                    :id="`post_${post.id}_join_button`">
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                                    </svg>
-                                                                    <span class="ml-2 text-white text-xs font-semibold md:text-base">Quero participar</span>
-                                                                </button>
-                                                            </div>
-                                                            <div class="mx-1">
-                                                                <button @click="seePost(post.id)" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-indigo-500">
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                                    </svg>
-                                                                    <span class="ml-2 text-xs font-semibold md:text-base">Ver informações</span>
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div v-else>
-                                                        <div class="mt-3 grid grid-cols-1 items-center">
-                                                            <div class="mx-1">
-                                                                <button @click="seePost(post.id)" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-indigo-500">
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                                    </svg>
-                                                                    <span class="ml-2 text-xs font-semibold md:text-base">Ver informações</span>
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- Edit Post Card -->
-                                            <div :id="`edit_post_${post.id}_card`" class="hidden shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
-                                                <div class="flex justify-between">
-                                                    <p class="text-gray-500 text-lg font-semibold">Editar post</p>
-                                                    <button @click="closeEditPost(post.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                                <div class="shadow-md rounded-2xl p-4 bg-gray-50 w-full my-4">
-                                                    <div class="flex items-center justify-between mb-6">
-                                                        <div class="flex items-center">
-                                                            <img :src="post.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
-                                                            <div class="flex flex-col">
-                                                                <span class="font-bold text-md text-black dark:text-white ml-2">
-                                                                    {{ post.user.name }}
-                                                                </span>
-                                                                <span v-if="post.created_at == post.updated_at" :id="`post_${post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
-                                                                    {{ formatDate(new Date().getTime(), new Date(post.created_at).getTime()) }}
-                                                                </span>
-                                                                <span v-else :id="`post_${post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
-                                                                    {{ formatDate(new Date().getTime(), new Date(post.created_at).getTime()) }} (Editado)
-                                                                </span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    
-                                                    <div class="flex items-center justify-between mb-4">
-                                                        <div class="w-full rounded-2xl bg-gray-200 flex items-center p-2">
-                                                            <span 
-                                                                contenteditable="true" 
-                                                                class="w-full pl-1 outline-none text-gray-600"
-                                                                :name="`edit_post_${post.id}_content`" 
-                                                                :id="`edit_post_${post.id}_content`" 
-                                                                style="border: transparent"
-                                                                value="null">
-                                                                {{ post.content }}
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                    <jet-input-error :message="errorFormat(editPostForm.errors)" class="px-2 mb-2 font-semibold" />
-                                                    <div class="w-full mt-2 flex inline-flex">
-                                                        <!-- JOIN REQUESTS -->
-                                                        <div class="flex inline-flex items-center mx-2">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                        <button @click="closeEditAlert(post.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                                                <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                                                </path>
                                                             </svg>
-                                                            <span class="h-3 w-3 ml-1 flex items-center text-base font-medium text-gray-400">{{ post.join_requests.length }}</span>
-                                                        </div>
+                                                        </button>
                                                     </div>
-                                                </div>
-                                                <div class="flex items-center justify-end mt-4">
-                                                    <jet-button @click="editPost(post.id)" class="ml-4 shadow-md" onclick="disabled">
-                                                        Salvar
-                                                    </jet-button>
-                                                </div>
-                                            </div>
 
-                                            <!-- Destroy Post Card -->
-                                            <div :id="`destroy_post_${post.id}_card`" class="hidden shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
-                                                <div class="flex justify-between">
-                                                    <p class="text-gray-500 text-lg font-semibold">Apagar post</p>
-                                                    <button @click="closeDestroyPostCard(post.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                                <div class="shadow-md rounded-2xl p-4 bg-gray-50 w-full my-4">
-                                                    <div v-if="post.idea_id != null">
-                                                        <p class="text-base text-gray-500 dark:text-white ml-2 mb-4 mx-2" style="word-wrap: break-word">
+                                                    <!-- Post Header -->
+                                                    <div v-if="post.idea_id != null" class="ml-2 mb-4 mx-2">
+                                                        <p class="break-all text-base text-gray-500">
                                                             {{ post.user.name.split(' ')[0] }} acabou de ter uma nova ideia...
                                                         </p>
+                                                        <span class="text-gray-400 text-xs">
+                                                            Adicionada via <a :href="route('my-ideas')" class="hover:text-indigo-500"><u>minhas ideias</u></a>
+                                                        </span>
                                                     </div>
-                                                    <div class="flex items-center justify-between mb-6">
+                                                    <div class="flex items-center justify-between mb-4">
                                                         <div class="flex items-center">
-                                                            <img :src="post.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                            <img :src="post.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                             <div class="flex flex-col">
-                                                                <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                <jet-nav-link :href="route('get-userPage', post.user.name.replaceAll(' ', '_'))" class="font-bold text-md text-black dark:text-white ml-2">
                                                                     {{ post.user.name }}
-                                                                </span>
+                                                                </jet-nav-link>
                                                                 <span v-if="post.created_at == post.updated_at" :id="`post_${post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
                                                                     {{ formatDate(new Date().getTime(), new Date(post.created_at).getTime()) }}
                                                                 </span>
@@ -351,10 +150,53 @@
                                                                 </span>
                                                             </div>
                                                         </div>
+                                                        <div v-if="post.user_id == $page.props.user.id" class="flex items-center">
+                                                            <div class="relative">
+                                                                <jet-dropdown width="48">
+                                                                    <template #trigger>
+                                                                        <button class="text-gray-200 hover:text-gray-500">
+                                                                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
+                                                                                <path d="M1088 1248v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z">
+                                                                                </path>
+                                                                            </svg>
+                                                                        </button>
+                                                                    </template>
+
+                                                                    <template #content>
+                                                                        <div 
+                                                                            class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100" 
+                                                                            style="right: -7px; top: -1px">
+                                                                            <div class="block px-4 py-2 text-xs text-gray-400">
+                                                                                Seu post
+                                                                            </div>
+                                                                            <div class="grid grid-cols-1 px-4 pb-3">
+                                                                                <div v-if="!post.idea">
+                                                                                    <button @click="showEditPostCard(post.id)" class="w-full pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-gray-200 border-none">
+                                                                                        <svg xmlns="http://www.w3.org/2000/svg" class="mt-3 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                                                                        </svg>
+                                                                                        <p class="ml-2 my-2">Editar</p>
+                                                                                    </button>
+                                                                                </div>
+                                                                                <div class="mt-3 rounded-2xl text-base border-none">
+                                                                                    <button @click="showDestroyPostCard(post.id)" class="w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-500 hover:text-white border-none">
+                                                                                        <svg xmlns="http://www.w3.org/2000/svg" class="mt-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                                                        </svg>
+                                                                                        <p class="ml-2">Apagar</p>
+                                                                                    </button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </template>
+                                                                </jet-dropdown>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                     
+                                                    <!-- Post body -->
                                                     <div class="flex items-center justify-between space-x-12">
-                                                        <div v-if="post.idea" class="w-full bg-white p-2 rounded-2xl shadow-md">
+                                                        <div v-if="post.idea" class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2">
                                                             <div class="flex inline-flex items-center">
                                                                 <p class="font-bold text-lg ml-2">{{ post.idea.title }}</p>
                                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -369,8 +211,8 @@
                                                             </p>
                                                         </div>
                                                     </div>
-                                                    
-                                                    <div class="w-full mt-2 flex inline-flex">
+
+                                                    <div class="w-full mt-4 mb-2 flex inline-flex">
                                                         <!-- JOIN REQUESTS -->
                                                         <div class="flex inline-flex items-center mx-2">
                                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -379,16 +221,199 @@
                                                             <span class="h-3 w-3 ml-1 flex items-center text-base font-medium text-gray-400">{{ post.join_requests.length }}</span>
                                                         </div>
                                                     </div>
+
+                                                    <!-- Post Interactions Section -->
+                                                    <div class="border-t border-gray-100">
+                                                        <div v-if="post.user_id != $page.props.user.id">
+                                                            <div class="mt-3 grid grid-cols-2 items-center">
+                                                                <div class="mx-1">
+                                                                    <button 
+                                                                        @click="joinRequest(post)" 
+                                                                        class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-green-400"
+                                                                        :id="`post_${post.id}_join_button`">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                                        </svg>
+                                                                        <span class="ml-2 text-white text-xs font-semibold md:text-base">Quero participar</span>
+                                                                    </button>
+                                                                </div>
+                                                                <div class="mx-1">
+                                                                    <button @click="seePost(post.id)" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-indigo-500">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                                        </svg>
+                                                                        <span class="ml-2 text-xs font-semibold md:text-base">Ver informações</span>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div v-else>
+                                                            <div class="mt-3 grid grid-cols-1 items-center">
+                                                                <div class="mx-1">
+                                                                    <button @click="seePost(post.id)" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-indigo-500">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                                        </svg>
+                                                                        <span class="ml-2 text-xs font-semibold md:text-base">Ver informações</span>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <div class="flex items-center justify-end mt-4">
-                                                    <jet-button @click="destroyPost(post.id)" class="ml-4 shadow-md" onclick="disabled">
-                                                        Apagar
-                                                    </jet-button>
+
+                                                <!-- Edit Post Card -->
+                                                <div :id="`edit_post_${post.id}_card`" class="hidden shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
+                                                    <div class="flex justify-between">
+                                                        <p class="text-gray-500 text-lg font-semibold">Editar post</p>
+                                                        <button @click="closeEditPost(post.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                    <div class="shadow-md rounded-2xl p-4 bg-gray-50 w-full my-4">
+                                                        <div class="flex items-center justify-between mb-6">
+                                                            <div class="flex items-center">
+                                                                <img :src="post.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                                <div class="flex flex-col">
+                                                                    <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                        {{ post.user.name }}
+                                                                    </span>
+                                                                    <span v-if="post.created_at == post.updated_at" :id="`post_${post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
+                                                                        {{ formatDate(new Date().getTime(), new Date(post.created_at).getTime()) }}
+                                                                    </span>
+                                                                    <span v-else :id="`post_${post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        {{ formatDate(new Date().getTime(), new Date(post.created_at).getTime()) }} (Editado)
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="flex items-center justify-between mb-4">
+                                                            <div class="w-full rounded-2xl bg-gray-200 flex items-center p-2">
+                                                                <span 
+                                                                    contenteditable="true" 
+                                                                    class="w-full pl-1 outline-none text-gray-600"
+                                                                    :name="`edit_post_${post.id}_content`" 
+                                                                    :id="`edit_post_${post.id}_content`" 
+                                                                    style="border: transparent"
+                                                                    value="null">
+                                                                    {{ post.content }}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                        <jet-input-error :message="errorFormat(editPostForm.errors)" class="px-2 mb-2 font-semibold" />
+                                                        <div class="w-full mt-2 flex inline-flex">
+                                                            <!-- JOIN REQUESTS -->
+                                                            <div class="flex inline-flex items-center mx-2">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                                </svg>
+                                                                <span class="h-3 w-3 ml-1 flex items-center text-base font-medium text-gray-400">{{ post.join_requests.length }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex items-center justify-end mt-4">
+                                                        <jet-button @click="editPost(post.id)" class="ml-4 shadow-md" onclick="disabled">
+                                                            Salvar
+                                                        </jet-button>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Destroy Post Card -->
+                                                <div :id="`destroy_post_${post.id}_card`" class="hidden shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
+                                                    <div class="flex justify-between">
+                                                        <p class="text-gray-500 text-lg font-semibold">Apagar post</p>
+                                                        <button @click="closeDestroyPostCard(post.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                    <div class="shadow-md rounded-2xl p-4 bg-gray-50 w-full my-4">
+                                                        <div v-if="post.idea_id != null">
+                                                            <p class="text-base text-gray-500 dark:text-white ml-2 mb-4 mx-2" style="word-wrap: break-word">
+                                                                {{ post.user.name.split(' ')[0] }} acabou de ter uma nova ideia...
+                                                            </p>
+                                                        </div>
+                                                        <div class="flex items-center justify-between mb-6">
+                                                            <div class="flex items-center">
+                                                                <img :src="post.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                                <div class="flex flex-col">
+                                                                    <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                        {{ post.user.name }}
+                                                                    </span>
+                                                                    <span v-if="post.created_at == post.updated_at" :id="`post_${post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
+                                                                        {{ formatDate(new Date().getTime(), new Date(post.created_at).getTime()) }}
+                                                                    </span>
+                                                                    <span v-else :id="`post_${post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        {{ formatDate(new Date().getTime(), new Date(post.created_at).getTime()) }} (Editado)
+                                                                    </span>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="flex items-center justify-between space-x-12">
+                                                            <div v-if="post.idea" class="w-full bg-white p-2 rounded-2xl shadow-md">
+                                                                <div class="flex inline-flex items-center">
+                                                                    <p class="font-bold text-lg ml-2">{{ post.idea.title }}</p>
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                                    </svg>
+                                                                </div>
+                                                                <p class="ml-2 text-sm">{{ post.idea.content }}</p>
+                                                            </div>
+                                                            <div v-else>
+                                                                <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2">
+                                                                    {{ post.content }}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="w-full mt-2 flex inline-flex">
+                                                            <!-- JOIN REQUESTS -->
+                                                            <div class="flex inline-flex items-center mx-2">
+                                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                                </svg>
+                                                                <span class="h-3 w-3 ml-1 flex items-center text-base font-medium text-gray-400">{{ post.join_requests.length }}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex items-center justify-end mt-4">
+                                                        <jet-button @click="destroyPost(post.id)" class="ml-4 shadow-md" onclick="disabled">
+                                                            Apagar
+                                                        </jet-button>
+                                                    </div>
                                                 </div>
                                             </div>
+                                            <div v-if="recordsLoaded.next_page_url != null">
+                                                <button @click="loadMoreRecords(1)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                            </div>
                                         </div>
-                                        <div v-if="recordsLoaded.next_page_url != null">
-                                            <button @click="loadMoreRecords(1)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                        <div v-else>
+                                            <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                <p class="text-base ml-2 font-semibold">
+                                                    Parece que ninguém teve coragem de expor uma ideia...
+                                                </p>
+                                                <div class="text-gray-500">
+                                                    <div class="mt-2 p-2">
+                                                        <p class="mb-2">Sabe, {{ $page.props.user.name.split(" ")[0] }}... tem momentos na vida em que temos que dar um passo sozinho, para então, outras pessoas se sentirem motivadas e te seguirem.</p>
+                                                    </div>
+                                                    <div class="p-2">
+                                                        <p class="mb-2">Poste uma ideia que você tenha! Não precisa ser uma que mude o mundo, pode ser uma pequena, mas poste. Talvez alguém com uma ideia brilhante esteja sem coragem, com medo de receber críticas, mas acabe postando por você ter "puxado a fila". ;)</p>
+                                                    </div>
+                                                    <div class="p-3 bg-gray-200 rounded-2xl w-full">
+                                                        <p>
+                                                            Você pode postar a sua ideia tanto pelo do campo ali em cima, quanto pela página: 
+                                                            <jet-nav-link :href="route('my-ideas')" class="text-base font-semibold underline">
+                                                                Minhas Ideias.
+                                                            </jet-nav-link>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div v-else-if="$page.props.user.intention == 2">
@@ -800,6 +825,16 @@
                         this.destroyPostActionResponse.post_id = postId
                         this.destroyPostActionResponse.message = response.data.message
                         this.destroyPostActionResponse.color = 'bg-green-400'
+
+                        this.recordsLoaded.data.filter(post => {
+                            if(post.id == postId){
+                                var index = this.recordsLoaded.data.indexOf(post)
+
+                                if(index > -1){
+                                    this.recordsLoaded.data.splice(index, 1)
+                                }
+                            }
+                        })
                     } else {
                         this.destroyPostActionResponse.post_id = postId
                         this.destroyPostActionResponse.message = response.data.errors

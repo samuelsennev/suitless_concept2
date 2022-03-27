@@ -6,7 +6,7 @@
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
                             <div class="w-full mx-2 p-2 mt-12 flex inline-flex items-center">
-                                <jet-nav-link :href="route('show-partners')" class="bg-gray-200 pb-1 rounded-full">
+                                <jet-nav-link :href="route('show-partners')" class="bg-gray-200 p-1 rounded-full">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                                     </svg>
@@ -50,23 +50,10 @@
                                         </div>
                                     </div>
                                     <div v-else>
-                                        <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
-                                            <div class="flex items-center justify-between mb-6">
-                                                <div class="flex items-center">
-                                                    <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
-                                                    <div class="flex flex-col">
-                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
-                                                            Time Suitless
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            
-                                            <div class="flex items-center justify-between mb-4 mx-auto">
-                                                <span class="text-base text-gray-500 text-center">
-                                                    Não consegui encontrar nenhum convite :(
-                                                </span>
-                                            </div>
+                                        <div class="mb-4 mx-auto mt-2">
+                                            <p class="text-base text-gray-500 text-center">
+                                                Não consegui encontrar nenhum convite :(
+                                            </p>
                                         </div>
                                     </div>
                                 </div>

@@ -72,8 +72,11 @@ class FeedController extends Controller
             JoinRequest::where('post_id', '=', $post_id)->delete();
             $post->delete();
 
+            $postCounter = Post::all()->count();
+
             return response()->json([
-                'message' => 'Post excluído! ;)'
+                'message' => 'Post excluído! ;)',
+                'postCounter' => $postCounter
             ], Response::HTTP_OK);
         } else {
             return response()->json([
