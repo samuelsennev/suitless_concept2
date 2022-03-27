@@ -54,7 +54,6 @@ class UserController extends Controller
             ]);
         } elseif($user->id == Auth::user()->id){
             $user->intention = $request->user_intention;
-            $user->foundUsFrom = $request->found_us_from;
 
             $user->save();
         }
