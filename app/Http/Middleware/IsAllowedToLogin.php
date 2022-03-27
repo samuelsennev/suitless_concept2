@@ -23,10 +23,10 @@ class IsAllowedToLogin
             if(!Auth::user()->intention){
                 return Inertia::render('Onboarding');
             }
-            
-            return $next($request);
-        }
 
+            return $next($request);
+        }       
+        
         $usersWaiting = array();
 
         $usersOnRegisterQueue = User::select(

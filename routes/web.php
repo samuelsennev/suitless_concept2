@@ -23,7 +23,6 @@ Route::get('/sobre', [PageController::class, 'welcome'])->name('welcome');
 
 Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(function(){
     Route::get('/', [PageController::class, 'home'])->name('home');
-    Route::get('/onboarding', [PageController::class, 'onboarding']);
     
     Route::get('/post/{post_id}', [PageController::class, 'seePost'])->name('seePost');
 
