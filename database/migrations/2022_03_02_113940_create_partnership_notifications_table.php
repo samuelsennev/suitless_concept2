@@ -24,7 +24,6 @@ return new class extends Migration
 
             $table->foreign('user_from')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('user_to')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('partnership_id')->references('id')->on('partnertships')->onDelete('cascade');
         });
     }
 
