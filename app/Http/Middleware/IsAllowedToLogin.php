@@ -22,9 +22,9 @@ class IsAllowedToLogin
         if(Auth::check() AND Auth::user()->isAllowedToLogin == 1){
             if(!Auth::user()->intention){
                 return Inertia::render('Onboarding');
-            } else {
-                return $next($request);
             }
+            
+            return $next($request);
         }
 
         $usersWaiting = array();
