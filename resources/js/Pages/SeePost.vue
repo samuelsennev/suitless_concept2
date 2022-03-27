@@ -4,19 +4,18 @@
             <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 mt-10 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="w-full mx-2 p-2 mt-12 flex inline-flex items-center">
-                                <jet-nav-link :href="route('home')" class="bg-gray-200 p-1 rounded-full">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                                    </svg>
-                                </jet-nav-link>
-                            </div>
+                        <div class="pb-3 mt-12 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col">
                                 <div class="grid grid-cols-1 mt-12">
+                                    <div class="w-full mx-2 p-2 mt-12 flex inline-flex items-center">
+                                        <button @click="redirectBack()" class="bg-gray-200 p-1 rounded-full">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                            </svg>
+                                        </button>
+                                    </div>
                                     <div class="flex flex-col flex-wrap sm:flex-row">
-                                        <div class="w-full mt-3 mt-10">
-
+                                        <div class="w-full mt-3 mt-4">
                                             <!-- POST FOUND -->
                                             <div class="mb-4 mx-2">
                                                 <div v-if="postFound">
@@ -487,6 +486,11 @@
                         return Math.round(elapsed/msPerYear) + ' ano atrás'
                     }
                 }
+            },
+
+            redirectBack(){
+                var previousPage = window.history.back();
+                Inertia.get(previousPage)
             },
 
             // Edit Post Section
