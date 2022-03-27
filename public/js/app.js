@@ -23760,7 +23760,7 @@ __webpack_require__.r(__webpack_exports__);
 
           _this.closeAddCard();
 
-          _this.ideasLoaded.data.unshift(response.data.idea);
+          _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_9__.Inertia.get(route('my-ideas'));
         } else {
           _this.storeIdeaResponse.errors = response.data.errors;
         }

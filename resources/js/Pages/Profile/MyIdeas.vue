@@ -556,7 +556,7 @@
                         document.getElementById('idea_showable').value = '0'
     
                         this.closeAddCard()
-                        this.ideasLoaded.data.unshift(response.data.idea)
+                        Inertia.get(route('my-ideas'))
                     } else {
                         this.storeIdeaResponse.errors = response.data.errors
                     }
