@@ -63,10 +63,10 @@
 
                                         <!-- PARTNERS FOUND CARD -->
                                         <div id="partnersFound">
+                                            <p v-if="searchPartnerMessage.message" class="w-full px-2 mx-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                                {{ searchPartnerMessage.message }}
+                                            </p>
                                             <div v-if="partnersFound.length > 0">
-                                                <p v-if="searchPartnerMessage.message" class="w-full px-2 mx-2 flex items-center font-semibold text-md text-gray-500 mb-1">
-                                                    {{ searchPartnerMessage.message }}
-                                                </p>
                                                 <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 mb-4">
                                                     <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" class="w-full" target="_blank">
                                                         <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
