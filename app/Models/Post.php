@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Notification\PostNotification;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,10 +12,15 @@ class Post extends Model
 
     protected $fillable = [
         'content',
+        'updated_at'
+    ];
+
+    protected $guarded = [
+        'id',
         'user_id',
         'forum_id',
-        'created_at',
-        'updated_at'
+        'idea_id',
+        'created_at'
     ];
 
     public function forum(){
@@ -25,15 +31,16 @@ class Post extends Model
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
-    // public function likes(){
-    //     return $this->hasMany(Like::class, 'post_id', 'id');
-    // }
-
-    public function comments(){
-        return $this->hasMany(Comment::class, 'post_id', 'id');
+    public function idea(){
+        return $this->belongsTo(Idea::class, 'idea_id', 'id');
     }
 
-    public function paginated_comments(){
-        return $this->comments()->paginate(3);
+    public function join_requests(){
+        return $this->hasMany(JoinRequest::class, 'post_id', 'id');
     }
+
+    public function notifications(){
+        return $this->hasMany(PostNotification::class, 'post_id', 'id');
+    }
+        
 }

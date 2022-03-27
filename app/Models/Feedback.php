@@ -10,13 +10,17 @@ class Feedback extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_from',
         'experience',
         'about_finder',
         'about_partners',
         'finder_result',
         'about_chat',
         'recommendation',
+    ];
+
+    protected $guarded = [
+        'id',
+        'user_from',
     ];
 
     public function user()

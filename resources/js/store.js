@@ -3,7 +3,7 @@ import Vuex from 'vuex'
 import createPersistedState from 'vuex-persistedstate'
 
 /**
- * Set up the user_from when a message is sent.
+ * Set up the user_logged
  */
 export default new Vuex.Store({
     state: {

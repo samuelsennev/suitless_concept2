@@ -10,12 +10,16 @@ class UserExperience extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
         'locale',
         'experience',
         'experience_date',
-        'created_at',
         'updated_at'
+    ];
+
+    protected $guarded = [
+        'id',
+        'user_id',
+        'created_at'
     ];
 
     public function user()

@@ -6,7 +6,6 @@ use App\Http\Controllers\Admin\Api\AdminController;
 use App\Http\Controllers\Admin\Web\PageController as AdminPageController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\PageController;
-use App\Http\Controllers\Web\SearchController;
 use App\Http\Controllers\Web\UserController;
 
 /*
@@ -24,13 +23,13 @@ Route::get('/sobre', [PageController::class, 'welcome'])->name('welcome');
 
 Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(function(){
     Route::get('/', [PageController::class, 'home'])->name('home');
+    Route::get('/onboarding', [PageController::class, 'onboarding']);
+    
     Route::get('/post/{post_id}', [PageController::class, 'seePost'])->name('seePost');
 
     Route::get('/conversas', [PageController::class, 'chat'])->name('chat');
 
     Route::get('/encontrar', [PageController::class, 'findPartner'])->name('find-partners');
-
-    Route::get('/foruns', [PageController::class, 'forumPage'])->name('forum');
 
     Route::prefix('usuario')->group(function(){
         Route::get('/{userName}', [PageController::class, 'getUserPage'])->name('get-userPage');
@@ -50,6 +49,8 @@ Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(funct
 
     Route::get('/sugestoes', [PageController::class, 'getSuggestionsPage'])->name('get-suggestionsPage');
     Route::get('/nos-avalie', [PageController::class, 'getFeedbackPage'])->name('get-feedbackPage');
+
+    Route::get('/feed/notificacoes', [PageController::class, 'getFeedNotificationsPage'])->name('get-notificationsPage');
 });
 
 Route::prefix('admin')->middleware(['verified', 'auth:sanctum', 'admin'])->group(function(){

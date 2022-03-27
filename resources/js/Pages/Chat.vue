@@ -4,8 +4,8 @@
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-10 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="flex flex-col mt-6">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col mt-12">
                                 <div class="grid grid-cols-1 mb-6">
                                     <div v-if="usersLoaded.data.length > 0">
                                         <div id="searchDiv">
@@ -107,15 +107,14 @@
                                             </div>
                                         </div>
 
-                                        <!-- CHAT ITSELF -->
-                                        <div class="w-full rounded-2xl flex flex-col -mb-1" id="messageBox" style="display: none">
+                                        <!-- <div class="w-full rounded-2xl flex flex-col -mb-1" id="messageBox" style="display: none">
                                             <button @click="exitChat()" class="font-semibold mb-2">
                                                 <p class="float-left bg-gray-200 rounded-2xl shadow-md hover:bg-gray-300 p-2">Voltar</p>
                                             </button>
                                             <div v-if="this.userActive != null" class="mt-3 w-full">
                                                 <div class="shadow-t-md rounded-t-2xl p-3 bg-white dark:bg-gray-700 w-full">
                                                     <div class="flex items-center justify-between">
-                                                        <a :href="route('get-userPage', this.userActive.name.replaceAll(' ', '_'))" target="_blank">
+                                                        <jet-nav-link :href="route('get-userPage', this.userActive.name.replaceAll(' ', '_'))" target="_blank">
                                                             <div class="flex items-center">
                                                                 <img :src="this.userActive.profile_photo_url" :alt="this.userActive.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                                 <div class="flex flex-col">
@@ -124,7 +123,7 @@
                                                                     </span>
                                                                 </div>
                                                             </div>
-                                                        </a>
+                                                        </jet-nav-link>
                                                         <div v-if="this.userActive.role != null">
                                                             <div class="flex items-center">
                                                                 <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base">
@@ -135,7 +134,6 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <!-- Messages -->
                                             <div class="messages w-full flex flex-col bg-white border-t border-gray-200 overflow-y-auto p-6 overflow-y-auto overflow-hidden">
                                                 <div 
                                                     v-for="message in messages" :key="message.id"
@@ -149,8 +147,6 @@
                                                     <span class="block mt-1 text-xs text-gray-400">{{ formatDate(message.created_at) }}</span>
                                                 </div>
                                             </div>
-
-                                            <!-- SEND MESSAGE FORM -->
                                             <div v-if="userActive" class="w-full bg-white p-3 rounded-b-2xl shadow-md border-t border-gray-200">
                                                 <span class="mb-3 text-red-400 font-semibold">{{ error.message }}</span>
                                                 <form v-on:submit.prevent="sendMessage">
@@ -164,7 +160,7 @@
                                                     </div>
                                                 </form>
                                             </div>
-                                        </div>
+                                        </div> -->
                                     </div>
                                     <div v-else>
                                         <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
@@ -177,7 +173,7 @@
                                                                     Você não tem nenhuma parceria :(
                                                                 </p>
                                                                 <hr class="my-2">
-                                                                <p class="text-sm mt-3 text-gray-400">Entre em <a :href="route('find-partners')" style="color: #FF7247">encontrar parceiros</a>, procure por alguém, envie um pedido de parceria e acelera!</p>
+                                                                <p class="text-sm mt-3 text-gray-400">Entre em <jet-nav-link :href="route('find-partners')" style="color: #FF7247">encontrar parceiros</jet-nav-link>, procure por alguém, envie um pedido de parceria e acelera!</p>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -198,6 +194,7 @@
 <script>
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
+    import JetNavLink from '@/Jetstream/NavLink.vue'
     import axios from 'axios'
     import moment from 'moment';
     import store from '../store';
@@ -205,6 +202,7 @@
     export default defineComponent({
         components: {
             AppLayout,
+            JetNavLink
         },
 
         props: {
@@ -308,10 +306,14 @@
                         this.usersLoaded.data.forEach((user) => {
                             axios.get(route('api.getUserLastMessage', user.id)).then(response => {
                                 if(response.data.last_message != null){
+                                    if(response.data.last_message.content.length > 30){
+                                        response.data.last_message.content = response.data.last_message.content.slice(0, 10) + "..."
+                                    }
+
                                     if(response.data.last_message.user_from == user.id){
                                         user.last_message = response.data.last_message.content
                                     } else {
-                                        user.last_message = "Você: " + response.data.last_message.content
+                                        user.last_message = "Você: " + response.data.last_message.content.slice(0, 10) + "..."
                                     }
                                 } else {
                                     user.last_message = `Dê um oi para ${user.name}!`
@@ -456,6 +458,10 @@
             this.usersLoaded.data.forEach((user) => {
                 axios.get(route('api.getUserLastMessage', user.id)).then(response => {
                     if(response.data.last_message != null){
+                        if(response.data.last_message.content.length > 30){
+                            response.data.last_message.content = response.data.last_message.content.slice(0, 10) + "..."
+                        }
+
                         if(response.data.last_message.user_from == user.id){
                             user.last_message = response.data.last_message.content
                             user.last_message_created_at = response.data.last_message.created_at
@@ -500,10 +506,15 @@
                             }
                         })
 
+                        if(e.message.content.length > 30){
+                            e.message.content = e.message.content.splice(0, 30) + "..."
+                        }
+
                         if(user) {
                             await axios.post(route('api.storeChatNotification'), {
                                 'user_from': user[0].id,
                                 'user_to': this.user.id,
+                                'chat_message': e.message.content
                             }).then(response => {
                                 user[0].last_notification = response.data.last_notification
                             });
@@ -554,10 +565,15 @@
                             }
                         })
 
+                        if(e.message.content.length > 30){
+                            e.message.content = e.message.content.splice(0, 30) + "..."
+                        }
+
                         if(user) {
                             await axios.post(route('api.storeChatNotification'), {
                                 'user_from': user[0].id,
                                 'user_to': this.user.id,
+                                'chat_message': e.message.content
                             }).then(response => {
                                 user[0].last_notification = response.data.last_notification
                             });
@@ -587,10 +603,15 @@
                         }
                     })
 
+                    if(e.message.content.length > 30){
+                        e.message.content = e.message.content.splice(0, 30) + "..."
+                    }
+
                     if(user) {
                         await axios.post(route('api.storeChatNotification'), {
                             'user_from': user[0].id,
                             'user_to': this.user.id,
+                            'chat_message': e.message.content
                         }).then(response => {
                             user[0].last_notification = response.data.last_notification
                         });

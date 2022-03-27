@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Notification;
+use App\Models\Notification\PartnershipNotification;
 use App\Models\Partnership;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -47,38 +47,7 @@ class PartnershipController extends Controller
         }
     }
 
-    // public function store($userId){
-    //     $user = User::find($userId);
-
-    //     if($user){
-    //         $partnership = new Partnership();
-    //         $partnership->user_from = Auth::user()->id;
-    //         $partnership->user_to = $userId;
-    //         $partnership->status = 1;
-
-    //         $partnership->save();
-
-    //         $notification = new Notification();
-    //         $notification->user_from = Auth::user()->id;
-    //         $notification->user_to = $userId;
-    //         $notification->content = 'partner request';
-
-    //         $notification->save();
-
-    //         return response()->json([
-    //             'success' => [
-    //                 'message' => 'É assim que parcerias se iniciam... com um convite ;)',
-    //                 'partnershipId' => $partnership->id
-    //             ]
-    //         ]);
-    //     } else {
-    //         return response()->json([
-    //             'error' => [
-    //                 'message' => 'Esse usuário não existe...'
-    //             ]
-    //         ], Response::HTTP_OK);
-    //     }
-    // }
+    // Store partnership function is inside Web/UserController because it redirects back to the user's page... (API Impossible)
 
     public function update($partnershipId){
         $partnership = Partnership::find($partnershipId);
@@ -87,7 +56,7 @@ class PartnershipController extends Controller
             $partnership->status = 0;
             $partnership->save();
 
-            Notification::where('partnership_id', '=', $partnershipId)->delete();
+            PartnershipNotification::where('partnership_id', '=', $partnershipId)->delete();
 
             return response()->json([
                 'success' => [
@@ -105,6 +74,7 @@ class PartnershipController extends Controller
 
     public function destroy($partnershipId){
         $partnership = Partnership::find($partnershipId);
+        $partnershipNotification = PartnershipNotification::where('partnership_id', '=', $partnershipId)->delete();
 
         if($partnership){
             $partnership->delete();

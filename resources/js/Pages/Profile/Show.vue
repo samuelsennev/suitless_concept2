@@ -1,8 +1,8 @@
 <template>
     <app-layout title="Profile">
-        <div class="max-w-7xl mx-auto px-2 py-10 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto pt-14 px-2 py-10 sm:px-6 lg:px-8">
             <div v-if="$page.props.jetstream.canUpdateProfileInformation">
-                <update-profile-information-form :user="$page.props.user" class="mt-10"/>
+                <update-profile-information-form :user="$page.props.user" class="mt-20"/>
 
                 <jet-section-border />
             </div>

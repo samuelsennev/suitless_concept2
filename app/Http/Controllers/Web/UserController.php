@@ -30,14 +30,6 @@ class UserController extends Controller
 
             $partnership->save();
 
-            $notification = new Notification();
-            $notification->user_from = Auth::user()->id;
-            $notification->user_to = $userId;
-            $notification->partnership_id = $partnership->id;
-            $notification->content = 'partner request';
-
-            $notification->save();
-
             $user_name = explode(" ", $user->name);
             $user_name = implode("_", $user_name);
 

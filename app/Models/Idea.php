@@ -10,15 +10,23 @@ class Idea extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id',
         'title',
         'content',
         'showable',
-        'created_at',
         'updated_at'
+    ];
+
+    protected $guarded = [
+        'id',
+        'user_id',
+        'created_at',
     ];
 
     public function user(){
         return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    public function post(){
+        return $this->hasOne(Post::class, 'idea_id', 'id');
     }
 }

@@ -1,11 +1,11 @@
 <template>
     <app-layout title="Meu Perfil">
-        <div class="max-w-lg mx-auto mt-4">
+        <div class="max-w-lg mx-auto">
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-3 mt-10 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="flex flex-col mt-8">
+                        <div class="pb-3 mb-6 pt-3 mt-20 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col mt-12">
                                 <div class="shadow-md rounded-2xl mb-3 p-3 bg-white dark:bg-gray-700 mx-2">
                                     <div class="w-full">
                                         <div class="flex items-center">
@@ -15,7 +15,7 @@
                                                     {{ user.name }}
                                                 </span>
                                                 <div v-if="user.role != null">
-                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                    <span class="text-sm text-gray-500 dark:text-white ml-3">
                                                         {{ user.role }}
                                                     </span>
                                                 </div>
@@ -177,7 +177,7 @@
                                             </div>
 
                                             <!-- Experience Header -->
-                                            <div class="flex items-center justify-between mb-6">
+                                            <div class="flex items-center justify-between mb-4">
                                                 <div class="flex items-center">
                                                     <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                     <div class="flex flex-col">
@@ -438,6 +438,8 @@
                                                 </svg>
                                             </button>
                                         </div>
+
+                                        <!-- Graduation -->
                                         <div :id="`graduation_${graduation.id}_card`" class="shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
                                             <!-- Alert "Edit Post" -->
                                             <div v-if="editGradActionResponse.message && editGradActionResponse.graduation_id == graduation.id" 
@@ -459,9 +461,9 @@
                                             </div>
 
                                             <!-- Graduation Header -->
-                                            <div class="flex items-center justify-between mb-6">
+                                            <div class="flex items-center justify-between mb-2">
                                                 <div class="flex items-center">
-                                                    <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                    <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                     <div class="flex flex-col">
                                                         <span class="font-bold text-md text-black dark:text-white ml-2">
                                                             {{ user.name }}
@@ -517,9 +519,9 @@
                                             </div>
                                             
                                             <!-- Graduation body -->
-                                            <div class="flex items-center justify-between mb-4 space-x-12">
+                                            <div class="flex items-center justify-between space-x-12">
                                                 <div class="flex flex-col">
-                                                    <span class="font-bold text-base text-black dark:text-white ml-2">
+                                                    <span class="font-bold text-lg text-black dark:text-white ml-2">
                                                         {{ graduation.course }}
                                                     </span>
                                                     <span class="text-sm text-gray-500 dark:text-white ml-2">
@@ -647,6 +649,78 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                <!-- IDEAS SECTION -->
+                                <hr class="border border-gray-100">
+                                <div class="w-full ml-4">
+                                    <p class="text-base dark:text-white">
+                                        Ideias
+                                    </p>
+                                </div>
+                                <!-- Ideas -->
+                                <div v-for="idea in user.ideas" :key="idea.id" class="shadow-md rounded-2xl my-2 p-3 bg-white dark:bg-gray-700 mx-2">
+                                    <!-- Ideas Header -->
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div class="flex items-center">
+                                            <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                            <div class="flex flex-col">
+                                                <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                    {{ user.name }}
+                                                </span>
+                                                <span v-if="idea.created_at == idea.updated_at" :id="`user_idea_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                    {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }}
+                                                </span>
+                                                <span v-else :id="`user_idea_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                    {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }} (Editado)
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Idea body -->
+                                    <div class="flex items-center justify-between space-x-10">
+                                        <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md">
+                                            <div class="flex inline-flex items-center">
+                                                <p class="font-bold text-lg ml-2">{{ idea.title }}</p>
+                                                <div v-if="idea.showable == 0">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                    </svg>
+                                                </div>
+                                                <div v-else>
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                            <p class="ml-2 text-sm">{{ idea.content }}</p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Join requests -->
+                                    <div v-if="idea.post">
+                                        <div class="w-full mt-4 mb-2 flex inline-flex">
+                                            <div class="flex inline-flex items-center mx-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                <span class="h-3 w-3 mt-1 ml-1 flex items-center text-base font-medium text-gray-400">{{ idea.post.join_requests.length }}</span>
+                                            </div>
+                                        </div>
+                                        <div class="border-t border-gray-100 mt-2"> 
+                                            <div class="mt-3 grid grid-cols-1 items-center">
+                                                <div class="mx-1">
+                                                    <button @click="seePost(idea.post.id)" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-indigo-500">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                        </svg>
+                                                        <span class="ml-2 text-xs font-semibold md:text-sm">Ver informações</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -664,6 +738,7 @@
     import JetDropdown from '@/Jetstream/Dropdown.vue'
     import JetButton from '@/Jetstream/Button.vue'
     import axios from 'axios';
+    import { Inertia } from '@inertiajs/inertia';
 
     export default defineComponent({
         components: {
@@ -1130,6 +1205,10 @@
                     this.destroyGradActionResponse.color = ''
                 }, 150);
             },
+
+            seePost(postId){
+                Inertia.get(route('seePost', postId))
+            }
         },
         
         mounted() {

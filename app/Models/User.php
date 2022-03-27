@@ -27,16 +27,15 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $fillable = [
         'name',
-        'email',
+        // 'email',
         'bio',
         'role',
-        'phone',
-        'birthday',
-        'password',
+        'intention',
+        'foundUsFrom',
+        // 'phone',
+        // 'birthday',
         'profile_photo_path',
-        'email_verified_at',
-        'isAdmin',
-        'isAllowedToLogin'
+        // 'email_verified_at',
     ];
 
     /**
@@ -54,10 +53,15 @@ class User extends Authenticatable implements MustVerifyEmail
         'stripe_id',
         'trial_ends_at',
         'current_team_id',
-        // 'email',
-        // 'birthday',
-        // 'created_at',
-        // 'updated_at',
+        'email',
+        'phone',
+        'birthday',
+        'created_at',
+        'updated_at',
+    ];
+
+    protected $guarded = [
+        'id'
     ];
 
     /**
@@ -99,8 +103,8 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Post::class, 'user_id', 'id');
     }
 
-    public function post_comments(){
-        return $this->hasMany(Comment::class, 'user_id', 'id');
+    public function post_join_requests(){
+        return $this->hasMany(Like::class, 'user_id', 'id');
     }
 
     public function friendsLinks() {
@@ -112,7 +116,7 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     public function notifications() {
-        return $this->hasMany(Notification::class, 'user_from' || 'user_to', 'id');
+        return $this->hasMany(Notification::class, 'user_to', 'id');
     }
 
     public function partnerships() {

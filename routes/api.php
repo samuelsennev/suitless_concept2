@@ -40,7 +40,11 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
 Route::middleware('auth:sanctum')->group(function(){
     Route::prefix('users')->group(function(){
         Route::get('/me', [UserController::class, 'me'])->name('api.getMe');
+        
         Route::get('/{user}', [UserController::class, 'show'])->name('api.showUsers');
+
+        Route::post('/{user}/salvar-intencao', [UserController::class, 'storeIntention'])->name('api.store-intention');
+        Route::put('/{user}/editar-intencao', [UserController::class, 'updateIntention'])->name('api.update-intention');
     
         // LINK
         Route::post('/{user}/link/criar/', [LinkController::class, 'storeLink'])->name('api.generateLink');
@@ -69,7 +73,7 @@ Route::middleware('auth:sanctum')->group(function(){
         Route::delete('/destroy/{occupationArea}', [UserController::class, 'destroyOccupationArea'])->name('api.destroyOccupation');
     });
     
-    Route::prefix('parceria')->group(function (){
+    Route::prefix('partnership')->group(function (){
         Route::post('/status/{userId}', [PartnershipController::class, 'getPartnership'])->name('api.getPartnership');
         Route::post('/enviar-convite/{userId}', [PartnershipController::class, 'store'])->name('api.sendInvite');
         Route::post('/aceitar/{partnershipId}', [PartnershipController::class, 'update'])->name('api.updatePartnership');
@@ -93,21 +97,28 @@ Route::middleware('auth:sanctum')->group(function(){
     
         // CHAT MESSAGES
         Route::prefix('messages')->group(function(){
-            Route::get('/notifications', [MessageController::class, 'getNotifications'])->name('api.getNotifications');
+            Route::get('/notifications', [NotificationController::class, 'getChatNotific'])->name('api.getNotifications');
             Route::get('/{user}', [MessageController::class, 'listMessages'])->name('api.getMessages');
             Route::get('/ultima-mensagem/{user}', [MessageController::class, 'lastMessages'])->name('api.getUserLastMessage');
             Route::post('/store', [MessageController::class, 'store'])->name('api.storeMessage');
         });
     });
 
+    // FEED NOTIFICATION
     Route::prefix('feed')->group(function(){
         Route::prefix('post')->group(function(){
             Route::post('/salvar', [FeedController::class, 'storePost'])->name('api.feed.storePost');
             Route::put('/editar/{post_id}', [FeedController::class, 'editPost'])->name('api.feed.editPost');
             Route::delete('/apagar/{post_id}', [FeedController::class, 'destroyPost'])->name('api.feed.destroyPost');
 
-            Route::post('/{post_id}/comentar', [FeedController::class, 'storeComment'])->name('api.feed.storeComment');
+            Route::post('/{post_id}/solicitar/participacao', [FeedController::class, 'joinRequest'])->name('api.feed.joinRequest');
         });
+        
+        Route::post('/solicitacao/participar/notification', [NotificationController::class, 'storeJoinRequestNotification'])->name('api.feed.storeJoinRequestNotification');
+        Route::delete('/solicitação/participar/{like_id}/notification/destroy', [NotificationController::class, 'destroyJoinRequestNotification'])->name('api.feed.destroyJoinRequestNotification');
+        
+        Route::get('/usuario/{user_id}/notifications', [NotificationController::class, 'getFeedNotification'])->name('api.getFeedNotification');
+        Route::post('/notificacao/{notification}/lida', [NotificationController::class, 'readNotification'])->name('api.readNotification');
     });
 
     Route::prefix('ideia')->group(function(){
@@ -118,7 +129,6 @@ Route::middleware('auth:sanctum')->group(function(){
 
     // FIND PARTNER FEATURE
     Route::post('/buscar/pessoas', [SearchController::class, 'search'])->name('api.search');
-    Route::post('/navbar/buscar/pessoas', [SearchController::class, 'navSearch'])->name('api.navSearch');
 
     // SUGGESTIONS
     Route::post('/sugestao/salvar', [SuggestionController::class, 'store'])->name('api.storeSuggestion');

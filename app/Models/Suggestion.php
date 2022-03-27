@@ -10,8 +10,12 @@ class Suggestion extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_from',
         'suggestion'
+    ];
+
+    protected $guarded = [
+        'id',
+        'user_from',
     ];
 
     public function user()

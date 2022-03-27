@@ -20,6 +20,8 @@ class RouteServiceProvider extends ServiceProvider
      */
     public const HOME = '/';
 
+    public const ONBOARDING = '/onboarding';
+
     /**
      * The controller namespace for the application.
      *

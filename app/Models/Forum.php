@@ -11,8 +11,12 @@ class Forum extends Model
 
     protected $fillable = [
         'name',
+    ];
+    
+    protected $guarded = [
+        'id',
         'user_id',
-        'created_at'
+        'created_at',
     ];
 
     public function user(){

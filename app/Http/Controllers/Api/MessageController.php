@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Events\Chat\SendMessage;
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\Controller; 
 use App\Models\Message;
 use App\Models\Notification;
 use App\Models\Partnership;
@@ -77,14 +77,6 @@ class MessageController extends Controller
         }
     }
 
-    public function getNotifications(){
-        $chat_notification = Notification::select('user_from', 'created_at')->where('user_to', '=', Auth::user()->id)->where('content', '=', 'chat')->get();
-        
-        return response()->json([
-            'chat_notification' => $chat_notification,
-        ], Response::HTTP_OK);
-    }
-
     /**
      * Display a listing of the resource.
      *
@@ -111,10 +103,12 @@ class MessageController extends Controller
             $message = new Message();
             $message->user_from = Auth::user()->id;
             $message->user_to = $request->user_to;
-            $message->content = filter_var($request->content, FILTER_SANITIZE_STRIPPED);
+            $message->content = $request->content;
             $message->save();
+
+            $user = User::find($request->user_to);
     
-            Event::dispatch(new SendMessage($message, $request->user_to));
+            Event::dispatch(new SendMessage($message, $user));
         }
     }
 

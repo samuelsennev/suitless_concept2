@@ -4,13 +4,13 @@
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-10 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="w-full mx-2 p-2 mt-8 flex inline-flex items-center">
-                                <a :href="route('get-userPage', userFound.name.replaceAll(' ', '_'))" class="bg-gray-200 p-2 rounded-2xl">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="w-full mx-2 p-2 mt-12 flex inline-flex items-center">
+                                <jet-nav-link :href="route('get-userPage', userFound.name.replaceAll(' ', '_'))" class="bg-gray-200 p-1 rounded-full">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                                     </svg>
-                                </a>
+                                </jet-nav-link>
                             </div>
                             <div class="flex flex-col">
                                 <div class="w-full mb-2 flex inline-flex items-center text-base font-semibold text-gray-600">
@@ -97,6 +97,7 @@
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetInputError from '@/Jetstream/InputError.vue'
+    import JetNavLink from '@/Jetstream/NavLink.vue'
     import JetButton from '@/Jetstream/Button.vue'
     import { Link } from '@inertiajs/inertia-vue3'
     import moment from 'moment';
@@ -106,6 +107,7 @@
             AppLayout,
             JetApplicationLogo,
             JetInputError,
+            JetNavLink,
             JetButton,
             Link,
         },
@@ -132,7 +134,13 @@
                     this.sendInviteForm.error = 'Esse campo precisa ser preenchido'
                 } else {
                     this.sendInviteForm.post(this.route('sendInvite', this.userFound.id), {
-                        onFinish: () => this.sendInviteForm.reset(),
+                        onFinish: () => {
+                            this.sendInviteForm.reset()
+
+                            axios.post(route('api.storePartnerNotification'), {
+                                user_to: this.userFound.id,
+                            })
+                        }
                     })
                 }
             },

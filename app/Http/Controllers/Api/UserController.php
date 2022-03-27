@@ -9,7 +9,6 @@ use App\Models\UserGraduation;
 use App\Models\UserOccupationArea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;
@@ -26,10 +25,45 @@ class UserController extends Controller
         ], Response::HTTP_OK);
     }
 
+    public function storeIntention(User $user, Request $request){
+        $errors = Validator::make($request->all(), [
+            'user_intention' => ['required', 'string', 'max:100'],
+            'found_us_from' => ['required', 'string', 'max:255'],
+        ])->errors();
+
+        if(json_decode($errors) != []){
+            return response()->json([
+                'errors' => $errors
+            ]);
+        } elseif($user->id == Auth::user()->id){
+            $user->intention = $request->user_intention;
+            $user->foundUsFrom = $request->found_us_from;
+
+            $user->save();
+        }
+    }
+
+    public function updateIntention(User $user, Request $request){
+        $error = Validator::make($request->all(), [
+            'user_intention' => ['required', 'string', 'max:100'],
+        ])->errors();
+
+        if(json_decode($error) != []){
+            return response()->json([
+                'error' => $error
+            ]);
+        } elseif($user->id == Auth::user()->id){
+            $user->intention = $request->user_intention;
+            $user->foundUsFrom = $request->found_us_from;
+
+            $user->save();
+        }
+    }
+
     public function show(User $user)
     {
         return response()->json(['user' => $user], Response::HTTP_OK);
-    }
+    }        
 
     // EXPERIENCE SECTION
     public function getExp() {

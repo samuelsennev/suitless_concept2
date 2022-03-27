@@ -1,18 +1,23 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Notification;
 
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Notification extends Model
+class ChatNotification extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'user_from', 
-        'user_to', 
         'content'
+    ];
+
+    protected $guarded = [
+        'id',
+        'user_from',
+        'user_to',
     ];
 
     public function user()

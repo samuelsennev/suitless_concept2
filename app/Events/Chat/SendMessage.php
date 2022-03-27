@@ -3,6 +3,7 @@
 namespace App\Events\Chat;
 
 use App\Models\Message;
+use App\Models\User;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
 use Illuminate\Broadcasting\PresenceChannel;
@@ -23,10 +24,10 @@ class SendMessage implements ShouldBroadcast
      *
      * @return void
      */
-    public function __construct(Message $message, int $user_to)
+    public function __construct(Message $message, User $user_to)
     {
         $this->message = $message;
-        $this->user_to = $user_to;
+        $this->user_to = $user_to->id;
     }
 
     /**

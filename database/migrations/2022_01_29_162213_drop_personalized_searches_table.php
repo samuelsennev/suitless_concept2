@@ -13,7 +13,7 @@ class DropPersonalizedSearchesTable extends Migration
      */
     public function up()
     {
-        Schema::dropIfExists('personalized_searches');
+        Schema::dropIfExists('personalized_searches'); 
     }
 
     /**

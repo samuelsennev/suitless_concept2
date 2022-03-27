@@ -4,8 +4,8 @@
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-10 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="flex flex-col mt-8">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col mt-12">
                                 <div class="grid grid-cols-1">
                                     <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">

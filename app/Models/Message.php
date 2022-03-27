@@ -10,9 +10,13 @@ class Message extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_from', 
-        'user_to', 
         'content',
+    ];
+
+    protected $guarded = [
+        'id',
+        'user_from',
+        'user_to',
         'partnership_id'
     ];
 

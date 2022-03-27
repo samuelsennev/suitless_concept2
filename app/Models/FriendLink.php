@@ -10,9 +10,13 @@ class FriendLink extends Model
     use HasFactory;
 
     protected $fillable = [
+        'status'
+    ];
+
+    protected $guarded = [
+        'id',
         'user_from',
         'url',
-        'status'
     ];
 
     public function user()

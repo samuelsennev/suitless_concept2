@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Comment;
+use App\Models\JoinRequest;
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -28,7 +29,7 @@ class FeedController extends Controller
             $post->forum_id = 1;
             $post->save();
 
-            $post->push([$post->user, $post->comments]);
+            $post->push([$post->user, $post->join_requests]);
 
             return response()->json([
                 'post' => $post
@@ -66,9 +67,9 @@ class FeedController extends Controller
 
     public function destroyPost($post_id){
         $post = Post::where('id', '=', $post_id)->where('user_id', '=', Auth::user()->id)->first();
-
+        
         if($post){
-            Comment::where('post_id', '=', $post_id)->delete();
+            JoinRequest::where('post_id', '=', $post_id)->delete();
             $post->delete();
 
             return response()->json([
@@ -81,33 +82,53 @@ class FeedController extends Controller
         }
     }
 
-    // public function likePost($post_id){
-
-    // }
-
-    public function storeComment(Request $request, $post_id){
-        $post = Post::find($post_id)->get();
+    public function joinRequest($post_id){
+        $post = Post::with(
+            'user'
+        )->select(
+            'id',
+            'user_id'
+        )->where(
+            'id', '=', $post_id
+        )->first();
 
         if($post){
-            $comment = new Comment();
-            $comment->post_id = $post_id;
-            $comment->user_id = Auth::user()->id;
-            $comment->content = $request->content;
-            $comment->save();
+            $joinRequest = JoinRequest::with(
+                'user'
+            )->select(
+                'id'
+            )->where(
+                'post_id', '=', $post_id
+            )->where(
+                'user_id', '=', Auth::id()
+            )->first();
 
-            $comment->user = Auth::user();
+            if($joinRequest){
+                $joinRequest->delete();
 
+                return response()->json([
+                    'cancelJoinRequest' => 'Pedido cancelado!',
+                    'join_request_updated' => $joinRequest,
+                ], Response::HTTP_OK);
+
+            } else {
+                $joinRequest = new JoinRequest();
+                $joinRequest->post_id = $post_id;
+                $joinRequest->user_id = Auth::user()->id;
+    
+                $joinRequest->save();
+                
+                $joinRequest->setAttribute('user', $joinRequest->user);
+    
+                return response()->json([
+                    'joinRequest' => 'Pedido feito!',
+                    'join_request_updated' => $joinRequest
+                ], Response::HTTP_OK);
+            }
+        } else {
             return response()->json([
-                'comment' => $comment
-            ]);
+                'error' => 'Esse post não existe...'
+            ], Response::HTTP_OK);
         }
     }
-
-    // public function editComment(Request $request, $comment_id){
-
-    // }
-
-    // public function destroyComment($comment_id){
-
-    // }
 }

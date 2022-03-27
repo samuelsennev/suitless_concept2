@@ -4,8 +4,8 @@
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 pt-3 mt-10 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="mb-1 mt-8">
+                        <div class="pb-3 pt-3 mt-20 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="mb-1 mt-12">
                                 <div class="w-full px-2 flex items-center font-semibold text-md text-gray-500">
                                     Pesquisas feitas - ({{ searchCounter }})
                                 </div>

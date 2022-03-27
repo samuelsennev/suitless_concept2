@@ -5,18 +5,24 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Comment extends Model
+class JoinRequest extends Model
 {
     use HasFactory;
 
     protected $fillable = [
         'post_id',
         'user_id',
-        'content',
         'created_at',
-        'updated_at',
     ];
 
+    protected $guarded = [
+        'id',
+        'post_id',
+        'user_id',
+        'created_at',
+    ];
+
+    // Criar os relacionamentos
     public function post(){
         return $this->belongsTo(Post::class, 'post_id', 'id');
     }

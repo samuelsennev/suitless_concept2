@@ -10,9 +10,13 @@ class Partnership extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_from', 
-        'user_to', 
         'status'
+    ];
+
+    protected $guarded = [
+        'id',
+        'user_from',
+        'user_to'
     ];
 
     public function user()

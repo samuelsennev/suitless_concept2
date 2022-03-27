@@ -4,8 +4,8 @@
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-10 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="flex flex-col my-8">
+                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col mt-12">
                                 <div class="grid grid-cols-1">
                                     <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
@@ -36,7 +36,7 @@
                                                         </p>
                                                         <hr class="my-2">
                                                         <span class="my-3">
-                                                            Caso queira nos contar como está sendo a sua experiência aqui na Suitless, <a class="font-semibold underline" :href="route('get-feedbackPage')">clique aqui!</a>
+                                                            Caso queira nos contar como está sendo a sua experiência aqui na Suitless, <jet-nav-link class="font-semibold underline" :href="route('get-feedbackPage')">clique aqui!</jet-nav-link>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -82,6 +82,7 @@
 <script>
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
+    import JetNavLink from '@/Jetstream/NavLink.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetActionMessage from '@/Jetstream/ActionMessage.vue'
     import JetButton from '@/Jetstream/Button.vue'
@@ -90,6 +91,7 @@
     export default defineComponent({
         components: {
             AppLayout,
+            JetNavLink,
             JetApplicationLogo,
             JetActionMessage,
             JetButton,

@@ -2,24 +2,18 @@
 
 namespace App\Http\Controllers\Web;
 
-use Illuminate\Support\Collection;
 use App\Http\Controllers\Controller;
-use App\Models\Comment;
 use App\Models\Forum;
 use App\Models\Idea;
-use App\Models\Notification;
+use App\Models\JoinRequest;
 use App\Models\Partnership;
 use App\Models\Post;
+use App\Models\Notification\PostNotification;
+use App\Models\Notification\PartnershipNotification;
 use App\Models\User;
-use App\Models\UserExperience;
-use App\Models\UserGraduation;
-use App\Models\UserOccupationArea;
-use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
@@ -35,45 +29,130 @@ class PageController extends Controller
         ]);
     }
 
-    public function home(){
-        $posts = Post::with([
-            'user', 
-            // 'likes',
-            'comments',
-            'comments.user'
-        ])->select(
-            'id',
-            'user_id',
-            'content',
-            'created_at',
-            'updated_at',
-        )->orderBy(
-            'created_at', 'DESC'
-        )->paginate(8);
+    public function onboarding(){
+        return Inertia::render('Onboarding');
+    }
 
-        $forums = Forum::select('id', 'name')->get();
+    public function home(Request $request){
+        /*
+            User intention: What the userLogged is looking for inside Suitless
+            intention = 1: Looking for ideas
+            intention = 2: Looking for people
+            intention = 3: Looking for both
+        */
+
+        $records = null;
+
+        if(Auth::user()->intention){
+            switch (Auth::user()->intention) {
+                // Looking for ideas
+                case 1: {
+                    $posts = Post::with([
+                        'user', 
+                        'idea' => function ($query) {
+                            $query->where('showable', '=', 0);
+                        },
+                        'join_requests',
+                    ])->select(
+                        'id',
+                        'user_id',
+                        'content',
+                        'idea_id',
+                        'created_at',
+                        'updated_at',
+                    )->orderBy(
+                        'posts.created_at', 'DESC'
+                    )->paginate(6);
+    
+                    $data = $posts;
+    
+                    break;
+                }
+    
+                // Looking for people
+                case 2: {
+                    $users = User::with(
+                        'graduations',
+                        'experiences',
+                        'occupationAreas',
+                    )->select(
+                        'id',
+                        'name',
+                        'bio',
+                        'role',
+                        'intention',
+                        'profile_photo_path',
+                    )->where(
+                        'id', '!=', Auth::user()->id
+                    )->paginate(8);                    
+                    
+                    $data = $users;
+    
+                    break;
+                }
+                
+                // Looking for both
+                case 3: {
+                    $posts = Post::with([
+                        'user', 
+                        // 'join_requests',
+                    ])->select(
+                        'id',
+                        'user_id',
+                        'content',
+                        'created_at',
+                        'updated_at',
+                    )->orderBy(
+                        'posts.created_at', 'DESC'
+                    )->paginate(8);
+    
+                    $users = User::select(
+                        'id',
+                        'name',
+                        'bio',
+                        'role',
+                        'intention',
+                        'profile_photo_path',
+                    )->paginate(8);
+    
+                    $data = [
+                        'posts' => $posts,
+                        'users' => $users,
+                    ];
+    
+                    break;
+                }
+            }
+
+            $records = $data;
+
+            if($request->wantsJson()){
+                return $records;
+            }
+        }
 
         return Inertia::render('Home', [
-            'posts' => $posts,
-            'forums' => $forums,
+            'records' => $records,
         ]);
     }
 
     public function seePost($post_id){
         $postFound = Post::with([
-            'user', 
-            // 'likes',
-            'comments',
-            'comments.user'
+            'user',
+            'idea',
+            'join_requests.user'
         ])->select(
             'id',
             'user_id',
             'content',
+            'idea_id',
             'created_at',
             'updated_at',
         )->where(
             'id', '=', $post_id
         )->first();
+
+        // dd($postFound);
 
         return Inertia::render('SeePost', [
             'postFound' => $postFound
@@ -264,7 +343,7 @@ class PageController extends Controller
     }
 
     public function showReceivedInvites(Request $request){
-        Notification::where(
+        PartnershipNotification::where(
             'content', '=', 'partner request'
         )->where(
             'user_to', '=', Auth::user()->id
@@ -337,7 +416,16 @@ class PageController extends Controller
     }
 
     public function myProfile(){
-        $userLogged = Auth::user();
+        $userLogged = User::with([
+            'ideas' => function ($query) {
+                $query->orderBy('created_at', 'DESC');
+            },
+            'ideas.post',
+            'ideas.post.join_requests'
+        ],
+        )->where(
+            'id', '=', Auth::user()->id
+        )->first();
 
         return Inertia::render('Profile/MyProfile', [
             'user' => $userLogged,
@@ -345,10 +433,22 @@ class PageController extends Controller
     }
 
     public function myIdeas(){
-        $ideas = Idea::where('user_id', '=', Auth::user()->id)->orderBy('created_at', 'DESC')->paginate(8);
+        $myIdeas = Idea::with(
+            'post', 'post.user', 'post.idea', 'post.join_requests'
+        )->where(
+            'user_id', '=', Auth::user()->id
+        )->orderBy('created_at', 'DESC')->paginate(8);
+
+        //Ideas that I'd like to work on (from other users)
+        $joinRequests = JoinRequest::with(
+            'post', 'post.user', 'post.idea', 'post.join_requests'
+        )->where(
+            'user_id', '=', Auth::user()->id
+        )->paginate(6);
 
         return Inertia::render('Profile/MyIdeas', [
-            'ideas' => $ideas
+            'ideas' => $myIdeas,
+            'joinRequests' => $joinRequests
         ]);
     }
 
@@ -360,9 +460,16 @@ class PageController extends Controller
         if($userName == Auth::user()->name){
             return redirect()->route('my-profile');
         } else {
-            $userFound = User::with(
-                'experiences', 'graduations', 'occupationAreas'
-            )->select(
+            $userFound = User::with([
+                'ideas' => function ($query) {
+                    $query->where('showable', '=', 0);
+                },
+                'ideas.post',
+                'ideas.post.join_requests',
+                'experiences', 
+                'graduations', 
+                'occupationAreas', 
+            ])->select(
                 'id',
                 'name',
                 'profile_photo_path',
@@ -372,7 +479,7 @@ class PageController extends Controller
                 'users.name', '=', $userName
             )->first();
     
-            if($userFound){    
+            if($userFound){
                 return Inertia::render('Users/UserProfile', [
                     'userFound' => $userFound,
                 ]);
@@ -388,5 +495,20 @@ class PageController extends Controller
 
     public function getFeedbackPage(){
         return Inertia::render('Feedback');
+    }
+
+    public function getFeedNotificationsPage(){
+        $notifications = PostNotification::with(
+            'userFrom',
+            'post'
+        )->where(
+            'user_to', '=', Auth::user()->id
+        )->orderBy(
+            'created_at', 'DESC'    
+        )->paginate(8);
+
+        return Inertia::render('Notifications/FeedNotifications', [
+            'notifications' => $notifications,
+        ]);
     }
 }

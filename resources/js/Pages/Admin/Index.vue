@@ -4,8 +4,8 @@
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 pt-3 mt-10 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="mb-1 mt-8">
+                        <div class="pb-3 pt-3 mt-20 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="mb-1 mt-12">
                                 <div class="w-full px-2 flex items-center font-semibold text-md text-gray-500">
                                     Informações sobre a Suitless
                                 </div>
@@ -137,12 +137,12 @@
                                                     </div>
                                                     <div class="flex mt-3">
                                                         <div v-for="userAllowed in usersAllowedToLogin" :key="userAllowed.id">
-                                                            <a :href="route('get-userPage', userAllowed.name.replaceAll(' ', '_'))" target="_blank">
+                                                            <jet-nav-link  :href="route('get-userPage', userAllowed.name.replaceAll(' ', '_'))" target="_blank">
                                                                 <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userAllowed.profile_photo_url" :alt="userAllowed.name"/>
-                                                            </a>
+                                                            </jet-nav-link>
                                                         </div>
                                                     </div>
-                                                    <a :href="route('admin.users.withAccess')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
+                                                    <jet-nav-link  :href="route('admin.users.withAccess')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</jet-nav-link>
                                                 </div>
                                                 <div v-else>
                                                     <div class="block m-auto">
@@ -207,12 +207,12 @@
                                                     </div>
                                                     <div class="flex mt-3 -space-x-2">
                                                         <div v-for="userOnQueue in usersOnRegisterQueue" :key="userOnQueue.id" class="flex mt-3 -space-x-2">
-                                                            <a :href="route('get-userPage', userOnQueue.name.replaceAll(' ', '_'))" target="_blank">
+                                                            <jet-nav-link  :href="route('get-userPage', userOnQueue.name.replaceAll(' ', '_'))" target="_blank">
                                                                 <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userOnQueue.profile_photo_url" :alt="userOnQueue.name"/>
-                                                            </a>
+                                                            </jet-nav-link>
                                                         </div>
                                                     </div>
-                                                    <a :href="route('admin.users.withoutAccess')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
+                                                    <jet-nav-link  :href="route('admin.users.withoutAccess')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</jet-nav-link>
                                                 </div>
                                                 <div v-else>
                                                     <div class="flex items-center justify-between mb-4 space-x-12">
@@ -280,7 +280,7 @@
                                                         </li>
                                                     </ul>
 
-                                                    <a :href="route('admin.users.generalized.searches')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todas</a>
+                                                    <jet-nav-link  :href="route('admin.users.generalized.searches')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todas</jet-nav-link>
                                                 </div>
                                                 <div v-else>
                                                     <p class="font-bold text-md p-4 text-black dark:text-white">
@@ -311,9 +311,9 @@
                                                             class="text-gray-600 dark:text-gray-200 justify-between py-3 border-b-2 border-gray-100 dark:border-gray-800">
                                                             <div class="text-sm">
                                                                 <div class="w-full">
-                                                                    <a href="#" class="block relative">
+                                                                    <jet-nav-link  href="#" class="block relative">
                                                                         <img :alt="feedback.user_name" :src="feedback.profile_photo_url" class="mx-auto object-cover rounded-full h-10 w-10 "/>
-                                                                    </a>
+                                                                    </jet-nav-link>
                                                                 </div>
                                                                 <div class="w-full text-base">
                                                                     <p class="mx-auto text-center"><strong>{{ feedback.user_name }}</strong></p>
@@ -339,9 +339,9 @@
                                                                     <jet-dialog-modal :show="seeFullFeedback" @close="closeModal">
                                                                         <template #title>
                                                                             <div class="w-full">
-                                                                                <a href="#" class="block relative">
+                                                                                <jet-nav-link  href="#" class="block relative">
                                                                                     <img :alt="feedback.user_name" :src="feedback.profile_photo_url" class="mx-auto object-cover rounded-full h-10 w-10 "/>
-                                                                                </a>
+                                                                                </jet-nav-link>
                                                                             </div>
                                                                             <div class="w-full text-base">
                                                                                 <p class="mx-auto text-center"><strong>{{ feedback.user_name }}</strong></p>
@@ -381,7 +381,7 @@
                                                         <hr>
                                                     </ul>
                                                     
-                                                    <a :href="route('admin.users.feedbacks')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
+                                                    <jet-nav-link  :href="route('admin.users.feedbacks')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</jet-nav-link>
                                                 </div>
                                                 <div v-else>
                                                     <span class="w-full px-2 py-1 mt-3 flex items-center rounded-md bg-gray-100">
@@ -404,9 +404,9 @@
                                                             class="text-gray-600 dark:text-gray-200 justify-between py-3 border-b-2 border-gray-100 dark:border-gray-800">
                                                             <div class="text-sm">
                                                                 <div class="w-full">
-                                                                    <a href="#" class="block relative">
+                                                                    <jet-nav-link  href="#" class="block relative">
                                                                         <img :alt="suggestion.user_name" :src="suggestion.profile_photo_url" class="mx-auto object-cover rounded-full h-10 w-10 "/>
-                                                                    </a>
+                                                                    </jet-nav-link>
                                                                 </div>
                                                                 <div class="w-full text-base">
                                                                     <p class="mx-auto text-center"><strong>{{ suggestion.user_name }}</strong></p>
@@ -423,7 +423,7 @@
                                                         </li>
                                                     </ul>
                                                     
-                                                    <a :href="route('admin.users.suggestions')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</a>
+                                                    <jet-nav-link  :href="route('admin.users.suggestions')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</jet-nav-link>
                                                 </div>
                                                 <div v-else>
                                                     <span class="w-full px-2 py-1 mt-3 flex items-center rounded-md bg-gray-100">
@@ -447,6 +447,7 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
+    import JetNavLink from '@/Jetstream/NavLink.vue'
     import JetDialogModal from '@/Jetstream/DialogModal.vue'
     import JetInput from '@/Jetstream/Input.vue'
     import JetButton from '@/Jetstream/Button.vue'
@@ -458,6 +459,7 @@
         components: {
             AppLayout,
             JetApplicationLogo,
+            JetNavLink,
             JetDialogModal,
             JetInput,
             JetInputError,

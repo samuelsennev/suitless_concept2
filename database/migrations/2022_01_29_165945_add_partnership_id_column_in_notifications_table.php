@@ -14,7 +14,7 @@ class AddPartnershipIdColumnInNotificationsTable extends Migration
     public function up()
     {
         Schema::table('notifications', function (Blueprint $table) {
-            $table->string('partnership_id', 255)->after('user_to');
+            $table->string('partnership_id', 255)->after('user_to')->nullable();
         });
     }
 
