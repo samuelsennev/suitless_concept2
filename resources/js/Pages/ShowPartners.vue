@@ -67,7 +67,7 @@
                                                 {{ searchPartnerMessage.message }}
                                             </p>
                                             <div v-if="partnersFound.length > 0">
-                                                <div v-for="partner in partnersFound" :key="partner.id" class="mx-1 mb-4">
+                                                <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 mb-4">
                                                     <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" class="w-full" target="_blank">
                                                         <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
@@ -99,7 +99,7 @@
                                                 <hr class="mx-2 my-3 border">
                                             </div>
                                             <div v-else>
-                                                <div class="mx-2 mb-4 hidden" id="notFoundMessage">
+                                                <div class="mx-3 mb-4 hidden" id="notFoundMessage">
                                                     <div class="w-full">
                                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700">
                                                             <div class="flex items-center justify-between">
@@ -250,21 +250,23 @@
                     this.searchPartnerMessage.message = ''
                 } else {
                     userName = userName.replace(userName[0], userName[0].toUpperCase())
-                    console.log([userName, document.getElementById('search_partner').value])
-                    
                     const user = this.partnersLoaded.data.filter((user) => {
                         if(user.name.includes(userName)) {
                             this.partnersFound.push(user)
                         }
                     })
 
-                    if(this.partnersFound.length < 0){
+                    if(this.partnersFound.length < 1){
+                        this.partnersFound = []
+
                         setTimeout(() => {
                             if(document.getElementById('notFoundMessage').classList.contains('hidden')){
                                 document.getElementById('notFoundMessage').classList.remove('hidden')
                             }
                         }, 1);
                     }
+
+                    console.log(this.partnersFound)
 
                     this.searchPartnerMessage.message = `Resultados contendo: "${userName}"`
                     this.searchPartnerMessage.error = ""
