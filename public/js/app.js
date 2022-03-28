@@ -25527,18 +25527,19 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.searchPartnerMessage.message = '';
       } else {
         userName = userName.replace(userName[0], userName[0].toUpperCase());
+        console.log([userName, document.getElementById('search_partner').value]);
         var user = this.partnersLoaded.data.filter(function (user) {
           if (user.name.includes(userName)) {
-            document.getElementById('search_partner').value = "";
-
-            _this2.partnersFound.push(user);
+            // document.getElementById('search_partner').value = ""
+            // this.partnersFound.push(user)
+            console.log(user);
           } else {
-            _this2.partnersFound = [];
-            setTimeout(function () {
-              if (document.getElementById('notFoundMessage').classList.contains('hidden')) {
-                document.getElementById('notFoundMessage').classList.remove('hidden');
-              }
-            }, 1);
+            console.log("N\xE3o achei ningu\xE9m com: ".concat(userName));
+            _this2.partnersFound = []; // setTimeout(() => {
+            //     if(document.getElementById('notFoundMessage').classList.contains('hidden')){
+            //         document.getElementById('notFoundMessage').classList.remove('hidden')
+            //     }
+            // }, 1);
           }
 
           _this2.searchPartnerMessage.message = "Resultados contendo: \"".concat(userName, "\"");
@@ -41371,7 +41372,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       }), _hoisted_42])]), _hoisted_43])]), _hoisted_44])]))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PARTNERS CARD "), ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.partnersLoaded.data, function (partner) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
           key: partner.id,
-          "class": "mx-1 mb-4"
+          "class": "mx-2 mb-4"
         }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
           href: _ctx.route('get-userPage', partner.name.replaceAll(' ', '_')),
           "class": "w-full",

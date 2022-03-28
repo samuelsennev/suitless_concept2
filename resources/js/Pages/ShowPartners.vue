@@ -126,7 +126,7 @@
                                         </div>
 
                                         <!-- PARTNERS CARD -->
-                                        <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-1 mb-4">
+                                        <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-2 mb-4">
                                             <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" class="w-full" target="_blank">
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
@@ -250,18 +250,21 @@
                     this.searchPartnerMessage.message = ''
                 } else {
                     userName = userName.replace(userName[0], userName[0].toUpperCase())
+                    console.log([userName, document.getElementById('search_partner').value])
                     const user = this.partnersLoaded.data.filter((user) => {
                         if(user.name.includes(userName)) {
-                            document.getElementById('search_partner').value = ""
-                            this.partnersFound.push(user)
+                            // document.getElementById('search_partner').value = ""
+                            // this.partnersFound.push(user)
+                            console.log(user)
                         } else {
+                            console.log(`Não achei ninguém com: ${userName}`)
                             this.partnersFound = []
 
-                            setTimeout(() => {
-                                if(document.getElementById('notFoundMessage').classList.contains('hidden')){
-                                    document.getElementById('notFoundMessage').classList.remove('hidden')
-                                }
-                            }, 1);
+                            // setTimeout(() => {
+                            //     if(document.getElementById('notFoundMessage').classList.contains('hidden')){
+                            //         document.getElementById('notFoundMessage').classList.remove('hidden')
+                            //     }
+                            // }, 1);
                         }
 
                         this.searchPartnerMessage.message = `Resultados contendo: "${userName}"`
