@@ -25542,7 +25542,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           }, 1);
         }
 
-        console.log(this.partnersFound);
         this.searchPartnerMessage.message = "Resultados contendo: \"".concat(userName, "\"");
         this.searchPartnerMessage.error = "";
         document.getElementById('search_partner').value = "";

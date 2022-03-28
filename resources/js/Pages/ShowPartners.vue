@@ -266,8 +266,6 @@
                         }, 1);
                     }
 
-                    console.log(this.partnersFound)
-
                     this.searchPartnerMessage.message = `Resultados contendo: "${userName}"`
                     this.searchPartnerMessage.error = ""
                     document.getElementById('search_partner').value = ""
