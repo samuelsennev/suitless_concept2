@@ -251,25 +251,24 @@
                 } else {
                     userName = userName.replace(userName[0], userName[0].toUpperCase())
                     console.log([userName, document.getElementById('search_partner').value])
+                    
                     const user = this.partnersLoaded.data.filter((user) => {
                         if(user.name.includes(userName)) {
-                            // document.getElementById('search_partner').value = ""
-                            // this.partnersFound.push(user)
-                            console.log(user)
-                        } else {
-                            console.log(`Não achei ninguém com: ${userName}`)
-                            this.partnersFound = []
-
-                            // setTimeout(() => {
-                            //     if(document.getElementById('notFoundMessage').classList.contains('hidden')){
-                            //         document.getElementById('notFoundMessage').classList.remove('hidden')
-                            //     }
-                            // }, 1);
+                            this.partnersFound.push(user)
                         }
-
-                        this.searchPartnerMessage.message = `Resultados contendo: "${userName}"`
                     })
+
+                    if(this.partnersFound.length < 0){
+                        setTimeout(() => {
+                            if(document.getElementById('notFoundMessage').classList.contains('hidden')){
+                                document.getElementById('notFoundMessage').classList.remove('hidden')
+                            }
+                        }, 1);
+                    }
+
+                    this.searchPartnerMessage.message = `Resultados contendo: "${userName}"`
                     this.searchPartnerMessage.error = ""
+                    document.getElementById('search_partner').value = ""
                 }
             },
         },

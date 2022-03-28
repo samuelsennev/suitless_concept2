@@ -25530,21 +25530,21 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         console.log([userName, document.getElementById('search_partner').value]);
         var user = this.partnersLoaded.data.filter(function (user) {
           if (user.name.includes(userName)) {
-            // document.getElementById('search_partner').value = ""
-            // this.partnersFound.push(user)
-            console.log(user);
-          } else {
-            console.log("N\xE3o achei ningu\xE9m com: ".concat(userName));
-            _this2.partnersFound = []; // setTimeout(() => {
-            //     if(document.getElementById('notFoundMessage').classList.contains('hidden')){
-            //         document.getElementById('notFoundMessage').classList.remove('hidden')
-            //     }
-            // }, 1);
+            _this2.partnersFound.push(user);
           }
-
-          _this2.searchPartnerMessage.message = "Resultados contendo: \"".concat(userName, "\"");
         });
+
+        if (this.partnersFound.length < 0) {
+          setTimeout(function () {
+            if (document.getElementById('notFoundMessage').classList.contains('hidden')) {
+              document.getElementById('notFoundMessage').classList.remove('hidden');
+            }
+          }, 1);
+        }
+
+        this.searchPartnerMessage.message = "Resultados contendo: \"".concat(userName, "\"");
         this.searchPartnerMessage.error = "";
+        document.getElementById('search_partner').value = "";
       }
     }
   }
