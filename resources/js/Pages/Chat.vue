@@ -161,9 +161,9 @@
                 </div>
             </main>
             <!-- Chat box -->
-            <div class="h-full w-full flex flex-col" id="messageBox" style="display: none">
+            <div class="mx-3 mt-3 flex flex-col" id="messageBox" style="display: none">
                 <div v-if="this.userActive != null" class="w-full">
-                    <div class="p-3 bg-white shadow-md border-b border-gray-100 md:rounded-t-2xl w-full">
+                    <div class="p-3 bg-white shadow-b-md z-0 rounded-t-2xl shadow-md border-b border-gray-100 w-full">
                         <button @click="exitChat()" class="bg-gray-200 mb-3 p-1 rounded-full flex items-center">
                             <div class="flex inline-flex items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -171,6 +171,11 @@
                                 </svg>
                             </div>
                         </button>
+                        <!-- <button @click="exitChat()" class="font-semibold mb-3 mt-2 ml-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                            </svg>
+                        </button> -->
                         <div class="flex items-center justify-between">
                             <jet-nav-link :href="route('get-userPage', this.userActive.name.replaceAll(' ', '_') + '_' + this.userActive.id)" target="_blank">
                                 <div class="flex items-center">
@@ -208,7 +213,7 @@
                         <span class="block mt-1 text-xs text-gray-400">{{ formatDate(message.created_at) }}</span>
                     </div>
                 </div>
-                <div v-if="userActive" class="w-full border-t border-gray-100 bg-white p-3 md:rounded-b-2xl shadow-md">
+                <div v-if="userActive" class="w-full border-t border-gray-100 bg-white p-3 rounded-b-2xl shadow-md">
                     <span class="mb-3 text-red-400 font-semibold">{{ error.message }}</span>
                     <form v-on:submit.prevent="sendMessage">
                         <div class="flex overflow-hidden">
@@ -687,23 +692,33 @@
 </script>
 
 <style>
+.mainDiv{
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
 .messages {
     min-height: 300vh;
 }
 
 @media screen and (min-height: 650px) {
     .messages {
-        min-height: 54vh;
-        max-height: 200vh;
+        min-height: 50vh;
+        max-height: 100vh;
     }
 }
 
 @media screen and (max-height: 650px) {
     .messages {
-        min-height: 100vh;
-        max-height: 100vh;
+        min-height: 51vh;
+        max-height: 51vh;
     }
-    
+
+    .mainDiv{
+        padding-top: 0rem;
+        padding-bottom: 0rem;
+    }
+
     .partners{
         margin-bottom: 3rem;
     }

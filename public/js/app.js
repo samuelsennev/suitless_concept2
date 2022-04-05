@@ -31660,7 +31660,7 @@ var _hoisted_65 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNo
 var _hoisted_66 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(", procure por alguém, envie um pedido de parceria e acelera!");
 
 var _hoisted_67 = {
-  "class": "h-full w-full flex flex-col",
+  "class": "mx-3 mt-3 flex flex-col",
   id: "messageBox",
   style: {
     "display": "none"
@@ -31671,7 +31671,7 @@ var _hoisted_68 = {
   "class": "w-full"
 };
 var _hoisted_69 = {
-  "class": "p-3 bg-white shadow-md border-b border-gray-100 md:rounded-t-2xl w-full"
+  "class": "p-3 bg-white shadow-b-md z-0 rounded-t-2xl shadow-md border-b border-gray-100 w-full"
 };
 
 var _hoisted_70 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
@@ -31722,7 +31722,7 @@ var _hoisted_81 = {
 };
 var _hoisted_82 = {
   key: 1,
-  "class": "w-full border-t border-gray-100 bg-white p-3 md:rounded-b-2xl shadow-md"
+  "class": "w-full border-t border-gray-100 bg-white p-3 rounded-b-2xl shadow-md"
 };
 var _hoisted_83 = {
   "class": "mb-3 text-red-400 font-semibold"
@@ -31853,7 +31853,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           return _ctx.exitChat();
         }),
         "class": "bg-gray-200 mb-3 p-1 rounded-full flex items-center"
-      }, _hoisted_71), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_72, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
+      }, _hoisted_71), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <button @click=\"exitChat()\" class=\"font-semibold mb-3 mt-2 ml-1\">\r\n                            <svg xmlns=\"http://www.w3.org/2000/svg\" class=\"h-5 w-5 text-gray-500\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\">\r\n                                <path stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M10 19l-7-7m0 0l7-7m-7 7h18\" />\r\n                            </svg>\r\n                        </button> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_72, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
         href: _ctx.route('get-userPage', _this.userActive.name.replaceAll(' ', '_') + '_' + _this.userActive.id),
         target: "_blank"
       }, {
@@ -45065,7 +45065,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.messages {\r\n    min-height: 300vh;\n}\n@media screen and (min-height: 650px) {\n.messages {\r\n        min-height: 54vh;\r\n        max-height: 200vh;\n}\n}\n@media screen and (max-height: 650px) {\n.messages {\r\n        min-height: 100vh;\r\n        max-height: 100vh;\n}\n.partners{\r\n        margin-bottom: 3rem;\n}\n}\n.newMessageAlert {\r\n    background-color: #ff7247;\n}\n.messageFromMe {\r\n    background: #ff7247 300em;\r\n    background: opacity 25em;\r\n    color: white;\r\n    text-align: left;\n}\n.messageToMe {\r\n    background: rgb(223, 222, 222) 300em; \r\n    background: opacity 25em;\r\n    text-align: left;\n}\r\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.mainDiv{\r\n    padding-top: 3rem;\r\n    padding-bottom: 3rem;\n}\n.messages {\r\n    min-height: 300vh;\n}\n@media screen and (min-height: 650px) {\n.messages {\r\n        min-height: 50vh;\r\n        max-height: 100vh;\n}\n}\n@media screen and (max-height: 650px) {\n.messages {\r\n        min-height: 51vh;\r\n        max-height: 51vh;\n}\n.mainDiv{\r\n        padding-top: 0rem;\r\n        padding-bottom: 0rem;\n}\n.partners{\r\n        margin-bottom: 3rem;\n}\n}\n.newMessageAlert {\r\n    background-color: #ff7247;\n}\n.messageFromMe {\r\n    background: #ff7247 300em;\r\n    background: opacity 25em;\r\n    color: white;\r\n    text-align: left;\n}\n.messageToMe {\r\n    background: rgb(223, 222, 222) 300em; \r\n    background: opacity 25em;\r\n    text-align: left;\n}\r\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
