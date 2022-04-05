@@ -31513,7 +31513,7 @@ var _hoisted_28 = {
 };
 
 var _hoisted_29 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
-  "class": "my-3 border"
+  "class": "mx-3 my-3 border"
 }, null, -1
 /* HOISTED */
 );

@@ -69,7 +69,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <hr class="my-3 border">
+                                                <hr class="mx-3 my-3 border">
                                             </div>
                                             <div v-else>
                                                 <div class="mx-3 mb-4 hidden" id="notFoundMessage">
