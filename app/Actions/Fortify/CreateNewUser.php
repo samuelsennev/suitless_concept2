@@ -38,7 +38,7 @@ class CreateNewUser implements CreatesNewUsers
         ])->validated();
 
         $link = FriendLink::where('id', '=', $input['linkId'])->first();
-        
+         
         if($link){
             $link->status = "Usado";
             $link->save();

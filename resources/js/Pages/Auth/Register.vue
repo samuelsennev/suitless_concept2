@@ -262,18 +262,21 @@
                             <p class="text-base text-gray-600">
                                 Caso queira criar uma conta sem o convite, entrando na lista de espera até que chegue a sua vez para consiguir o acesso,
                                 <a href="${route('register')}" style="color: #FF7247">clique aqui</a>!
-                            </p>
+                            </p> 
                             <hr class="my-5">
                             <p class="text-base text-gray-600">Atenciosamente,</p>
                             <p class="text-base text-gray-600">Time Suitless - <a href="https://instagram/suitless.com.br" style="color: #FF7247">@suitless.com.br</a>.</p>
                         `
                     } else if (response.data.link_data) {
+                        console.log(response.data.link_data)
                         /* 
                         - submitEvent = 0 -> register without link (default)
                         - submitEvent = 1 -> register with link
                         **/
                         this.validLink = response.data.link_data
                         this.submitEvent = 1
+
+                        console.log("submitEvent inside axios - " + this.submitEvent)
                     } else {
                         if(window.location.href.split("/register")[1] != ''){
                             this.undefinedLinkMessage = 'Esse link não existe ou já foi usado!'
@@ -282,6 +285,8 @@
                         }
                     }
                 })
+
+                console.log("submitEvent out of axios - " + this.submitEvent)
             },
 
             formatDate: function(value) {

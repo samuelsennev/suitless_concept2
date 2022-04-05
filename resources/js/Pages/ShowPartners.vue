@@ -11,7 +11,7 @@
                                 </p>
                                 <div class="grid grid-cols-2">
                                     <!-- Received Invites -->
-                                    <div class="mx-2 sm:mx-2 md:mx-3 lg:mx-3 mb-5">
+                                    <div class="mx-3 mb-5">
                                         <jet-nav-link :href="route('show-received-invites')" class="w-full inline-flex bg-white rounded-2xl shadow-md">
                                             <div class="p-2 w-full flex items-center justify-between">
                                                 <p class="mx-2 text-base">Recebidos</p>
@@ -21,7 +21,7 @@
                                     </div>
 
                                     <!-- Sent Invites -->
-                                    <div class="mx-2 sm:mx-2 md:mx-3 lg:mx-3 mb-5">
+                                    <div class="mx-3 mb-5">
                                         <jet-nav-link :href="route('show-sent-invites')" class="w-full inline-flex bg-white rounded-2xl shadow-md">
                                             <div class="p-2 w-full">
                                                 <p class="mx-2 text-base">Enviados</p>
@@ -29,13 +29,9 @@
                                         </jet-nav-link>
                                     </div>
                                 </div>
-
-                                <p class="w-full px-2 mx-2 flex items-center font-semibold text-md text-gray-500 mb-1">
-                                    Seus Parceiros
-                                </p>
                                 <div v-if="partnersLoaded.data.length > 0">
                                     <div class="grid grid-cols-1 mb-6">
-                                        <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-3">
+                                        <div class="mx-2 mb-3">
                                             <div class="w-full bg-white rounded-2xl shadow-md">
                                                 <!-- SEARCH PARTNERS FORM -->
                                                 <form class="p-2 text-md" v-on:submit.prevent="searchPartners">
@@ -68,15 +64,15 @@
                                             </p>
                                             <div v-if="partnersFound.length > 0">
                                                 <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 mb-4">
-                                                    <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" class="w-full" target="_blank">
+                                                    <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_') + '_' + partner.id)" class="w-full" target="_blank">
                                                         <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
                                                                     <img :src="partner.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                                     <div class="flex flex-col">
-                                                                        <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" class="font-bold text-md text-black dark:text-white ml-1">
+                                                                        <span class="font-bold text-md text-black dark:text-white ml-1">
                                                                             {{ partner.name }}
-                                                                        </jet-nav-link> 
+                                                                        </span> 
                                                                         <span class="text-sm text-gray-500 dark:text-white ml-2">
                                                                             {{ partner.bio }}
                                                                         </span>
@@ -126,16 +122,19 @@
                                         </div>
 
                                         <!-- PARTNERS CARD -->
-                                        <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-2 mb-4">
-                                            <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" class="w-full" target="_blank">
+                                        <p class="w-full px-2 mx-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                            Seus Parceiros
+                                        </p>
+                                        <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-2 mb-2">
+                                            <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_') + '_' + partner.id)" class="w-full" target="_blank">
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
                                                         <div class="flex items-center">
                                                             <img :src="partner.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                             <div class="flex flex-col">
-                                                                <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_'))" class="font-bold text-md text-black dark:text-white ml-1">
+                                                                <span class="font-bold text-md text-black dark:text-white ml-1">
                                                                     {{ partner.name }}
-                                                                </jet-nav-link> 
+                                                                </span> 
                                                                 <span class="text-sm text-gray-500 dark:text-white ml-2">
                                                                     {{ partner.bio }}
                                                                 </span>
@@ -161,22 +160,27 @@
                                     </div>
                                 </div>
                                 <div v-else>
-                                    <div class="mx-1 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
-                                        <div class="flex items-center justify-between mb-6">
-                                            <div class="flex items-center">
-                                                <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
-                                                <div class="flex flex-col">
-                                                    <span class="font-bold text-md text-black dark:text-white ml-2">
-                                                        Time Suitless
-                                                    </span>
+                                    <p class="w-full px-2 mx-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                        Seus Parceiros
+                                    </p>
+                                    <div class="mx-2">
+                                        <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center">
+                                                    <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
+                                                    <div class="flex flex-col">
+                                                        <p class="font-bold text-md text-black dark:text-white ml-2">
+                                                            Time Suitless
+                                                        </p>
+                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            Assistente Virtual
+                                                        </span>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        
-                                        <div class="flex items-center justify-between mb-4 mx-auto">
-                                            <span class="text-base text-gray-500 text-center">
-                                                Você ainda não tem nenhuma parceria :(
-                                            </span>
+                                            <div class="flex items-center">
+                                                <p class="p-2 mt-1 text-base text-gray-500">Você ainda não tem nenhuma parceria...</p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
@@ -247,7 +251,6 @@
                 userName = userName.trim()
                 if(userName == ""){
                     this.searchPartnerMessage.error = "Você precisa digitar alguma coisa"
-                    this.searchPartnerMessage.message = ''
                 } else {
                     userName = userName.replace(userName[0], userName[0].toUpperCase())
                     const user = this.partnersLoaded.data.filter((user) => {

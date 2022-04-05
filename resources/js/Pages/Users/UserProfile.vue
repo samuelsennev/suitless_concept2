@@ -41,26 +41,14 @@
                                             </div>
                                             <div class="my-2 flex flex-center justify-between">
                                                 <div v-if="partnership == null" class="w-full">
-                                                    <jet-nav-link :href="route('send-invite-page', userFound.name.replaceAll(' ', '_'))" class="w-full rounded-2xl">
-                                                        <div class="w-full rounded-2xl text-sm shadow-md bg-gray-200 hover:bg-gray-300 hover:text-white">
-                                                            <p 
-                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
-                                                                style="word-wrap: break-word;">
-                                                                Enviar Convite
-                                                            </p>
-                                                        </div>
+                                                    <jet-nav-link :href="route('send-invite-page', userFound.name.replaceAll(' ', '_'))" class="w-full p-3 shadow-md rounded-2xl bg-gray-100 inline-block hover:bg-gray-200">
+                                                        <p class="w-full text-center font-semibold text-base">Enviar Convite</p>
                                                     </jet-nav-link>
                                                 </div>
 
                                                 <div v-else-if="sentInvite == true && partnership != true" class="w-full">
-                                                    <button class="w-full rounded-2xl shadow-md bg-gray-400 hover:bg-gray-300 hover:text-white" @click="destroyPartnership(partnershipId)">
-                                                        <div class="text-sm">
-                                                            <p 
-                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm  text-gray-100 text-center" 
-                                                                style="word-wrap: break-word;">
-                                                                Cancelar Convite
-                                                            </p>
-                                                        </div>
+                                                    <button class="w-full p-3 shadow-md rounded-2xl bg-gray-300 inline-block focus:bg-gray-400 text-gray-500 transition" @click="destroyPartnership(partnershipId)">
+                                                        <p class="w-full text-center font-semibold text-base">Cancelar Convite</p>
                                                     </button>
                                                 </div>
 
@@ -84,16 +72,17 @@
 
 
                                                 <div v-else class="w-full grid grid-cols-2">
-                                                    <button class="mx-2 rounded-2xl shadow-md bg-red-500 hover:bg-red-400 hover:text-white" v-if="partnership == true" @click="destroyPartnership(partnershipId)">
-                                                        <div class="text-sm">
-                                                            <p 
-                                                                class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
-                                                                style="word-wrap: break-word; color: white">
-                                                                Desfazer Parceria
-                                                            </p>
-                                                        </div>
-                                                    </button>
-                                                    <jet-nav-link class="mx-2 rounded-2xl shadow-md bg-gray-200 hover:bg-gray-300 hover:text-white" v-if="partnership == true" :href="route('chat', {chat_with: userFound.name.split(' ')[0]})">
+                                                    <div class="mx-1">
+                                                        <button class="w-full p-3 shadow-md rounded-2xl bg-red-500 inline-block hover:bg-red-400 text-white transition" v-if="partnership == true" @click="destroyPartnership(partnershipId)">
+                                                            <p class="w-full text-center font-semibold text-base">Desfazer Parceria</p>
+                                                        </button>
+                                                    </div>
+                                                    <div class="mx-1">
+                                                        <jet-nav-link class="w-full p-3 shadow-md rounded-2xl bg-gray-100 inline-block hover:bg-gray-200" v-if="partnership == true" :href="route('chat', {chat_with: userFound.name.split(' ')[0]})">
+                                                            <p class="w-full text-center font-semibold text-base">Enviar Mensagem</p>
+                                                        </jet-nav-link>
+                                                    </div>
+                                                    <!-- <jet-nav-link class="mx-2 rounded-2xl shadow-md bg-gray-200 hover:bg-gray-300 hover:text-white" v-if="partnership == true" :href="route('chat', {chat_with: userFound.name.split(' ')[0]})">
                                                         <div class="text-sm">
                                                             <p 
                                                                 class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-center" 
@@ -101,7 +90,7 @@
                                                                 Enviar Mensagem
                                                             </p>
                                                         </div>
-                                                    </jet-nav-link>
+                                                    </jet-nav-link> -->
                                                 </div>
                                             </div>
                                         </div>
@@ -212,11 +201,8 @@
                                                         <span class="font-bold text-md text-black dark:text-white ml-2">
                                                             {{ userFound.name }}
                                                         </span>
-                                                        <span v-if="user_idea.created_at == user_idea.updated_at" :id="`user_idea_${user_idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
-                                                            {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }}
-                                                        </span>
-                                                        <span v-else :id="`user_idea_${user_idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
-                                                            {{ formatDate(new Date().getTime(), new Date(user_idea.created_at).getTime()) }} (Editado)
+                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ formatDate(new Date().getTime(), new Date(user_idea.created_at).getTime()) }}
                                                         </span>
                                                     </div>
                                                 </div>

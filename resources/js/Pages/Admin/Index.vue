@@ -137,12 +137,14 @@
                                                     </div>
                                                     <div class="flex mt-3">
                                                         <div v-for="userAllowed in usersAllowedToLogin" :key="userAllowed.id">
-                                                            <jet-nav-link  :href="route('get-userPage', userAllowed.name.replaceAll(' ', '_'))" target="_blank">
+                                                            <jet-nav-link  :href="route('get-userPage', userAllowed.name.replaceAll(' ', '_') + '_' + userAllowed.id)" target="_blank">
                                                                 <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userAllowed.profile_photo_url" :alt="userAllowed.name"/>
                                                             </jet-nav-link>
                                                         </div>
                                                     </div>
-                                                    <jet-nav-link  :href="route('admin.users.withAccess')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</jet-nav-link>
+                                                    <jet-nav-link :href="route('admin.users.withAccess')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block">
+                                                        <p class="w-full text-center font-semibold text-base">Ver todos</p>
+                                                    </jet-nav-link>
                                                 </div>
                                                 <div v-else>
                                                     <div class="block m-auto">
@@ -207,12 +209,14 @@
                                                     </div>
                                                     <div class="flex mt-3 -space-x-2">
                                                         <div v-for="userOnQueue in usersOnRegisterQueue" :key="userOnQueue.id" class="flex mt-3 -space-x-2">
-                                                            <jet-nav-link  :href="route('get-userPage', userOnQueue.name.replaceAll(' ', '_'))" target="_blank">
+                                                            <jet-nav-link  :href="route('get-userPage', userOnQueue.name.replaceAll(' ', '_') + '_' + userOnQueue.id)" target="_blank">
                                                                 <img class="inline-block h-10 w-10 rounded-full object-cover ring-2 ring-white" :src="userOnQueue.profile_photo_url" :alt="userOnQueue.name"/>
                                                             </jet-nav-link>
                                                         </div>
                                                     </div>
-                                                    <jet-nav-link  :href="route('admin.users.withoutAccess')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</jet-nav-link>
+                                                    <jet-nav-link :href="route('admin.users.withoutAccess')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block">
+                                                        <p class="w-full text-center font-semibold text-base">Ver todos</p>
+                                                    </jet-nav-link>
                                                 </div>
                                                 <div v-else>
                                                     <div class="flex items-center justify-between mb-4 space-x-12">
@@ -245,7 +249,6 @@
                                         </div>
                                     </div>
                                     <div class="w-full">
-
                                         <!-- GENERAL SEARCHES CARD -->
                                         <div class="mb-4" id="generalizedSearchCard">
                                             <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
@@ -279,8 +282,9 @@
                                                             </div>
                                                         </li>
                                                     </ul>
-
-                                                    <jet-nav-link  :href="route('admin.users.generalized.searches')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todas</jet-nav-link>
+                                                    <jet-nav-link :href="route('admin.users.generalized.searches')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block">
+                                                        <p class="w-full text-center font-semibold text-base">Ver todas</p>
+                                                    </jet-nav-link>
                                                 </div>
                                                 <div v-else>
                                                     <p class="font-bold text-md p-4 text-black dark:text-white">
@@ -380,8 +384,9 @@
                                                         </li>
                                                         <hr>
                                                     </ul>
-                                                    
-                                                    <jet-nav-link  :href="route('admin.users.feedbacks')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</jet-nav-link>
+                                                    <jet-nav-link :href="route('admin.users.feedbacks')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block">
+                                                        <p class="w-full text-center font-semibold text-base">Ver todos</p>
+                                                    </jet-nav-link>
                                                 </div>
                                                 <div v-else>
                                                     <span class="w-full px-2 py-1 mt-3 flex items-center rounded-md bg-gray-100">
@@ -422,8 +427,9 @@
                                                             </div>
                                                         </li>
                                                     </ul>
-                                                    
-                                                    <jet-nav-link  :href="route('admin.users.suggestions')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block text-center font-semibold">Ver todos</jet-nav-link>
+                                                    <jet-nav-link :href="route('admin.users.suggestions')" class="w-full p-3 my-2 shadow-md rounded-2xl bg-gray-100 inline-block">
+                                                        <p class="w-full text-center font-semibold text-base">Ver todas</p>
+                                                    </jet-nav-link>
                                                 </div>
                                                 <div v-else>
                                                     <span class="w-full px-2 py-1 mt-3 flex items-center rounded-md bg-gray-100">

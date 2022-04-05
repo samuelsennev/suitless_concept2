@@ -6,15 +6,16 @@
     "license": "MIT",
     "require": {
         "php": "^8.0.2",
-        "guzzlehttp/guzzle": "^7.2",
-        "laravel/framework": "^9.0",
-        "laravel/sanctum": "^2.14.1",
-        "laravel/tinker": "^2.7",
         "beyondcode/laravel-websockets": "^1.12",
+        "doctrine/dbal": "^3.3",
         "fruitcake/laravel-cors": "^2.0.5",
+        "guzzlehttp/guzzle": "^7.2",
         "inertiajs/inertia-laravel": "^0.5.4",
         "laravel/cashier": "^13.6",
+        "laravel/framework": "^9.0",
         "laravel/jetstream": "^2.4",
+        "laravel/sanctum": "^2.14.1",
+        "laravel/tinker": "^2.7",
         "tightenco/ziggy": "^1.0"
     },
     "require-dev": {

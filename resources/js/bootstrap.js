@@ -9,9 +9,6 @@ window._ = require('lodash');
 window.axios = require('axios');
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
-
-import { Inertia } from '@inertiajs/inertia';
-import axios from 'axios';
 /**
  * Echo exposes an expressive API for subscribing to channels and listening
  * for events that are broadcast by Laravel. Echo and event broadcasting
@@ -35,6 +32,7 @@ window.Echo = new Echo({
 
     }
 });
+
 
 const persisted_state = store.state
 

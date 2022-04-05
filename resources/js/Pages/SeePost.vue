@@ -7,15 +7,17 @@
                         <div class="pb-3 mt-12 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col">
                                 <div class="grid grid-cols-1 mt-12">
-                                    <div class="w-full mx-2 p-2 mt-12 flex inline-flex items-center">
-                                        <button @click="redirectBack()" class="bg-gray-200 p-1 rounded-full">
-                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                                            </svg>
+                                    <div class="w-full p-2 mt-8 flex inline-flex items-center">
+                                        <button @click="redirectBack()" class="bg-gray-200 p-1 rounded-full flex items-center">
+                                            <div class="flex inline-flex items-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                                </svg>
+                                            </div>
                                         </button>
                                     </div>
                                     <div class="flex flex-col flex-wrap sm:flex-row">
-                                        <div class="w-full mt-3 mt-4">
+                                        <div class="w-full mt-2">
                                             <!-- POST FOUND -->
                                             <div class="mb-4 mx-2">
                                                 <div v-if="postFound">
@@ -63,9 +65,9 @@
                                                             <div class="flex items-center">
                                                                 <img :src="postFound.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                                 <div class="flex flex-col">
-                                                                    <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                    <jet-nav-link class="font-bold text-base hover:underline text-black dark:text-white ml-2">
                                                                         {{ postFound.user.name }}
-                                                                    </span>
+                                                                    </jet-nav-link>
                                                                     <span v-if="postFound.created_at == postFound.updated_at" :id="`post_${postFound.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
                                                                         {{ formatDate(new Date().getTime(), new Date(postFound.created_at).getTime()) }}
                                                                     </span>
@@ -208,20 +210,13 @@
                                                                 </div>
                                                             </div>
                                                             <jet-input-error :message="errorFormat(editPostForm.errors)" class="px-2 mb-2 font-semibold" />
-                                                            <div class="w-full grid grid-cols-3 mt-5 mb-1 flex inline-flex">
+                                                            <div class="w-full mt-2 flex inline-flex">
                                                                 <!-- JOIN REQUESTS -->
-                                                                <div class="flex inline-flex items-center mx-auto">
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-400 fill-current" viewBox="0 0 24 24" stroke="currentColor">
-                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                                                <div class="flex inline-flex items-center mx-2">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                                     </svg>
-                                                                    <span class="h-3 w-3 mt-1 ml-1 flex items-center text-base font-medium text-gray-400">{{ postFound.join_requests.length }}</span>
-                                                                </div>
-
-                                                                <!-- SHARES -->
-                                                                <div class="flex inline-flex items-center mx-auto">
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="transform:rotate(90deg)">
-                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                                                                    </svg>
+                                                                    <span class="h-3 w-3 ml-1 flex items-center text-base font-medium text-gray-400">{{ postFound.join_requests.length }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -266,13 +261,13 @@
                                                                 </p>
                                                             </div>
                                                             
-                                                            <div class="w-full grid grid-cols-3 mt-5 mb-1 flex inline-flex">
+                                                            <div class="w-full mt-2 flex inline-flex">
                                                                 <!-- JOIN REQUESTS -->
-                                                                <div class="flex inline-flex items-center mx-auto">
+                                                                <div class="flex inline-flex items-center mx-2">
                                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                                     </svg>
-                                                                    <span class="h-3 w-3 mt-1 ml-1 flex items-center text-base font-medium text-gray-400">{{ postFound.join_requests.length }}</span>
+                                                                    <span class="h-3 w-3 ml-1 flex items-center text-base font-medium text-gray-400">{{ postFound.join_requests.length }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -305,15 +300,11 @@
 
                                                     <!-- Users assigned in this idea -->
                                                     <div v-if="postFound.join_requests.length > 0">
-                                                        <div class="p-2">
-                                                            <p class="text-gray-500 font-semibold text-md">Usuários que gostariam de participar</p>
-                                                        </div>
-                                                        <jet-nav-link 
-                                                        v-for="join_request in postFound.join_requests" 
-                                                        :key="join_request.id" 
-                                                        :href="route('get-userPage', join_request.user.name.replaceAll(' ', '_'))" 
-                                                        class="w-full">
-                                                            <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200 hover:">
+                                                        <p class="text-gray-500 font-semibold text-md text-center mb-3">Usuários que gostariam de participar</p>
+
+                                                        <jet-nav-link v-for="join_request in postFound.join_requests" :key="join_request.id" 
+                                                        :href="route('get-userPage', join_request.user.name.replaceAll(' ', '_') + '_' + join_request.user.id)" class="w-full">
+                                                            <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer focus:bg-gray-200">
                                                                 <div class="flex items-center justify-between">
                                                                     <div class="flex items-center">
                                                                         <img :src="join_request.user.profile_photo_url" :alt="join_request.user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
@@ -354,7 +345,7 @@
                                                         
                                                         <div class="w-full">
                                                             <p class="text-base px-2">
-                                                                Ops, esse post não está mais disponível... <jet-button @click="goToHome()" class="underline hover:text-gray-300">Volte ao feed</jet-button> !
+                                                                Ops, esse post não está mais disponível... <jet-nav-link @click="goToHome()" class="text-base hover:text-gray-300">Volte ao feed</jet-nav-link> !
                                                             </p>
                                                         </div>
                                                     </div>
@@ -400,7 +391,7 @@
 
         props: {
             postFound: Object,
-            // forums: Object
+            previousRoute: String
         },
 
         data() {
@@ -489,8 +480,11 @@
             },
 
             redirectBack(){
-                var previousPage = window.history.back();
-                Inertia.get(previousPage)
+                if(this.previousRoute != 'seePost'){
+                    Inertia.get(route(this.previousRoute))
+                } else {
+                    Inertia.get(route('home'))
+                }
             },
 
             // Edit Post Section
@@ -648,7 +642,7 @@
         },
 
         mounted() {
-            if(this.postFound.join_requests.length > 0){
+            if(this.postFound && this.postFound.join_requests.length > 0){
                 this.postFound.join_requests.filter(join_request => {
                     if(join_request.user_id == this.$page.props.user.id){
                         var join_button_svg = document.getElementById(`post_join_button`)

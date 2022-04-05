@@ -29,18 +29,20 @@ class RegisterQueueController extends Controller
             'password_confirmation' => ['required', 'string', 'min:8']
             // 'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['required', 'accepted'] : '',
         ])->validate();
- 
-        User::create([
-            'name' => $request->input('nome'),
-            'email' => $request->input('email'),
-            'bio' => $request->input('bio'),
-            'role' => $request->input('atuacao'),
-            'phone' => $request->input('cod_area') . $request->input('numero_celular'),
-            'birthday' => $request->input('ano_nascimento') . "-" . $request->input('mes_nascimento') . "-" .$request->input('dia_nascimento'),
+
+        $user = new User();
+        $user->name = $request->input('nome');
+        $user->email = $request->input('email');
+        $user->bio = $request->input('bio');
+        $user->role = $request->input('atuacao');
+        $user->phone = $request->input('cod_area') . $request->input('numero_celular');
+        $user->birthday = $request->input('ano_nascimento') . "-" . $request->input('mes_nascimento') . "-" .$request->input('dia_nascimento');
+        $user->forceFill([
             'password' => Hash::make($request->input('password')),
-            'isAdmin' => 0,
-            'isAllowedToLogin' => 0
-        ]);
+        ])->save();
+        $user->isAdmin = 0;
+        $user->isAllowedToLogin = 0;
+        $user->save();
 
         return redirect()->route('register.queue.page');
     }

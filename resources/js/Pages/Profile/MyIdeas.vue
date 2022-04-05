@@ -1,5 +1,5 @@
 <template>
-    <app-layout title="Encontrar">
+    <app-layout title="Minhas ideias">
         <div class="max-w-lg mx-auto">
             <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
@@ -308,7 +308,7 @@
                                                 <div class="flex items-center">
                                                     <img :src="idea.post.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                     <div class="flex flex-col">
-                                                        <jet-nav-link :href="route('get-userPage', idea.post.user.name.replaceAll(' ', '_'))" :id="`user_${idea.post.user.id}_profile_link`" class="font-bold text-md text-black dark:text-white ml-2">
+                                                        <jet-nav-link :href="route('get-userPage', idea.post.user.name.replaceAll(' ', '_') + '_' + idea.post.user.id)" :id="`user_${idea.post.user.id}_profile_link`" class="font-bold text-md text-black dark:text-white ml-2">
                                                             {{ idea.post.user.name }}
                                                         </jet-nav-link>
                                                         <span v-if="idea.post.created_at == idea.post.updated_at" :id="`post_${idea.post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">

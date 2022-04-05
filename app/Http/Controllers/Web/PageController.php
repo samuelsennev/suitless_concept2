@@ -91,37 +91,44 @@ class PageController extends Controller
                     break;
                 }
                 
-                // // Looking for both
-                // case 3: {
-                //     $posts = Post::with([
-                //         'user', 
-                //         // 'join_requests',
-                //     ])->select(
-                //         'id',
-                //         'user_id',
-                //         'content',
-                //         'created_at',
-                //         'updated_at',
-                //     )->orderBy(
-                //         'posts.created_at', 'DESC'
-                //     )->paginate(8);
+                // Looking for both
+                case 3: {
+                    $posts = Post::with([
+                        'user', 
+                        'idea' => function ($query) {
+                            $query->where('showable', '=', 0);
+                        },
+                        'join_requests',
+                    ])->select(
+                        'id',
+                        'user_id',
+                        'content',
+                        'idea_id',
+                        'created_at',
+                        'updated_at',
+                    )->orderBy(
+                        'posts.created_at', 'DESC'
+                    )->get();
     
-                //     $users = User::select(
-                //         'id',
-                //         'name',
-                //         'bio',
-                //         'role',
-                //         'intention',
-                //         'profile_photo_path',
-                //     )->paginate(8);
+                    $users = User::with(
+                        'graduations',
+                        'experiences',
+                        'occupationAreas',
+                    )->select(
+                        'id',
+                        'name',
+                        'bio',
+                        'role',
+                        'intention',
+                        'profile_photo_path',
+                    )->where(
+                        'id', '!=', Auth::user()->id
+                    )->get();
     
-                //     $data = [
-                //         'posts' => $posts,
-                //         'users' => $users,
-                //     ];
+                    $data = $users->merge($posts)->paginate(6);
     
-                //     break;
-                // }
+                    break;
+                }
             }
 
             $records = $data;
@@ -152,10 +159,12 @@ class PageController extends Controller
             'id', '=', $post_id
         )->first();
 
-        // dd($postFound);
+        $url = url()->previous();
+        $route = app('router')->getRoutes($url)->match(app('request')->create($url))->getName();
 
         return Inertia::render('SeePost', [
-            'postFound' => $postFound
+            'postFound' => $postFound,
+            'previousRoute' => $route
         ]);
     }
 
@@ -383,7 +392,8 @@ class PageController extends Controller
             'users.profile_photo_path',
             'users.bio',
             'users.role',
-            'partnerships.created_at as sent_at'
+            'partnerships.created_at as sent_at',
+            'partnerships.message as invite_message'
         )->join('partnerships', function ($join) {
             $join->on('users.id', '=', 'partnerships.user_from')->orOn('users.id', '=', 'partnerships.user_to');
         })->where(function ($query) {
@@ -455,38 +465,33 @@ class PageController extends Controller
     public function getUserPage($userName){
 
         $userNameExploded = explode("_", $userName);
-        $userName = implode(" ", $userNameExploded);
-        
-        if($userName == Auth::user()->name){
+
+        $userFound = User::with([
+            'ideas' => function ($query) {
+                $query->where('showable', '=', 0);
+            },
+            'ideas.post',
+            'ideas.post.join_requests',
+            'experiences', 
+            'graduations', 
+            'occupationAreas', 
+        ])->select(
+            'id',
+            'name',
+            'profile_photo_path',
+            'bio',
+            'role'
+        )->where(
+            'users.id', '=', end($userNameExploded)
+        )->first();
+
+        if($userFound->id == Auth::user()->id){
             return redirect()->route('my-profile');
-        } else {
-            $userFound = User::with([
-                'ideas' => function ($query) {
-                    $query->where('showable', '=', 0);
-                },
-                'ideas.post',
-                'ideas.post.join_requests',
-                'experiences', 
-                'graduations', 
-                'occupationAreas', 
-            ])->select(
-                'id',
-                'name',
-                'profile_photo_path',
-                'bio',
-                'role'
-            )->where(
-                'users.name', '=', $userName
-            )->first();
-    
-            if($userFound){
-                return Inertia::render('Users/UserProfile', [
-                    'userFound' => $userFound,
-                ]);
-            } else {
-                return 'Esse usuário não existe...';
-            }
         }
+
+        return Inertia::render('Users/UserProfile', [
+            'userFound' => $userFound,
+        ]);
     }
 
     public function getSuggestionsPage(){

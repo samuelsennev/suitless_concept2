@@ -7,7 +7,7 @@ import { InertiaProgress } from '@inertiajs/progress';
 import store from './store';
 store.dispatch('userStateAction');
 
-const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Laravel';
+const appName = window.document.getElementsByTagName('title')[0]?.innerText || 'Suitless';
 
 createInertiaApp({
     title: (title) => `${title} - ${appName}`,
@@ -20,4 +20,4 @@ createInertiaApp({
     },
 });
 
-InertiaProgress.init({ color: '#4B5563' });
+InertiaProgress.init({ color: '#FF7247' });

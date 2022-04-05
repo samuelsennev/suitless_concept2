@@ -91,13 +91,12 @@ Route::middleware('auth:sanctum')->group(function(){
         // CHAT NOTIFICATION
         Route::prefix('notification')->group(function(){
             Route::post('/store', [NotificationController::class, 'storeChatNotific'])->name('api.storeChatNotification');
-            Route::get('/get/{userId}', [NotificationController::class, 'getChatNotific'])->name('api.getChatNotification');
+            Route::get('/get/{userId}', [NotificationController::class, 'getChatNotific'])->name('api.getChatNotifications');
             Route::delete('/destroy/{user_from}/{user_to}', [NotificationController::class, 'destroyChatNotific'])->name('api.destroyChatNotification');
         });
     
         // CHAT MESSAGES
         Route::prefix('messages')->group(function(){
-            Route::get('/notifications', [NotificationController::class, 'getChatNotific'])->name('api.getNotifications');
             Route::get('/{user}', [MessageController::class, 'listMessages'])->name('api.getMessages');
             Route::get('/ultima-mensagem/{user}', [MessageController::class, 'lastMessages'])->name('api.getUserLastMessage');
             Route::post('/store', [MessageController::class, 'store'])->name('api.storeMessage');
@@ -113,6 +112,8 @@ Route::middleware('auth:sanctum')->group(function(){
 
             Route::post('/{post_id}/solicitar/participacao', [FeedController::class, 'joinRequest'])->name('api.feed.joinRequest');
         });
+
+        Route::post('/pesquisar-usuario', [SearchController::class, 'search'])->name('api.searchUserFromFeed');
         
         Route::post('/solicitacao/participar/notification', [NotificationController::class, 'storeJoinRequestNotification'])->name('api.feed.storeJoinRequestNotification');
         Route::delete('/solicitação/participar/{like_id}/notification/destroy', [NotificationController::class, 'destroyJoinRequestNotification'])->name('api.feed.destroyJoinRequestNotification');

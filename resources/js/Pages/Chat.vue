@@ -4,12 +4,12 @@
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
+                        <div class="px-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col mt-12">
-                                <div class="grid grid-cols-1 mb-6">
+                                <div class="grid grid-cols-1">
                                     <div v-if="usersLoaded.data.length > 0">
                                         <div id="searchDiv">
-                                            <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-6">
+                                            <div class="mx-3 pt-3 sm:mx-3 md:mx-3 lg:mx-3 mb-3">
                                                 <div class="w-full bg-white rounded-2xl shadow-md">
                                                     <!-- SEARCH PARTNERS FORM -->
                                                     <form class="p-2 text-md" v-on:submit.prevent="searchUser">
@@ -38,11 +38,11 @@
 
                                         <!-- PARTNERS FOUND CARD -->
                                         <div id="partnersFound">
-                                            <p v-if="searchUserMessage.message" class="w-full px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                            <p v-if="searchUserMessage.message" class="w-full mx-2 px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
                                                 {{ searchUserMessage.message }}
                                             </p>
                                             <div v-if="usersFound.length > 0">
-                                                <div v-for="userFound in usersFound" :key="userFound.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3">
+                                                <div v-for="userFound in usersFound" :key="userFound.id" class="mx-3 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                                     <div @click="() => {loadMessages(userFound.id)}">
                                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
                                                             <div class="flex items-center justify-between">
@@ -71,11 +71,39 @@
                                                 </div>
                                                 <hr class="my-3 border">
                                             </div>
+                                            <div v-else>
+                                                <div class="mx-3 mb-4 hidden" id="notFoundMessage">
+                                                    <div class="w-full">
+                                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700">
+                                                            <div class="flex items-center justify-between">
+                                                                <div class="flex items-center">
+                                                                    <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
+                                                                    <div class="flex flex-col">
+                                                                        <p class="font-bold text-md text-black dark:text-white ml-2">
+                                                                            Time Suitless
+                                                                        </p>
+                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                            Assistente Virtual
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex items-center">
+                                                                <span class="p-2 mt-1 text-sm text-gray-500">Lamentamos... não encontramos ninguém. Digitou certo?</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <hr class="mt-5 border">
+                                                </div>
+                                            </div>
                                         </div>
 
                                         <!-- PARTNERS OUT OF SEARCH CARD -->
                                         <div id="partners">
-                                            <div v-for="user in usersLoaded.data" :key="user.id" class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
+                                            <p class="w-full mx-3 px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                                Suas conversas
+                                            </p>
+                                            <div v-for="user in usersLoaded.data" :key="user.id" class="mx-3 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                                 <div @click="() => {loadMessages(user.id)}">
                                                     <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                         <div class="flex items-center justify-between">
@@ -106,61 +134,6 @@
                                                 <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                             </div>
                                         </div>
-
-                                        <!-- <div class="w-full rounded-2xl flex flex-col -mb-1" id="messageBox" style="display: none">
-                                            <button @click="exitChat()" class="font-semibold mb-2">
-                                                <p class="float-left bg-gray-200 rounded-2xl shadow-md hover:bg-gray-300 p-2">Voltar</p>
-                                            </button>
-                                            <div v-if="this.userActive != null" class="mt-3 w-full">
-                                                <div class="shadow-t-md rounded-t-2xl p-3 bg-white dark:bg-gray-700 w-full">
-                                                    <div class="flex items-center justify-between">
-                                                        <jet-nav-link :href="route('get-userPage', this.userActive.name.replaceAll(' ', '_'))" target="_blank">
-                                                            <div class="flex items-center">
-                                                                <img :src="this.userActive.profile_photo_url" :alt="this.userActive.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
-                                                                <div class="flex flex-col">
-                                                                    <span class="font-bold text-md text-black dark:text-white ml-2">
-                                                                        {{ this.userActive.name }}
-                                                                    </span>
-                                                                </div>
-                                                            </div>
-                                                        </jet-nav-link>
-                                                        <div v-if="this.userActive.role != null">
-                                                            <div class="flex items-center">
-                                                                <div class="p-2 bg-gray-200 rounded-xl shadow-md text-sm sm:text-base md:text-base lg:text-base">
-                                                                    {{ this.userActive.role }}
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="messages w-full flex flex-col bg-white border-t border-gray-200 overflow-y-auto p-6 overflow-y-auto overflow-hidden">
-                                                <div 
-                                                    v-for="message in messages" :key="message.id"
-                                                    :class="(message.user_from == auth.user.id) ? 'text-right' : ''"
-                                                    class="w-full mb-3 message">
-                                                    <p 
-                                                        :class="(message.user_from == auth.user.id) ? 'messageFromMe' : 'messageToMe'"
-                                                        class="inline-block p-2 rounded-md overflow-hidden" style="max-width: 75%; word-wrap: break-word">
-                                                        {{ message.content }}
-                                                    </p>
-                                                    <span class="block mt-1 text-xs text-gray-400">{{ formatDate(message.created_at) }}</span>
-                                                </div>
-                                            </div>
-                                            <div v-if="userActive" class="w-full bg-white p-3 rounded-b-2xl shadow-md border-t border-gray-200">
-                                                <span class="mb-3 text-red-400 font-semibold">{{ error.message }}</span>
-                                                <form v-on:submit.prevent="sendMessage">
-                                                    <div class="flex overflow-hidden">
-                                                        <input v-model="message" type="text" class="flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-transparent focus:border-transparent focus:ring-0 rounded-md">
-                                                        <button type="submit" class="px-6 rounded-md bg-indigo-500 hover:bg-indigo-600 text-white py-2">
-                                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                                            </svg>
-                                                        </button>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div> -->
                                     </div>
                                     <div v-else>
                                         <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
@@ -187,6 +160,68 @@
                     </div>
                 </div>
             </main>
+            <!-- Chat box -->
+            <div class="h-full w-full flex flex-col" id="messageBox" style="display: none">
+                <div v-if="this.userActive != null" class="w-full">
+                    <div class="p-3 bg-white shadow-md border-b border-gray-100 md:rounded-t-2xl w-full">
+                        <button @click="exitChat()" class="bg-gray-200 mb-3 p-1 rounded-full flex items-center">
+                            <div class="flex inline-flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                </svg>
+                            </div>
+                        </button>
+                        <div class="flex items-center justify-between">
+                            <jet-nav-link :href="route('get-userPage', this.userActive.name.replaceAll(' ', '_') + '_' + this.userActive.id)" target="_blank">
+                                <div class="flex items-center">
+                                    <img :src="this.userActive.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
+                                    <div class="flex flex-col">
+                                        <jet-nav-link :href="route('get-userPage', this.userActive.name.replaceAll(' ', '_') + '_' + this.userActive.id)" class="font-bold text-md text-black dark:text-white ml-2">
+                                            {{ this.userActive.name }}
+                                        </jet-nav-link> 
+                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                            {{ this.userActive.bio }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </jet-nav-link>
+                            <div v-if="this.userActive.role != null">
+                                <div class="flex items-center">
+                                    <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
+                                        {{ this.userActive.role }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="messages w-full shadow-md flex flex-col bg-white overflow-y-auto p-6 overflow-y-auto overflow-hidden">
+                    <div 
+                        v-for="message in messages" :key="message.id"
+                        :class="(message.user_from == auth.user.id) ? 'text-right' : ''"
+                        class="w-full mb-3 message">
+                        <p 
+                            :class="(message.user_from == auth.user.id) ? 'messageFromMe' : 'messageToMe'"
+                            class="inline-block p-2 rounded-md overflow-hidden" style="max-width: 75%; word-wrap: break-word">
+                            {{ message.content }}
+                        </p>
+                        <span class="block mt-1 text-xs text-gray-400">{{ formatDate(message.created_at) }}</span>
+                    </div>
+                </div>
+                <div v-if="userActive" class="w-full border-t border-gray-100 bg-white p-3 md:rounded-b-2xl shadow-md">
+                    <span class="mb-3 text-red-400 font-semibold">{{ error.message }}</span>
+                    <form v-on:submit.prevent="sendMessage">
+                        <div class="flex overflow-hidden">
+                            <input v-model="message" type="text" class="flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-transparent focus:border-transparent focus:ring-0 rounded-md">
+                            <button type="submit" class="px-6 rounded-md bg-indigo-500 hover:bg-indigo-600 text-white py-2">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </app-layout>
 </template>
@@ -195,6 +230,7 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetNavLink from '@/Jetstream/NavLink.vue'
+    import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import axios from 'axios'
     import moment from 'moment';
     import store from '../store';
@@ -202,7 +238,8 @@
     export default defineComponent({
         components: {
             AppLayout,
-            JetNavLink
+            JetNavLink,
+            JetApplicationLogo
         },
 
         props: {
@@ -265,14 +302,26 @@
                 if(userName == ""){
                     this.searchUserMessage.error = "Você precisa digitar alguma coisa"
                 } else {
+                    userName = userName.replace(userName[0], userName[0].toUpperCase())
                     const user = this.usersLoaded.data.filter((user) => {
                         if(user.name.includes(userName)) {
-                            document.getElementById('search_user').value = ""
                             this.usersFound.push(user)
                         }
                     })
+
+                    if(this.usersFound.length < 1){
+                        this.usersFound = []
+
+                        setTimeout(() => {
+                            if(document.getElementById('notFoundMessage').classList.contains('hidden')){
+                                document.getElementById('notFoundMessage').classList.remove('hidden')
+                            }
+                        }, 1);
+                    }
+
+                    this.searchUserMessage.message = `Resultados contendo: "${userName}"`
                     this.searchUserMessage.error = ""
-                    this.searchUserMessage.message = `Encontrei essa parceria com: "${userName}"`
+                    document.getElementById('search_user').value = ""
                 }
             },
 
@@ -284,7 +333,7 @@
                             data: [...this.usersLoaded.data, ...response.data.data]
                         }
 
-                        axios.get(route('api.getNotifications')).then(response => {
+                        axios.get(route('api.getChatNotifications', this.$page.props.user.id)).then(response => {
                             if(response.data.chat_notification != null){
                                 this.chat_notification = response.data.chat_notification
 
@@ -436,7 +485,7 @@
                 })
             }
 
-            axios.get(route('api.getNotifications')).then(response => {
+            axios.get(route('api.getChatNotifications', this.$page.props.user.id)).then(response => {
                 if(response.data.chat_notification != null){
                     this.chat_notification = response.data.chat_notification
 
@@ -638,33 +687,23 @@
 </script>
 
 <style>
-.mainDiv{
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-}
-
 .messages {
-    min-height: 200vh;
+    min-height: 300vh;
 }
 
 @media screen and (min-height: 650px) {
     .messages {
-        min-height: 50vh;
-        max-height: 50vh;
+        min-height: 54vh;
+        max-height: 200vh;
     }
 }
 
 @media screen and (max-height: 650px) {
     .messages {
-        min-height: 51vh;
-        max-height: 51vh;
+        min-height: 100vh;
+        max-height: 100vh;
     }
-
-    .mainDiv{
-        padding-top: 0rem;
-        padding-bottom: 0rem;
-    }
-
+    
     .partners{
         margin-bottom: 3rem;
     }

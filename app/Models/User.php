@@ -28,14 +28,16 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $fillable = [
         'name',
         'email',
+        'password',
         'bio',
+        'birthday',
+        'phone',
         'role',
         'intention',
         'foundUsFrom',
-        'phone',
-        'birthday',
+        'isAdmin',
+        'isAllowedToLogin',
         'profile_photo_path',
-        // 'email_verified_at',
     ];
 
     /**
@@ -45,6 +47,8 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $hidden = [
         'password',
+        'isAdmin',
+        'isAllowedToLogin',
         'remember_token',
         'two_factor_recovery_codes',
         'two_factor_secret',
@@ -53,15 +57,12 @@ class User extends Authenticatable implements MustVerifyEmail
         'stripe_id',
         'trial_ends_at',
         'current_team_id',
-        // 'email',
-        // 'phone',
-        // 'birthday',
         'created_at',
         'updated_at',
     ];
 
     protected $guarded = [
-        'id'
+        'id',
     ];
 
     /**

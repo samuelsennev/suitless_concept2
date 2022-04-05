@@ -1,11 +1,11 @@
 <template>
-    <app-layout title="Parcerias">
+    <app-layout title="Convites Recebidos">
         <div class="max-w-lg mx-auto">
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-2 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="w-full mx-2 p-2 mt-12 flex inline-flex items-center">
+                            <div class="w-full p-2 mt-12 flex inline-flex items-center">
                                 <jet-nav-link :href="route('show-partners')" class="bg-gray-200 p-1 rounded-full">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -15,10 +15,10 @@
                             <div class="flex flex-col">
                                 <div class="grid grid-cols-1">
                                     <div v-if="received_invites.data.length > 0">
-                                        <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-3">
+                                        <div class="mx-2 mb-3">
                                             <div class="w-full bg-white rounded-2xl shadow-md">
                                                 <!-- SEARCH PARTNERS FORM -->
-                                                <form class="p-2 text-md" v-on:submit.prevent="searchPartnerInvites">
+                                                <form class="p-2 text-md" v-on:submit.prevent="searchPartnersInvites">
                                                     <p v-if="searchPartnerReceivedInvitesMessage.error" class="mb-3 my-auto text-center font-semibold rounded-full text-red-600"> {{ searchPartnerReceivedInvitesMessage.error }} </p>
                                                     <div class="mt-2 w-full inline-flex rounded-full mr-2">
                                                         <div class="bg-gray-200 rounded-l-full">
@@ -29,7 +29,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="w-full rounded-r-full bg-gray-200 flex items-center">
-                                                            <input class="w-10/12 border-transparent focus:border-transparent focus:ring-0 rounded-r-full bg-gray-200" type="text" name="search_user" id="search_user" placeholder="Nome">
+                                                            <input class="w-10/12 border-transparent focus:border-transparent focus:ring-0 bg-gray-200" type="text" name="search_user" id="search_user" placeholder="Sua pesquisa">
                                                             <button type="submit" class="w-2/12 h-full rounded-r-full hover:cursor-pointer">
                                                                 <svg class="stroke-cyan-500 w-6 h-6 float-right mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -47,8 +47,8 @@
                                                 {{ searchPartnerReceivedInvitesMessage.message }}
                                             </p>
                                             <div v-if="received_invites_found.length > 0">
-                                                <div v-for="user in received_invites_found" :key="user.id" class="mb-4">
-                                                    <jet-nav-link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank" class="w-full">
+                                                <div v-for="user in received_invites_found" :key="user.id" class="mx-2 mb-4">
+                                                    <jet-nav-link :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" target="_blank" class="w-full">
                                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
@@ -70,10 +70,10 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="flex items-center justify-between">
+                                                            <div class="w-full flex items-center justify-between my-5">
                                                                 <div class="flex items-center">
-                                                                    <div class="flex flex-col">
-                                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                    <div class="flex flex-col mx-2">
+                                                                        <span class="w-full text-md text-gray-500">
                                                                             {{ user.invite_message }}
                                                                         </span>
                                                                     </div>
@@ -84,14 +84,42 @@
                                                             </p>
                                                         </div>
                                                     </jet-nav-link>
+                                                    <hr class="mt-5 border">
                                                 </div>
-                                                <hr class="my-3 border">
+                                            </div>
+                                            <div v-else>
+                                                <div class="mx-2 mb-4 hidden" id="notFoundMessage">
+                                                    <div class="w-full">
+                                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700">
+                                                            <div class="flex items-center justify-between">
+                                                                <div class="flex items-center">
+                                                                    <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
+                                                                    <div class="flex flex-col">
+                                                                        <p class="font-bold text-md text-black dark:text-white ml-2">
+                                                                            Time Suitless
+                                                                        </p>
+                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                            Assistente Virtual
+                                                                        </span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex items-center">
+                                                                <span class="p-2 mt-1 text-sm text-gray-500">Não encontramos nenhum convite :(</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <hr class="mt-5 border">
+                                                </div>
                                             </div>
                                         </div>
 
                                         <!-- PARTNERS CARD -->
+                                        <p class="w-full px-2 mx-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                            Convites recebidos
+                                        </p>
                                         <div v-for="user in loaded_received_invites.data" :key="user.id" class="mx-2 mb-4">
-                                            <jet-nav-link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank" class="w-full">
+                                            <jet-nav-link :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" target="_blank" class="w-full">
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
                                                         <div class="flex items-center">
@@ -190,23 +218,39 @@
                 }
             },
 
-            searchPartners: function(){
+            searchPartnersInvites: function(){
                 this.received_invites_found = []
-                var userName = document.getElementById('search_user').value
-                userName = userName.trim()
-                if(userName == ""){
+                var search = document.getElementById('search_user').value
+                search = search.trim()
+                if(search == ""){
                     this.searchPartnerReceivedInvitesMessage.error = "Você precisa digitar alguma coisa"
                 } else {
                     const user = this.loaded_received_invites.data.filter((user) => {
-                        if(user.name.includes(userName)) {
+                        if(user.name.includes(search)) {
                             document.getElementById('search_user').value = ""
                             this.received_invites_found.push(user)
 
-                            this.searchPartnerReceivedInvitesMessage.message = `Encontrei essas pessoas com: "${userName}"`
+                            this.searchPartnerReceivedInvitesMessage.message = `Encontrei esses convites com: "${search}"`
+                        } else if(user.invite_message.includes(search)) {
+                            document.getElementById('search_user').value = ""
+                            this.received_invites_found.push(user)
+
+                            this.searchPartnerReceivedInvitesMessage.message = `Encontrei esses convites com: "${search}"`
                         } else {
-                            this.searchPartnerReceivedInvitesMessage.message = `Não encontrei ninguém com: "${userName}"`
+                            this.searchPartnerReceivedInvitesMessage.message = `Não encontrei nada com: "${search}"`
                         }
                     })
+
+                    if(this.received_invites_found.length < 1){
+                        this.received_invites_found = []
+
+                        setTimeout(() => {
+                            if(document.getElementById('notFoundMessage').classList.contains('hidden')){
+                                document.getElementById('notFoundMessage').classList.remove('hidden')
+                            }
+                        }, 1);
+                    }
+
                     this.searchPartnerReceivedInvitesMessage.error = ""
                 }
             },

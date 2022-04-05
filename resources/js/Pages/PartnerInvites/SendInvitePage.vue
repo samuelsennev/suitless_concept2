@@ -6,7 +6,7 @@
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
                             <div class="w-full mx-2 p-2 mt-12 flex inline-flex items-center">
-                                <jet-nav-link :href="route('get-userPage', userFound.name.replaceAll(' ', '_'))" class="bg-gray-200 p-1 rounded-full">
+                                <jet-nav-link :href="route('get-userPage', userFound.name.replaceAll(' ', '_') + '_' + userFound.id)" class="bg-gray-200 p-1 rounded-full">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                                     </svg>
@@ -75,7 +75,7 @@
                                         </span>
                                     </div>
                                     <div class="flex items-center justify-end mt-4">
-                                        <Link :href="route('get-userPage', userFound.name.replaceAll(' ', '_'))" class="bg-gray-50 rounded-lg shadow-md p-2 text-sm text-gray-600 hover:bg-gray-100">
+                                        <Link :href="route('get-userPage', userFound.name.replaceAll(' ', '_') + '_' + userFound.id)" class="bg-gray-50 rounded-lg shadow-md p-2 text-sm text-gray-600 hover:bg-gray-100">
                                             Cancelar
                                         </Link>
                                         <jet-button class="ml-4 shadow-md" :class="{ 'opacity-25': sendInviteForm.processing }" :disabled="sendInviteForm.processing">

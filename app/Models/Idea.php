@@ -13,13 +13,13 @@ class Idea extends Model
         'title',
         'content',
         'showable',
+        'created_at',
         'updated_at'
     ];
 
     protected $guarded = [
         'id',
         'user_id',
-        'created_at',
     ];
 
     public function user(){

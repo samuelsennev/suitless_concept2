@@ -171,6 +171,16 @@ class NotificationController extends Controller
         if($notification){
             $notification->readed = 1;
             $notification->save();
+
+            $notificationsLeft = PostNotification::where(
+                'user_to', '=', Auth::user()->id
+            )->where(
+                'readed', '=', 0
+            )->count();
+
+            return response()->json([
+                'notificationsLeft' => $notificationsLeft
+            ]);
         } else {
             return response()->json([
                 'error' => 'Essa notificação não existe...'

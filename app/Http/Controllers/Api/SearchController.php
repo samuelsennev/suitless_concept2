@@ -34,55 +34,64 @@ class SearchController extends Controller
                 'updated_at' => $timestamps
             ]);
 
-            $users = User::select(
+            $users = User::with([
+                'experiences',
+                'graduations',
+                'occupationAreas'
+            ])->select(
                 'id',
                 'name',
                 'bio',
                 'role',
+                'intention',
                 'profile_photo_path',
             )->where(
-                'name', 'LIKE', "%{$request->input('busca')}%"
-            )->where(
-                'role', 'LIKE', "%{$request->input('busca')}%"
-            )->where(
                 'id', '!=', Auth::user()->id
-            )->paginate(8);
+            )->where(
+                function($query) use ($request) {
+                    $query->where(
+                        'name', 'LIKE', "%{$request->busca}%"
+                    )->orWhere(
+                        'role', 'LIKE', "%{$request->busca}%"
+                    );
+                }
+            )->paginate(6);
 
-            $experiences = User::select(
-                'users.id',
-                'users.name',
-                'users.bio',
-                'users.profile_photo_path',
-                'user_experiences.locale',
-                'user_experiences.experience',
-                'user_experiences.experience_date',
-            )->join(
-                'user_experiences', 'user_experiences.user_id', '=', 'users.id'
-            )->where(
-                'user_experiences.experience', 'LIKE', "%{$request->input('busca')}%"
-            )->where(
-                'users.id', '!=', Auth::user()->id
-            )->paginate(8);
+            // $experiences = User::select(
+            //     'users.id',
+            //     'users.name',
+            //     'users.bio',
+            //     'users.profile_photo_path',
+            //     'user_experiences.locale',
+            //     'user_experiences.experience',
+            //     'user_experiences.experience_date',
+            // )->join(
+            //     'user_experiences', 'user_experiences.user_id', '=', 'users.id'
+            // )->where(
+            //     'user_experiences.experience', 'LIKE', "%{$request->input('busca')}%"
+            // )->where(
+            //     'users.id', '!=', Auth::user()->id
+            // )->paginate(8);
 
-            $occupation_areas = User::select(
-                'users.id',
-                'users.name',
-                'users.bio',
-                'users.profile_photo_path',
-                'user_occupation_areas.area',
-            )->join(
-                'user_occupation_areas', 'user_occupation_areas.user_id', '=', 'users.id'
-            )->where(
-                'user_occupation_areas.area', 'LIKE', "%{$request->input('busca')}%"
-            )->where(
-                'users.id', '!=', Auth::user()->id
-            )->paginate(8);
+            // $occupation_areas = User::select(
+            //     'users.id',
+            //     'users.name',
+            //     'users.bio',
+            //     'users.profile_photo_path',
+            //     'user_occupation_areas.area',
+            // )->join(
+            //     'user_occupation_areas', 'user_occupation_areas.user_id', '=', 'users.id'
+            // )->where(
+            //     'user_occupation_areas.area', 'LIKE', "%{$request->input('busca')}%"
+            // )->where(
+            //     'users.id', '!=', Auth::user()->id
+            // )->paginate(8);
             
             return response()->json([
                 'results' => [
                     'users' => $users,
-                    'experiences' => $experiences,
-                    'occupation_areas' => $occupation_areas,
+                    // 'experiences' => $experiences,
+                    // 'occupation_areas' => $occupation_areas,
                 ]
             ]);
         }

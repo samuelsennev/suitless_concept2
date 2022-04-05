@@ -20,6 +20,8 @@ class ChatNotification extends Model
         'user_to',
     ];
 
+    protected $table = 'chat_notifications';
+
     public function user()
     {
         return $this->belongsTo(User::class, 'user_from' || 'user_to', 'id');
