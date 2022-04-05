@@ -31660,7 +31660,7 @@ var _hoisted_65 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNo
 var _hoisted_66 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(", procure por alguém, envie um pedido de parceria e acelera!");
 
 var _hoisted_67 = {
-  "class": "mx-3 mt-3 flex flex-col",
+  "class": "mx-3 mt-3 flex flex-col shadow-md rounded-2xl",
   id: "messageBox",
   style: {
     "display": "none"
@@ -31671,7 +31671,7 @@ var _hoisted_68 = {
   "class": "w-full"
 };
 var _hoisted_69 = {
-  "class": "p-3 bg-white shadow-b-md z-0 rounded-t-2xl shadow-md border-b border-gray-100 w-full"
+  "class": "p-3 bg-white shadow-b-md rounded-t-2xl border-b border-gray-100 w-full"
 };
 
 var _hoisted_70 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
@@ -31715,14 +31715,14 @@ var _hoisted_79 = {
   "class": "bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold"
 };
 var _hoisted_80 = {
-  "class": "messages w-full shadow-md flex flex-col bg-white overflow-y-auto p-6 overflow-y-auto overflow-hidden"
+  "class": "messages w-full flex flex-col bg-white overflow-y-auto p-6 overflow-y-auto overflow-hidden"
 };
 var _hoisted_81 = {
   "class": "block mt-1 text-xs text-gray-400"
 };
 var _hoisted_82 = {
   key: 1,
-  "class": "w-full border-t border-gray-100 bg-white p-3 rounded-b-2xl shadow-md"
+  "class": "w-full border-t border-gray-100 bg-white p-3 rounded-b-2xl"
 };
 var _hoisted_83 = {
   "class": "mb-3 text-red-400 font-semibold"

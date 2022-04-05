@@ -161,9 +161,9 @@
                 </div>
             </main>
             <!-- Chat box -->
-            <div class="mx-3 mt-3 flex flex-col" id="messageBox" style="display: none">
+            <div class="mx-3 mt-3 flex flex-col shadow-md rounded-2xl" id="messageBox" style="display: none">
                 <div v-if="this.userActive != null" class="w-full">
-                    <div class="p-3 bg-white shadow-b-md z-0 rounded-t-2xl shadow-md border-b border-gray-100 w-full">
+                    <div class="p-3 bg-white shadow-b-md rounded-t-2xl border-b border-gray-100 w-full">
                         <button @click="exitChat()" class="bg-gray-200 mb-3 p-1 rounded-full flex items-center">
                             <div class="flex inline-flex items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -200,7 +200,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="messages w-full shadow-md flex flex-col bg-white overflow-y-auto p-6 overflow-y-auto overflow-hidden">
+                <div class="messages w-full flex flex-col bg-white overflow-y-auto p-6 overflow-y-auto overflow-hidden">
                     <div 
                         v-for="message in messages" :key="message.id"
                         :class="(message.user_from == auth.user.id) ? 'text-right' : ''"
@@ -213,7 +213,7 @@
                         <span class="block mt-1 text-xs text-gray-400">{{ formatDate(message.created_at) }}</span>
                     </div>
                 </div>
-                <div v-if="userActive" class="w-full border-t border-gray-100 bg-white p-3 rounded-b-2xl shadow-md">
+                <div v-if="userActive" class="w-full border-t border-gray-100 bg-white p-3 rounded-b-2xl">
                     <span class="mb-3 text-red-400 font-semibold">{{ error.message }}</span>
                     <form v-on:submit.prevent="sendMessage">
                         <div class="flex overflow-hidden">
