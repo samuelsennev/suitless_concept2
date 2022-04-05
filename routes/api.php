@@ -75,7 +75,7 @@ Route::middleware('auth:sanctum')->group(function(){
     
     Route::prefix('partnership')->group(function (){
         Route::post('/status/{userId}', [PartnershipController::class, 'getPartnership'])->name('api.getPartnership');
-        Route::post('/enviar-convite/{userId}', [PartnershipController::class, 'store'])->name('api.sendInvite');
+        Route::post('/enviar-convite/{userId}', [PartnershipController::class, 'sendInvite'])->name('api.sendInvite');
         Route::post('/aceitar/{partnershipId}', [PartnershipController::class, 'update'])->name('api.updatePartnership');
         Route::post('/cancelar/{partnershipId}', [PartnershipController::class, 'destroy'])->name('api.destroyPartnership');
     

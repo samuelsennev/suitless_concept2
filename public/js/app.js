@@ -23530,7 +23530,7 @@ __webpack_require__.r(__webpack_exports__);
       if (this.sendInviteForm.invite_message.trim() == '' || this.sendInviteForm.invite_message.trim() == null) {
         this.sendInviteForm.error = 'Esse campo precisa ser preenchido';
       } else {
-        this.sendInviteForm.post(this.route('sendInvite', this.userFound.id), {
+        this.sendInviteForm.post(this.route('api.sendInvite', this.userFound.id), {
           onFinish: function onFinish() {
             _this.sendInviteForm.reset();
 
@@ -44469,7 +44469,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       )])]), _ctx.partnershipResponseMessage.message ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_19, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_20, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_21, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_22, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.partnershipResponseMessage.message), 1
       /* TEXT */
       )])])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_23, [_ctx.partnership == null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_24, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
-        href: _ctx.route('send-invite-page', _ctx.userFound.name.replaceAll(' ', '_')),
+        href: _ctx.route('send-invite-page', _ctx.userFound.name.replaceAll(' ', '_') + '_' + _ctx.userFound.id),
         "class": "w-full p-3 shadow-md rounded-2xl bg-gray-100 inline-block hover:bg-gray-200"
       }, {
         "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {

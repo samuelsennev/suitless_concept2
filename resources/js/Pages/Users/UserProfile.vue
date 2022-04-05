@@ -41,7 +41,7 @@
                                             </div>
                                             <div class="my-2 flex flex-center justify-between">
                                                 <div v-if="partnership == null" class="w-full">
-                                                    <jet-nav-link :href="route('send-invite-page', userFound.name.replaceAll(' ', '_'))" class="w-full p-3 shadow-md rounded-2xl bg-gray-100 inline-block hover:bg-gray-200">
+                                                    <jet-nav-link :href="route('send-invite-page', userFound.name.replaceAll(' ', '_') + '_' + userFound.id)" class="w-full p-3 shadow-md rounded-2xl bg-gray-100 inline-block hover:bg-gray-200">
                                                         <p class="w-full text-center font-semibold text-base">Enviar Convite</p>
                                                     </jet-nav-link>
                                                 </div>

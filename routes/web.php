@@ -6,7 +6,6 @@ use App\Http\Controllers\Admin\Api\AdminController;
 use App\Http\Controllers\Admin\Web\PageController as AdminPageController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Web\PageController;
-use App\Http\Controllers\Web\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,12 +32,10 @@ Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(funct
     Route::prefix('usuario')->group(function(){
         Route::get('/{userName}', [PageController::class, 'getUserPage'])->name('get-userPage');
         Route::get('/{userId}/enviar-convite', [PageController::class, 'sendInvitePage'])->name('send-invite-page');
-        Route::post('/{userName}/enviar-convite', [UserController::class, 'sendInvite'])->name('send-invite');
     });
     
     Route::prefix('parcerias')->group(function(){
         Route::get('/', [PageController::class, 'showPartners'])->name('show-partners');
-        Route::post('/enviar/convite/{user_id}', [UserController::class, 'sendInvite'])->name('sendInvite');
         Route::get('/convites-recebidos', [PageController::class, 'showReceivedInvites'])->name('show-received-invites');
         Route::get('/convites-enviados', [PageController::class, 'showSentInvites'])->name('show-sent-invites');
     });

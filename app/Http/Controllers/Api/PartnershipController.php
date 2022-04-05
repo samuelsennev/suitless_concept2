@@ -8,7 +8,6 @@ use App\Models\Partnership;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Response as FacadesResponse;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -44,6 +43,33 @@ class PartnershipController extends Controller
             return response()->json([
                 'unknownPartnership' => 'true'
             ]);
+        }
+    }
+
+    public function sendInvite($userId, Request $request){
+        Validator::make($request->all(), [
+            'invite_message' => ['required', 'string', 'max:255'],
+            // 'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['required', 'accepted'] : '',
+        ])->validate();
+
+        $user = User::find($userId);
+
+        if($user){
+            $partnership = new Partnership();
+            $partnership->user_from = Auth::user()->id;
+            $partnership->user_to = $userId;
+            $partnership->message = $request->input('invite_message');
+            $partnership->status = 1;
+
+            $partnership->save();
+
+            $user_name = explode(" ", $user->name);
+            $user_name = implode("_", $user_name);
+            $user_name = "{$user_name}_{$user->id}";
+
+            return redirect()->route('get-userPage', $user_name);
+        } else {
+            return redirect()->back();
         }
     }
 

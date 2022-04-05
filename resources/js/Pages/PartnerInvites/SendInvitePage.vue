@@ -133,7 +133,7 @@
                 if(this.sendInviteForm.invite_message.trim() == '' || this.sendInviteForm.invite_message.trim() == null){
                     this.sendInviteForm.error = 'Esse campo precisa ser preenchido'
                 } else {
-                    this.sendInviteForm.post(this.route('sendInvite', this.userFound.id), {
+                    this.sendInviteForm.post(this.route('api.sendInvite', this.userFound.id), {
                         onFinish: () => {
                             this.sendInviteForm.reset()
 

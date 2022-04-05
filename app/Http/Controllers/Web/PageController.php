@@ -195,9 +195,8 @@ class PageController extends Controller
 
     public function sendInvitePage($userName){
         $userNameExploded = explode("_", $userName);
-        $userName = implode(" ", $userNameExploded);
-        
-        if($userName == Auth::user()->name){
+
+        if(end($userNameExploded) == Auth::user()->id){
             return redirect()->route('my-profile');
         } else {
             $userFound = User::select(
@@ -207,7 +206,7 @@ class PageController extends Controller
                 'bio',
                 'role'
             )->where(
-                'users.name', '=', $userName
+                'id', '=', end($userNameExploded)
             )->first();
     
             if($userFound){    
@@ -235,7 +234,7 @@ class PageController extends Controller
                     return redirect()->route('get-userPage', $userName);
                 }
             } else {
-                return redirect()->route('home');
+                return redirect()->back();
             }
         }
     }
@@ -484,6 +483,8 @@ class PageController extends Controller
         )->where(
             'users.id', '=', end($userNameExploded)
         )->first();
+
+        // dd($userFound);
 
         if($userFound->id == Auth::user()->id){
             return redirect()->route('my-profile');
