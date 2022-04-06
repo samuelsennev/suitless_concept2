@@ -47,7 +47,6 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $hidden = [
         'password',
-        'isAdmin',
         'isAllowedToLogin',
         'remember_token',
         'two_factor_recovery_codes',
