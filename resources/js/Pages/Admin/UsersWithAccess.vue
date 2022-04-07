@@ -5,10 +5,20 @@
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 pt-3 mt-20 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="mb-1 mt-12">
-                                <div class="w-full px-2 flex items-center font-semibold text-md text-gray-500">
-                                    Usuários com acesso à Suitless - ({{ userCounter }})
+                            <div class="mb-1 mt-8">
+                                <div class="w-full p-2 mt-4 flex inline-flex items-center">
+                                    <button @click="redirectBack()" class="bg-gray-200 p-1 rounded-full flex items-center">
+                                        <div class="flex inline-flex items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                            </svg>
+                                        </div>
+                                        <span class="text-gray-500 font-semibold mx-2">Admin Home</span>
+                                    </button>
                                 </div>
+                            </div>
+                            <div class="w-full px-2 flex items-center font-semibold text-md text-gray-500">
+                                Usuários com acesso à Suitless - ({{ userCounter }})
                             </div>
 
                             <div class="flex flex-col mb-10">
@@ -28,24 +38,62 @@
                                                         </span>
                                                     </div>
                                                 </div>
+                                                <div class="flex items-center">
+                                                    <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
+                                                        {{ user.role }}
+                                                    </span>
+                                                </div>
                                             </div>
                                             
+                                            <!-- User Intention -->
+                                            <div class="mb-4">
+                                                <p class="px-2 py-1 mb-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
+                                                    Intenção:
+                                                </p>
+                                                <span v-if="user.intention == 1" class="bg-gray-100 text-gray-500 p-2 text-base rounded-2xl shadow-md font-bold">Procurando ideias de projeto</span>
+                                                <span v-else-if="user.intention == 2" class="bg-gray-100 text-gray-500 p-2 text-base rounded-2xl shadow-md font-bold">Procurando pessoas para o seu projeto</span>
+                                                <span v-else-if="user.intention == 3" class="bg-gray-100 text-gray-500 p-2 text-base rounded-2xl shadow-md font-bold">Procurando ideias de projeto e pessoas</span>
+                                            </div>
+                                            
+                                            <!-- User Email -->
                                             <div class="mb-4">
                                                 <p class="px-2 py-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
-                                                    Área de atuação: <br> {{ user.role }}
+                                                    Email:
                                                 </p>
-                                                <p class="px-2 py-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
-                                                    Email: <br> {{ user.email }}
-                                                </p>
-                                                <p class="px-2 py-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
-                                                    Celular: <br> +55 {{ user.phone }}
-                                                </p>
-                                                <p class="px-2 py-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
-                                                    Aniversário: <br> {{ formatDate(user.birthday) }}
-                                                </p>
+                                                <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md text-gray-500 font-bold">
+                                                    <div class="w-full flex inline-flex items-center justify-between">
+                                                        <span>{{ user.email }}</span>
+                                                        <a href="" target="_blank" class="rounded-full bg-indigo-400">
+                                                            <img class="px-2 py-1" src="../../../../public/images/email.png" alt="">
+                                                        </a>
+                                                    </div>
+                                                </div>
                                             </div>
 
-                                            <div class="block m-auto" id="userLinks">
+                                            <!-- User Phone -->
+                                            <div class="mb-4">
+                                                <p class="px-2 py-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
+                                                    Celular:
+                                                </p>
+                                                <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md text-gray-500 font-bold">
+                                                    <div class="w-full flex inline-flex items-center justify-between">
+                                                        <span>+55{{ user.phone }}</span>
+                                                        <a :href="`https://api.whatsapp.com/send?phone=+55` + user.phone + `&text=Olá,%20` + user.name + `!%20Vim%20pela%20Suitless.`" target="_blank" class="rounded-full bg-green-400">
+                                                            <img class="px-2 py-1" src="../../../../public/images/whatsapp.png" alt="">
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <!-- User Birthdate -->
+                                            <div class="mb-4">
+                                                <p class="px-2 py-1 mb-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
+                                                    Aniversário:
+                                                </p>
+                                                <span class="bg-gray-100 text-gray-500 p-2 text-base rounded-2xl shadow-md font-bold">{{ formatDate(user.birthday) }}</span>
+                                            </div>
+
+                                            <div class="mx-2 mt-6" id="userLinks">
                                                 <div>
                                                     <span class="text-sm inline-block text-gray-500 dark:text-gray-100">
                                                         Links gerados:
@@ -80,6 +128,7 @@
     import JetNavLink from '@/Jetstream/NavLink.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import moment from 'moment';
+    import { Inertia } from '@inertiajs/inertia';
 
     export default defineComponent({
         components: {
@@ -100,6 +149,10 @@
         },
 
         methods: {
+            redirectBack: function() {
+                Inertia.get(route('admin.index'))
+            },
+
             formatDate: function(value) {
                 moment.locale('pt-br');
                 if(value) {

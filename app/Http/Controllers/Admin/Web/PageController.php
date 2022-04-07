@@ -138,6 +138,7 @@ class PageController extends Controller
             'name',
             'bio',
             'role',
+            'intention',
             'email',
             'phone',
             'birthday',
@@ -201,6 +202,9 @@ class PageController extends Controller
         $users = User::select(
             'users.id',
             'users.name',
+            'users.bio',
+            'users.role',
+            'users.intention',
             'users.profile_photo_path',
             'generalized_searches.content as search',
             'generalized_searches.created_at as search_date'
@@ -234,6 +238,8 @@ class PageController extends Controller
         $users = User::select(
             'users.id',
             'users.name',
+            'users.bio',
+            'users.role',
             'users.profile_photo_path',
             'feedback.experience as feedback_experience',
             'feedback.about_finder as feedback_about_finder',
@@ -272,6 +278,7 @@ class PageController extends Controller
         $users = User::select(
             'users.id as id',
             'users.name as name',
+            
             'users.profile_photo_path',
             'suggestions.content as suggestion',
             'suggestions.created_at as suggestion_date'
@@ -292,6 +299,48 @@ class PageController extends Controller
         return Inertia::render('Admin/Suggestions', [
             'users' => $users,
             'suggestionCounter' => $suggestionCounter
+        ]);
+    }
+
+    public function getDashboardPage(){
+        
+        $totalUsers = User::all()->count();
+        $usersWithAccess = User::where('isAllowedToLogin', 1)->count();
+        $usersWithoutAccess = User::where('isAllowedToLogin', 0)->count();
+        $usersLookingForIdeas = User::where('intention', 1)->count();
+        $usersLookingForPeople = User::where('intention', 2)->count();
+        $usersLookingForBoth = User::where('intention', 3)->count();
+        $usersWithIdeas = User::has('ideas')->count();
+
+        $data = [
+            'users' => [
+                'total' => $totalUsers,
+                'withAccess' => $usersWithAccess,
+                'withoutAccess' => $usersWithoutAccess,
+                'lookingForIdeas' => $usersLookingForIdeas,
+                'lookingForPeople' => $usersLookingForPeople,
+                'lookingForBoth' => $usersLookingForBoth,
+                'withoutIntention' => $totalUsers - (($usersLookingForIdeas + $usersLookingForPeople) + $usersLookingForBoth),
+                'withIdeas' => $usersWithIdeas,
+            ],
+            'ideas' => [
+                'total' => '',
+                'public' => '',
+                'private' => '',
+                'média entre a qtd de usuarios interessados por ideia' => ''
+            ],
+            'partnerships' => [
+                'total' => '',
+                'betweenUsersWithoutIdeas' => '',
+                'betweenUsersWithIdeas' => '',
+                'betweenUsersWithAndWithoutIdeas' => '',
+            ],
+            'mostVisitedPage' => [
+                //pensar em algo
+            ]
+        ];
+        return Inertia::render('Admin/Dashboard', [
+            'data' => $data
         ]);
     }
 }

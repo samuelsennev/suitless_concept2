@@ -320,14 +320,21 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md my-2 mt-4">
-                                                <div class="flex inline-flex items-center">
-                                                    <p class="font-bold text-lg ml-2">{{ idea.post.idea.title }}</p>
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                    </svg>
+                                            <div class="flex items-center justify-between space-x-12">
+                                                <div v-if="idea.post.idea" class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2">
+                                                    <div class="flex inline-flex items-center">
+                                                        <p class="font-bold text-lg ml-2">{{ idea.post.idea.title }}</p>
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                        </svg>
+                                                    </div>
+                                                    <p class="ml-2 text-sm">{{ idea.post.idea.content }}</p>
                                                 </div>
-                                                <p class="ml-2 text-sm">{{ idea.post.idea.content }}</p>
+                                                <div v-else>
+                                                    <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2 mt-3">
+                                                        {{ idea.post.content }}
+                                                    </p>
+                                                </div>
                                             </div>
                                             <div class="w-full my-3 flex inline-flex">
                                                 <!-- JOIN REQUESTS -->

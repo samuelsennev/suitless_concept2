@@ -171,11 +171,6 @@
                                 </svg>
                             </div>
                         </button>
-                        <!-- <button @click="exitChat()" class="font-semibold mb-3 mt-2 ml-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                            </svg>
-                        </button> -->
                         <div class="flex items-center justify-between">
                             <jet-nav-link :href="route('get-userPage', this.userActive.name.replaceAll(' ', '_') + '_' + this.userActive.id)" target="_blank">
                                 <div class="flex items-center">
@@ -545,10 +540,8 @@
                         this.usersLoaded.data.filter((user) => {
                             if(user.id == this.userActive.id) {
                                 user.last_message = e.message.content
-                                user.last_message.created_at = e.message.created_at
                             } else if(user.id == this.user.id) {
                                 user.last_message = e.message.content
-                                user.last_message.created_at = e.message.created_at
                             }
                         })
 
@@ -574,7 +567,6 @@
                             });
 
                             user[0].last_message = e.message.content
-                            user[0].last_message_created_at = e.message.created_at
 
                             user[0].chat_notification = true
                             if(user[0].chatNotificationCounter){
@@ -704,7 +696,7 @@
 @media screen and (min-height: 650px) {
     .messages {
         min-height: 50vh;
-        max-height: 100vh;
+        max-height: 50vh;
     }
 }
 

@@ -1,10 +1,10 @@
 <template>
     <app-layout title="Admin">
-        <div class="max-w-md mx-auto">
+        <div class="max-w-md mx-2">
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 pt-3 mt-20 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
+                        <div class="pb-3 pt-3 mt-20 px-2 md:pt-0 md:pr-0 md:pl-0">
                             <div class="mb-1 mt-12">
                                 <div class="w-full px-2 flex items-center font-semibold text-md text-gray-500">
                                     Informações sobre a Suitless
@@ -92,6 +92,29 @@
                                                         </template>
                                                     </jet-dialog-modal>
                                                 </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-4" id="usersWithAccessCard">
+                                            <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                                <div class="flex items-center justify-between mb-6">
+                                                    <div class="flex items-center">
+                                                        <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                        <div class="flex flex-col">
+                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                Dashboard
+                                                            </span>
+                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                Painel da Suitless
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <jet-nav-link :href="route('admin.dashboard')" class="w-full p-3 shadow-md rounded-2xl bg-gray-100 inline-block">
+                                                    <p class="w-full text-center font-semibold text-base">Ver Painel</p>
+                                                </jet-nav-link>
+                                                
                                             </div>
                                         </div>
 

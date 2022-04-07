@@ -11,13 +11,10 @@ class ChatNotification extends Model
     use HasFactory;
 
     protected $fillable = [
-        'content'
-    ];
-
-    protected $guarded = [
         'id',
         'user_from',
         'user_to',
+        'content'
     ];
 
     protected $table = 'chat_notifications';

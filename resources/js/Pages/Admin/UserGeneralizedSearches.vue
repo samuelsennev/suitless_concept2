@@ -5,10 +5,20 @@
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 pt-3 mt-20 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="mb-1 mt-12">
-                                <div class="w-full px-2 flex items-center font-semibold text-md text-gray-500">
-                                    Pesquisas feitas - ({{ searchCounter }})
+                            <div class="mb-1 mt-8">
+                                <div class="w-full p-2 mt-4 flex inline-flex items-center">
+                                    <button @click="redirectBack()" class="bg-gray-200 p-1 rounded-full flex items-center">
+                                        <div class="flex inline-flex items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                            </svg>
+                                        </div>
+                                        <span class="text-gray-500 font-semibold mx-2">Admin Home</span>
+                                    </button>
                                 </div>
+                            </div>
+                            <div class="w-full px-2 flex items-center font-semibold text-md text-gray-500">
+                                Pesquisas feitas - ({{ searchCounter }})
                             </div>
 
                             <div class="flex flex-col mb-10">
@@ -28,12 +38,23 @@
                                                         </span>
                                                     </div>
                                                 </div>
+                                                <div class="flex items-center">
+                                                    <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
+                                                        {{ user.role }}
+                                                    </span>
+                                                </div>
                                             </div>
-                                            
-                                            <div class="mb-4">
-                                                <p class="px-2 flex items-center font-semibold text-sm rounded-md text-gray-500">
-                                                    {{ user.search }}
-                                                </p>
+
+                                            <div class="mb-6">
+                                                <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md font-bold">Pesquisa: "{{ user.search }}"</span>
+                                            </div>
+                                            <div class="mb-3 border-t border-gray-100">
+                                                <p class="w-full text-gray-500 mt-2">Esse usuário:</p>
+                                            </div>
+                                            <div class="mb-6">
+                                                <span v-if="user.intention == 1" class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md font-bold">Procurando ideias de projeto</span>
+                                                <span v-else-if="user.intention == 2" class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md font-bold">Procurando pessoas para o seu projeto</span>
+                                                <span v-else-if="user.intention == 3" class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md font-bold">Procurando ideias de projeto e pessoas</span>
                                             </div>
                                             <span class=" text-sm text-gray-500 dark:text-white ml-2">
                                                 {{ formatDate(user.search_date) }}
@@ -58,7 +79,7 @@
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import moment from 'moment';
-    import { debounce } from 'lodash/function';
+    import { Inertia } from '@inertiajs/inertia';
 
     export default defineComponent({
         components: {
@@ -78,6 +99,10 @@
         },
 
         methods: {
+            redirectBack: function() {
+                Inertia.get(route('admin.index'))
+            },
+
             formatDate: function(value) {
                 moment.locale('pt-br');
                 if(value) {

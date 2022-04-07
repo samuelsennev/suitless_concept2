@@ -53,6 +53,8 @@ Route::prefix('admin')->middleware(['verified', 'auth:sanctum', 'admin'])->group
     Route::get('/', [AdminPageController::class, 'getIndexPage'])->name('admin.index');
     Route::post('/adicionar-administrador', [AdminController::class, 'addAdmin'])->name('admin.add');
 
+    Route::get('/dashboard', [AdminPageController::class, 'getDashboardPage'])->name('admin.dashboard');
+
     Route::prefix('usuarios')->group(function() {
         Route::get('/com-acesso', [AdminPageController::class, 'getUsersWithAccessPage'])->name('admin.users.withAccess');
         Route::get('/sem-acesso', [AdminPageController::class, 'getUsersWithouAccessPage'])->name('admin.users.withoutAccess');

@@ -164,7 +164,7 @@ class PageController extends Controller
 
         return Inertia::render('SeePost', [
             'postFound' => $postFound,
-            'previousRoute' => $route
+            'previousRoute' => $route,
         ]);
     }
 

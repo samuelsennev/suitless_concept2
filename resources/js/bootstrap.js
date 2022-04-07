@@ -44,11 +44,11 @@ window.Echo.private(`App.Models.User.${persisted_state.user.id}`).listen('.SendN
     document.getElementById('notification_user_profile_photo').setAttribute('src', e.user_from_profile_photo)
 
     if(e.data_assigned !== null){
-        // The message that an user sent to the logged OR the content of a post comment
+        // The message that an user sent to the logged
         var data_assigned = document.createElement('span')
         data_assigned.classList.value = "text-sm text-gray-600"
         data_assigned.setAttribute('id', 'notification_content_assigned')
-        data_assigned.textContent = e.data_assigned.comment_content
+        data_assigned.textContent = e.data_assigned
 
         document.getElementById('notification_content').appendChild(data_assigned)
     } else {

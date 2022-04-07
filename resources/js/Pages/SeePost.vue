@@ -391,7 +391,7 @@
 
         props: {
             postFound: Object,
-            previousRoute: String
+            previousRoute: String,
         },
 
         data() {
@@ -481,7 +481,11 @@
 
             redirectBack(){
                 if(this.previousRoute != 'seePost'){
-                    Inertia.get(route(this.previousRoute))
+                    if(this.previousRoute == 'get-userPage'){
+                        Inertia.get(route(this.previousRoute, this.postFound.user.name.replaceAll(' ', '_') + '_' + this.postFound.user_id))
+                    } else {
+                        Inertia.get(route(this.previousRoute))
+                    }
                 } else {
                     Inertia.get(route('home'))
                 }
