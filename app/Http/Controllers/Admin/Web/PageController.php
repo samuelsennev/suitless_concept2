@@ -327,8 +327,13 @@ class PageController extends Controller
         $postsWithInterestedUsers = Post::has('join_requests')->count();
 
         // Média enter usuários interessados pela quantidade de ideias públicas criadas
-        $ideasAverage = $ideasWithInterestedUsers / $totalIdeas;
-        $postsAverage = $postsWithInterestedUsers / $totalPosts;
+        if($totalIdeas > 0 && $totalPosts > 0){
+            $ideasAverage = $ideasWithInterestedUsers / $totalIdeas;
+            $postsAverage = $postsWithInterestedUsers / $totalPosts;
+        } else {
+            $ideasAverage = 0;
+            $postsAverage = 0;
+        }
 
         // Parnterships
         $totalPartnerships = Partnership::where('status', '0')->count();
