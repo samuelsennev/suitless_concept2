@@ -19,8 +19,13 @@ class Partnership extends Model
         'user_to'
     ];
 
-    public function user()
+    public function user_from()
     {
-        return $this->belongsTo(User::class, 'user_from' || 'user_to', 'id');
+        return $this->belongsTo(User::class, 'user_from', 'id');
+    }
+
+    public function user_to()
+    {
+        return $this->belongsTo(User::class, 'user_to', 'id');
     }
 }

@@ -20,7 +20,7 @@
 
                             <div class="mt-4 flex items-start justify-between">
                                 <div class="flex flex-col w-full md:space-y-4">
-                                    <div class="pb-24 px-4 md:px-6">
+                                    <div class="px-4 md:px-6">
                                         <h1 class="text-xl font-semibold text-gray-800 dark:text-white">
                                             Olá, {{ $page.props.user.name }}
                                         </h1>
@@ -166,15 +166,15 @@
                                                     </p>
                                                     <div class="flex items-end space-x-2 my-6">
                                                         <p class="text-5xl text-black dark:text-white font-bold">
-                                                            12
+                                                            {{ $page.props.data.ideas.total }}
                                                         </p>
-                                                        <span class="text-green-500 text-xl font-bold flex items-center">
+                                                        <!-- <span class="text-green-500 text-xl font-bold flex items-center">
                                                             <svg width="20" fill="currentColor" height="20" class="h-3" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
                                                                 <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
                                                                 </path>
                                                             </svg>
                                                             22%
-                                                        </span>
+                                                        </span> -->
                                                     </div>
                                                     <div class="dark:text-white">
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
@@ -182,14 +182,14 @@
                                                                 Públicas
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                13
-                                                                <span class="flex items-center">
+                                                                {{ $page.props.data.ideas.public }}
+                                                                <!-- <span class="flex items-center">
                                                                     <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
                                                                         <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
                                                                         </path>
                                                                     </svg>
                                                                     12%
-                                                                </span>
+                                                                </span> -->
                                                             </div>
                                                         </div>
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
@@ -197,29 +197,59 @@
                                                                 Privadas
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                45
-                                                                <span class="flex items-center">
+                                                                {{ $page.props.data.ideas.private }}
+                                                                <!-- <span class="flex items-center">
                                                                     <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
                                                                         <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
                                                                         </path>
                                                                     </svg>
                                                                     41%
-                                                                </span>
+                                                                </span> -->
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex items-center mb-2 pb-2 text-sm space-x-6 md:space-x-12 justify-between border-b border-gray-200">
+                                                            <p>
+                                                                Média de interessados
+                                                            </p>
+                                                            <div class="flex items-end text-xs">
+                                                                {{ $page.props.data.ideas.ideasAverage < 1 ? $page.props.data.ideas.ideasAverage.toFixed(2) : $page.props.data.ideas.ideasAverage }} por ideia
+                                                                <!-- <span class="flex items-center">
+                                                                    <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
+                                                                        <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
+                                                                        </path>
+                                                                    </svg>
+                                                                    41%
+                                                                </span> -->
+                                                            </div>
+                                                        </div>
+                                                        <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
+                                                            <p>
+                                                                Total de posts contendo ideias
+                                                            </p>
+                                                            <div class="flex items-end text-xs">
+                                                                {{ $page.props.data.ideas.totalPosts }}
+                                                                <!-- <span class="flex items-center">
+                                                                    <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
+                                                                        <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
+                                                                        </path>
+                                                                    </svg>
+                                                                    41%
+                                                                </span> -->
                                                             </div>
                                                         </div>
                                                         <div class="flex items-center text-sm space-x-12 md:space-x-24 justify-between">
                                                             <p>
-                                                                Média de interessados/ideia
+                                                                Média de interessados
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                45
-                                                                <span class="flex items-center">
+                                                                {{ $page.props.data.ideas.postsAverage < 1 ? $page.props.data.ideas.postsAverage.toFixed(2) : $page.props.data.ideas.postsAverage }} por post
+                                                                <!-- <span class="flex items-center">
                                                                     <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
                                                                         <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
                                                                         </path>
                                                                     </svg>
                                                                     41%
-                                                                </span>
+                                                                </span> -->
                                                             </div>
                                                         </div>
                                                     </div>
@@ -234,15 +264,15 @@
                                                     </p>
                                                     <div class="flex items-end space-x-2 my-6">
                                                         <p class="text-5xl text-black dark:text-white font-bold">
-                                                            12
+                                                            {{ $page.props.data.partnerships.total }}
                                                         </p>
-                                                        <span class="text-green-500 text-xl font-bold flex items-center">
+                                                        <!-- <span class="text-green-500 text-xl font-bold flex items-center">
                                                             <svg width="20" fill="currentColor" height="20" class="h-3" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
                                                                 <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
                                                                 </path>
                                                             </svg>
                                                             22%
-                                                        </span>
+                                                        </span> -->
                                                     </div>
                                                     <div class="dark:text-white">
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
@@ -250,14 +280,14 @@
                                                                 Entre usuários sem ideias
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                13
-                                                                <span class="flex items-center">
+                                                                {{ $page.props.data.partnerships.betweenUsersWithoutIdeas }}
+                                                                <!-- <span class="flex items-center">
                                                                     <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
                                                                         <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
                                                                         </path>
                                                                     </svg>
                                                                     12%
-                                                                </span>
+                                                                </span> -->
                                                             </div>
                                                         </div>
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
@@ -265,29 +295,29 @@
                                                                 Entre usuários com ideias
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                13
-                                                                <span class="flex items-center">
+                                                                {{ $page.props.data.partnerships.betweenUsersWithIdeas }}
+                                                                <!-- <span class="flex items-center">
                                                                     <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
                                                                         <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
                                                                         </path>
                                                                     </svg>
                                                                     12%
-                                                                </span>
+                                                                </span> -->
                                                             </div>
                                                         </div>
                                                         <div class="flex items-center text-sm space-x-12 md:space-x-24 justify-between">
                                                             <p>
-                                                                Entre usuários com ideias e usuários sem ideias
+                                                                Entre usuários com e sem ideias
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                45
-                                                                <span class="flex items-center">
+                                                                {{ $page.props.data.partnerships.betweenUsersWithAndWithoutIdeas }}
+                                                                <!-- <span class="flex items-center">
                                                                     <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
                                                                         <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
                                                                         </path>
                                                                     </svg>
                                                                     41%
-                                                                </span>
+                                                                </span> -->
                                                             </div>
                                                         </div>
                                                     </div>
@@ -302,105 +332,56 @@
                                                     </p>
                                                     <div class="flex items-end space-x-2 my-6">
                                                         <p class="text-3xl text-black dark:text-white font-bold">
-                                                            Minhas Ideias
+                                                            [ PÁGINA MAIS VISITADA ]
                                                         </p>
-                                                        <span class="text-green-500 text-xl font-bold flex items-center">
-                                                            <svg width="20" fill="currentColor" height="20" class="h-3" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
-                                                                </path>
-                                                            </svg>
-                                                            22%
-                                                        </span>
                                                     </div>
                                                     <div class="dark:text-white">
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
                                                             <p>
-                                                                Minhas Ideias
+                                                                [ PÁGINA ]
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                13
-                                                                <span class="flex items-center">
-                                                                    <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                        <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
-                                                                        </path>
-                                                                    </svg>
-                                                                    12%
-                                                                </span>
+                                                                [ FAZER ]
                                                             </div>
                                                         </div>
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
                                                             <p>
-                                                                Home
+                                                                [ PÁGINA ]
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                45
-                                                                <span class="flex items-center">
-                                                                    <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                        <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
-                                                                        </path>
-                                                                    </svg>
-                                                                    41%
-                                                                </span>
+                                                                [ FAZER ]
                                                             </div>
                                                         </div>
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
                                                             <p>
-                                                                Meu Peril
+                                                                [ PÁGINA ]
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                45
-                                                                <span class="flex items-center">
-                                                                    <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                        <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
-                                                                        </path>
-                                                                    </svg>
-                                                                    41%
-                                                                </span>
+                                                                [ FAZER ]
                                                             </div>
                                                         </div>
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
                                                             <p>
-                                                                Perfil de um Usuário
+                                                                [ PÁGINA ]
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                45
-                                                                <span class="flex items-center">
-                                                                    <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                        <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
-                                                                        </path>
-                                                                    </svg>
-                                                                    41%
-                                                                </span>
+                                                                [ FAZER ]
                                                             </div>
                                                         </div>
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
                                                             <p>
-                                                                Ver Ideia
+                                                                [ PÁGINA ]
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                45
-                                                                <span class="flex items-center">
-                                                                    <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                        <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
-                                                                        </path>
-                                                                    </svg>
-                                                                    41%
-                                                                </span>
+                                                                [ FAZER ]
                                                             </div>
                                                         </div>
                                                         <div class="flex items-center text-sm space-x-12 md:space-x-24 justify-between">
                                                             <p>
-                                                                Chat
+                                                                [ PÁGINA ]
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                45
-                                                                <span class="flex items-center">
-                                                                    <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                        <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
-                                                                        </path>
-                                                                    </svg>
-                                                                    41%
-                                                                </span>
+                                                                [ FAZER ]
                                                             </div>
                                                         </div>
                                                     </div>

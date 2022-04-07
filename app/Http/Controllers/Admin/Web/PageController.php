@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Admin\Web;
 use App\Http\Controllers\Controller;
 use App\Models\Feedback;
 use App\Models\FriendLink;
+use App\Models\Idea;
+use App\Models\Partnership;
+use App\Models\Post;
 use App\Models\Suggestion;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -304,6 +307,7 @@ class PageController extends Controller
 
     public function getDashboardPage(){
         
+        // Users
         $totalUsers = User::all()->count();
         $usersWithAccess = User::where('isAllowedToLogin', 1)->count();
         $usersWithoutAccess = User::where('isAllowedToLogin', 0)->count();
@@ -311,6 +315,44 @@ class PageController extends Controller
         $usersLookingForPeople = User::where('intention', 2)->count();
         $usersLookingForBoth = User::where('intention', 3)->count();
         $usersWithIdeas = User::has('ideas')->count();
+
+        // Ideas and Posts
+        $totalIdeas = Idea::all()->count();
+        $publicIdeas = Idea::where('showable', 0)->count();
+        $privateIdeas = Idea::where('showable', 1)->count();
+
+        $totalPosts = Post::all()->count();
+
+        $ideasWithInterestedUsers = Idea::has('post.join_requests')->where('showable', 0)->count();
+        $postsWithInterestedUsers = Post::has('join_requests')->count();
+
+        // Média enter usuários interessados pela quantidade de ideias públicas criadas
+        $ideasAverage = $ideasWithInterestedUsers / $totalIdeas;
+        $postsAverage = $postsWithInterestedUsers / $totalPosts;
+
+        // Parnterships
+        $totalPartnerships = Partnership::where('status', '0')->count();
+        $usersWithIdeas = User::select('id')->whereHas('ideas')->get();
+
+        $usersWithIdeasId = [];
+
+        foreach($usersWithIdeas as $user){
+            array_push($usersWithIdeasId, $user->id);
+        }
+
+        $partnershipsBetweenUsersWithIdeas = Partnership::select(
+            'user_from', 'user_to'
+        )->whereIn(
+            'user_from', $usersWithIdeasId
+        )->whereIn(
+            'user_to', $usersWithIdeasId
+        )->count();
+
+        $partnershipsBetweenUsersWithoutIdeas = Partnership::whereNotIn(
+            'user_from', $usersWithIdeasId
+        )->whereNotIn(
+            'user_to', $usersWithIdeasId
+        )->count();
 
         $data = [
             'users' => [
@@ -321,19 +363,24 @@ class PageController extends Controller
                 'lookingForPeople' => $usersLookingForPeople,
                 'lookingForBoth' => $usersLookingForBoth,
                 'withoutIntention' => $totalUsers - (($usersLookingForIdeas + $usersLookingForPeople) + $usersLookingForBoth),
-                'withIdeas' => $usersWithIdeas,
+                'withIdeas' => count($usersWithIdeasId),
             ],
             'ideas' => [
-                'total' => '',
-                'public' => '',
-                'private' => '',
-                'média entre a qtd de usuarios interessados por ideia' => ''
+                'total' => $totalIdeas,
+                'public' => $publicIdeas,
+                'private' => $privateIdeas,
+                'ideasWithInterestedUsers' => $ideasWithInterestedUsers,
+                'ideasAverage' => $ideasAverage,
+
+                'totalPosts' => $totalPosts,
+                'postsWithInterestedUsers' => $postsWithInterestedUsers,
+                'postsAverage' => $postsAverage
             ],
             'partnerships' => [
-                'total' => '',
-                'betweenUsersWithoutIdeas' => '',
-                'betweenUsersWithIdeas' => '',
-                'betweenUsersWithAndWithoutIdeas' => '',
+                'total' => $totalPartnerships,
+                'betweenUsersWithoutIdeas' => $partnershipsBetweenUsersWithoutIdeas,
+                'betweenUsersWithIdeas' => $partnershipsBetweenUsersWithIdeas,
+                'betweenUsersWithAndWithoutIdeas' => $totalPartnerships - ($partnershipsBetweenUsersWithIdeas + $partnershipsBetweenUsersWithoutIdeas),
             ],
             'mostVisitedPage' => [
                 //pensar em algo
