@@ -14,7 +14,9 @@ return new class extends Migration
     public function up()
     {
         Schema::table('join_requests', function (Blueprint $table) {
+            $table->dropForeign('join_requests_post_id_foreign');
             $table->renameColumn('post_id', 'idea_id');
+            $table->foreign('idea_id')->references('id')->on('ideas')->onDelete('cascade');
         });
     }
 
@@ -25,8 +27,8 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('idea_id_in_join_requests', function (Blueprint $table) {
-            //
-        });
+        // Schema::table('idea_id_in_join_requests', function (Blueprint $table) {
+        //     //
+        // });
     }
 };
