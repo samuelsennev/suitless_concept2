@@ -119,9 +119,7 @@
                         if(typeof this.userLinks.generated === 'undefined'){
                             this.userLinks.generated = response.data.links
                         } else {
-                            console.log(this.userLinks.generated)
                             this.userLinks.generated.push(response.data.links[0])
-                            console.log(this.userLinks.generated)
                         }
                     } else {
                         if(!this.userLinks.generated){

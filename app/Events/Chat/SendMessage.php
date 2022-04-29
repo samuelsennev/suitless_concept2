@@ -37,7 +37,7 @@ class SendMessage implements ShouldBroadcast
      */
     public function broadcastOn()
     {
-        return new PrivateChannel('user.' . $this->user_to);
+        return new PrivateChannel('chat.channel.user.' . $this->user_to);
     }
 
     public function broadcastAs()

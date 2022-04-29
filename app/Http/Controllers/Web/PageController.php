@@ -3,13 +3,15 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Chatter;
 use App\Models\Forum;
 use App\Models\Idea;
-use App\Models\JoinRequest;
-use App\Models\Partnership;
-use App\Models\Post;
-use App\Models\Notification\PostNotification;
+// use App\Models\IdeaNotification as ModelsIdeaNotification;
+use App\Models\Notification\IdeaNotification;
 use App\Models\Notification\PartnershipNotification;
+use App\Models\JoinRequest;
+use App\Models\Message;
+use App\Models\Partnership;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -47,24 +49,16 @@ class PageController extends Controller
             switch (Auth::user()->intention) {
                 // Looking for ideas
                 case 1: {
-                    $posts = Post::with([
-                        'user', 
-                        'idea' => function ($query) {
-                            $query->where('showable', '=', 0);
-                        },
-                        'join_requests',
-                    ])->select(
-                        'id',
-                        'user_id',
-                        'content',
-                        'idea_id',
-                        'created_at',
-                        'updated_at',
+                    $ideas = Idea::with(
+                        'author',
+                        'join_requests'
                     )->orderBy(
-                        'posts.created_at', 'DESC'
+                        'created_at', 'DESC'
+                    )->where(
+                        'showable', 0
                     )->paginate(6);
     
-                    $data = $posts;
+                    $data = $ideas;
     
                     break;
                 }
@@ -82,8 +76,13 @@ class PageController extends Controller
                         'role',
                         'intention',
                         'profile_photo_path',
+                        'last_seen'
                     )->where(
                         'id', '!=', Auth::user()->id
+                    )->where(
+                        'last_seen', '!=', null
+                    )->orderBy(
+                        'last_seen', 'DESC'
                     )->paginate(8);                    
                     
                     $data = $users;
@@ -93,21 +92,11 @@ class PageController extends Controller
                 
                 // Looking for both
                 case 3: {
-                    $posts = Post::with([
-                        'user', 
-                        'idea' => function ($query) {
-                            $query->where('showable', '=', 0);
-                        },
-                        'join_requests',
-                    ])->select(
-                        'id',
-                        'user_id',
-                        'content',
-                        'idea_id',
-                        'created_at',
-                        'updated_at',
-                    )->orderBy(
-                        'posts.created_at', 'DESC'
+                    $ideas = Idea::with(
+                        'author',
+                        'join_requests'
+                    )->where(
+                        'showable', 0
                     )->get();
     
                     $users = User::with(
@@ -121,12 +110,22 @@ class PageController extends Controller
                         'role',
                         'intention',
                         'profile_photo_path',
+                        'last_seen'
                     )->where(
                         'id', '!=', Auth::user()->id
+                    )->where(
+                        'last_seen', '!=', null
                     )->get();
-    
-                    $data = $users->merge($posts)->paginate(6);
-    
+
+                    $collection = $users->merge($ideas);
+                    $allData = $collection->all();
+
+                    usort($allData, function($a, $b) {
+                        return strtotime($b['created_at']) - strtotime($a['last_seen']);
+                    });
+
+                    $data = collect($allData)->paginate(4);
+                    
                     break;
                 }
             }
@@ -143,53 +142,138 @@ class PageController extends Controller
         ]);
     }
 
-    public function seePost($post_id){
-        $postFound = Post::with([
-            'user',
-            'idea',
-            'join_requests.user'
-        ])->select(
-            'id',
-            'user_id',
-            'content',
-            'idea_id',
-            'created_at',
-            'updated_at',
-        )->where(
-            'id', '=', $post_id
-        )->first();
-
-        $url = url()->previous();
-        $route = app('router')->getRoutes($url)->match(app('request')->create($url))->getName();
-
-        return Inertia::render('SeePost', [
-            'postFound' => $postFound,
-            'previousRoute' => $route,
-        ]);
+    public function allPages(){
+        return Inertia::render('AllPagesList');
     }
 
-    public function chat(Request $request){
-        $users = User::select(
+    public function searchPage(Request $request){
+        return Inertia::render('SearchPage');
+    }
+
+    public function seeIdea(Idea $idea){
+        if($idea){
+            $idea->author;
+            $idea->join_requests;
+            
+            $usersAssigned = [];
+
+            foreach($idea->join_requests as $join_request){
+                $user = User::where('id', $join_request->user_id)->first();
+
+                array_push($usersAssigned, $user);
+            }
+
+            $url = url()->previous();
+            $route = app('router')->getRoutes($url)->match(app('request')->create($url))->getName();
+    
+            return Inertia::render('SeePost', [
+                'ideaFound' => $idea,
+                'usersAssigned' => $usersAssigned,
+                'previousRoute' => $route,
+            ]);
+        }
+    }
+
+    public function chatTalkersPage(Request $request){
+        // from chatters table, get the users that are talking with me
+        $chatters = User::select(
             'users.id',
             'users.name',
             'users.profile_photo_path'
-        )->join('partnerships', function ($join) {
-            $join->on('users.id', '=', 'partnerships.user_from')->orOn('users.id', '=', 'partnerships.user_to');
-        })->where(function ($query) {
-            $query->where('partnerships.user_from', '=', Auth::user()->id)
-                ->orWhere('partnerships.user_to', '=', Auth::user()->id);
+        )->addSelect([
+            'last_message' => Message::select(
+                    'content'
+                )->whereColumn(
+                    'users.id', 'messages.user_from'
+                )->orWhereColumn(
+                    'users.id', 'messages.user_to'
+                )->orderByDesc(
+                    'created_at'
+                )->limit(1),
+            'last_message_sent_at' => Message::select(
+                    'created_at'
+                )->whereColumn(
+                    'users.id', 'messages.user_from'
+                )->orWhereColumn(
+                    'users.id', 'messages.user_to'
+                )->orderByDesc(
+                    'created_at'
+                )->limit(1),
+            'last_message_sent_from' => Message::select(
+                'user_from'
+            )->where(
+                'messages.user_from', Auth::user()->id
+            )->orWhereColumn(
+                'users.id', 'messages.user_from'
+            )->orderByDesc(
+                'created_at'
+            )->limit(1)
+        ])->join('chatters', function($join){
+            $join->on('chatters.user_from', '=', 'users.id')->orOn('chatters.user_to', '=', 'users.id');
         })->where(
-            'status', '=', "0"
+            function($query){
+                $query->where([
+                    'chatters.user_from' => Auth::user()->id
+                ])->orWhere([
+                    'chatters.user_to' => Auth::user()->id
+                ]);
+            }
         )->where(
             'users.id', '!=', Auth::user()->id
-        )->paginate(7);
+        )->orderByDesc(
+            'last_message_sent_at'
+        )->paginate(5);
 
-        if($request->wantsJson()){
-            return $users;
+        return Inertia::render('Chat/Talkers', [
+            'chatters' => $chatters,
+        ]);
+    }
+
+    public function chatTalkBoxPage($user_name){
+        $userNameExploded = explode("_", $user_name);
+        $user_to_id = end($userNameExploded);
+
+        array_pop($userNameExploded);
+
+        $userToName = implode(' ', $userNameExploded);
+
+        $user = User::select(
+            'id',
+            'name',
+            'profile_photo_path',
+            'bio',
+            'role'
+        )->where(
+            'users.id', '=', $user_to_id
+        )->where(
+            'name', '=', $userToName
+        )->first();
+
+        if(!$user){
+            return redirect()->back()->with(['message' => 'Não encontramos esse usuário...']);
         }
 
-        return Inertia::render('Chat', [
-            'users' => $users
+        $user_from_id = Auth::user()->id;
+
+        $messages = Message::where(
+            function($query) use ($user_from_id, $user_to_id) {
+                $query->where([
+                    'user_from' => $user_from_id,
+                    'user_to' => $user_to_id,
+                ]);
+            }
+        )->orWhere(
+            function($query) use ($user_from_id, $user_to_id) {
+                $query->where([
+                    'user_from' => $user_to_id,
+                    'user_to' => $user_from_id,
+                ]);
+            }
+        )->orderBy('created_at', 'ASC')->get();
+
+        return Inertia::render('Chat/TalkBox', [
+            'userFound' => $user,
+            'messages' => $messages
         ]);
     }
 
@@ -424,75 +508,226 @@ class PageController extends Controller
         ]);
     }
 
-    public function myProfile(){
+    public function myProfile(Request $request){
         $userLogged = User::with([
             'ideas' => function ($query) {
                 $query->orderBy('created_at', 'DESC');
             },
-            'ideas.post',
-            'ideas.post.join_requests'
+            'ideas',
+            'ideas.join_requests'
         ],
         )->where(
             'id', '=', Auth::user()->id
         )->first();
 
+        $userIdeas = Idea::with(
+            'join_requests'
+        )->where(
+            'user_id', Auth::user()->id
+        )->orderBy(
+            'created_at', 'DESC'
+        )->paginate(3);
+
+        $userJoinRequests = JoinRequest::with(
+            'idea', 'idea.author', 'idea.join_requests'
+        )->where(
+            'user_id', '=', Auth::user()->id
+        )->paginate(3);
+
         return Inertia::render('Profile/MyProfile', [
             'user' => $userLogged,
+            'userIdeas' => $userIdeas,
+            'userJoinRequests' => $userJoinRequests
         ]);
     }
 
-    public function myIdeas(){
-        $myIdeas = Idea::with(
-            'post', 'post.user', 'post.idea', 'post.join_requests'
-        )->where(
-            'user_id', '=', Auth::user()->id
-        )->orderBy('created_at', 'DESC')->paginate(8);
+    public function myIdeas(Request $request){
+        if(!$request->wantsJson()){
 
-        //Ideas that I'd like to work on (from other users)
-        $joinRequests = JoinRequest::with(
-            'post', 'post.user', 'post.idea', 'post.join_requests'
-        )->where(
-            'user_id', '=', Auth::user()->id
-        )->paginate(6);
+            $myPublicIdeas = Idea::with([
+                'join_requests',
+            ])->select(
+                'id',
+                'user_id',
+                'title',
+                'description',
+                'created_at',
+                'updated_at',
+            )->where(
+                'user_id', Auth::user()->id
+            )->where(
+                'showable', 0
+            )->orderBy(
+                'created_at', 'DESC'
+            )->paginate(3);
 
-        return Inertia::render('Profile/MyIdeas', [
-            'ideas' => $myIdeas,
-            'joinRequests' => $joinRequests
-        ]);
-    }
+            $myPrivateIdeas = Idea::where(
+                'user_id', Auth::user()->id
+            )->where(
+                'showable', 1
+            )->orderBy(
+                'created_at', 'DESC'
+            )->paginate(3);
 
-    public function getUserPage($userName){
+            //Ideas that I'd like to work on (from other users)
+            $joinRequests = JoinRequest::with(
+                'idea', 'idea.author', 'idea.join_requests'
+            )->where(
+                'user_id', '=', Auth::user()->id
+            )->paginate(3);
 
-        $userNameExploded = explode("_", $userName);
-
-        $userFound = User::with([
-            'ideas' => function ($query) {
-                $query->where('showable', '=', 0);
-            },
-            'ideas.post',
-            'ideas.post.join_requests',
-            'experiences', 
-            'graduations', 
-            'occupationAreas', 
-        ])->select(
-            'id',
-            'name',
-            'profile_photo_path',
-            'bio',
-            'role'
-        )->where(
-            'users.id', '=', end($userNameExploded)
-        )->first();
-
-        // dd($userFound);
-
-        if($userFound->id == Auth::user()->id){
-            return redirect()->route('my-profile');
+            return Inertia::render('Profile/MyIdeas', [
+                'publicIdeas' => $myPublicIdeas,
+                'privateIdeas' => $myPrivateIdeas,
+                'joinRequests' => $joinRequests
+            ]);
         }
 
-        return Inertia::render('Users/UserProfile', [
-            'userFound' => $userFound,
-        ]);
+        $records = null;
+
+        switch ($request->input('loadMore')) {
+            case 1: {
+                // Load more public ideas
+                $myPublicIdeas = Idea::with([
+                    'join_requests',
+                ])->select(
+                    'id',
+                    'title',
+                    'description',
+                    'created_at',
+                    'updated_at',
+                )->where(
+                    'user_id', Auth::user()->id
+                )->where(
+                    'showable', 0
+                )->orderBy(
+                    'created_at', 'DESC'
+                )->paginate(3);
+
+                $data = $myPublicIdeas;
+
+                break;
+            }
+
+            case 2: {
+                // Load more private ideas
+                $myPrivateIdeas = Idea::where(
+                    'user_id', Auth::user()->id
+                )->where(
+                    'showable', 1
+                )->orderBy(
+                    'created_at', 'DESC'
+                )->paginate(3);
+
+                $data = $myPrivateIdeas;
+
+                break;
+            }
+
+            case 3: {
+                // Load more Join requests sent from "me"
+                // Ideas I'd like to work on (from other users)
+                $joinRequests = JoinRequest::with(
+                    'idea', 'idea.author', 'idea.join_requests'
+                )->where(
+                    'user_id', '=', Auth::user()->id
+                )->paginate(3);              
+                
+                $data = $joinRequests;
+
+                break;
+            }
+        }
+
+        $records = $data;
+
+        return $records;
+    }
+
+    public function getUserPage(Request $request, $userName){
+        $userNameExploded = explode("_", $userName);
+        
+        if(!$request->wantsJson()){
+            $userFound = User::with([
+                'ideas' => function ($query) {
+                    $query->where('showable', '=', 0);
+                },
+                'ideas',
+                'ideas.join_requests',
+                'experiences', 
+                'graduations', 
+                'occupationAreas', 
+            ])->select(
+                'id',
+                'name',
+                'profile_photo_path',
+                'bio',
+                'role',
+                'last_seen'
+            )->where(
+                'users.id', '=', end($userNameExploded)
+            )->firstOrFail();
+
+            if($userFound->id == Auth::user()->id){
+                return redirect()->route('my-profile');
+            }
+
+            $userIdeas = Idea::with(
+                'join_requests'
+            )->where(
+                'user_id', $userFound->id
+            )->orderBy(
+                'created_at', 'DESC'
+            )->paginate(3);
+
+            $userJoinRequests = JoinRequest::with(
+                'idea', 'idea.author', 'idea.join_requests'
+            )->where(
+                'user_id', '=', $userFound->id
+            )->paginate(3);
+
+            return Inertia::render('Users/UserProfile', [
+                'userFound' => $userFound,
+                'userIdeas' => $userIdeas,
+                'userJoinRequests' => $userJoinRequests
+            ]);
+        }
+
+        $records = null;
+
+        switch ($request->input('loadMore')) {
+            case 1: {
+                // Load more user ideas
+                $userIdeas = Idea::with(
+                    'join_requests'
+                )->where(
+                    'user_id', end($userNameExploded)
+                )->orderBy(
+                    'created_at', 'DESC'
+                )->paginate(3);
+
+                $data = $userIdeas;
+
+                break;
+            }
+
+            case 2: {
+                // Load more user joinRequest's ideas
+                $userJoinRequests = JoinRequest::with(
+                    'idea', 'idea.author', 'idea.join_requests'
+                )->where(
+                    'user_id', '=', end($userNameExploded)
+                )->paginate(3);
+
+                $data = $userJoinRequests;
+
+                break;
+            }
+        }
+
+        $records = $data;
+
+        return $records;
     }
 
     public function getSuggestionsPage(){
@@ -504,9 +739,8 @@ class PageController extends Controller
     }
 
     public function getFeedNotificationsPage(){
-        $notifications = PostNotification::with(
+        $notifications = IdeaNotification::with(
             'userFrom',
-            'post'
         )->where(
             'user_to', '=', Auth::user()->id
         )->orderBy(

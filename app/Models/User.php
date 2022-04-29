@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Notification\ChatNotification;
+use App\Models\Notification\PartnershipNotification;
+use App\Models\Notification\PostNotification;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -38,6 +41,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'isAdmin',
         'isAllowedToLogin',
         'profile_photo_path',
+        'last_seen'
     ];
 
     /**
@@ -91,42 +95,38 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Idea:: class, 'user_id', 'id');
     }
 
-    public function feedbacks() {
-        return $this->hasMany(Feedback::class, 'user_from', 'id');
+    public function idea_join_requests(){
+        return $this->hasMany(Like::class, 'user_id', 'id');
     }
 
     public function forums(){
         return $this->hasMany(Forum::class, 'user_id', 'id');
     }
 
-    public function posts(){
-        return $this->hasMany(Post::class, 'user_id', 'id');
+    // User's Direct Interaction With Others Section
+    public function messages() {
+        return $this->hasMany(Message::class, 'user_from', 'id');
     }
 
-    public function post_join_requests(){
-        return $this->hasMany(Like::class, 'user_id', 'id');
+    public function partnerships() {
+        return $this->hasMany(Partnership::class, 'user_from', 'id');
     }
 
+    // Invite Links Section
     public function friendsLinks() {
         return $this->hasMany(FriendLink::class, 'user_from', 'id');
     }
 
-    public function messages() {
-        return $this->hasMany(Message::class, 'user_from' || 'user_to', 'id');
-    }
-
-    public function notifications() {
-        return $this->hasMany(Notification::class, 'user_to', 'id');
-    }
-
-    public function partnerships() {
-        return $this->hasMany(Partnership::class, 'user_from' || 'user_to', 'id');
+    // User's Recommendation Section
+    public function feedbacks() {
+        return $this->hasMany(Feedback::class, 'user_from', 'id');
     }
 
     public function suggestions() {
         return $this->hasMany(Suggestion::class, 'user_from', 'id');
     }
 
+    // Additional Info Section
     public function experiences() {
         return $this->hasMany(UserExperience::class, 'user_id', 'id');
     }
@@ -137,5 +137,18 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function occupationAreas() {
         return $this->hasMany(UserOccupationArea::class, 'user_id', 'id');
+    }
+
+    // Notifications Section
+    public function chat_notifications() {
+        return $this->hasMany(ChatNotification::class, 'user_to', 'id');
+    }
+
+    public function partnership_notifications() {
+        return $this->hasMany(PartnershipNotification::class, 'user_to', 'id');
+    }
+
+    public function feed_notifications() {
+        return $this->hasMany(PostNotification::class, 'user_to', 'id');
     }
 }

@@ -22,10 +22,17 @@ Route::get('/sobre', [PageController::class, 'welcome'])->name('welcome');
 
 Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(function(){
     Route::get('/', [PageController::class, 'home'])->name('home');
-    
-    Route::get('/post/{post_id}', [PageController::class, 'seePost'])->name('seePost');
 
-    Route::get('/conversas', [PageController::class, 'chat'])->name('chat');
+    Route::get('/paginas', [PageController::class, 'allPages'])->name('allPages');
+
+    Route::get('/pesquisar', [PageController::class, 'searchPage'])->name('searchPage');
+    
+    Route::get('/ideia/{idea}', [PageController::class, 'seeIdea'])->name('seeIdea');
+
+    Route::prefix('chat')->group(function(){
+        Route::get('/conversas', [PageController::class, 'chatTalkersPage'])->name('chatTalkers');
+        Route::get('/conversas/usuario/{userName}', [PageController::class, 'chatTalkBoxPage'])->name('chatTalkBox');
+    });
 
     Route::get('/encontrar', [PageController::class, 'findPartner'])->name('find-partners');
 

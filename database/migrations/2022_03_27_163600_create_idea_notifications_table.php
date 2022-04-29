@@ -13,16 +13,16 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('post_notifications', function (Blueprint $table) {
+        Schema::create('idea_notifications', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('post_id');
+            $table->unsignedBigInteger('idea_id');
             $table->unsignedBigInteger('user_from');
             $table->unsignedBigInteger('user_to');
             $table->string('type');
             $table->integer('readed');
             $table->timestamps();
             
-            $table->foreign('post_id')->references('id')->on('posts')->onDelete('cascade');
+            $table->foreign('idea_id')->references('id')->on('ideas')->onDelete('cascade');
             $table->foreign('user_from')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('user_to')->references('id')->on('users')->onDelete('cascade');
         });

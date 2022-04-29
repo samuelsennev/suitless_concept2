@@ -18,10 +18,7 @@
         <!-- Scripts -->
         @routes
         <script src="{{ mix('js/app.js') }}" defer></script>
-
-        <!-- Notification Broadcast Listener -->
-        <!-- <script src="mix('js/boostrapListener.js')"></script> -->
-    </head> 
+    </head>
     <body class="font-sans antialiased">
         @inertia
 

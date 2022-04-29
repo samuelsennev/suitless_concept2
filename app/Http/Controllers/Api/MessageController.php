@@ -3,13 +3,16 @@
 namespace App\Http\Controllers\Api;
 
 use App\Events\Chat\SendMessage;
-use App\Http\Controllers\Controller; 
+use App\Events\Notification\SendNotifications;
+use App\Http\Controllers\Controller;
+use App\Models\Chatter;
 use App\Models\Message;
 use App\Models\Notification;
 use App\Models\Partnership;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Event;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -41,42 +44,6 @@ class MessageController extends Controller
         ], Response::HTTP_OK);
     }
 
-    public function lastMessages(User $user)
-    {
-        $user_from = Auth::user()->id;
-        $user_to = $user->id;
-
-        $last_message = Message::select(
-            'user_from',
-            'content',
-            'created_at'
-        )->where(
-            function($query) use ($user_from, $user_to) {
-                $query->where([
-                    'user_from' => $user_from,
-                    'user_to' => $user_to,
-                ]);
-            }
-        )->orWhere(
-            function($query) use ($user_from, $user_to) {
-                $query->where([
-                    'user_from' => $user_to,
-                    'user_to' => $user_from,
-                ]);
-            }
-        )->orderBy('created_at', 'DESC')->first();
-
-        if($last_message){
-            return response()->json([
-                'last_message' => ['user_from' => $last_message->user_from, 'content' => $last_message->content, 'created_at' => $last_message->created_at]
-            ], Response::HTTP_OK);
-        } else {
-            return response()->json([
-                'last_message' => null
-            ], Response::HTTP_OK);
-        }
-    }
-
     /**
      * Display a listing of the resource.
      *
@@ -106,9 +73,35 @@ class MessageController extends Controller
             $message->content = $request->content;
             $message->save();
 
-            $user = User::find($request->user_to);
-    
-            Event::dispatch(new SendMessage($message, $user));
+            $user_to = User::find($request->user_to);
+
+            // check if user_from is already talking with user_to or if it is a new convesation
+            $chatting = Chatter::where(
+                function($query) use ($user_to){
+                    $query->where([
+                        'user_from' => Auth::user()->id,
+                        'user_to' => $user_to->id
+                    ])->orWhere([
+                        'user_from' => $user_to->id,
+                        'user_to' => Auth::user()->id
+                    ]);
+                }
+            )->first();
+
+            if(!$chatting){
+                $chatters = new Chatter();
+                $chatters->user_from = Auth::user()->id;
+                $chatters->user_to = $user_to->id;
+
+                // 1 for active
+                // 0 for !active
+                $chatters->status = 1;
+
+                $chatters->save();
+            }
+
+
+            Event::dispatch(new SendMessage($message, $user_to));
         }
     }
 

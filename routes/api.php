@@ -81,8 +81,8 @@ Route::middleware('auth:sanctum')->group(function(){
     
         // PARTNER REQUEST NOTIFICATION
         Route::prefix('notification')->group(function(){
+            Route::get('/{userId}', [NotificationController::class, 'getPartnerNotific'])->name('api.getPartnerNotification');
             Route::post('/store', [NotificationController::class, 'storePartnerNotific'])->name('api.storePartnerNotification');
-            Route::get('/get/{userId}', [NotificationController::class, 'getPartnerNotific'])->name('api.getPartnerNotification');
             Route::delete('/destroy/{user_to}', [NotificationController::class, 'destroyPartnerNotific'])->name('api.destroyPartnerNotification');
         });
     });
@@ -90,46 +90,43 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::prefix('chat')->group(function(){
         // CHAT NOTIFICATION
         Route::prefix('notification')->group(function(){
+            Route::get('/{userId}', [NotificationController::class, 'getChatNotific'])->name('api.getChatNotifications');
             Route::post('/store', [NotificationController::class, 'storeChatNotific'])->name('api.storeChatNotification');
-            Route::get('/get/{userId}', [NotificationController::class, 'getChatNotific'])->name('api.getChatNotifications');
             Route::delete('/destroy/{user_from}/{user_to}', [NotificationController::class, 'destroyChatNotific'])->name('api.destroyChatNotification');
         });
     
         // CHAT MESSAGES
         Route::prefix('messages')->group(function(){
             Route::get('/{user}', [MessageController::class, 'listMessages'])->name('api.getMessages');
-            Route::get('/ultima-mensagem/{user}', [MessageController::class, 'lastMessages'])->name('api.getUserLastMessage');
+            // Route::get('/ultima-mensagem/{user}', [MessageController::class, 'lastMessages'])->name('api.getUserLastMessage');
             Route::post('/store', [MessageController::class, 'store'])->name('api.storeMessage');
         });
     });
 
     // FEED NOTIFICATION
     Route::prefix('feed')->group(function(){
-        Route::prefix('post')->group(function(){
-            Route::post('/salvar', [FeedController::class, 'storePost'])->name('api.feed.storePost');
-            Route::put('/editar/{post_id}', [FeedController::class, 'editPost'])->name('api.feed.editPost');
-            Route::delete('/apagar/{post_id}', [FeedController::class, 'destroyPost'])->name('api.feed.destroyPost');
-
-            Route::post('/{post_id}/solicitar/participacao', [FeedController::class, 'joinRequest'])->name('api.feed.joinRequest');
+        Route::prefix('ideia')->group(function(){
+            Route::post('/salvar', [IdeaController::class, 'store'])->name('api.storeIdea');
+            Route::put('/editar/{idea}', [IdeaController::class, 'update'])->name('api.updateIdea');
+            Route::delete('/apagar/{idea}', [IdeaController::class, 'destroy'])->name('api.destroyIdea');
+            Route::post('/{idea}/solicitar/participacao', [FeedController::class, 'joinRequest'])->name('api.feed.joinRequest');
         });
 
         Route::post('/pesquisar-usuario', [SearchController::class, 'search'])->name('api.searchUserFromFeed');
         
-        Route::post('/solicitacao/participar/notification', [NotificationController::class, 'storeJoinRequestNotification'])->name('api.feed.storeJoinRequestNotification');
-        Route::delete('/solicitação/participar/{like_id}/notification/destroy', [NotificationController::class, 'destroyJoinRequestNotification'])->name('api.feed.destroyJoinRequestNotification');
-        
-        Route::get('/usuario/{user_id}/notifications', [NotificationController::class, 'getFeedNotification'])->name('api.getFeedNotification');
-        Route::post('/notificacao/{notification}/lida', [NotificationController::class, 'readNotification'])->name('api.readNotification');
-    });
-
-    Route::prefix('ideia')->group(function(){
-        Route::post('/salvar', [IdeaController::class, 'store'])->name('api.storeIdea');
-        Route::put('/editar/{idea}', [IdeaController::class, 'update'])->name('api.updateIdea');
-        Route::delete('/apagar/{idea}', [IdeaController::class, 'destroy'])->name('api.destroyIdea');
+        Route::prefix('notification')->group(function(){
+            Route::get('/{userId}', [NotificationController::class, 'getFeedNotification'])->name('api.getFeedNotification');
+            
+            Route::post('/{notification}/lida', [NotificationController::class, 'readNotification'])->name('api.readNotification');
+            
+            Route::post('/solicitacao/participar/ideia', [NotificationController::class, 'storeJoinRequestNotification'])->name('api.feed.storeJoinRequestNotification');
+            Route::delete('/solicitação/participar/{joinRequest_id}/destroy', [NotificationController::class, 'destroyJoinRequestNotification'])->name('api.feed.destroyJoinRequestNotification');
+            
+        });
     });
 
     // FIND PARTNER FEATURE
-    Route::post('/buscar/pessoas', [SearchController::class, 'search'])->name('api.search');
+    Route::post('/pesquisar', [SearchController::class, 'search'])->name('api.search');
 
     // SUGGESTIONS
     Route::post('/sugestao/salvar', [SuggestionController::class, 'store'])->name('api.storeSuggestion');

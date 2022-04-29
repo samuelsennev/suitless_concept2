@@ -48,7 +48,7 @@ class SendNotifications implements ShouldBroadcast
      */
     public function broadcastOn()
     {
-        return new PrivateChannel('App.Models.User.' . $this->user_to->id);
+        return new PrivateChannel('notification.channel.user.' . $this->user_to->id);
     }
 
     public function broadcastAs()

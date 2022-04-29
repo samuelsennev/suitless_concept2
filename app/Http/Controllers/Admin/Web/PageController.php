@@ -7,7 +7,6 @@ use App\Models\Feedback;
 use App\Models\FriendLink;
 use App\Models\Idea;
 use App\Models\Partnership;
-use App\Models\Post;
 use App\Models\Suggestion;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -321,18 +320,15 @@ class PageController extends Controller
         $publicIdeas = Idea::where('showable', 0)->count();
         $privateIdeas = Idea::where('showable', 1)->count();
 
-        $totalPosts = Post::all()->count();
+        // $totalPosts = Post::all()->count();
 
-        $ideasWithInterestedUsers = Idea::has('post.join_requests')->where('showable', 0)->count();
-        $postsWithInterestedUsers = Post::has('join_requests')->count();
+        $ideasWithInterestedUsers = Idea::has('join_requests')->where('showable', 0)->count();
 
         // Média enter usuários interessados pela quantidade de ideias públicas criadas
-        if($totalIdeas > 0 && $totalPosts > 0){
+        if($totalIdeas > 0){
             $ideasAverage = $ideasWithInterestedUsers / $totalIdeas;
-            $postsAverage = $postsWithInterestedUsers / $totalPosts;
         } else {
             $ideasAverage = 0;
-            $postsAverage = 0;
         }
 
         // Parnterships
@@ -376,10 +372,6 @@ class PageController extends Controller
                 'private' => $privateIdeas,
                 'ideasWithInterestedUsers' => $ideasWithInterestedUsers,
                 'ideasAverage' => $ideasAverage,
-
-                'totalPosts' => $totalPosts,
-                'postsWithInterestedUsers' => $postsWithInterestedUsers,
-                'postsAverage' => $postsAverage
             ],
             'partnerships' => [
                 'total' => $totalPartnerships,

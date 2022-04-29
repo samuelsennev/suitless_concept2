@@ -6,29 +6,6 @@
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col mt-12">
-                                <p class="w-full px-2 mx-2 flex items-center font-semibold text-md text-gray-500 mb-1">
-                                    Convites
-                                </p>
-                                <div class="grid grid-cols-2">
-                                    <!-- Received Invites -->
-                                    <div class="mx-3 mb-5">
-                                        <jet-nav-link :href="route('show-received-invites')" class="w-full inline-flex bg-white rounded-2xl shadow-md">
-                                            <div class="p-2 w-full flex items-center justify-between">
-                                                <p class="mx-2 text-base">Recebidos</p>
-                                                <span v-if="$page.props.user.partner_notifications" class="mr-2 w-2 h-2 rounded-full" style="background-color: #FF7247"></span>
-                                            </div>
-                                        </jet-nav-link>
-                                    </div>
-
-                                    <!-- Sent Invites -->
-                                    <div class="mx-3 mb-5">
-                                        <jet-nav-link :href="route('show-sent-invites')" class="w-full inline-flex bg-white rounded-2xl shadow-md">
-                                            <div class="p-2 w-full">
-                                                <p class="mx-2 text-base">Enviados</p>
-                                            </div>
-                                        </jet-nav-link>
-                                    </div>
-                                </div>
                                 <div v-if="partnersLoaded.data.length > 0">
                                     <div class="grid grid-cols-1 mb-6">
                                         <div class="mx-2 mb-3">
@@ -206,7 +183,7 @@
             AppLayout,
             JetApplicationLogo,
             JetNavLink,
-            JetInputError
+            JetInputError,
         },
 
         props: {

@@ -181,7 +181,7 @@
                                                 <div class="flex items-center">
                                                     <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-sm text-black dark:text-white ml-2">
                                                             {{ user.name }}
                                                         </span>
                                                         <span v-if="experience.created_at == experience.updated_at" :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
@@ -209,7 +209,7 @@
                                                                     class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100" 
                                                                     style="right: -7px; top: -1px">
                                                                     <div class="block px-4 py-2 text-xs text-gray-400">
-                                                                        Seu certificado
+                                                                        Sua experiência
                                                                     </div>
                                                                     <div class="grid grid-cols-1 px-4 pb-3">
                                                                         <button @click="editExpCard(experience.id)" class="w-full pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-gray-200 border-none">
@@ -235,7 +235,7 @@
                                             </div>
                                             
                                             <!-- Experience body -->
-                                            <div class="flex items-center justify-between mb-4 space-x-12">
+                                            <div class="flex items-center justify-between space-x-12">
                                                 <div class="flex flex-col">
                                                     <span class="font-bold text-lg text-black dark:text-white ml-2">
                                                         {{ experience.experience }}
@@ -317,7 +317,7 @@
                                         <div :id="`destroy_experience_${experience.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
                                             <div class="flex justify-between">
                                                 <p class="text-gray-500 text-lg font-semibold">Apagar Experiência</p>
-                                                <button @click="closeDestroyGradCard(experience.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
+                                                <button @click="closeDestroyExpCard(experience.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                                                     </svg>
@@ -657,69 +657,60 @@
                                         Ideias
                                     </p>
                                 </div>
-                                <!-- Ideas -->
-                                <div v-for="idea in user.ideas" :key="idea.id" class="shadow-md rounded-2xl my-2 p-3 bg-white dark:bg-gray-700 mx-2">
-                                    <!-- Ideas Header -->
-                                    <div class="flex items-center justify-between mb-4">
-                                        <div class="flex items-center">
-                                            <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
-                                            <div class="flex flex-col">
-                                                <span class="font-bold text-md text-black dark:text-white ml-2">
-                                                    {{ user.name }}
-                                                </span>
-                                                <span v-if="idea.created_at == idea.updated_at" :id="`user_idea_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
-                                                    {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }}
-                                                </span>
-                                                <span v-else :id="`user_idea_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
-                                                    {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }} (Editado)
-                                                </span>
-                                            </div>
-                                        </div>
+                                <div v-if="userIdeasLoaded.data.length > 0">
+                                    <div v-for="idea in userIdeasLoaded.data" :key="idea.id" class="my-2 mx-2">
+                                        <idea 
+                                            :ideaId="idea.id"
+                                            :title="idea.title"
+                                            :description="idea.description"
+                                            :joinRequestsCounter="idea.join_requests.length"
+                                            :joinRequests="idea.join_requests"
+                                            :createdAt="idea.created_at"
+                                            :updatedAt="idea.updated_at"
+                                            :authorId="$page.props.user.id"
+                                            :authorName="$page.props.user.name"
+                                            :authorProfilePhoto="$page.props.user.profile_photo_url"
+                                            :authorLastSeen="$page.props.user.last_seen"
+                                        ></idea>
                                     </div>
-                                    
-                                    <!-- Idea body -->
-                                    <div class="flex items-center justify-between space-x-10">
-                                        <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md">
-                                            <div class="flex inline-flex items-center">
-                                                <p class="font-bold text-lg ml-2">{{ idea.title }}</p>
-                                                <div v-if="idea.showable == 0">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                    </svg>
-                                                </div>
-                                                <div v-else>
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                                    </svg>
-                                                </div>
-                                            </div>
-                                            <p class="ml-2 text-sm">{{ idea.content }}</p>
-                                        </div>
+                                    <div v-if="userIdeasLoaded.next_page_url != null" class="mx-2">
+                                        <button @click="goToMyIdeas()" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                     </div>
+                                </div>
+                                <div v-else class="w-full mt-2">
+                                    <p class="w-full text-center text-gray-500">Ainda não adicionou</p>
+                                </div>
 
-                                    <!-- Join requests -->
-                                    <div v-if="idea.post">
-                                        <div class="w-full mt-4 mb-2 flex inline-flex">
-                                            <div class="flex inline-flex items-center mx-2">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                </svg>
-                                                <span class="h-3 w-3 mt-1 ml-1 flex items-center text-base font-medium text-gray-400">{{ idea.post.join_requests.length }}</span>
-                                            </div>
-                                        </div>
-                                        <div class="border-t border-gray-100 mt-2"> 
-                                            <div class="mt-3 grid grid-cols-1 items-center">
-                                                <div class="mx-1">
-                                                    <button @click="seePost(idea.post.id)" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-indigo-500">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                        </svg>
-                                                        <span class="ml-2 text-xs font-semibold md:text-sm">Ver informações</span>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
+                                <!-- Interested Ideas -->
+                                <div class="w-full mt-6">
+                                    <p class="text-base font-semibold mx-2 text-gray-600">
+                                        Ideias que esse usuário tem interesse
+                                    </p>
+                                </div>
+
+                                <!-- Ideas -->
+                                <div v-if="userJoinRequestsLoaded.data.length > 0">
+                                    <div v-for="joinRequest in userJoinRequestsLoaded.data" :key="joinRequest.id" class="my-2 mx-2">
+                                        <idea 
+                                            :ideaId="joinRequest.idea.id"
+                                            :title="joinRequest.idea.title"
+                                            :description="joinRequest.idea.description"
+                                            :joinRequestsCounter="joinRequest.idea.join_requests.length"
+                                            :joinRequests="joinRequest.idea.join_requests"
+                                            :createdAt="joinRequest.idea.created_at"
+                                            :updatedAt="joinRequest.idea.updated_at"
+                                            :authorId="$page.props.user.id"
+                                            :authorName="$page.props.user.name"
+                                            :authorProfilePhoto="$page.props.user.profile_photo_url"
+                                            :authorLastSeen="$page.props.user.last_seen"
+                                        ></idea>
                                     </div>
+                                    <div v-if="userJoinRequestsLoaded.next_page_url != null" class="mx-2">
+                                        <button @click="goToMyIdeas()" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                    </div>
+                                </div>
+                                <div v-else class="w-full mt-2">
+                                    <p class="w-full text-center text-gray-500">Ainda não se interessou por nenhuma</p>
                                 </div>
                             </div>
                         </div>
@@ -738,17 +729,23 @@
     import JetDropdown from '@/Jetstream/Dropdown.vue'
     import JetButton from '@/Jetstream/Button.vue'
     import axios from 'axios';
-    import { Inertia } from '@inertiajs/inertia';
+    import { Inertia } from '@inertiajs/inertia'
+    import Idea from '@/Components/IdeaCard.vue'
 
     export default defineComponent({
         components: {
             AppLayout,
             JetInputError,
             JetDropdown,
-            JetButton
+            JetButton,
+            Idea
         },
+
         data() {
             return {
+                userIdeasLoaded: this.userIdeas,
+                userJoinRequestsLoaded: this.userJoinRequests,
+
                 userOccupationAreas: [],
                 addOccupationArea: false,
 
@@ -827,9 +824,12 @@
                 },
             }
         },
+
         props: {
             user: Object,
-            userProfilePhoto: String,
+            userIdeas: Object,
+            userJoinRequests: Object,
+            // userProfilePhoto: String,
         },
 
         methods: { 
@@ -1204,6 +1204,10 @@
                     this.destroyGradActionResponse.message = ''
                     this.destroyGradActionResponse.color = ''
                 }, 150);
+            },
+
+            goToMyIdeas(){
+                return Inertia.get(route('my-ideas'))
             },
 
             seePost(postId){

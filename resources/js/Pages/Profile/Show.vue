@@ -60,9 +60,5 @@
             UpdatePasswordForm,
             UpdateProfileInformationForm
         },
-        
-        // mounted() {
-        //     console.log(this.$page.props.jetstream)
-        // }
     })
 </script>

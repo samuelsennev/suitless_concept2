@@ -44,7 +44,7 @@
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                     </svg>
                                                 </div>
-                                                <p class="ml-2 mt-2 text-center">É nessa página que as ideias/pessoas querendo participar, de projetos, de negócios, aparecerão e é aqui que a magia acontece...</p>
+                                                <p class="ml-2 mt-2 text-center">É nessa página que as ideias e pessoas querendo participar de projetos, de negócios, aparecerão e é aqui que a magia acontece...</p>
                                                 <p class="ml-2 mt-2 text-center">Todas as ideias que um usuário adicionar como públicas (já explico) serão listadas nessa página e serão mostradas à todos os usuários da plataforma.</p>
                                                 <p class="ml-2 mt-2 text-center">Cada ideia será acompanhada de 2 botões. Um para você dizer ao autor da ideia que você tem interesse de participar de um eventual projeto envolvendo essa ideia:</p>
                                                 <div class="w-full my-3">
@@ -57,7 +57,7 @@
                                                 </div>
                                                 <p class="ml-2 mt-2 text-center">E o outro é para você ver mais informações sobre essa ideia:</p>
                                                 <div class="w-full my-3">
-                                                    <button class="w-lg mx-auto p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-indigo-500">
+                                                    <button class="w-lg mx-auto p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-gray-400">
                                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                         </svg>

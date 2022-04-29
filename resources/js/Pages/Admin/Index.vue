@@ -99,7 +99,7 @@
                                             <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
                                                 <div class="flex items-center justify-between mb-6">
                                                     <div class="flex items-center">
-                                                        <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block">
+                                                        <img src="../../../../public/images/suitless_graphs_icon.jpeg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block">
                                                         <div class="flex flex-col">
                                                             <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                 Dashboard
@@ -544,7 +544,6 @@
                     this.closeModal()
                     this.showAddAdminModal = false
                     this.admins.push(response.data.user)
-                    console.log(this.admins)
                 })
             },
 

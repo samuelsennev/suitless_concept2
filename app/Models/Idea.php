@@ -22,11 +22,11 @@ class Idea extends Model
         'user_id',
     ];
 
-    public function user(){
+    public function author(){
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
 
-    public function post(){
-        return $this->hasOne(Post::class, 'idea_id', 'id');
+    public function join_requests(){
+        return $this->hasMany(JoinRequest::class, 'idea_id', 'id');
     }
 }

@@ -4,15 +4,8 @@
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
-                        <div class="pb-3 mb-6 pt-2 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
-                            <div class="w-full p-2 mt-12 flex inline-flex items-center">
-                                <jet-nav-link :href="route('show-partners')" class="bg-gray-200 p-1 rounded-full">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                                    </svg>
-                                </jet-nav-link>
-                            </div>
-                            <div class="flex flex-col">
+                        <div class="pb-3 mb-6 mt-20 pt-2 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
+                            <div class="flex flex-col mt-12">
                                 <div class="grid grid-cols-1">
                                     <div v-if="received_invites.data.length > 0">
                                         <div class="mx-2 mb-3">
@@ -163,7 +156,7 @@
                                     <div v-else>
                                         <div class="mb-4 mx-auto mt-2">
                                             <p class="text-base text-gray-500 text-center">
-                                                Não consegui encontrar nenhum convite :(
+                                                Você ainda não tem novos convites de parceria
                                             </p>
                                         </div>
                                     </div>
@@ -184,6 +177,7 @@
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetInputError from '@/Jetstream/InputError.vue'
     import moment from 'moment';
+    import store from '@/store'
 
     export default defineComponent({
         components: {
@@ -210,11 +204,62 @@
             }
         },
 
+        computed: {
+            user() {
+                return store.state.user;
+            }
+        },
+
         methods: {
-            formatDate: function(value) {
+            formatDate: function(current, previous){
                 moment.locale('pt-br');
-                if(value) {
-                    return moment(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY");
+
+                moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
+                moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
+
+                var msPerMinute = 60 * 1000 
+                var msPerHour = msPerMinute * 60
+                var msPerDay = msPerHour * 24
+                var msPerMonth = msPerDay * 30
+                var msPerYear = msPerDay * 365
+                var elapsed = current - previous
+                
+                if(elapsed < msPerMinute){
+                    if(Math.round(elapsed/1000) > 1){
+                        return Math.round(elapsed/1000) + ' segundos atrás'
+                    } else {
+                        return 'Agora há pouco'
+                    }
+                } else if(elapsed < msPerHour){
+                    if(Math.round(elapsed/msPerMinute) > 1){
+                        return Math.round(elapsed/msPerMinute) + ' minutos atrás'
+                    } else {
+                        return Math.round(elapsed/msPerMinute) + ' minuto atrás'
+                    }
+                } else if(elapsed < msPerDay){
+                    if(Math.round(elapsed/msPerHour) > 1){
+                        return Math.round(elapsed/msPerHour) + ' horas atrás'
+                    } else {
+                        return Math.round(elapsed/msPerHour) + ' hora atrás'
+                    }
+                } else if(elapsed < msPerMonth){
+                    if(Math.round(elapsed/msPerDay) > 1){
+                        return Math.round(elapsed/msPerDay) + ' dias atrás'
+                    } else {
+                        return Math.round(elapsed/msPerDay) + ' dia atrás'
+                    }
+                } else if(elapsed < msPerYear){
+                    if(Math.round(elapsed/msPerMonth) > 1){
+                        return Math.round(elapsed/msPerMonth) + ' meses atrás'
+                    } else {
+                        return Math.round(elapsed/msPerMonth) + ' mês atrás'
+                    }
+                } else {
+                    if(Math.round(elapsed/msPerYear) > 1){
+                        return Math.round(elapsed/msPerYear) + ' anos atrás'
+                    } else {
+                        return Math.round(elapsed/msPerYear) + ' ano atrás'
+                    }
                 }
             },
 
@@ -264,7 +309,11 @@
                         }
                     })
                 }
-            }
+            },
         },
+
+        mounted(){
+            this.user.partnership_notifications = null
+        }
     })
 </script>

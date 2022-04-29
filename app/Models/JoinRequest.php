@@ -10,7 +10,7 @@ class JoinRequest extends Model
     use HasFactory;
 
     protected $fillable = [
-        'post_id',
+        'idea_id',
         'user_id',
         'created_at',
     ];
@@ -23,11 +23,11 @@ class JoinRequest extends Model
     ];
 
     // Criar os relacionamentos
-    public function post(){
-        return $this->belongsTo(Post::class, 'post_id', 'id');
+    public function idea(){
+        return $this->belongsTo(Idea::class, 'idea_id', 'id');
     }
 
-    public function user(){
+    public function userFrom(){
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
 }

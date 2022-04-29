@@ -13,7 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 //Notification
-use App\Models\Notification\PostNotification;
+use App\Models\Notification\IdeaNotification;
 use App\Models\Notification\ChatNotification;
 use App\Models\Notification\PartnershipNotification;
 
@@ -72,13 +72,17 @@ class NotificationController extends Controller
 
         if(count($notification) > 0) {
             return response()->json([
-                'chat_notification' => $notification
+                'notifications' => $notification
             ], Response::HTTP_OK);
         }
+
+        return response()->json([
+            'notifications' => null
+        ]);
     }
 
-    public function destroyChatNotific(User $user_from, User $user_to){
-        $notification = ChatNotification::where('user_from', '=', $user_from->id)->where('user_to', '=', $user_to->id)->where('content', '=', 'chat')->delete();
+    public function destroyChatNotific(Request $request){
+        $notification = ChatNotification::where('user_from', '=', $request->user_from)->where('user_to', '=', $request->user_to)->where('content', '=', 'chat')->delete();
         
         return response()->json([
             'chat_notification' => 'Notificação foi excluída'
@@ -139,40 +143,24 @@ class NotificationController extends Controller
     }
 
     // FEED SECTION
-    public function getFeedNotification($user_id){
-        $feed_notifications = PostNotification::where(
-            'user_to', '=', $user_id
-        )->where(
-            function($query) {
-                $query->where(
-                    'type', '=', '1'
-                )->orWhere(
-                    'type', '=', '2'
-                )->orWhere(
-                    'type', '=', '3'
-                );
-            }
+    public function getFeedNotification($userId){
+        $feed_notifications = IdeaNotification::where(
+            'user_to', '=', $userId
         )->where(
             'readed', '=', 0
-        )->get();
+        )->count();
 
-        if($feed_notifications){
-            return response()->json([
-                'feed_notifications' => $feed_notifications
-            ], Response::HTTP_OK);
-        } else {
-            return response()->json([
-                'error' => 'Não há nenhuma notificação'
-            ], Response::HTTP_OK);
-        }
+        return response()->json([
+            'feed_notifications' => $feed_notifications
+        ], Response::HTTP_OK);
     }
 
-    public function readNotification(PostNotification $notification){
+    public function readNotification(IdeaNotification $notification){
         if($notification){
             $notification->readed = 1;
             $notification->save();
 
-            $notificationsLeft = PostNotification::where(
+            $notificationsLeft = IdeaNotification::where(
                 'user_to', '=', Auth::user()->id
             )->where(
                 'readed', '=', 0
@@ -188,10 +176,10 @@ class NotificationController extends Controller
         }
     }
 
-    // LIKE
+    // JOIN REQUEST
     public function storeJoinRequestNotification(Request $request){
-        $notification = new PostNotification();
-        $notification->post_id = $request->post_id;
+        $notification = new IdeaNotification();
+        $notification->idea_id = $request->idea_id;
         $notification->user_from = $request->user_from;
 
         /* 
@@ -215,7 +203,7 @@ class NotificationController extends Controller
     }
 
     public function destroyJoinRequestNotification($user_from){
-        $notification = PostNotification::select(
+        $notification = IdeaNotification::select(
             'id'
         )->where(
             'user_from', '=', $user_from
@@ -227,7 +215,7 @@ class NotificationController extends Controller
             $notification->delete();
 
             return response()->json([
-                'message' => 'Notificação do like excluída!'
+                'message' => 'Notificação excluída!'
             ], Response::HTTP_OK);
         } else {
             return response()->json([

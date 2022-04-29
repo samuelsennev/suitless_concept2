@@ -207,42 +207,12 @@
                                                                 </span> -->
                                                             </div>
                                                         </div>
-                                                        <div class="flex items-center mb-2 pb-2 text-sm space-x-6 md:space-x-12 justify-between border-b border-gray-200">
-                                                            <p>
-                                                                Média de interessados
-                                                            </p>
-                                                            <div class="flex items-end text-xs">
-                                                                {{ $page.props.data.ideas.ideasAverage < 1 ? $page.props.data.ideas.ideasAverage.toFixed(2) : $page.props.data.ideas.ideasAverage }} por ideia
-                                                                <!-- <span class="flex items-center">
-                                                                    <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                        <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
-                                                                        </path>
-                                                                    </svg>
-                                                                    41%
-                                                                </span> -->
-                                                            </div>
-                                                        </div>
-                                                        <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
-                                                            <p>
-                                                                Total de posts contendo ideias
-                                                            </p>
-                                                            <div class="flex items-end text-xs">
-                                                                {{ $page.props.data.ideas.totalPosts }}
-                                                                <!-- <span class="flex items-center">
-                                                                    <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                        <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">
-                                                                        </path>
-                                                                    </svg>
-                                                                    41%
-                                                                </span> -->
-                                                            </div>
-                                                        </div>
                                                         <div class="flex items-center text-sm space-x-6 md:space-x-12 justify-between">
                                                             <p>
                                                                 Média de interessados
                                                             </p>
                                                             <div class="flex items-end text-xs">
-                                                                {{ $page.props.data.ideas.postsAverage < 1 ? $page.props.data.ideas.postsAverage.toFixed(2) : $page.props.data.ideas.postsAverage }} por post
+                                                                {{ $page.props.data.ideas.ideasAverage < 1 ? $page.props.data.ideas.ideasAverage.toFixed(2) : $page.props.data.ideas.ideasAverage }} por ideia
                                                                 <!-- <span class="flex items-center">
                                                                     <svg width="20" fill="currentColor" height="20" class="h-3 text-green-500" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
                                                                         <path d="M1675 971q0 51-37 90l-75 75q-38 38-91 38-54 0-90-38l-294-293v704q0 52-37.5 84.5t-90.5 32.5h-128q-53 0-90.5-32.5t-37.5-84.5v-704l-294 293q-36 38-90 38t-90-38l-75-75q-38-38-38-90 0-53 38-91l651-651q35-37 90-37 54 0 91 37l651 651q37 39 37 91z">

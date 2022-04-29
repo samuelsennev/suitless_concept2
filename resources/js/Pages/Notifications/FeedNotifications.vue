@@ -18,9 +18,9 @@
                                                         <img :src="notification.user_from.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                         <div class="flex flex-col">
                                                             <div class="w-full ml-1">
-                                                                <p class="w-full font-semibold text-base md:text-lg text-black ml-1" id="notification_content">
+                                                                <p class="w-full font-semibold text-sm text-black ml-1" id="notification_content">
                                                                     {{ notification.user_from.name }}
-                                                                    <span class="text-gray-500 w-xs font-medium text-sm md:text-base" v-if="notification.type == '1'"> gostaria de participar da sua ideia.</span>
+                                                                    <span class="text-gray-500 w-xs font-medium text-sm" v-if="notification.type == '1'"> gostaria de participar da sua ideia.</span>
                                                                 </p>
                                                             </div>
                                                             <span class="text-xs md:text-sm text-indigo-600 dark:text-white ml-2 font-bold">
@@ -36,9 +36,9 @@
                                                         <img :src="notification.user_from.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                         <div class="flex flex-col">
                                                             <div class="w-full ml-1">
-                                                                <p class="w-full font-semibold text-base md:text-lg text-black ml-1" id="notification_content">
+                                                                <p class="w-full font-semibold text-sm text-black ml-1" id="notification_content">
                                                                     {{ notification.user_from.name }}
-                                                                    <span class="text-gray-500 w-xs font-medium text-sm md:text-base" v-if="notification.type == '1'"> gostaria de participar da sua ideia.</span>
+                                                                    <span class="text-gray-500 w-xs font-medium text-sm" v-if="notification.type == '1'"> gostaria de participar da sua ideia.</span>
                                                                 </p>
                                                             </div>
                                                             <span class="text-xs md:text-sm text-gray-500 dark:text-white ml-2">
@@ -47,20 +47,6 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <!-- <div class="grid grid-cols-1">
-                                                    <div class="w-full inline-flex items-center">
-                                                        <img class="h-12 w-12 my-auto mr-1 rounded-full object-cover flex-shrink-0" :src="notification.user_from.profile_photo_url">
-                                                        <div class="w-full text-sm" style="word-wrap: break-word">
-                                                            <p class="font-semibold text-base text-black px-1" id="notification_content">
-                                                                {{ notification.user_from.name }}
-                                                                <span class="text-gray-500 w-xs font-medium text-sm" v-if="notification.type == '1'"> gostaria de participar da sua ideia.</span>
-                                                            </p>
-                                                        </div>
-                                                        <p class="w-full items-right text-gray-500 text-xs">
-                                                            {{ formatDate(new Date().getTime(), new Date(notification.created_at).getTime()) }}
-                                                        </p>
-                                                    </div>
-                                                </div> -->
                                             </div>
                                         </jet-nav-link>
                                     </div>
@@ -87,6 +73,7 @@
     import { Link } from '@inertiajs/inertia-vue3'
     import moment from 'moment'
     import { Inertia } from '@inertiajs/inertia'
+    import store from '@/store'
 
     export default defineComponent({
         components: {
@@ -158,12 +145,28 @@
             seeNotification(notification){
                 axios.post(route('api.readNotification', notification.id)).then(response => {
                     if(response.data.notificationsLeft <= 0){
-                        this.$page.props.user.feed_notifications = false
+                        this.user.feed_notifications = null
                     }
                 })
 
-                Inertia.get(route('seePost', notification.post_id))
+                Inertia.get(route('seeIdea', notification.idea_id))
             }
         },
+
+        computed: {
+            user() {
+                return store.state.user;
+            }
+        },
+
+        mounted(){
+            axios.get(route('api.getFeedNotification', this.$page.props.auth.user.id)).then(response => {
+                if(response.data.feed_notifications > 0){
+                    this.user.feed_notifications = response.data.feed_notifications
+                } else {
+                    this.user.feed_notifications = null
+                }
+            })
+        }
     })
 </script>

@@ -268,15 +268,8 @@
                             <p class="text-base text-gray-600">Time Suitless - <a href="https://instagram/suitless.com.br" style="color: #FF7247">@suitless.com.br</a>.</p>
                         `
                     } else if (response.data.link_data) {
-                        console.log(response.data.link_data)
-                        /* 
-                        - submitEvent = 0 -> register without link (default)
-                        - submitEvent = 1 -> register with link
-                        **/
                         this.validLink = response.data.link_data
                         this.submitEvent = 1
-
-                        console.log("submitEvent inside axios - " + this.submitEvent)
                     } else {
                         if(window.location.href.split("/register")[1] != ''){
                             this.undefinedLinkMessage = 'Esse link não existe ou já foi usado!'
@@ -285,8 +278,6 @@
                         }
                     }
                 })
-
-                console.log("submitEvent out of axios - " + this.submitEvent)
             },
 
             formatDate: function(value) {

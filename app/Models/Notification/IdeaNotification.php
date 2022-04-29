@@ -2,26 +2,24 @@
 
 namespace App\Models\Notification;
 
-use App\Models\Post;
+use App\Models\Idea;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class PostNotification extends Model
+class IdeaNotification extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'updated_at',
-    ];
-
-    protected $guarded = [
         'id',
-        'post_id',
+        'idea_id',
         'user_from',
-        'type',
-        'created_at',
         'user_to',
+        'type',
+        'readed',
+        'created_at',
+        'updated_at',
     ];
 
     public function userFrom(){
@@ -32,7 +30,7 @@ class PostNotification extends Model
         return $this->belongsTo(User::class, 'user_to', 'id');
     }
 
-    public function post(){
-        return $this->belongsTo(Post::class, 'post_id', 'id');
+    public function idea(){
+        return $this->belongsTo(Idea::class, 'idea_id', 'id');
     }
 }

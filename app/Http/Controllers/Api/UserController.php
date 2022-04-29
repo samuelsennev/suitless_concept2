@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Notification\ChatNotification;
+use App\Models\Notification\PartnershipNotification;
+use App\Models\Notification\IdeaNotification;
 use App\Models\User;
 use App\Models\UserExperience;
 use App\Models\UserGraduation;
@@ -19,6 +22,10 @@ class UserController extends Controller
     public function me()
     {
         $userLogged = Auth::user();
+
+        $userLogged->chat_notifications = ChatNotification::where('readed', 0)->where('user_to', $userLogged->id)->count();
+        $userLogged->partnership_notifications = PartnershipNotification::where('readed', 0)->where('user_to', $userLogged->id)->count();
+        $userLogged->feed_notifications = IdeaNotification::where('readed', 0)->where('user_to', $userLogged->id)->count();
 
         return response()->json([
             'user' => $userLogged

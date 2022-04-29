@@ -6,6 +6,8 @@
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col mt-12">
+
+                                <!-- New Idea -->
                                 <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700" id="addIdea">
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center">
@@ -20,26 +22,78 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div>
-                                    <div class="hidden" id="addIdeaCard">
-                                        <p class="pl-2 mb-2">Somente 3 coisas.</p>
-                                        <div class="flex items-center">
-                                            <div class="w-full">
-                                                <jet-input-error v-if="storeIdeaResponse.errors.title" :message="errorFormat(storeIdeaResponse.errors.title)" class="font-semibold"></jet-input-error>
-                                                <input type="text" name="idea_title" id="idea_title" class="w-full mb-2 text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md" placeholder="Dê um título à sua ideia" required>
-                                                
-                                                <jet-input-error v-if="storeIdeaResponse.errors.content" :message="errorFormat(storeIdeaResponse.errors.content)" class="mt-2 font-semibold"></jet-input-error>
-                                                <input type="text" name="idea_content" id="idea_content" class="w-full mb-2 text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md" placeholder="Como você explicaria essa ideia para alguém?" required>
-                                                
-                                                <jet-input-error v-if="storeIdeaResponse.errors.showable" :message="errorFormat(storeIdeaResponse.errors.showable)" class="mt-2 font-semibold"></jet-input-error>
-                                                <select name="idea_showable" id="idea_showable" class="w-full text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md">
-                                                    <option value="0">Pública</option>
-                                                    <option value="1">Manter somente pra mim</option>
-                                                </select>
+                                <div class="mx-2">
+                                    <div class="w-full hidden" id="addIdeaCard">
+                                        <p class="mb-2 font-semibold text-gray-600">Somente 3 coisas.</p>
+                                        
+                                        <!-- Alert IdeaForm errors -->
+                                        <div v-if="storeIdeaForm.errors.length > 0">
+                                            <div id="store_idea_error_alert" class="mt-1 mb-3 rounded-2xl shadow-md container bg-red-500 text-white text-sm font-bold p-2 relative" role="alert">
+                                                <div class="flex items-center justify-between">
+                                                    <p class="px-1 text-lg">Ops...</p>
+                                                    <button @click="closeErrorAlert()" class="w-full px-1">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="h-6 w-6 text-white float-right" viewBox="0 0 1792 1792">
+                                                            <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                                            </path>
+                                                        </svg>
+                                                    </button>
+                                                </div>
+                                                <p v-for="error in storeIdeaForm.errors" :key="error" class="px-2 mt-2"> - {{ error[0] }}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center space-x-12">
+                                            <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-4">
+                                                <input type="text" class="w-full font-semibold text-base p-0 bg-transparent border-transparent 
+                                                focus:border-transparent focus:ring-0"
+                                                placeholder="Dê um nome para a sua Ideia" v-model="storeIdeaForm.idea_title">
+                                                <textarea 
+                                                    class="idea_description w-full h-auto resize-none font-semibold text-sm outline-none text-gray-600 mt-1 p-0 bg-transparent border-transparent 
+                                                    focus:border-transparent focus:ring-0 overflow-y-hidden" 
+                                                    placeholder="Como você explicaria essa ideia em poucas palavras?"
+                                                    v-model="storeIdeaForm.idea_description" 
+                                                    @input="resize($event)"
+                                                    name="new_description"
+                                                    id="new_description">
+                                                </textarea>
+                                            </div>
+                                        </div>
+
+                                        <div class="w-full flex items-center justify-between px-2 mt-4">
+                                            <p class="my-auto font-semibold text-gray-600">Pública ou privada?</p>
+                                            <div class="flex items-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" 
+                                                :class="
+                                                    storeIdeaForm.isPrivate ? 
+                                                        'text-gray-500 scale-75 transition duration-300' 
+                                                    : 
+                                                        'text-indigo-500'" 
+                                                    class="h-6 w-6 text-base mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                <section>
+                                                    <div class="flex items-center bg-indigo-200 w-8 h-3 rounded-full" id="idea_showable_switch">
+                                                        <div 
+                                                        :class="
+                                                            storeIdeaForm.isPrivate ? 
+                                                                'float-right transform translate-x-full transition duration-300' 
+                                                            : 
+                                                                'float-left transform -translate-x transition duration-300'" 
+                                                        class="w-4 border-2 border-indigo-500 h-4 bg-indigo-500 rounded-full" :data-showable="storeIdeaForm.isPrivate" @click="switchShowable()"></div>
+                                                    </div>
+                                                </section>
+                                                <svg xmlns="http://www.w3.org/2000/svg" 
+                                                :class="
+                                                    storeIdeaForm.isPrivate ? 
+                                                        'text-indigo-500' 
+                                                    : 
+                                                        'text-gray-500 scale-75 transition duration-300'" class="h-6 w-6 text-base mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                                </svg>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="flex items-center justify-end mt-4 mx-2">
+                                    <div class="flex items-center justify-end mt-4">
                                         <jet-button @click="showAddCard" class="ml-4 shadow-md font-bold" id="addIdeaButton">
                                             Nossa... e se?
                                         </jet-button>
@@ -51,232 +105,78 @@
                                         </jet-button>
                                     </div>
                                 </div>
-                                <div class="grid grid-cols-1">
-                                    <p class="mt-2 w-full px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
-                                        Suas Ideias
-                                    </p>
+
+                                <div class="mx-2 my-4 p-2 bg-white rounded-2xl shadow-md">
+                                    <div class="w-full flex items-center justify-between">
+                                        <button @click="showPublicIdeas()" 
+                                            class="flex hover:bg-gray-200 rounded-l-2xl border-r p-2 w-full font-semibold" id="show_publics_button">
+                                            <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                Públicas
+                                            </p>
+                                        </button>
+                                        <button @click="showPrivateIdeas()" 
+                                            class="flex hover:bg-gray-200 p-2 w-full font-semibold" 
+                                            id="show_privates_button">
+                                            <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                                </svg>
+                                                Privadas
+                                            </p>
+                                        </button>
+                                        <button @click="showIdeasImInterested()" 
+                                            class="flex hover:bg-gray-200 rounded-r-2xl border-l p-2 w-full font-semibold" 
+                                            id="show_interested_ideas_button">
+                                            <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
+                                                </svg>
+                                                Interessante
+                                            </p>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- My Public Ideas -->
+                                <div class="grid grid-cols-1" id="my_public_ideas">
+                                    <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Suas Ideias <strong>Públicas</strong></p>
                                     <div v-if="ideasLoaded.data.length > 0">
-                                        <div v-for="idea in ideasLoaded.data" :key="idea.id" class="mx-2 mb-4">
+                                        <div v-for="idea in ideasLoaded.data" :key="idea.id" class="mx-2 mb-4" id="public_ideas_list">
                                             <!-- Alert "Destroy Idea" -->
-                                            <div v-if="destroyIdeaResponse.message && destroyIdeaResponse.message.idea_id == idea.id" 
-                                                :id="`alert_destroy_idea_${idea.id}`" 
-                                                :class="'mb-4 rounded-2xl container ' + destroyIdeaResponse.message.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" role="alert">
+                                            <div :id="`destroy_idea_${idea.id}_alert`" class="hidden mb-4 rounded-2xl container flex items-center text-white text-sm font-bold px-4 py-2 relative" role="alert">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                 </svg>
-                                                <p>
-                                                    {{ destroyIdeaResponse.message.content }}
-                                                </p>
+                                                <p :id="`destroy_idea_${idea.id}_alert_message`"></p>
+                                                <button @click="closeDestroyAlert(idea.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                                        <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                                        </path>
+                                                    </svg>
+                                                </button>
                                             </div>
 
                                             <!-- IDEAS -->
-                                            <div class="shadow-md rounded-2xl p-4 bg-white w-full" :id="`ideaCard_${idea.id}`">
-                                                <!-- Idea -->
-                                                <div class="flex items-center justify-between mb-2">
-                                                    <div class="flex items-center">
-                                                        <img :src="$page.props.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
-                                                        <div class="flex flex-col">
-                                                            <jet-nav-link :href="route('my-profile')" :id="`user_${$page.props.user.id}_profile_link`" class="font-bold text-md text-black dark:text-white ml-2">
-                                                                {{ $page.props.user.name }}
-                                                            </jet-nav-link>
-                                                            <span v-if="idea.created_at == idea.updated_at" :id="`post_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
-                                                                {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }}
-                                                            </span>
-                                                            <span v-else :id="`post_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
-                                                                {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }} (Editado)
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="flex items-center">
-                                                        <div class="relative">
-                                                            <jet-dropdown width="48">
-                                                                <template #trigger>
-                                                                    <button class="text-gray-200 hover:text-gray-500">
-                                                                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 1792 1792" xmlns="http://www.w3.org/2000/svg">
-                                                                            <path d="M1088 1248v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z">
-                                                                            </path>
-                                                                        </svg>
-                                                                    </button>
-                                                                </template>
-
-                                                                <template #content>
-                                                                    <div 
-                                                                        class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100" 
-                                                                        style="right: -7px; top: -1px">
-                                                                        <div class="block px-4 py-2 text-xs text-gray-400">
-                                                                            Sua Ideia
-                                                                        </div>
-                                                                        <div class="grid grid-cols-1 px-4 pb-3">
-                                                                            <button @click="showEditCard(idea.id)" class="w-full pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-gray-200 border-none">
-                                                                                <svg xmlns="http://www.w3.org/2000/svg" class="mt-3 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                                                                                </svg>
-                                                                                <p class="ml-2 my-2">Editar</p>
-                                                                            </button>
-                                                                            <div class="mt-3 rounded-2xl text-base border-none">
-                                                                                <button @click="showDestroyCard(idea.id)" class="w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-500 hover:text-white border-none">
-                                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="mt-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                                                    </svg>
-                                                                                    <p class="ml-2">Apagar</p>
-                                                                                </button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </template>
-                                                            </jet-dropdown>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div v-if="idea.post">
-                                                    <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md my-2 mt-4">
-                                                        <div class="flex inline-flex items-center">
-                                                            <p class="font-bold text-lg ml-2">{{ idea.post.idea.title }}</p>
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                            </svg>
-                                                        </div>
-                                                        <p class="ml-2 text-sm">{{ idea.post.idea.content }}</p>
-                                                    </div>
-                                                    <div class="w-full my-3 flex inline-flex">
-                                                        <!-- JOIN REQUESTS -->
-                                                        <div class="flex inline-flex items-center mx-2">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                            </svg>
-                                                            <span class="h-3 w-3 ml-1 flex items-center text-base font-medium text-gray-400">{{ idea.post.join_requests.length }}</span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="border-t border-gray-100">
-                                                        <div class="mt-3 grid grid-cols-1 items-center">
-                                                            <div class="mx-1">
-                                                                <button @click="seePost(idea.post.id)" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-indigo-500">
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                                    </svg>
-                                                                    <span class="ml-2 text-xs font-semibold md:text-base">Ver informações</span>
-                                                                </button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div v-else class="w-full space-x-12">
-                                                    <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md my-2 mt-4">
-                                                        <div class="flex inline-flex items-center">
-                                                            <p class="font-bold text-lg ml-2">{{ idea.title }}</p>
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                                            </svg>
-                                                        </div>
-                                                        <p class="ml-2 text-sm">{{ idea.content }}</p>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- EDIT IDEA SECTION -->
-                                            <div class="hidden" :id="`editIdeaCard_${idea.id}`">
-                                                <div class="pl-2 mb-2 flex items-center justify-between">
-                                                    <p class="text-gray-500 text-lg font-semibold">Editar Ideia</p>
-                                                    <button @click="closeEditCard(idea.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                                <div class="flex items-center">
-                                                    <div class="w-full">
-                                                        <jet-input-error v-if="editIdeaResponse.errors.title" :message="errorFormat(editIdeaResponse.errors.title)" class="font-semibold"></jet-input-error>
-                                                        <input 
-                                                            type="text" 
-                                                            :name="`update_idea_${idea.id}_title`" 
-                                                            :id="`update_idea_${idea.id}_title`" 
-                                                            class="w-full mb-2 text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md" 
-                                                            placeholder="Dê um título à sua ideia" 
-                                                            maxlength="40"
-                                                            :value="idea.title"
-                                                            required>
-                                                        
-                                                        <jet-input-error v-if="editIdeaResponse.errors.content" :message="errorFormat(editIdeaResponse.errors.content)" class="font-semibold"></jet-input-error>
-                                                        <input 
-                                                            type="text" 
-                                                            :name="`update_idea_${idea.id}_content`" 
-                                                            :id="`update_idea_${idea.id}_content`" 
-                                                            class="w-full mb-2 text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md" 
-                                                            placeholder="Como você explicaria essa ideia para alguém?"
-                                                            maxlength="200"
-                                                            :value="idea.content"
-                                                            required>
-                                                        
-                                                        <jet-input-error v-if="editIdeaResponse.errors.showable" :message="errorFormat(editIdeaResponse.errors.showable)" class="font-semibold"></jet-input-error>
-                                                        <select :name="`update_idea_${idea.id}_showable`" v-model="idea.showable" :id="`update_idea_${idea.id}_showable`" class="w-full text-sm border-transparent focus:border-transparent focus:ring-0 bg-gray-200 rounded-md">
-                                                            <option value="0">Pública</option>
-                                                            <option value="1">Manter só pra mim</option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                                <div class="mt-2 flex items-center justify-end">
-                                                    <jet-secondary-button @click="closeEditCard(idea.id)" class="border-none bg-gray-100 mx-2">
-                                                        Cancelar
-                                                    </jet-secondary-button>
-                                                    <jet-button @click="updateIdea(idea.id)">
-                                                        Editar
-                                                    </jet-button>
-                                                </div>
-                                            </div>
-
-                                            <!-- DESTROY IDEA SECTION -->
-                                            <div class="hidden" :id="`destroyIdeaCard_${idea.id}`">
-                                                <div class="pl-2 mb-2 flex items-center justify-between">
-                                                    <p class="text-gray-500 text-lg font-semibold">Apagar Ideia</p>
-                                                    <button @click="closeDestroyCard(idea.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                                <div class="shadow-md rounded-2xl p-3 bg-gray-100 w-full">
-                                                    <div class="flex items-center justify-between">
-                                                        <div class="flex items-center">
-                                                            <div class="flex flex-col">
-                                                                <span class="font-bold max-w-xs break-all text-md flex items-center text-black dark:text-white ml-2">
-                                                                    {{ idea.title }}
-                                                                </span>
-                                                                <span class="text-sm max-w-xs break-all text-gray-500 dark:text-white ml-3">
-                                                                    {{ idea.content }}
-                                                                </span>
-                                                                <span class="text-sm max-w-xs break-all ml-3 flex items-center text-gray-500 dark:text-white">
-                                                                    Visibilidade: 
-                                                                    <div v-if="idea.showable == 0" class="flex items-center">
-                                                                        <div class="p-1 text-sm flex items-center">
-                                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                                            </svg>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div v-else class="flex items-center">
-                                                                        <div class="p-1 text-sm flex items-center">
-                                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                                                            </svg>
-                                                                        </div>
-                                                                    </div>
-                                                                </span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="mt-3 flex items-center justify-end">
-                                                    <jet-secondary-button @click="closeDestroyCard(idea.id)" class="border-none bg-gray-100 mx-2">
-                                                        Cancelar
-                                                    </jet-secondary-button>
-                                                    <jet-button @click="destroyIdea(idea.id)">
-                                                        Apagar
-                                                    </jet-button>
-                                                </div>
-                                            </div>
+                                            <idea 
+                                                :ideaId="idea.id"
+                                                :title="idea.title"
+                                                :description="idea.description"
+                                                :joinRequestsCounter="idea.join_requests.length"
+                                                :createdAt="idea.created_at"
+                                                :updatedAt="idea.updated_at"
+                                                :authorId="$page.props.user.id"
+                                                :authorName="$page.props.user.name"
+                                                :authorProfilePhoto="$page.props.user.profile_photo_url"
+                                                :authorLastSeen="$page.props.user.last_seen"
+                                                :origin="$page.props.user.intention"
+                                            ></idea>
                                         </div>
                                         <div v-if="ideasLoaded.next_page_url != null" class="mx-2">
-                                            <button @click="loadMoreIdeas" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                            <button @click="loadMoreRecords(1)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                         </div>
                                     </div>
                                     <div v-else>
@@ -297,81 +197,48 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="grid grid-cols-1">
-                                    <p class="mt-4 w-full px-2 flex items-center font-semibold text-md text-gray-500">
-                                        Ideias que te você gostaria de participar
-                                    </p>
-                                    <div v-if="joinRequestsLoaded.data.length > 0">
-                                        <div v-for="idea in joinRequestsLoaded.data" :key="idea.id" class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 mx-2 mt-1 mb-4">
-                                            <!-- IDEAS I WANT TO WORK ON -->
-                                            <div class="flex items-center justify-between mb-2">
-                                                <div class="flex items-center">
-                                                    <img :src="idea.post.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
-                                                    <div class="flex flex-col">
-                                                        <jet-nav-link :href="route('get-userPage', idea.post.user.name.replaceAll(' ', '_') + '_' + idea.post.user.id)" :id="`user_${idea.post.user.id}_profile_link`" class="font-bold text-md text-black dark:text-white ml-2">
-                                                            {{ idea.post.user.name }}
-                                                        </jet-nav-link>
-                                                        <span v-if="idea.post.created_at == idea.post.updated_at" :id="`post_${idea.post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
-                                                            {{ formatDate(new Date().getTime(), new Date(idea.post.created_at).getTime()) }}
-                                                        </span>
-                                                        <span v-else :id="`post_${idea.post.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
-                                                            {{ formatDate(new Date().getTime(), new Date(idea.post.created_at).getTime()) }} (Editado)
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="flex items-center justify-between space-x-12">
-                                                <div v-if="idea.post.idea" class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2">
-                                                    <div class="flex inline-flex items-center">
-                                                        <p class="font-bold text-lg ml-2">{{ idea.post.idea.title }}</p>
-                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                        </svg>
-                                                    </div>
-                                                    <p class="ml-2 text-sm">{{ idea.post.idea.content }}</p>
-                                                </div>
-                                                <div v-else>
-                                                    <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2 mt-3">
-                                                        {{ idea.post.content }}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <div class="w-full my-3 flex inline-flex">
-                                                <!-- JOIN REQUESTS -->
-                                                <div class="flex inline-flex items-center mx-2">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+
+                                <!-- My Private Ideas -->
+                                <div class="grid grid-cols-1 hidden" id="my_private_ideas">
+                                    <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Suas Ideias <strong>Privadas</strong></p>
+                                    <div v-if="privateIdeasLoaded.data.length > 0">
+                                        <div v-for="idea in privateIdeasLoaded.data" :key="idea.id" class="mx-2 mb-4" id="private_ideas_list">
+                                            <!-- Alert "Destroy Idea" -->
+                                            <div :id="`destroy_idea_${idea.id}_alert`" class="hidden mb-4 rounded-2xl container flex items-center text-white text-sm font-bold px-4 py-2 relative" role="alert">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                <p :id="`destroy_idea_${idea.id}_alert_message`"></p>
+                                                <button @click="closeDestroyAlert(idea.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                                        <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                                        </path>
                                                     </svg>
-                                                    <span class="h-3 w-3 ml-1 flex items-center text-base font-medium text-gray-400">{{ idea.post.join_requests.length }}</span>
-                                                </div>
+                                                </button>
                                             </div>
-                                            <div class="border-t border-gray-100">
-                                                <div class="mt-3 grid grid-cols-2 items-center">
-                                                    <div class="mx-1">
-                                                        <button @click="joinRequest(idea.post)" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-red-500" :id="`post_${idea.post.id}_join_button`">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                            </svg>
-                                                            <span class="ml-2 text-white text-xs font-semibold md:text-base">Não quero mais</span>
-                                                        </button>
-                                                    </div>
-                                                    <div class="mx-1">
-                                                        <button @click="seePost(idea.post.id)" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-indigo-500">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                            </svg>
-                                                            <span class="ml-2 text-xs font-semibold md:text-base">Ver informações</span>
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
+
+                                            <!-- IDEAS -->
+                                            <idea 
+                                                :ideaId="idea.id"
+                                                :title="idea.title"
+                                                :description="idea.description"
+                                                :joinRequestsCounter="0"
+                                                :createdAt="idea.created_at"
+                                                :updatedAt="idea.updated_at"
+                                                :authorId="$page.props.user.id"
+                                                :authorName="$page.props.user.name"
+                                                :authorProfilePhoto="$page.props.user.profile_photo_url"
+                                                :authorLastSeen="$page.props.user.last_seen"
+                                                :isIdeaPrivate="true"
+                                                :origin="$page.props.user.intention"
+                                            ></idea>
                                         </div>
-                                        <div v-if="joinRequests.next_page_url != null" class="mx-2">
-                                            <button @click="loadMoreIdeas" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                        <div v-if="privateIdeasLoaded.next_page_url != null" class="mx-2">
+                                            <button @click="loadMoreRecords(2)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                         </div>
                                     </div>
                                     <div v-else>
-                                        <div class="mx-2 mt-1 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
+                                        <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
                                             <div class="flex items-center justify-between">
                                                 <div class="flex items-center">
                                                     <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
@@ -379,13 +246,45 @@
                                                         <span class="font-bold text-md text-black dark:text-white ml-2">
                                                             Time Suitless
                                                         </span>
-                                                        <span class="text-sm text-gray-500 ml-2">
-                                                            Nada aqui... dê uma olhada nas ideias que estão rolando la na página principal!
+                                                        <span class="text-sm text-gray-500 text-center ml-2">
+                                                            Já falei, não perde tempo não...
                                                         </span>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
+
+                                <!-- Ideas Im interested in -->
+                                <div class="grid grid-cols-1 hidden" id="ideas_im_interested">
+                                    <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Ideias que te interessaram ;)</p>
+                                    <div v-if="joinRequests.data.length > 0">
+                                        <div v-for="joinRequest in joinRequestsLoaded.data" :key="joinRequest.id" class="mx-2 mb-4">
+
+                                            <!-- IDEAS I WANT TO WORK ON -->
+                                            <idea 
+                                                :ideaId="joinRequest.idea.id"
+                                                :title="joinRequest.idea.title"
+                                                :description="joinRequest.idea.description"
+                                                :joinRequestsCounter="joinRequest.idea.join_requests.length"
+                                                :joinRequests="joinRequest.idea.join_requests"
+                                                :createdAt="joinRequest.idea.created_at"
+                                                :updatedAt="joinRequest.idea.updated_at"
+                                                :authorId="joinRequest.idea.author.id"
+                                                :authorName="joinRequest.idea.author.name"
+                                                :authorProfilePhoto="joinRequest.idea.author.profile_photo_url"
+                                                :authorLastSeen="joinRequest.idea.author.last_seen"
+                                            ></idea>
+                                        </div>
+                                        <div v-if="joinRequests.next_page_url != null" class="mx-2">
+                                            <button @click="loadMoreRecords(2)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                        </div>
+                                    </div>
+                                    <div v-else class="mx-2">
+                                        <suitless-message-card
+                                            :message="'Nada aqui... dê uma olhada nas ideias que estão rolando la na página principal!'">
+                                        </suitless-message-card>
                                     </div>
                                 </div>
                             </div>
@@ -408,6 +307,8 @@
     import JetDropdown from '@/Jetstream/Dropdown.vue'
     import moment from 'moment'
     import { Inertia } from '@inertiajs/inertia'
+    import Idea from '../../Components/IdeaCard.vue'
+    import SuitlessMessageCard from '../../Components/SuitlessMessageCard.vue'
 
     export default defineComponent({
         components: {
@@ -417,18 +318,30 @@
             JetButton,
             JetNavLink,
             JetDropdown,
-            JetSecondaryButton
+            JetSecondaryButton,
+            Idea,
+            SuitlessMessageCard,
         },
 
         props: {
-            ideas: Object,
+            publicIdeas: Object,
+            privateIdeas: Object,
             joinRequests: Object,
         }, 
 
         data() {
             return {
-                ideasLoaded: this.ideas,
+                ideasLoaded: this.publicIdeas,
+                privateIdeasLoaded: this.privateIdeas,
                 joinRequestsLoaded: this.joinRequests,
+
+                storeIdeaForm: this.$inertia.form({
+                    method: 'POST',
+                    idea_title: '',
+                    idea_description: '',
+                    isPrivate: 0,
+                    errors: {}
+                }),
 
                 storeIdeaResponse: {
                     errors: []
@@ -456,9 +369,10 @@
 
         methods: {
             errorFormat: function(errors) {
-                let error = ""
+                var error = []
+
                 for (const message in errors) {
-                    error += errors[message];
+                    error.push(Object.values(errors[message]))
                 }
 
                 return error
@@ -516,6 +430,11 @@
                 }
             },
 
+            resize(e){
+                e.target.style.height = 'auto'
+                e.target.style.height = `${e.target.scrollHeight}px`
+            },
+
             // STORE IDEA SECTION
             showAddCard: function(){
                 document.getElementById('addIdea').classList.value += " transform translate-x-full transition duration-300"
@@ -527,7 +446,7 @@
                 addIdeaButtonClassValue.split('bg-suitless-orange')
                 document.getElementById('cancelIdeaButton').classList.value = (
                     addIdeaButtonClassValue[0] + " " + addIdeaButtonClassValue[2]
-                ) + " bg-gray-50 py-1 px-4 text-gray-500 font-semibold rounded-md shadow-md hover:bg-gray-300"
+                ) + " bg-white py-1 px-4 text-gray-500 font-semibold rounded-lg shadow-md hover:bg-gray-300"
                 
                 setTimeout(() => {
                     document.getElementById('addIdea').classList.value += " hidden"
@@ -551,167 +470,256 @@
                 }, 300);
             },
 
+            switchShowable(){
+                return this.storeIdeaForm.isPrivate = !this.storeIdeaForm.isPrivate
+            },
+
             storeIdea: function(){
-                axios.post(route('api.storeIdea'), {
-                    title: document.getElementById('idea_title').value,
-                    content: document.getElementById('idea_content').value,
-                    showable: document.getElementById('idea_showable').value
-                }).then(response => {
-                    if(!response.data.errors){
-                        document.getElementById('idea_title').value = ''
-                        document.getElementById('idea_content').value = ''
-                        document.getElementById('idea_showable').value = '0'
-    
-                        this.closeAddCard()
-                        Inertia.get(route('my-ideas'))
-                    } else {
-                        this.storeIdeaResponse.errors = response.data.errors
-                    }
-                })
-            },
-
-            // EDIT IDEA SECTION
-            showEditCard: function(ideaId){
-                document.getElementById(`ideaCard_${ideaId}`).classList.value += " transform translate-x-full transition duration-300"
-                
-                setTimeout(() => {
-                    document.getElementById(`ideaCard_${ideaId}`).classList.value += " hidden"
-                    document.getElementById(`editIdeaCard_${ideaId}`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
-                }, 300);
-            },
-
-            updateIdea: function(ideaId){
-                var idea_title = document.getElementById(`update_idea_${ideaId}_title`).value
-                var idea_content = document.getElementById(`update_idea_${ideaId}_content`).value
-                var idea_showable = document.getElementById(`update_idea_${ideaId}_showable`).value
-
-                axios.put(route('api.updateIdea', ideaId), {
-                    title: idea_title,
-                    content: idea_content,
-                    showable: idea_showable
-                }).then(response => {
-                    if(!response.data.errors){
-                        this.ideasLoaded.data.filter(idea => {
-                            if(idea.id == ideaId){
-                                idea.title = idea_title
-                                idea.content = idea_content
-                                idea.showable = idea_showable
+                if(this.storeIdeaForm.idea_title.trim() != null || this.storeIdeaForm.idea_description.trim() != ''){
+                    axios.post(route('api.storeIdea'), {
+                        title: this.storeIdeaForm.idea_title,
+                        description: this.storeIdeaForm.idea_description,
+                        showable: this.storeIdeaForm.isPrivate
+                    }).then(response => {
+                        if(!response.data.errors){
+                            this.closeAddCard()
+                            
+                            if(this.storeIdeaForm.isPrivate == true){
+                                return Inertia.get(route(route().current(), {'show-private-ideas': true}))
                             }
-                        })
 
-                        this.closeEditCard(ideaId)
-
-                        Inertia.get(route('my-ideas'))
-                    } else {
-                        this.editIdeaResponse.errors = response.data.errors
-                    }
-                })
-            },
-
-            closeEditCard: function(ideaId){
-                this.editIdeaResponse.errors = []
-                document.getElementById(`editIdeaCard_${ideaId}`).classList.value += " transform -translate-x-full transition duration-300"
-                
-                setTimeout(() => {
-                    document.getElementById(`editIdeaCard_${ideaId}`).classList.value += " hidden"
-                    document.getElementById(`ideaCard_${ideaId}`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
-                }, 300);
-            },
-
-            closeEditAlert(ideaId){
-                document.getElementById(`alert_edit_idea_${ideaId}`).classList.value += " transform -translate-y-full transition duration-300"
-                
-                setTimeout(() => {
-                    this.editIdeaResponse.message.idea_id = null
-                    this.editIdeaResponse.message.content = ''
-                    this.editIdeaResponse.message.color = ''
-                }, 150);
-
-            },
-
-            // DESTROY IDEA SECTION
-            showDestroyCard: function(ideaId){
-                document.getElementById(`ideaCard_${ideaId}`).classList.value += " transform translate-x-full transition duration-300"
-                
-                setTimeout(() => {
-                    document.getElementById(`ideaCard_${ideaId}`).classList.value += " hidden"
-                    document.getElementById(`destroyIdeaCard_${ideaId}`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
-                }, 300);
-            },
-
-            destroyIdea: function(ideaId){
-                axios.delete(route('api.destroyIdea', ideaId)).then(response => {
-                    if(!response.data.errors){
-                        
-                        this.destroyIdeaResponse.message.idea_id = ideaId
-                        this.destroyIdeaResponse.message.content = response.data.message
-                        this.destroyIdeaResponse.message.color = 'bg-green-400'
-
-                        this.closeDestroyCard(ideaId, 'destroyIdeaMethod')
-                    } else {
-                        this.destroyIdeaResponse.message.idea_id = postId
-                        this.destroyIdeaResponse.message.content = response.data.errors
-                        this.destroyIdeaResponse.message.color = 'bg-red-500'
-
-                        this.closeDestroyCard(ideaId, 'ideas_list')
-                    }
-                })
-            },
-
-            closeDestroyCard: function(ideaId, origin = 'ideas_list'){
-                document.getElementById(`destroyIdeaCard_${ideaId}`).classList.value += " transform -translate-x-full transition duration-300"
-                
-                if(origin == 'ideas_list'){
-                    setTimeout(() => {
-                        document.getElementById(`destroyIdeaCard_${ideaId}`).classList.value += " hidden"
-                        document.getElementById(`ideaCard_${ideaId}`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
-                    }, 300);
+                            return Inertia.get(route(route().current()))
+                        } else {
+                            this.storeIdeaForm.errors = this.errorFormat(response.data.errors)
+                        }
+                    })
                 } else {
-                    setTimeout(() => {
-                        document.getElementById(`destroyIdeaCard_${ideaId}`).classList.value += " hidden"
-                    }, 300)
-                    
-                    setTimeout(() => {
-                        this.ideasLoaded.data.filter(idea => {
-                            if(idea.id == ideaId){
-                                this.ideasLoaded.data.splice(idea, 1)
-                            }
-                        })
-                    }, 2000)
+                    this.storeIdeaResponse.errors = this.errorFormat([{idea: 'Sua ideia está incompleta.'}])
                 }
             },
 
             closeDestroyAlert(ideaId){
-                document.getElementById(`alert_destroy_idea_${ideaId}`).classList.value += " transform -translate-y-full transition duration-300"
+                document.getElementById(`destroy_idea_${ideaId}_alert`).classList.value += 'transform -translate-y-full transition duration-300'
                 
                 setTimeout(() => {
-                    this.destroyIdeaResponse.message.idea_id = null
-                    this.destroyIdeaResponse.message.content = ''
-                    this.destroyIdeaResponse.message.color = ''
-                }, 2000);
-
+                    document.getElementById(`destroy_idea_${ideaId}_alert`).classList.value = 'hidden mb-2 rounded-2xl container flex items-center text-white text-sm font-bold p-2 relative'
+                    document.getElementById(`destroy_idea_${ideaId}_alert_message`).textContent = null
+                }, 300);
             },
 
-            loadMoreIdeas: function(){
-                alert('carregar mais ideias')
+            loadMoreRecords(dataType){
+                // dataType = 1: Load more public ideas
+                // dataType = 2: Load more private ideas
+                // dataType = 3: Load more ideas I'm intrested in
+                if(dataType === 1){
+                    axios.get(this.ideasLoaded.next_page_url + `&loadMore=${dataType}`).then(response => {
+                        this.ideasLoaded = {
+                            ...response.data,
+                            data: [...this.ideasLoaded.data, ...response.data.data]
+                        }
+                    })
+                } else if(dataType === 2) {
+                    axios.get(this.privateIdeasLoaded.next_page_url + `&loadMore=${dataType}`).then(response => {
+                        this.privateIdeasLoaded = {
+                            ...response.data,
+                            data: [...this.privateIdeasLoaded.data, ...response.data.data]
+                        }
+                    })
+                } else {
+                    axios.get(this.joinRequestsLoaded.next_page_url + `&loadMore=${dataType}`).then(response => {
+                        this.joinRequestsLoaded = {
+                            ...response.data,
+                            data: [...this.joinRequestsLoaded.data, ...response.data.data]
+                        }
+                    })
+                }
             },
 
-            // IDEAS I WANNA WORK ON SECTION
-            joinRequest(post){
-
-                axios.post(route('api.feed.joinRequest', post.id)).then(response => {
-                    if(response.data.cancelJoinRequest){
-                        axios.delete(route('api.feed.destroyJoinRequestNotification', this.$page.props.user.id))
-                    }
-
-                    Inertia.get(route('my-ideas'));
-                })
-
+            seeIdea(ideaId){
+                Inertia.get(route('seeIdea', ideaId))
             },
 
-            seePost(postId){
-                Inertia.get(route('seePost', postId))
+            closeErrorAlert(){
+                document.getElementById('store_idea_error_alert').classList.value += ' transform -translate-y-full transition duration-300'
+                
+                setTimeout(() => {
+                    document.getElementById('store_idea_error_alert').classList.value = 'hidden my-3 rounded-2xl shadow-lg container flex items-center bg-red-500 text-white text-sm font-bold p-2 relative'
+                    this.storeIdeaForm.errors = {}
+                }, 150);
+            },
+
+            showPublicIdeas(){
+                // Hide 'my_private_ideas' if its showing
+                if(!document.getElementById('my_private_ideas').classList.contains('hidden')){
+                    document.getElementById('my_private_ideas').classList.value += ' transform translate-x-full transition duration-300'
+
+                    setTimeout(() => {
+                        document.getElementById('my_private_ideas').classList.value = 'grid grid-cols-1 hidden'
+                    }, 300)
+
+                } else if(!document.getElementById('ideas_im_interested').classList.contains('hidden')){
+                    // Hide 'ideas_im_interested' if its showing
+                    document.getElementById('ideas_im_interested').classList.value += ' transform -translate-x-full transition duration-300'
+
+                    setTimeout(() => {
+                        document.getElementById('ideas_im_interested').classList.value = 'grid grid-cols-1 hidden'
+                    }, 300)
+                }
+
+                // Show 'my_public_ideas' if its hidden
+                if(document.getElementById('my_public_ideas').classList.contains('hidden')){
+                    setTimeout(() => {
+                        document.getElementById('my_public_ideas').classList.remove('hidden')
+                    }, 300)
+                }
+
+                // Change the text color of the active button
+                if(document.getElementById('show_privates_button').children[0].classList.contains('text-indigo-500')){
+                    document.getElementById('show_privates_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                    document.getElementById('show_privates_button').children[0].classList.remove('font-semibold')
+
+                } else if(document.getElementById('show_interested_ideas_button').children[0].classList.contains('text-indigo-500')){
+                    document.getElementById('show_interested_ideas_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                    document.getElementById('show_interested_ideas_button').children[0].classList.remove('font-semibold')
+                }
+
+                document.getElementById('show_publics_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
+                document.getElementById('show_publics_button').children[0].classList.add('font-semibold', 'text-lg')
+            },
+
+            showPrivateIdeas(){
+                // Hide 'my_public_ideas' if its showing
+                if(!document.getElementById('my_public_ideas').classList.contains('hidden')){
+                    document.getElementById('my_public_ideas').classList.value += ' transform -translate-x-full transition duration-300'
+
+                    setTimeout(() => {
+                        document.getElementById('my_public_ideas').classList.value = 'grid grid-cols-1 hidden'
+                    }, 300)
+
+                } else if(!document.getElementById('ideas_im_interested').classList.contains('hidden')){
+                    // Hide 'ideas_im_interested' if its showing
+                    document.getElementById('ideas_im_interested').classList.value += ' transform translate-x-full transition duration-300'
+
+                    setTimeout(() => {
+                        document.getElementById('ideas_im_interested').classList.value = 'grid grid-cols-1 hidden'
+                    }, 300)
+                }
+
+                // Show 'my_private_ideas' if its hidden
+                if(document.getElementById('my_private_ideas').classList.contains('hidden')){
+                    setTimeout(() => {
+                        document.getElementById('my_private_ideas').classList.remove('hidden')
+                    }, 300)
+                }
+
+                // Change the text color of the active button
+                if(document.getElementById('show_publics_button').children[0].classList.contains('text-indigo-500')){
+                    document.getElementById('show_publics_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                    document.getElementById('show_publics_button').children[0].classList.remove('font-semibold')
+
+                } else if(document.getElementById('show_interested_ideas_button').children[0].classList.contains('text-indigo-500')){
+                    document.getElementById('show_interested_ideas_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                    document.getElementById('show_interested_ideas_button').children[0].classList.remove('font-semibold')
+                }
+
+                document.getElementById('show_privates_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
+                document.getElementById('show_privates_button').children[0].classList.add('font-semibold', 'text-lg')
+            },
+
+            showIdeasImInterested(){
+                // Hide 'my_public_ideas' if its showing
+                if(!document.getElementById('my_public_ideas').classList.contains('hidden')){
+                    document.getElementById('my_public_ideas').classList.value += ' transform translate-x-full transition duration-300'
+
+                    setTimeout(() => {
+                        document.getElementById('my_public_ideas').classList.value = 'grid grid-cols-1 hidden'
+                    }, 300)
+                } else if(!document.getElementById('my_private_ideas').classList.contains('hidden')){
+                    // Hide 'my_private_ideas' if its showing
+                    document.getElementById('my_private_ideas').classList.value += ' transform -translate-x-full transition duration-300'
+
+                    setTimeout(() => {
+                        document.getElementById('my_private_ideas').classList.value = 'grid grid-cols-1 hidden'
+                    }, 300)
+                }
+
+                // Show 'ideas_im_interested' if its hidden
+                if(document.getElementById('ideas_im_interested').classList.contains('hidden')){
+                    setTimeout(() => {
+                        document.getElementById('ideas_im_interested').classList.remove('hidden')
+                    }, 300)
+                }
+
+                // Change the text color of the active button
+                if(document.getElementById('show_publics_button').children[0].classList.contains('text-indigo-500')){
+                    document.getElementById('show_publics_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                    document.getElementById('show_publics_button').children[0].classList.remove('font-semibold')
+                
+                } else if(document.getElementById('show_privates_button').children[0].classList.contains('text-indigo-500')){
+                    document.getElementById('show_privates_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                    document.getElementById('show_privates_button').children[0].classList.remove('font-semibold')
+                }
+
+                document.getElementById('show_interested_ideas_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
+                document.getElementById('show_interested_ideas_button').children[0].classList.add('font-semibold', 'text-lg')
             }
         },
+
+        mounted(){
+            if(window.location.href.includes('show-private-ideas=1')){
+                document.getElementById('show_privates_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
+                document.getElementById('show_privates_button').children[0].classList.add('font-semibold', 'text-lg')
+
+                document.getElementById('my_public_ideas').classList.add('hidden')
+                document.getElementById('my_private_ideas').classList.remove('hidden')
+
+            } else if(window.location.href.includes('show-interested-ideas=1')) {
+                document.getElementById('show_interested_ideas_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
+                document.getElementById('show_interested_ideas_button').children[0].classList.add('font-semibold', 'text-lg')
+
+                document.getElementById('my_public_ideas').classList.add('hidden')
+                document.getElementById('my_private_ideas').classList.add('hidden')
+                document.getElementById('ideas_im_interested').classList.remove('hidden')
+
+            } else {
+                document.getElementById('show_publics_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
+                document.getElementById('show_publics_button').children[0].classList.add('font-semibold', 'text-lg')
+            }
+        }
     })
 </script>
+
+<style>
+    .idea_description{
+        box-sizing: border-box;
+    }
+    
+    input[type=checkbox], input[type=radio] {
+        visibility: hidden;
+    }
+
+    .checkbox-showable {
+        width: 30px;
+        height: 15px;
+        background: #555;
+        margin: 20px 10px;
+        position: relative;
+        border-radius: 25px;
+    }
+    .checkbox-showable label {
+        display: block;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        transition: all .3s ease;
+        cursor: pointer;
+        position: absolute;
+        top: -2px;
+        left: -3px;
+        background: #ccc;
+    }
+    
+    .checkbox-showable input[type=checkbox]:checked + label {
+        left: 14px;
+    }
+</style>

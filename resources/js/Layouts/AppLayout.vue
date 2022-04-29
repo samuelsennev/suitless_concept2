@@ -6,30 +6,6 @@
 
         <div class="min-h-screen bg-gray-100">
             <nav class="border-b border-gray-300 shadow-sm w-full fixed z-20" style="background-color: #FF7247" id="navbar">
-                <!-- Notification banner -->
-                <div class="w-full fixed z-10" id="notification_banner" style="top: -100px;">
-                    <Link :href="`#`" id="notification_link">
-                        <div class="
-                            sm:max-w-lg sm:mx-auto 
-                            md:max-w-lg md:mx-auto 
-                            lg:max-w-lg lg:mx-auto 
-                            mx-2 mt-1 p-4 bg-gray-200 
-                            h-auto rounded-2xl 
-                            shadow-md border border-gray-300
-                            " 
-                            id="notification_card" style="opacity: 0.97;">
-                            <div class="w-full flex inline-flex">
-                                <img class="h-12 w-12 rounded-full object-cover flex-shrink-0" id="notification_user_profile_photo">
-                                <div class="w-full ml-2 mt-1" id="notification_content">
-                                    <div class="flex items-center justify-between my-auto">
-                                        <p class="font-semibold text-sm sm:text-base md:text-base lg:text-base" id="notification_content_title" style="word-wrap: break-word"></p>
-                                        <span class="w-3/12 text-xs text-gray-600 text-center mt-2">Agora há pouco</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </Link>
-                </div>
 
                 <!-- Primary Navigation Menu -->
                 <div class="max-w-screen lg:mx-20 px-2">
@@ -101,29 +77,41 @@
 
                             <!-- Notification icons -->
                             <div class="w-full grid grid-cols-3 flex items-center">
-                                <div class="mx-auto">
-                                    <jet-nav-link :href="route('show-partners')" class="py-2 px-4 mx-2 rounded-2xl text-base focus:bg-gray-200 border-none">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
-                                        </svg>
-                                        <span v-if="$page.props.user.partner_notifications" class="w-2 h-2 mb-2 mr-1 pr-2 bg-white rounded-full"></span>
+                                <div class="mx-2 flex inline-flex shadow-md rounded-full">
+                                    <jet-nav-link :href="route('show-received-invites')" class="w-10 py-2 rounded-full bg-white shadow-lg text-base focus:bg-gray-200 border-none">
+                                        <div class="w-full flex inline-flex justify-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                            </svg>
+                                        </div>
                                     </jet-nav-link>
+                                    <div v-if="user.partnership_notifications > 0" class="fixed z-10 ml-7 shadow-lg w-5 h-5 bg-red-500 rounded-full"> 
+                                        <p class="w-full text-center text-white text-sm font-semibold">{{ user.partnership_notifications }}</p> 
+                                    </div>
                                 </div>
-                                <div class="mx-auto">
-                                    <jet-nav-link :href="route('chat')" class="py-2 px-4 mx-2 rounded-2xl text-base focus:bg-gray-200 border-none">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
-                                        </svg>
-                                        <span v-if="$page.props.user.chat_notifications" class="w-2 h-2 mb-2 mr-1 pr-2 bg-white rounded-full"></span>
+                                <div class="mx-2 flex inline-flex shadow-md rounded-full">
+                                    <jet-nav-link :href="route('chatTalkers')" class="w-10 py-2 rounded-full bg-white shadow-xl text-base focus:bg-gray-200 border-none">
+                                        <div class="w-full flex inline-flex justify-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                                            </svg>
+                                        </div>
                                     </jet-nav-link>
+                                    <div v-if="user.chat_notifications > 0" class="fixed z-10 ml-7 shadow-xl w-5 h-5 bg-red-500 rounded-full"> 
+                                        <p class="w-full text-center text-white text-sm font-semibold">{{ user.chat_notifications }}</p> 
+                                    </div>
                                 </div>
-                                <div class="mx-auto">
-                                    <jet-nav-link :href="route('get-notificationsPage')" class="py-2 px-4 mx-2 rounded-2xl text-base focus:bg-gray-200 border-none">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                                        </svg>
-                                        <span v-if="$page.props.user.feed_notifications" class="w-2 h-2 mb-2 mr-1 pr-2 bg-white rounded-full"></span>
+                                <div class="mx-2 flex inline-flex shadow-md rounded-full">
+                                    <jet-nav-link :href="route('get-notificationsPage')" class="w-10 py-2 rounded-full bg-white shadow-xl text-base focus:bg-gray-200 border-none">
+                                        <div class="w-full flex inline-flex justify-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                                            </svg>
+                                        </div>
                                     </jet-nav-link>
+                                    <div v-if="user.feed_notifications > 0" class="fixed z-10 ml-7 shadow-lg w-5 h-5 bg-red-500 rounded-full"> 
+                                        <p class="w-full text-center text-white text-sm font-semibold">{{ user.feed_notifications }}</p> 
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -132,20 +120,21 @@
             </nav>
 
             <!-- Page Heading -->
-            <header class="fixed z-10 pt-16 bg-white shadow-sm border-b border-gray-200 w-full" id="header">
-                <div 
-                    class="
-                    w-full z-20 bg-white h-16
-                    bottom-0 
-                    md:top-10 md:shadow-sm
-                    lg:top-10 lg:shadow-b-sm">
-                    <div class="h-full grid grid-cols-3">
+            <header class="fixed z-10 pt-16 bg-white shadow-md w-full" id="header">
+                <div class="w-full z-20 bg-white h-16 bottom-0 md:top-10 lg:top-10">
+                    <div class="h-full grid grid-cols-4">
                         <jet-nav-link :href="route('home')" :active="route().current('home')" class="w-full text-base focus:bg-gray-200 border-none pt-1">
                             <div class="w-full items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <p class="font-semibold text-sm text-center mt-1">Home</p>
+                            </div>
+                        </jet-nav-link>
+                        <jet-nav-link :href="route('searchPage')" :active="route().current('searchPage')" class="w-full text-base focus:bg-gray-200 border-none pt-1">
+                            <div class="w-full items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
                             </div>
                         </jet-nav-link>
                         <jet-nav-link :href="route('my-ideas')" :active="route().current('my-ideas')" class="w-full text-base focus:bg-gray-200 border-none pt-1">
@@ -153,100 +142,21 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                                 </svg>
-                                <p class="font-semibold text-sm text-center mt-1">Minhas Ideias</p>
                             </div>
                         </jet-nav-link>
-
-                        <!-- Settings Dropdown -->
-                        <div class="w-full h-full">
-                            <jet-dropdown class="h-full" width="48">
-                                <template #trigger>
-                                    <button v-if="$page.props.jetstream.managesProfilePhotos" class="w-full h-full flex mx-auto text-sm hover:bg-gray-200 focus:outline-none focus:border-gray-300 pt-1">
-                                        <img class="h-10 w-10 mx-auto my-auto rounded-full object-cover shrink-0" :src="$page.props.user.profile_photo_url" :alt="$page.props.user.name" />
-                                    </button>
-
-                                    <span v-else class="inline-flex rounded-md">
-                                        <button type="button" class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition">
-                                            {{ $page.props.user.name }}
-
-                                            <svg class="ml-2 -mr-0.5 h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                            </svg>
-                                        </button>
-                                    </span>
-                                </template>
-
-                                <template #content>
-                                    <nav 
-                                        class="absolute z-10 w-60 h-auto md:w-80 lg:w-80 p-2 mr-4 bg-white rounded-2xl shadow-xl overflow-y-auto ring-1 ring-gray-100" 
-                                        style="right: -7px; top: -4px">
-                                        <div class="block px-4 py-2 text-xs text-gray-400">
-                                            Páginas
-                                        </div>
-
-                                        <div class="grid grid-cols-1 px-4 pb-3">
-                                            <jet-nav-link v-if="$page.props.user.isAdmin == 1" :href="route('admin.index')" :active="route().current('admin.index')" class="p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                                </svg>
-                                                <p class="ml-2 my-2">Admin</p>
-                                            </jet-nav-link>
-
-                                            <jet-nav-link :href="route('get-suggestionsPage')" :active="route().current('get-suggestionsPage')" class="mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-                                                </svg>
-                                                <p class="ml-2 my-2">Sugestões</p>
-                                            </jet-nav-link>
-                                        </div>
-
-                                        <hr class="bg-gray-100 mb-4">
-
-                                        <!-- Account Management -->
-                                        <div class="block px-4 py-2 text-xs text-gray-400">
-                                            Administrar conta
-                                        </div>
-                                        
-                                        <div class="grid grid-cols-1 px-4 pb-3">
-                                            <jet-nav-link :href="route('my-profile')" :active="route().current('my-profile')" class="mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                                                </svg>
-                                                <p class="ml-2 my-2">Meu perfil</p>
-                                            </jet-nav-link>
-
-                                            <jet-nav-link :href="route('profile.show')" :active="route().current('profile.show')" class="mt-3 p-1 pl-3 rounded-2xl text-base hover:bg-gray-200 border-none">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                </svg>
-                                                <p class="ml-2 my-2">Configurações</p>
-                                            </jet-nav-link>
-
-                                            <jet-nav-link :href="route('api-tokens.index')" v-if="$page.props.jetstream.hasApiFeatures" :active="route().current('api-tokens.index')" class="mt-3 p-2 rounded-2xl text-base hover:bg-gray-200 border-none">
-                                                <p class="ml-2 my-2">API Tokens</p>
-                                            </jet-nav-link>
-
-                                            <!-- Authentication -->
-                                            <form @submit.prevent="logout" class="mt-3 rounded-2xl text-base border-none">
-                                                <button type="submit" class="w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-400 hover:text-white border-none">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="mt-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                                                    </svg>
-                                                    <p class="ml-2">Sair</p>
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </nav>
-                                </template>
-                            </jet-dropdown>
-                        </div>
+                        <jet-nav-link :href="route('allPages')" :active="route().current('allPages')" class="w-full text-base focus:bg-gray-200 border-none pt-1">
+                            <div class="w-full items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                                </svg>
+                            </div>
+                        </jet-nav-link>
                     </div>
                 </div>
             </header>
 
             <!-- Page Content -->
-            <main>
+            <main class="scroll-smooth">
                 <slot></slot>
             </main>
 
@@ -264,7 +174,6 @@
     import JetResponsiveNavLink from '@/Jetstream/ResponsiveNavLink.vue'
     import { Head, Link } from '@inertiajs/inertia-vue3'
     import store from '../store'
-    import { Inertia } from '@inertiajs/inertia'
 
     export default defineComponent({
         props: {
@@ -311,44 +220,5 @@
                 return store.state.user;
             }
         },
-
-        mounted() {
-            axios.get(route('api.getPartnerNotification', this.$page.props.user.id)).then(response => {
-                if(response.data != ""){
-                    this.$page.props.user.partner_notifications = true
-                }
-            })
-
-            axios.get(route('api.getChatNotifications', this.$page.props.user.id)).then(response => {
-                if(response.data != ""){
-                    this.$page.props.user.chat_notifications = true
-                }
-            })
-
-            axios.get(route('api.getFeedNotification', this.$page.props.user.id)).then(response => {
-                if(response.data.feed_notifications.length > 0){
-                    this.$page.props.user.feed_notifications = true
-                }
-            })
-
-            Echo.private(`App.Models.User.${this.user.id}`).listen('.SendNotification', async (e) => {
-                var notification_link = document.getElementById('notification_link');
-            
-                switch (e.type){
-                    case 1:
-                        this.$page.props.user.feed_notifications = true;
-                        notification_link.setAttribute('href', route('get-notificationsPage').toString())
-                        break;
-                    case 2:
-                        this.$page.props.user.chat_notifications = true;
-                        notification_link.setAttribute('href', route('chat').toString())
-                        break;
-                    case 3:
-                        this.$page.props.user.partner_notifications = true;
-                        notification_link.setAttribute('href', route('show-partners').toString())
-                        break;
-                }
-            })
-        }
     })
 </script>

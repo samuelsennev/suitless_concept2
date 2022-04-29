@@ -33,11 +33,25 @@ window.Echo = new Echo({
     }
 });
 
-
 const persisted_state = store.state
 
-window.Echo.private(`App.Models.User.${persisted_state.user.id}`).listen('.SendNotification', (e) => {
-    document.getElementById('notification_banner').style.top = "0px"
+// Notification Websocket
+window.Echo.private(`notification.channel.user.${persisted_state.user.id}`).listen('.SendNotification', (e) => {
+    switch (e.type){
+        case 1:
+            persisted_state.user.feed_notifications += 1;
+            break;
+        case 2:
+            persisted_state.user.chat_notifications += 1;
+            break;
+        case 3:
+            persisted_state.user.partnership_notifications += 1;
+            break;
+    }
+
+    // console.log(persisted_state.user.feed_notifications)
+
+    document.getElementById('notification_banner').style.top = "-170px"
     document.getElementById('notification_banner').classList.value += " transform translate-y-full transition-transform ease-out duration-500"
     document.getElementById('notification_card').classList.value += " transform translate-y-full transition-transform ease-out duration-500"
     document.getElementById('notification_content_title').textContent = e.message
@@ -84,7 +98,4 @@ window.Echo.private(`App.Models.User.${persisted_state.user.id}`).listen('.SendN
             document.getElementById('notification_content_assigned').remove()
         }
     }, 2600)
-
-    // in FeedNotification.vue: Add a notification in the list
-    
 })
