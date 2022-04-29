@@ -370,8 +370,4 @@
     .new_idea_description{
         box-sizing: border-box;
     }
-
-    .idea_description{
-        box-sizing: border-box;
-    }
 </style>

@@ -3,14 +3,13 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
-use App\Models\Chatter;
 use App\Models\Forum;
 use App\Models\Idea;
-// use App\Models\IdeaNotification as ModelsIdeaNotification;
 use App\Models\Notification\IdeaNotification;
 use App\Models\Notification\PartnershipNotification;
 use App\Models\JoinRequest;
 use App\Models\Message;
+// use App\Models\Notification\ChatNotification;
 use App\Models\Partnership;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -147,7 +146,22 @@ class PageController extends Controller
     }
 
     public function searchPage(Request $request){
-        return Inertia::render('SearchPage');
+        $lastSearch = DB::table(
+            'generalized_searches'
+        )->select(
+            'id', 
+            'content'
+        )->where(
+            'user_from', '=', Auth::user()->id
+        )->orderByDesc(
+            'created_at'
+        )->first();
+
+        // dd($lastSearch);
+
+        return Inertia::render('SearchPage', [
+            'last_search' => $lastSearch
+        ]);
     }
 
     public function seeIdea(Idea $idea){
@@ -200,14 +214,14 @@ class PageController extends Controller
                     'created_at'
                 )->limit(1),
             'last_message_sent_from' => Message::select(
-                'user_from'
-            )->where(
-                'messages.user_from', Auth::user()->id
-            )->orWhereColumn(
-                'users.id', 'messages.user_from'
-            )->orderByDesc(
-                'created_at'
-            )->limit(1)
+                    'user_from'
+                )->where(
+                    'messages.user_from', Auth::user()->id
+                )->orWhereColumn(
+                    'users.id', 'messages.user_from'
+                )->orderByDesc(
+                    'created_at'
+                )->limit(1),
         ])->join('chatters', function($join){
             $join->on('chatters.user_from', '=', 'users.id')->orOn('chatters.user_to', '=', 'users.id');
         })->where(
@@ -223,6 +237,10 @@ class PageController extends Controller
         )->orderByDesc(
             'last_message_sent_at'
         )->paginate(5);
+
+        if($request->wantsJson()){
+            return $chatters;
+        }
 
         return Inertia::render('Chat/Talkers', [
             'chatters' => $chatters,
@@ -274,6 +292,23 @@ class PageController extends Controller
         return Inertia::render('Chat/TalkBox', [
             'userFound' => $user,
             'messages' => $messages
+        ]);
+    }
+
+    public function newChatRoom(){
+        $users = User::select(
+            'id',
+            'name',
+            'profile_photo_path',
+            'role',
+            'bio',
+            'last_seen'
+        )->where(
+            'id', '!=', Auth::user()->id
+        )->paginate(5);
+        
+        return Inertia::render('Chat/NewChatRoom', [
+            'users' => $users
         ]);
     }
 

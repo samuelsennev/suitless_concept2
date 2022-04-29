@@ -4,12 +4,24 @@
             <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:space-y-4">
-                        <div class="px-1 mt-20 md:pt-0 md:pr-0 md:pt-0 md:pl-0">
+                        <div class="mx-2 mt-20 md:pt-0 md:pr-0 md:pt-0 md:pl-0">
                             <div class="flex flex-col mt-12">
                                 <div class="grid grid-cols-1">
+                                    <!-- New Chat -->
+                                    <div class="w-full flex items-center justify-end mt-3">
+                                        <button @click="newChat()" class="mx-2 bg-white hover:bg-gray-200 p-2 px-3 rounded-full shadow-md">
+                                            <div class="w-full flex items-center justify-between text-gray-500 font-semibold">
+                                                Criar canal de conversa
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                            </div>
+                                        </button>
+                                    </div>
+
                                     <div v-if="chattersLoaded.data.length > 0">
                                         <div id="searchDiv">
-                                            <div class="mx-3 pt-3 mb-3">
+                                            <div class="mx-2 pt-3 mb-3">
                                                 <div class="w-full bg-white rounded-2xl shadow-md">
                                                     <!-- SEARCH PARTNERS FORM -->
                                                     <form class="p-2 text-md" v-on:submit.prevent="searchUser">
@@ -37,7 +49,7 @@
                                         </div>
 
                                         <div v-if="$page.props.flash.message" 
-                                        class="mx-3 mt-4 mb-3 p-2 bg-red-500 rounded-2xl flex items-center text-white text-sm font-bold relative" 
+                                        class="mx-2 mt-4 mb-3 p-2 bg-red-500 rounded-2xl flex items-center text-white text-sm font-bold relative" 
                                         id="user_not_found_alert"
                                         role="alert">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -55,31 +67,34 @@
                                         </div>
 
                                         <!-- PARTNERS FOUND CARD -->
-                                        <div id="partnersFound">
-                                            <p v-if="searchUserMessage.message" class="w-full mx-2 px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
-                                                {{ searchUserMessage.message }}
-                                            </p>
-                                            <div v-if="usersFound.length > 0">
-                                                <div v-for="userFound in usersFound" :key="userFound.id" class="mx-3 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
-                                                    <div @click="goToChatBox(user.name.replaceAll(' ', '_') + '_' + user.id)" class="w-full text-md text-black dark:text-white">
+                                        <div id="partnersFound mt-2">
+                                            <div v-if="chattersFound.length > 0">
+                                                <div class="w-full flex items-center justify-between">
+                                                    <p v-if="searchUserMessage.message" class="w-full mx-2 px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                                        {{ searchUserMessage.message }}
+                                                    </p>
+                                                    <button @click="resetSearch()" class="text-red-400 mx-2 px-2 mb-1 font-semibold text-base">Limpar</button>
+                                                </div>
+                                                <div v-for="chatterFound in chattersFound" :key="chatterFound.id" class="mx-2 mb-4">
+                                                    <div @click="goToChatBox(chatterFound.name.replaceAll(' ', '_') + '_' + chatterFound.id)" class="w-full text-md text-black dark:text-white">
                                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
-                                                                    <img :src="userFound.profile_photo_url" :alt="userFound.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                                    <img :src="chatterFound.profile_photo_url" :alt="chatterFound.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                                     <div class="flex flex-col">
                                                                         <span class="font-bold text-md text-black dark:text-white ml-2">
-                                                                            {{ userFound.name }}
+                                                                            {{ chatterFound.name }}
                                                                         </span>
-                                                                        <span v-if="userFound.chat_notification && userFound.chat_notification == true" class="text-sm font-semibold text-gray-500 dark:text-white ml-2">
-                                                                            {{ userFound.last_message }}
+                                                                        <span v-if="chatterFound.chat_notification && chatterFound.chat_notification == true" class="text-sm font-semibold text-gray-500 dark:text-white ml-2">
+                                                                            {{ chatterFound.last_message }}
                                                                         </span>
                                                                         <span v-else class="text-sm text-gray-500 dark:text-white ml-2">
-                                                                            {{ userFound.last_message }}
+                                                                            {{ chatterFound.last_message_sent_from == $page.props.user.id ? `Você: ${chatterFound.last_message}` : chatterFound.last_message }}
                                                                         </span>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div v-if="userFound.chatNotificationCounter && userFound.chatNotificationCounter > 0" class="flex items-center justify-between">
+                                                            <div v-if="chatterFound.chatNotificationCounter && chatterFound.chatNotificationCounter > 0" class="flex items-center justify-between">
                                                                 <div class="flex items-center mx-2">
                                                                     <span class="rounded-full h-5 w-5 text-sm text-center font-semibold" style="background-color: #FF7247; color: white">{{ userFound.chatNotificationCounter }}</span>
                                                                 </div>
@@ -87,10 +102,10 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <hr class="mx-3 my-3 border">
+                                                <hr class="mx-2 my-3 border">
                                             </div>
                                             <div v-else>
-                                                <div class="mx-3 mb-4 hidden" id="notFoundMessage">
+                                                <div class="mx-2 mb-4 hidden" id="notFoundMessage">
                                                     <div class="w-full">
                                                         <suitless-message-card 
                                                             :message="'Lamentamos... não encontramos ninguém. Digitou certo?'"></suitless-message-card>
@@ -102,10 +117,10 @@
 
                                         <!-- PARTNERS OUT OF SEARCH CARD -->
                                         <div id="partners">
-                                            <p class="w-full mx-3 px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                            <p class="w-full mx-2 px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
                                                 Suas conversas
                                             </p>
-                                            <div v-for="chatter in chattersLoaded.data" :key="chatter.id" class="mx-3 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
+                                            <div v-for="chatter in chattersLoaded.data" :key="chatter.id" class="mx-2 mb-4">
                                                 <div @click="goToChatBox(chatter.name.replaceAll(' ', '_') + '_' + chatter.id)" class="w-full text-md text-black dark:text-white">
                                                     <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                         <div class="flex items-center justify-between">
@@ -132,29 +147,23 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div v-if="chattersLoaded.next_page_url != null" class="mx-2">
-                                                <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                            <div v-if="chattersLoaded.next_page_url != null" class="mx-2 mb-4">
+                                                <button @click="loadMoreUsers()" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                             </div>
                                         </div>
                                     </div>
                                     <div v-else>
-                                        <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
-                                            <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
-                                                <div class="flex items-center justify-between">
-                                                    <div class="flex items-center">
-                                                        <div class="flex flex-col">
-                                                            <div class="ml-2">
-                                                                <p class="text-md text-black dark:text-white">
-                                                                    Você não tem nenhuma parceria :(
-                                                                </p>
-                                                                <hr class="my-2">
-                                                                <p class="text-sm mt-3 text-gray-400">Entre em <jet-nav-link :href="route('find-partners')" style="color: #FF7247">encontrar parceiros</jet-nav-link>, procure por alguém, envie um pedido de parceria e acelera!</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                        <!-- New Chat -->
+                                        <div class="w-full flex justify-end mb-1">
+                                            <button class="mx-2 bg-white hover:bg-indigo-200 p-1 rounded-full border-2 border-indigo-300 shadow-md">
+                                                <div class="w-full flex items-center text-indigo-400 font-semibold">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                                    </svg>
                                                 </div>
-                                            </div>
+                                            </button>
                                         </div>
+                                        <p class="w-full text-center text-gray-400 text-lg">Você ainda não tem nenhuma conversa...</p>
                                     </div>
                                 </div>
                             </div>
@@ -172,9 +181,9 @@
     import JetNavLink from '@/Jetstream/Button.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import moment from 'moment';
-    import store from '../../store';
+    import store from '@/store';
     import { Inertia } from '@inertiajs/inertia'
-    import SuitlessMessageCard from '../../Components/SuitlessMessageCard.vue'
+    import SuitlessMessageCard from '@/Components/SuitlessMessageCard.vue'
 
     export default defineComponent({
         components: {
@@ -195,8 +204,6 @@
                 chattersLoaded: this.chatters,
 
                 // noneUserMessage: "",
-
-                searchPartner: false,
                 
                 error: {
                     message: ""
@@ -207,7 +214,7 @@
                     error: "",
                 },
 
-                usersFound: []
+                chattersFound: []
             }
         },
 
@@ -226,81 +233,73 @@
             },
 
             searchUser: function(){
-                // this.usersFound = []
-                // var userName = document.getElementById('search_user').value
-                // userName = userName.trim()
-                // if(userName == ""){
-                //     this.searchUserMessage.error = "Você precisa digitar alguma coisa"
-                // } else {
-                //     userName = userName.replace(userName[0], userName[0].toUpperCase())
-                //     const user = this.chattersLoaded.data.filter((user) => {
-                //         if(user.name.includes(userName)) {
-                //             this.usersFound.push(user)
-                //         }
-                //     })
+                this.chattersFound = []
+                var userName = document.getElementById('search_user').value
+                userName = userName.trim()
+                if(userName == ""){
+                    this.searchUserMessage.error = "Você precisa digitar alguma coisa"
+                } else {
+                    userName = userName.replace(userName[0], userName[0].toUpperCase())
+                    
+                    this.chattersLoaded.data.filter((chatter) => {
+                        if(chatter.name.includes(userName)) {
+                            console.log(chatter)
+                            this.chattersFound.push(chatter)
+                        }
+                    })
 
-                //     if(this.usersFound.length < 1){
-                //         this.usersFound = []
+                    if(this.chattersFound.length < 1){
+                        this.chattersFound = []
 
-                //         setTimeout(() => {
-                //             if(document.getElementById('notFoundMessage').classList.contains('hidden')){
-                //                 document.getElementById('notFoundMessage').classList.remove('hidden')
-                //             }
-                //         }, 1);
-                //     }
+                        setTimeout(() => {
+                            if(document.getElementById('notFoundMessage').classList.contains('hidden')){
+                                document.getElementById('notFoundMessage').classList.remove('hidden')
+                            }
+                        }, 1);
+                    }
 
-                //     this.searchUserMessage.message = `Resultados contendo: "${userName}"`
-                //     this.searchUserMessage.error = ""
-                //     document.getElementById('search_user').value = ""
-                // }
+                    this.searchUserMessage.message = `Resultados contendo: "${userName}"`
+                    this.searchUserMessage.error = ""
+                    document.getElementById('search_user').value = ""
+                }
+            },
+
+            resetSearch(){
+                return this.chattersFound = []
+            },
+
+            newChat(){
+                return Inertia.get(route('web.newChatRoom'))
             },
 
             loadMoreUsers: function(){
-                // if(this.chattersLoaded.next_page_url !== null){
-                //     axios.get(this.chattersLoaded.next_page_url).then(response => {
-                //         this.chattersLoaded = {
-                //             ...response.data,
-                //             data: [...this.chattersLoaded.data, ...response.data.data]
-                //         }
+                if(this.chattersLoaded.next_page_url !== null){
+                    axios.get(this.chattersLoaded.next_page_url).then(response => {
+                        this.chattersLoaded = {
+                            ...response.data,
+                            data: [...this.chattersLoaded.data, ...response.data.data]
+                        }
 
-                //         axios.get(route('api.getChatNotifications', this.$page.props.user.id)).then(response => {
-                //             if(response.data.chat_notification != null){
-                //                 this.chat_notification = response.data.chat_notification
+                        // axios.get(route('api.getChatNotifications', this.$page.props.user.id)).then(response => {
+                        //     if(response.data.chat_notification != null){
+                        //         this.chat_notification = response.data.chat_notification
 
-                //                 let counter = 1
-                //                 this.chattersLoaded.data.filter((user) => {
-                //                     this.chat_notification.forEach(notific => {
-                //                         if(user.id === notific.user_from ){
-                //                             user.chat_notification = true
-                //                             user.chatNotificationCounter = counter
-                //                             user.last_notification = notific.created_at
-                //                             counter++
-                //                         }
-                //                     })
-                //                     counter = 1
-                //                 })
-                //             }
-                //         })
-
-                //         this.chattersLoaded.data.forEach((user) => {
-                //             axios.get(route('api.getUserLastMessage', user.id)).then(response => {
-                //                 if(response.data.last_message != null){
-                //                     if(response.data.last_message.content.length > 30){
-                //                         response.data.last_message.content = response.data.last_message.content.slice(0, 10) + "..."
-                //                     }
-
-                //                     if(response.data.last_message.user_from == user.id){
-                //                         user.last_message = response.data.last_message.content
-                //                     } else {
-                //                         user.last_message = "Você: " + response.data.last_message.content.slice(0, 10) + "..."
-                //                     }
-                //                 } else {
-                //                     user.last_message = `Dê um oi para ${user.name}!`
-                //                 }
-                //             })                
-                //         })
-                //     })
-                // }
+                        //         let counter = 1
+                        //         this.chattersLoaded.data.filter((user) => {
+                        //             this.chat_notification.forEach(notific => {
+                        //                 if(user.id === notific.user_from ){
+                        //                     user.chat_notification = true
+                        //                     user.chatNotificationCounter = counter
+                        //                     user.last_notification = notific.created_at
+                        //                     counter++
+                        //                 }
+                        //             })
+                        //             counter = 1
+                        //         })
+                        //     }
+                        // })
+                    })
+                }
             },
 
             goToChatBox(userName){

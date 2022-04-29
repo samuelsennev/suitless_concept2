@@ -30,6 +30,7 @@ Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(funct
     Route::get('/ideia/{idea}', [PageController::class, 'seeIdea'])->name('seeIdea');
 
     Route::prefix('chat')->group(function(){
+        Route::get('/nova-conversa', [PageController::class, 'newChatRoom'])->name('web.newChatRoom');
         Route::get('/conversas', [PageController::class, 'chatTalkersPage'])->name('chatTalkers');
         Route::get('/conversas/usuario/{userName}', [PageController::class, 'chatTalkBoxPage'])->name('chatTalkBox');
     });

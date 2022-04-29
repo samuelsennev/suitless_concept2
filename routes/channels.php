@@ -18,5 +18,14 @@ Broadcast::channel('notification.channel.user.{id}', function ($user, $id) {
 });
 
 Broadcast::channel('chat.channel.user.{id}', function ($user, $id) {
-    return (int) $user->id === (int) $id;
+    if ($user->canJoinRoom($id)) {
+        return ['id' => $user->id, 'name' => $user->name];
+    }
+    // return (int) $user->id === (int) $id;
 });
+
+// Broadcast::channel('chat.{roomId}', function ($user, $roomId) {
+//     if ($user->canJoinRoom($roomId)) {
+//         return ['id' => $user->id, 'name' => $user->name];
+//     }
+// });

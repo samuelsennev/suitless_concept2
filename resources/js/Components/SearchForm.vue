@@ -31,13 +31,16 @@
     <!-- Results Section -->
     <div id="resultsFound">
         <div v-if="Object.entries(searchResults).length === 0">
+            <div v-if="last_search" class="mb-3 mx-2">
+                <p class="w-full text-gray-400 text-base">Última pesquisa: "{{ last_search.content }}"</p>
+            </div>
             <suitless-message-card :message="'Pesquise por áreas de atuação, nome de alguém, ideias, qualquer coisa! :)'"></suitless-message-card>
         </div>
         <div v-else>
             <div v-if="searchUserResponse.message" class="w-full flex items-center justify-between mb-3">
                 <p class="max-w-md flex items-center font-semibold text-md text-gray-500">
                     {{ searchUserResponse.message }}
-                </p>
+                </p> 
                 <button class="p-3 rounded-2xl shadow-md bg-white font-semibold text-base text-red-500" @click="resetSearch()">Limpar pesquisa</button>
             </div>
 
@@ -107,6 +110,10 @@
             UserCard,
             Idea,
             SuitlessMessageCard,
+        },
+
+        props: {
+            last_search: { type: Object }
         },
 
         data() {

@@ -15,7 +15,7 @@
                                     </jet-nav-link> 
                                 </div>
                                 <!-- Search Form -->
-                                <search-form></search-form>
+                                <search-form :last_search="last_search"></search-form>
                             </div>
                         </div>
                     </div>
@@ -40,6 +40,10 @@
             SuitlessMessageCard,
             UserCard,
             SearchForm,
+        },
+
+        props: {
+            last_search: Object
         },
     })
 </script>

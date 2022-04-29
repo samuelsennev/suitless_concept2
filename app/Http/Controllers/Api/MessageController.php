@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Events\Chat\SendMessage;
 use App\Events\Notification\SendNotifications;
 use App\Http\Controllers\Controller;
-use App\Models\Chatter;
+use App\Models\Chat\Chatter;
 use App\Models\Message;
 use App\Models\Notification;
 use App\Models\Partnership;
@@ -97,7 +97,7 @@ class MessageController extends Controller
                 // 0 for !active
                 $chatters->status = 1;
 
-                $chatters->save();
+                $chatters->save(); 
             }
 
 

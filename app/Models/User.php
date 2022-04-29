@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Chat\ChatRoom;
+use App\Models\Chat\ChatRoomAllowedUser;
 use App\Models\Notification\ChatNotification;
 use App\Models\Notification\PartnershipNotification;
 use App\Models\Notification\PostNotification;
@@ -89,6 +91,18 @@ class User extends Authenticatable implements MustVerifyEmail
     protected function defaultProfilePhotoUrl()
     {
         return asset('storage/profile-photos/default_no_gender.jpg');
+    }
+
+    protected function canJoinRoom($roomId){
+        dd('id do canal: ' . $roomId);
+    }
+
+    public function chat_rooms_hosted(){
+        return $this->hasMany(ChatRoom::class, 'user_host', 'id');
+    }
+
+    public function chat_rooms_allowed(){
+        return $this->belongsTo(ChatRoomAllowedUser::class, 'user_allowed', 'id');
     }
 
     public function ideas() {

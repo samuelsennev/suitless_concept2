@@ -12,6 +12,7 @@ use App\Models\UserGraduation;
 use App\Models\UserOccupationArea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;

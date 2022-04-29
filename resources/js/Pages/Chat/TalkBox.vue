@@ -42,7 +42,7 @@
                             </div>
                             <div class="messages shadow-md w-full flex flex-col bg-white overflow-y-auto p-6 overflow-y-auto overflow-hidden">
                                 <div 
-                                    v-for="message in messages" :key="message.id"
+                                    v-for="message in messagesLoaded" :key="message.id"
                                     :class="(message.user_from == auth.user.id) ? 'text-right' : ''"
                                     class="w-full mb-3 message block">
                                     <p 
@@ -82,7 +82,7 @@
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import axios from 'axios'
     import moment from 'moment';
-    import store from '../../store';
+    import store from '@/store';
     import { Inertia } from '@inertiajs/inertia'
 
     export default defineComponent({
@@ -100,6 +100,8 @@
 
         data() {
             return {
+                messagesLoaded: this.messages,
+
                 message: '',
 
                 searchPartner: false,
@@ -147,14 +149,6 @@
                             'updated_at': new Date().toISOString(),
                         })
 
-                        // this.usersLoaded.data.filter((user) => {
-                        //     if(user.id == this.userFound.id) {
-                        //         user.last_message = "Você: " + this.message
-                        //     } else if(user.id == this.user.id) {
-                        //         user.last_message = this.message
-                        //     }
-                        // })
-
                         this.message = '';
                     }
                 });
@@ -168,25 +162,27 @@
         },
 
         mounted() {
-            Echo.private(`chat.channel.user.${this.user.id}`).listen('.SendMessage', async (e) => {
-                console.log(e)
+            this.scrollToBottom()
+
+            Echo.join(`chat.channel.user.${this.user.id}`)
+            .here((users) => {
+                console.log(users)
+            })
+            .joining((user) => {
+                console.log(user.name);
+            })
+            .leaving((user) => {
+                console.log(user.name);
+            })
+            .listen('.SendMessage', async (e) => {
+                await this.messages.push(e.message)
+                this.scrollToBottom()
+
                 // if(this.userActive && this.userActive.id === e.message.user_from) {
-
                 //     // userActive (userLogged's partner) sending messages to userLogged
-
                 //     if(this.user.isWithChatOpen == true){
-
                 //         // userActive and userLogged at the same messageBox
-
                 //         await this.messages.push(e.message)
-
-                //         this.usersLoaded.data.filter((user) => {
-                //             if(user.id == this.userActive.id) {
-                //                 user.last_message = e.message.content
-                //             } else if(user.id == this.user.id) {
-                //                 user.last_message = e.message.content
-                //             }
-                //         })
 
                 //         this.scrollToBottom()
                 //     } else {
