@@ -48,8 +48,8 @@
                                             </div>
                                         </div>
 
-                                        <div v-if="$page.props.flash.message" 
-                                        class="mx-2 mt-4 mb-3 p-2 bg-red-500 rounded-2xl flex items-center text-white text-sm font-bold relative" 
+                                        <div v-if="$page.props.flash.message"
+                                        class="mx-2 mt-4 mb-3 p-2 bg-red-500 rounded-2xl flex items-center text-white text-sm font-bold relative"
                                         id="user_not_found_alert"
                                         role="alert">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -107,7 +107,7 @@
                                             <div v-else>
                                                 <div class="mx-2 mb-4 hidden" id="notFoundMessage">
                                                     <div class="w-full">
-                                                        <suitless-message-card 
+                                                        <suitless-message-card
                                                             :message="'Lamentamos... não encontramos ninguém. Digitou certo?'"></suitless-message-card>
                                                     </div>
                                                     <hr class="mt-5 border">
@@ -153,17 +153,7 @@
                                         </div>
                                     </div>
                                     <div v-else>
-                                        <!-- New Chat -->
-                                        <div class="w-full flex justify-end mb-1">
-                                            <button class="mx-2 bg-white hover:bg-indigo-200 p-1 rounded-full border-2 border-indigo-300 shadow-md">
-                                                <div class="w-full flex items-center text-indigo-400 font-semibold">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                                                    </svg>
-                                                </div>
-                                            </button>
-                                        </div>
-                                        <p class="w-full text-center text-gray-400 text-lg">Você ainda não tem nenhuma conversa...</p>
+                                        <p class="w-full mt-3 text-center text-gray-400 text-lg">Você ainda não tem nenhuma conversa...</p>
                                     </div>
                                 </div>
                             </div>
@@ -193,7 +183,7 @@
             SuitlessMessageCard
         },
 
-   
+
         props: {
             chatters: Object,
             auth: Object,
@@ -204,7 +194,7 @@
                 chattersLoaded: this.chatters,
 
                 // noneUserMessage: "",
-                
+
                 error: {
                     message: ""
                 },
@@ -223,7 +213,7 @@
                 return store.state.user;
             }
         },
-        
+
         methods: {
             formatDate: function(value) {
                 moment.locale('pt-br');
@@ -240,7 +230,7 @@
                     this.searchUserMessage.error = "Você precisa digitar alguma coisa"
                 } else {
                     userName = userName.replace(userName[0], userName[0].toUpperCase())
-                    
+
                     this.chattersLoaded.data.filter((chatter) => {
                         if(chatter.name.includes(userName)) {
                             console.log(chatter)
@@ -308,7 +298,7 @@
 
             closeAlert(){
                 // document.getElementById('user_not_found_alert').classList.value += " transform -translate-y-full transition duration-300"
-                
+
                 // setTimeout(() => {
                 //     this.$page.props.flash.message = null
                 // }, 150);
@@ -363,7 +353,7 @@
 }
 
 .messageToMe {
-    background: rgb(223, 222, 222) 300em; 
+    background: rgb(223, 222, 222) 300em;
     background: opacity 25em;
     text-align: left;
 }
