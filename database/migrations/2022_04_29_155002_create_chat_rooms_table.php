@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('chat_rooms', function (Blueprint $table) {
             $table->id();
+            $table->string('key');
             $table->unsignedBigInteger('user_host');
             $table->string('title', 25);
             $table->string('description', 100);

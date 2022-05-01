@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
+use App\Models\Chat\ChatRoom;
+use App\Models\Chat\ChatRoomAllowedUser;
 use App\Models\Forum;
 use App\Models\Idea;
 use App\Models\Notification\IdeaNotification;
@@ -188,110 +190,77 @@ class PageController extends Controller
         }
     }
 
-    public function chatTalkersPage(Request $request){
-        // from chatters table, get the users that are talking with me
-        $chatters = User::select(
-            'users.id',
-            'users.name',
-            'users.profile_photo_path'
-        )->addSelect([
-            'last_message' => Message::select(
-                    'content'
-                )->whereColumn(
-                    'users.id', 'messages.user_from'
-                )->orWhereColumn(
-                    'users.id', 'messages.user_to'
-                )->orderByDesc(
-                    'created_at'
-                )->limit(1),
-            'last_message_sent_at' => Message::select(
-                    'created_at'
-                )->whereColumn(
-                    'users.id', 'messages.user_from'
-                )->orWhereColumn(
-                    'users.id', 'messages.user_to'
-                )->orderByDesc(
-                    'created_at'
-                )->limit(1),
-            'last_message_sent_from' => Message::select(
-                    'user_from'
-                )->where(
-                    'messages.user_from', Auth::user()->id
-                )->orWhereColumn(
-                    'users.id', 'messages.user_from'
-                )->orderByDesc(
-                    'created_at'
-                )->limit(1),
-        ])->join('chatters', function($join){
-            $join->on('chatters.user_from', '=', 'users.id')->orOn('chatters.user_to', '=', 'users.id');
-        })->where(
-            function($query){
-                $query->where([
-                    'chatters.user_from' => Auth::user()->id
-                ])->orWhere([
-                    'chatters.user_to' => Auth::user()->id
-                ]);
-            }
-        )->where(
-            'users.id', '!=', Auth::user()->id
-        )->orderByDesc(
-            'last_message_sent_at'
-        )->paginate(5);
+    public function chatRoomsPage(Request $request){
+        $hosted = Auth::user()->chat_rooms_hosted;
+        $allowed = Auth::user()->chat_rooms_allowed;
 
-        if($request->wantsJson()){
-            return $chatters;
-        }
+        dd("RETORNAR OS CANAIS DE CHAT DO USUÁRIO LOGADO!!!!");
 
-        return Inertia::render('Chat/Talkers', [
-            'chatters' => $chatters,
-        ]);
+        // return Inertia::render('Chat/Rooms', [
+        //     'rooms' => $rooms
+        // ]);
     }
 
-    public function chatTalkBoxPage($user_name){
-        $userNameExploded = explode("_", $user_name);
-        $user_to_id = end($userNameExploded);
+    public function chatRoom($room_key){
+        $room = ChatRoom::where('key', $room_key)->first();
 
-        array_pop($userNameExploded);
+        return Inertia::render('Chat/Room', [
+            'roomFound' => $room
+        ]);
 
-        $userToName = implode(' ', $userNameExploded);
 
-        $user = User::select(
-            'id',
-            'name',
-            'profile_photo_path',
-            'bio',
-            'role'
-        )->where(
-            'users.id', '=', $user_to_id
-        )->where(
-            'name', '=', $userToName
-        )->first();
+        // $userNameExploded = explode("_", $user_name);
+        // $user_to_id = end($userNameExploded);
 
-        if(!$user){
-            return redirect()->back()->with(['message' => 'Não encontramos esse usuário...']);
-        }
+        // array_pop($userNameExploded);
 
-        $user_from_id = Auth::user()->id;
+        // $userToName = implode(' ', $userNameExploded);
 
-        $messages = Message::where(
-            function($query) use ($user_from_id, $user_to_id) {
-                $query->where([
-                    'user_from' => $user_from_id,
-                    'user_to' => $user_to_id,
-                ]);
-            }
-        )->orWhere(
-            function($query) use ($user_from_id, $user_to_id) {
-                $query->where([
-                    'user_from' => $user_to_id,
-                    'user_to' => $user_from_id,
-                ]);
-            }
-        )->orderBy('created_at', 'ASC')->get();
+        // $user = User::select(
+        //     'id',
+        //     'name',
+        //     'profile_photo_path',
+        //     'bio',
+        //     'role'
+        // )->where(
+        //     'users.id', '=', $user_to_id
+        // )->where(
+        //     'name', '=', $userToName
+        // )->first();
 
-        return Inertia::render('Chat/TalkBox', [
-            'userFound' => $user,
-            'messages' => $messages
+        // if(!$user){
+        //     return redirect()->back()->with(['message' => 'Não encontramos esse usuário...']);
+        // }
+
+        // $user_from_id = Auth::user()->id;
+
+        // $messages = Message::where(
+        //     function($query) use ($user_from_id, $user_to_id) {
+        //         $query->where([
+        //             'user_from' => $user_from_id,
+        //             'user_to' => $user_to_id,
+        //         ]);
+        //     }
+        // )->orWhere(
+        //     function($query) use ($user_from_id, $user_to_id) {
+        //         $query->where([
+        //             'user_from' => $user_to_id,
+        //             'user_to' => $user_from_id,
+        //         ]);
+        //     }
+        // )->orderBy('created_at', 'ASC')->get();
+
+        // return Inertia::render('Chat/TalkBox', [
+        //     'userFound' => $user,
+        //     'messages' => $messages
+        // ]);
+    }
+
+    public function chatRoomInfo($room_key){
+        $room = ChatRoom::where('key', $room_key)->first();
+
+        return Inertia::render('Chat/RoomInfo', [
+            'roomFound' => $room
         ]);
     }
 

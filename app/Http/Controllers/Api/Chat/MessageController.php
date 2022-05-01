@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers\Api\Chat;
 
 use App\Events\Chat\SendMessage;
 use App\Events\Notification\SendNotifications;

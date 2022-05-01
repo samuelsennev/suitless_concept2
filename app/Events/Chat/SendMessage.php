@@ -2,12 +2,12 @@
 
 namespace App\Events\Chat;
 
+use App\Models\Chat\ChatRoom;
 use App\Models\Message;
-use App\Models\User;
-use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
+// use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\PresenceChannel;
-use Illuminate\Broadcasting\PrivateChannel;
+// use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
@@ -17,17 +17,17 @@ class SendMessage implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public $message;
-    public $user_to;
+    public $room_key;
     
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct(Message $message, User $user_to)
+    public function __construct(Message $message, ChatRoom $room_key)
     {
         $this->message = $message;
-        $this->user_to = $user_to->id;
+        $this->room_key = $room_key;
     }
 
     /**
@@ -37,7 +37,7 @@ class SendMessage implements ShouldBroadcast
      */
     public function broadcastOn()
     {
-        return new PrivateChannel('chat.channel.user.' . $this->user_to);
+        return new PresenceChannel('chat.room.' . $this->room_key);
     }
 
     public function broadcastAs()

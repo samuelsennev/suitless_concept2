@@ -1,14 +1,14 @@
 <template>
-    <app-layout title="Chat">
+    <app-layout :title="roomFound.title">
         <div class="max-w-2xl min-h-screen mx-auto">
             <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="min-h-screen pt-14 md:pt-14 lg:pt-14 w-full pl-0 md:p-4 md:space-y-4">
                         <!-- Chat box -->
                         <div class="mt-20 pt-1 md:pt-4 lg:pt-4 mx-3 my-3">
-                            <div v-if="this.userFound != null" class="w-full">
+                            <div v-if="this.roomFound" class="w-full">
                                 <div class="p-3 bg-white shadow-md rounded-t-2xl border-b border-gray-100 w-full">
-                                    <button @click="exitChat()" class="bg-gray-200 mb-3 p-1 rounded-full flex items-center">
+                                    <button @click="exitRoom()" class="bg-gray-200 mb-3 p-1 rounded-full flex items-center">
                                         <div class="flex inline-flex items-center">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -17,25 +17,23 @@
                                     </button>
                                     <p id="isUserActiveOnChatPage"></p>
                                     <div class="flex items-center justify-between">
-                                        <jet-nav-link :href="route('get-userPage', this.userFound.name.replaceAll(' ', '_') + '_' + this.userFound.id)" target="_blank">
+                                        <jet-nav-link :href="'#'" target="_blank">
                                             <div class="flex items-center">
-                                                <img :src="this.userFound.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
+                                                <img :src="this.roomFound.image" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                 <div class="flex flex-col">
-                                                    <jet-nav-link :href="route('get-userPage', this.userFound.name.replaceAll(' ', '_') + '_' + this.userFound.id)" class="font-bold text-md text-black dark:text-white ml-2">
-                                                        {{ this.userFound.name }}
+                                                    <jet-nav-link :href="'#'" class="font-bold text-lg text-black ml-2">
+                                                        {{ this.roomFound.title }}
                                                     </jet-nav-link> 
-                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
-                                                        {{ this.userFound.bio }}
+                                                    <span class="text-md text-gray-500 ml-2">
+                                                        {{ this.roomFound.description }}
                                                     </span>
                                                 </div>
                                             </div>
                                         </jet-nav-link>
-                                        <div v-if="this.userFound.role != null">
-                                            <div class="flex items-center">
-                                                <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
-                                                    {{ this.userFound.role }}
-                                                </span>
-                                            </div>
+                                        <div class="flex items-center">
+                                            <jet-nav-link :href="route('web.chatRoomInfo', roomFound.key)" target="_blank">
+                                                Sobre
+                                            </jet-nav-link>
                                         </div>
                                     </div>
                                 </div>
@@ -54,7 +52,7 @@
                                     <span class="block mt-1 text-xs text-gray-400">{{ formatDate(message.created_at) }}</span>
                                 </div>
                             </div>
-                            <div v-if="this.userFound" class="w-full shadow-md border-t border-gray-100 bg-white p-3 rounded-b-2xl">
+                            <div class="w-full shadow-md border-t border-gray-100 bg-white p-3 rounded-b-2xl">
                                 <span class="mb-3 text-red-400 font-semibold">{{ error.message }}</span>
                                 <form v-on:submit.prevent="sendMessage">
                                     <div class="flex overflow-hidden">
@@ -93,7 +91,7 @@
         },
 
         props: {
-            userFound: Object,
+            roomFound: Object,
             messages: Object,
             auth: Object,
         },
@@ -103,8 +101,6 @@
                 messagesLoaded: this.messages,
 
                 message: '',
-
-                searchPartner: false,
                 
                 error: {
                     message: ""
@@ -128,43 +124,45 @@
 
             scrollToBottom: function() {
                 // FIND THE LAST MESSAGE AND SCROLL TO IT
-                if(this.messages.length) {
-                    document.querySelectorAll('.message:last-child')[0].scrollIntoView();
-                }
+                // if(this.messages.length) {
+                //     document.querySelectorAll('.message:last-child')[0].scrollIntoView();
+                // }
             },
             
-            sendMessage: async function() {
-                await axios.post(route('api.storeMessage'), {
-                    'content': this.message,
-                    'user_to': this.userFound.id,
-                }).then(response => {
-                    if(response.data.error){
-                        this.error.message = response.data.error
-                    } else {
-                        this.messages.push({
-                            'user_from': this.user.id,
-                            'user_to': this.userFound.id,
-                            'content': this.message,
-                            'created_at': new Date().toISOString(),
-                            'updated_at': new Date().toISOString(),
-                        })
+            // sendMessage: async function() {
+            //     await axios.post(route('api.storeMessage'), {
+            //         'content': this.message,
+            //         'user_to': this.userFound.id,
+            //     }).then(response => {
+            //         if(response.data.error){
+            //             this.error.message = response.data.error
+            //         } else {
+            //             this.messages.push({
+            //                 'user_from': this.user.id,
+            //                 'user_to': this.userFound.id,
+            //                 'content': this.message,
+            //                 'created_at': new Date().toISOString(),
+            //                 'updated_at': new Date().toISOString(),
+            //             })
 
-                        this.message = '';
-                    }
-                });
+            //             this.message = '';
+            //         }
+            //     });
 
-                this.scrollToBottom();
-            },
-
-            exitChat: function(){
-                return Inertia.get(route('chatTalkers'))
+            //     this.scrollToBottom();
+            // },
+            
+            exitRoom: function(){
+                return Inertia.get(route('web.chatRoomsPage'))
             },
         },
 
         mounted() {
             this.scrollToBottom()
 
-            Echo.join(`chat.channel.user.${this.user.id}`)
+            console.log(this.roomFound)
+
+            Echo.join(`chat.room.${this.roomFound.key}`)
             .here((users) => {
                 console.log(users)
             })
@@ -177,6 +175,7 @@
             .listen('.SendMessage', async (e) => {
                 await this.messages.push(e.message)
                 this.scrollToBottom()
+            })
 
                 // if(this.userActive && this.userActive.id === e.message.user_from) {
                 //     // userActive (userLogged's partner) sending messages to userLogged
@@ -317,7 +316,6 @@
                 //     this.$page.props.user.chat_notifications = true
                 //     this.orderedByLastMessage()
                 // }
-            })
         },
     })
 </script>

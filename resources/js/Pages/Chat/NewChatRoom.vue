@@ -9,57 +9,72 @@
                                 <div class="grid grid-cols-1">
                                     <p class="w-full text-center text-gray-500 font-semibold text-xl mt-4" id="main_title">Novo Canal</p>
 
-                                    <div class="w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4" id="new_chat_room">
-                                        <div class="flex items-center">
-                                            <img src="../../../../public/images/default_no_gender.jpg" alt="users" 
-                                                class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
-                                            <div class="ml-2 w-full">
-                                                <input type="text" placeholder="Título do canal" 
-                                                    class="text-sm font-semibold 
-                                                    rounded-2xl h-12 p-2 w-full border-transparent 
-                                                    focus:border-transparent focus:ring-0 bg-gray-200">
-                                            </div>
+                                    <form v-on:submit.prevent="storeRoom" v-if="main_chat_room_div" class="w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4" id="new_chat_room">
+                                        <div class="w-full" id="chat_room_title">
+                                            <input 
+                                                id="room_title"
+                                                name="room_title"
+                                                type="text" 
+                                                placeholder="Título do canal" 
+                                                v-model="newChatRoomForm.room_title"
+                                                class="text-sm font-semibold 
+                                                rounded-2xl h-12 p-2 w-full border-transparent 
+                                                focus:border-transparent focus:ring-0 bg-gray-200">
+                                            <p class="w-full px-2 text-right mt-1 text-gray-500 font-bold text-xs" id="title_character_counter">*Máximo: 25 caracteres</p>
                                         </div>
-                                        <div class="flex flex-col mt-3">
+                                        <div class="w-full mt-1">
                                             <textarea 
-                                                class="new_chat_description w-full 
-                                                h-auto resize-none font-semibold text-sm 
-                                                outline-none text-gray-500 mt-1 
-                                                p-2 bg-gray-200 rounded-2xl border-transparent 
+                                                class="chat_room_description w-full 
+                                                resize-none font-semibold text-sm 
+                                                outline-none text-gray-500 mt-1
+                                                bg-gray-200 rounded-2xl border-transparent 
                                                 focus:border-transparent focus:ring-0 
                                                 overflow-y-hidden" 
-                                                id="description"
+                                                id="room_description"
+                                                name="room_description"
+                                                placeholder="Descrição do Canal"
                                                 v-model="newChatRoomForm.room_description"
-                                                @input="resize($event)"
-                                                name="description"></textarea>
+                                                @input="resize($event)"></textarea>
+                                            <p class="w-full px-2 text-right text-gray-500 font-bold text-xs" id="description_character_counter">*Máximo: 100 caracteres</p>
                                         </div>
 
                                         <!-- <hr class="my-4"> -->
 
                                         <p class="mt-4 w-full text-gray-500">Participantes:</p>
                                         <div class="grid grid-cols-1">
-                                            <div v-for="user in newChatRoomForm.room_participants" :key="user.id" class="mx-2 mt-2 p-3 bg-gray-100 rounded-2xl">
-                                                <div class="w-full flex items-center justify-between">
-                                                    <div class="flex items-center">
-                                                        <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
-                                                        <span v-if="isUserOnline(user)" class="w-4 h-4 rounded-full bg-green-400 absolute z-10 ml-8 mt-9 border-2 border-white"></span>
-                                                        <div class="flex flex-col">
-                                                            <span class="text-base font-semibold ml-2">
-                                                                {{ user.name }}
-                                                            </span> 
-                                                            <span class="text-sm text-gray-500 ml-2">
-                                                                {{ user.bio }}
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                    <div v-if="user.role != null">
+                                            <div v-if="newChatRoomForm.room_participants.length > 0">
+                                                <div v-for="user in newChatRoomForm.room_participants" :key="user.id" 
+                                                class="w-full flex items-center justify-between">
+                                                    <div class="w-full mt-2 p-3 bg-gray-100 rounded-2xl flex items-center justify-between">
                                                         <div class="flex items-center">
-                                                            <span class="bg-white text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
-                                                                {{ user.role }}
-                                                            </span>
+                                                            <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
+                                                            <span v-if="isUserOnline(user)" class="w-4 h-4 rounded-full bg-green-400 absolute z-10 ml-8 mt-9 border-2 border-white"></span>
+                                                            <div class="flex flex-col">
+                                                                <span class="text-base font-semibold ml-2">
+                                                                    {{ user.name }}
+                                                                </span> 
+                                                                <span class="text-sm text-gray-500 ml-2">
+                                                                    {{ user.bio }}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                        <div v-if="user.role != null">
+                                                            <div class="flex items-center">
+                                                                <span class="bg-white text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
+                                                                    {{ user.role }}
+                                                                </span>
+                                                            </div>
                                                         </div>
                                                     </div>
+                                                    <button @click="removeUser(user)">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="mx-2 h-6 w-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                                        </svg>
+                                                    </button>
                                                 </div>
+                                            </div>
+                                            <div v-else class="ml-2">
+                                                <p class="w-full mt-3 text-sm text-gray-400">Apenas você</p>
                                             </div>
                                         </div>
                                         <div class="mx-2">
@@ -68,21 +83,14 @@
                                             </button>
                                         </div>
 
-                                        <div 
-                                            v-if="
-                                                (newChatRoomForm.room_title != null || newChatRoomForm.room_title.trim() != '') 
-                                                && 
-                                                (newChatRoomForm.room_description != null || newChatRoomForm.room_description.trim() != '')
-                                                &&
-                                                newChatRoomForm.room_participants.length > 0
-                                            ">
+                                        <div v-if="show_store_button">
                                             <hr class="my-3">
-                                            <button @click="storeRoom()" class="w-full p-2 bg-indigo-500 rounded-xl text-white hover:bg-indigo-400">Criar Canal</button>
+                                            <button type="submit" class="w-full p-2 bg-indigo-500 rounded-xl text-white hover:bg-indigo-400">Criar Canal</button>
                                         </div>
-                                    </div>
+                                    </form>
 
                                     <!-- Select Chat Room Participants -->
-                                    <div class="w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4 hidden" id="new_chat_room_participants">
+                                    <div v-if="show_participants_div" class="w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4" id="new_chat_room_participants">
                                         <div class="w-full flex items-center justify-start mb-4">
                                             <button @click="back()" class="bg-gray-200 p-1 rounded-full">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 text-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -112,7 +120,7 @@
                                             </div>
                                         </form> -->
 
-                                        <div v-for="user in usersLoaded.data" :key="user.id" @click="addUser(user)">
+                                        <button v-for="user in usersLoaded.data" :key="user.id" @click="addUser(user)" class="w-full text-left">
                                             <div :class="newChatRoomForm.room_participants.indexOf(user) > - 1 ? 
                                                 'bg-indigo-200 hover:bg-indigo-100' 
                                                 : 'bg-gray-100 hover:bg-gray-200'"
@@ -139,7 +147,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
@@ -155,6 +163,8 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetNavLink from '@/Jetstream/Button.vue'
+    import JetInputError from '@/Jetstream/InputError.vue'
+    import JetFormSection from '@/Jetstream/FormSection.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import moment from 'moment'
     import SuitlessMessageCard from '@/Components/SuitlessMessageCard.vue'
@@ -164,7 +174,9 @@
             AppLayout,
             JetNavLink,
             JetApplicationLogo,
-            SuitlessMessageCard
+            SuitlessMessageCard,
+            JetFormSection,
+            JetInputError,
         },
 
         props: {
@@ -175,15 +187,57 @@
             return {
                 usersLoaded: this.users,
 
+                show_participants_div: false,
+                main_chat_room_div: true,
+                show_store_button: false,
+
                 newChatRoomForm: this.$inertia.form({
                     room_title: '',
-                    room_description: 'Descrição do Canal',
-                    room_participants: []
+                    room_description: '',
+                    room_participants: [],
+                    photo: null,
+                    errors: []
                 }),
+
+                photoPreview: null,
             }
         },
         
         methods: {
+            selectNewPhoto() {
+                this.$refs.photo.click();
+            },
+
+            updatePhotoPreview() {
+                const photo = this.$refs.photo.files[0];
+
+                if (! photo) return;
+
+                const reader = new FileReader();
+
+                reader.onload = (e) => {
+                    this.photoPreview = e.target.result;
+                };
+
+                reader.readAsDataURL(photo);
+            },
+
+            deletePhoto() {
+                this.$inertia.delete(route('current-user-photo.destroy'), {
+                    preserveScroll: true,
+                    onSuccess: () => {
+                        this.photoPreview = null;
+                        this.clearPhotoFileInput();
+                    },
+                });
+            },
+
+            clearPhotoFileInput() {
+                if (this.$refs.photo?.value) {
+                    this.$refs.photo.value = null;
+                }
+            },
+
             formatDate: function(value) {
                 moment.locale('pt-br');
                 if(value) {
@@ -199,21 +253,19 @@
             showUsers(){
                 var new_chat_room_div = document.getElementById('new_chat_room')
                 var main_title = document.getElementById('main_title')
-                var new_chat_room_participants_div = document.getElementById('new_chat_room_participants')
 
                 new_chat_room_div.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
 
                 main_title.textContent = 'Escolha quem participará desse canal'
                 setTimeout(() => {
                     new_chat_room_div.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
-                    new_chat_room_div.classList.add('hidden')
-
-                    new_chat_room_participants_div.classList.remove('hidden')
+                    
+                    this.main_chat_room_div = false
+                    this.show_participants_div = true
                 }, 300)
             },
 
             back(){
-                var new_chat_room_div = document.getElementById('new_chat_room')
                 var main_title = document.getElementById('main_title')
                 var new_chat_room_participants_div = document.getElementById('new_chat_room_participants')
 
@@ -221,10 +273,8 @@
 
                 main_title.textContent = 'Novo Canal'
                 setTimeout(() => {
-                    new_chat_room_participants_div.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
-                    new_chat_room_participants_div.classList.add('hidden')
-
-                    new_chat_room_div.classList.remove('hidden')
+                    this.main_chat_room_div = true
+                    this.show_participants_div = false
                 }, 300)
             },
 
@@ -241,11 +291,9 @@
                 if(index > - 1){
                     this.newChatRoomForm.room_participants.splice(index, 1)
 
-                    console.log(this.newChatRoomForm.room_participants)
                     return
                 }
 
-                console.log(this.newChatRoomForm.room_participants)
                 return this.newChatRoomForm.room_participants.push(user)
             },
 
@@ -255,18 +303,94 @@
                 if(index > - 1){
                     this.newChatRoomForm.room_participants.splice(index, 1)
 
-                    console.log(this.newChatRoomForm.room_participants)
                     return
                 }
 
-                this.errorMessage = 'Esse usuário não existe...'
+                this.newChatRoomForm.error = 'Esse usuário não está na lista de participantes...'
+            },
+
+            storeRoom(){
+                var chat_room_participants = []
+
+                Object.values(this.newChatRoomForm.room_participants).forEach(user => {
+                    chat_room_participants.push(user.id)
+                })
+
+                axios.post(route('api.storeChatRoom'), {
+                    room_title: this.newChatRoomForm.room_title,
+                    room_description: this.newChatRoomForm.room_description,
+                    room_participants: chat_room_participants,
+                }).then(response => {
+                    if(response.data.errors){
+                        return this.newChatRoomForm.errors = response.data.errors
+                    }
+
+                    return Inertia.get(route('chatTalkers'))
+                })
             }
         },
+
+        mounted(){
+            // Form Listener
+            var title_text_counter = document.getElementById('title_character_counter')
+            var description_text_counter = document.getElementById('description_character_counter')
+
+            document.getElementById('new_chat_room').addEventListener('input', (e) => {
+                var title_counter = document.getElementById('room_title').value.length
+                var description_counter = document.getElementById('room_description').value.length
+
+                if(e.target.getAttribute('id') == 'room_title'){
+                    title_text_counter.textContent = `${title_counter}`
+
+                    if(title_counter > 25){
+                        if(title_text_counter.classList.contains('text-gray-500')){
+                            title_text_counter.classList.replace('text-gray-500', 'text-red-400')
+                        }
+                    } else if(title_counter <= 25 && title_counter > 0) {
+                        if(title_text_counter.classList.contains('text-red-400')){
+                            title_text_counter.classList.replace('text-red-400', 'text-gray-500')
+                        }
+                    } else {
+                        if(title_text_counter.classList.contains('text-red-400')){
+                            title_text_counter.classList.replace('text-red-400', 'text-gray-500')
+                        }
+
+                        title_text_counter.textContent = '*Máximo: 25 caracteres.'
+                    }
+                }
+
+                if(e.target.getAttribute('id') == 'room_description'){
+                    description_text_counter.textContent = `${description_counter}`
+
+                    if(description_counter > 25){
+                        if(description_text_counter.classList.contains('text-gray-500')){
+                            description_text_counter.classList.replace('text-gray-500', 'text-red-400')
+                        }
+                    } else if(description_counter <= 25 && description_counter > 0) {
+                        if(description_text_counter.classList.contains('text-red-400')){
+                            description_text_counter.classList.replace('text-red-400', 'text-gray-500')
+                        }
+                    } else {
+                        if(description_text_counter.classList.contains('text-red-400')){
+                            description_text_counter.classList.replace('text-red-400', 'text-gray-500')
+                        }
+                        description_text_counter.textContent = '*Máximo: 100 caracteres.'
+                    }
+                }
+
+                if((title_counter > 0 && title_counter <= 25) && (description_counter > 0 && description_counter <= 100)){
+                    this.show_store_button = true
+                } else {
+                    this.show_store_button = false
+                }
+            })
+        }
     })
 </script>
 
 <style>
-    .new_chat_description{
+    .chat_room_description{
         box-sizing: border-box;
+        min-height: 60px;
     }
 </style>

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\Chat\ChatRoomAllowedUser;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Broadcast;
 use Illuminate\Support\ServiceProvider;
 

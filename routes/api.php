@@ -1,16 +1,18 @@
 <?php
 
 use App\Http\Controllers\Admin\Api\AdminController;
+use App\Http\Controllers\Api\Chat\ChatRoomController;
 use App\Http\Controllers\Api\FeedbackController;
 use App\Http\Controllers\Api\FeedController;
 use App\Http\Controllers\Api\IdeaController;
 use App\Http\Controllers\Api\LinkController;
-use App\Http\Controllers\Api\MessageController;
+use App\Http\Controllers\Api\Chat\MessageController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\PartnershipController;
 use App\Http\Controllers\Api\SearchController;
 use App\Http\Controllers\Api\SuggestionController;
 use App\Http\Controllers\Api\UserController;
+use App\Models\Chat\ChatRoom;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -100,6 +102,12 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::get('/{user}', [MessageController::class, 'listMessages'])->name('api.getMessages');
             // Route::get('/ultima-mensagem/{user}', [MessageController::class, 'lastMessages'])->name('api.getUserLastMessage');
             Route::post('/store', [MessageController::class, 'store'])->name('api.storeMessage');
+        });
+
+        Route::prefix('room')->group(function(){
+            Route::post('/store', [ChatRoomController::class, 'storeChatRoom'])->name('api.storeChatRoom');
+            Route::put('/update', [ChatRoomController::class, 'updateChatRoom'])->name('api.updateChatRoom');
+            Route::delete('/delete', [ChatRoomController::class, 'destroyChatRoom'])->name('api.destroyChatRoom');
         });
     });
 

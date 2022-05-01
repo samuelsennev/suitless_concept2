@@ -28,6 +28,6 @@ class ChatRoom extends Model
     }
 
     public function allowedUsers(){
-        return $this->hasMany(ChatRoomAllowedUser::class, 'room_id', 'id');
+        return $this->hasMany(ChatRoomAllowedUser::class, 'room_key', 'key');
     }
 }

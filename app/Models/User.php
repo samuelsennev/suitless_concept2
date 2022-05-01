@@ -11,6 +11,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Sanctum\HasApiTokens;
@@ -93,8 +94,28 @@ class User extends Authenticatable implements MustVerifyEmail
         return asset('storage/profile-photos/default_no_gender.jpg');
     }
 
-    protected function canJoinRoom($roomId){
-        dd('id do canal: ' . $roomId);
+    public function canJoinRoom($room_key){
+        $room = ChatRoomAllowedUser::with(
+            'allowedUsers'
+        )->where(
+            'room_key', $room_key
+        )->first();
+
+        if($room->user_host == Auth::user()->id){
+            return true;
+        }
+
+        $allowed = [];
+
+        foreach($room->allowedUsers as $user){
+            array_push($allowed, $user->id);
+        }
+
+        if(in_array(Auth::user()->id, $allowed)){
+            return true;
+        }
+
+        return false;
     }
 
     public function chat_rooms_hosted(){
@@ -102,7 +123,7 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     public function chat_rooms_allowed(){
-        return $this->belongsTo(ChatRoomAllowedUser::class, 'user_allowed', 'id');
+        return $this->hasMany(ChatRoomAllowedUser::class, 'user_allowed', 'id');
     }
 
     public function ideas() {

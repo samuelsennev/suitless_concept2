@@ -17,11 +17,10 @@ Broadcast::channel('notification.channel.user.{id}', function ($user, $id) {
     return (int) $user->id === (int) $id;
 });
 
-Broadcast::channel('chat.channel.user.{id}', function ($user, $id) {
-    if ($user->canJoinRoom($id)) {
+Broadcast::channel('chat.room.{room_key}', function ($user, $room_key) {
+    if ($user->canJoinRoom($room_key)) {
         return ['id' => $user->id, 'name' => $user->name];
     }
-    // return (int) $user->id === (int) $id;
 });
 
 // Broadcast::channel('chat.{roomId}', function ($user, $roomId) {

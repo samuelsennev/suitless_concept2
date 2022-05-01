@@ -30,9 +30,10 @@ Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(funct
     Route::get('/ideia/{idea}', [PageController::class, 'seeIdea'])->name('seeIdea');
 
     Route::prefix('chat')->group(function(){
-        Route::get('/nova-conversa', [PageController::class, 'newChatRoom'])->name('web.newChatRoom');
-        Route::get('/conversas', [PageController::class, 'chatTalkersPage'])->name('chatTalkers');
-        Route::get('/conversas/usuario/{userName}', [PageController::class, 'chatTalkBoxPage'])->name('chatTalkBox');
+        Route::get('/novo-canal-de-conversa', [PageController::class, 'newChatRoom'])->name('web.newChatRoom');
+        Route::get('/canais', [PageController::class, 'chatRoomsPage'])->name('web.chatRoomsPage');
+        Route::get('/canais/canal/{room_key}', [PageController::class, 'chatRoom'])->name('web.chatRoom');
+        Route::get('/canais/canal/{room_key}/info', [PageController::class, 'chatRoomInfo'])->name('web.chatRoomInfo');
     });
 
     Route::get('/encontrar', [PageController::class, 'findPartner'])->name('find-partners');
