@@ -32,7 +32,7 @@
     <div id="resultsFound">
         <div v-if="Object.entries(searchResults).length === 0">
             <div v-if="last_search" class="mb-3 mx-2">
-                <p class="w-full text-gray-400 text-base">Última pesquisa: "{{ last_search.content }}"</p>
+                <p class="w-full text-gray-600 text-base">Última pesquisa: "{{ last_search.content }}"</p>
             </div>
             <suitless-message-card :message="'Pesquise por áreas de atuação, nome de alguém, ideias, qualquer coisa! :)'"></suitless-message-card>
         </div>
@@ -100,8 +100,8 @@
 
 <script>
     import { defineComponent } from 'vue'
-    import UserCard from './UserCard.vue'
-    import Idea from '../Components/IdeaCard.vue'
+    import UserCard from '@/Components/UserCard.vue'
+    import Idea from '@/Components/IdeaCard.vue'
     import SuitlessMessageCard from './SuitlessMessageCard.vue'
     import { Inertia } from '@inertiajs/inertia'
 

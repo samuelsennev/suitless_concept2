@@ -16,12 +16,10 @@ return new class extends Migration
         Schema::create('chat_room_allowed_users', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('room_key');
-            $table->unsignedBigInteger('user_host');
-            $table->unsignedBigInteger('user_allowed')->nullable();
+            $table->unsignedBigInteger('user_allowed');
             $table->timestamps();
 
             $table->foreign('room_key')->references('key')->on('chat_rooms')->onDelete('cascade');
-            $table->foreign('user_host')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('user_allowed')->references('id')->on('users')->onDelete('cascade');
         });
     }

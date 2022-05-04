@@ -29,16 +29,14 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetNavLink from '@/Jetstream/NavLink.vue'
-    import SuitlessMessageCard from '../Components/SuitlessMessageCard.vue'
-    import UserCard from '../Components/UserCard.vue'
-    import SearchForm from '../Components/SearchForm.vue'
+    import SuitlessMessageCard from '@/Components/SuitlessMessageCard.vue'
+    import SearchForm from '@/Components/SearchForm.vue'
 
     export default defineComponent({
         components: {
             AppLayout,
             JetNavLink,
             SuitlessMessageCard,
-            UserCard,
             SearchForm,
         },
 

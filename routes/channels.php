@@ -19,12 +19,12 @@ Broadcast::channel('notification.channel.user.{id}', function ($user, $id) {
 
 Broadcast::channel('chat.room.{room_key}', function ($user, $room_key) {
     if ($user->canJoinRoom($room_key)) {
-        return ['id' => $user->id, 'name' => $user->name];
+        return [
+            'id' => $user->id, 
+            'name' => $user->name, 
+            'profile_photo_url' => $user->profile_photo_url, 
+            'role' => $user->role, 
+            'last_seen' => $user->last_seen
+        ];
     }
 });
-
-// Broadcast::channel('chat.{roomId}', function ($user, $roomId) {
-//     if ($user->canJoinRoom($roomId)) {
-//         return ['id' => $user->id, 'name' => $user->name];
-//     }
-// });

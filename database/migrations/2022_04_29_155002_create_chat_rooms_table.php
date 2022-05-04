@@ -19,7 +19,7 @@ return new class extends Migration
             $table->unsignedBigInteger('user_host');
             $table->string('title', 25);
             $table->string('description', 100);
-            $table->string('image', 2048)->nullable();
+            $table->string('profile_photo_path', 2048)->nullable();
             $table->timestamps();
 
             $table->foreign('user_host')->references('id')->on('users')->onDelete('cascade');

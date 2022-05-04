@@ -7,6 +7,24 @@
                         <div class="mx-2 mt-20 md:pt-0 md:pr-0 md:pt-0 md:pl-0">
                             <div class="flex flex-col mt-12">
                                 <div class="grid grid-cols-1">
+                                    <div v-if="$page.props.flash.message">
+                                        <div v-if="$page.props.flash.message.error" class="w-full flex items-center justify-between mt-3 bg-red-500 rounded-2xl shadow-md p-2">
+                                            <p class="ml-2 text-white text-base font-semibold">{{ $page.props.flash.message.error }}</p>
+                                            <button @click="closeFlashMessage()">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white font-bold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <div v-else-if="$page.props.flash.message.success" class="w-full flex items-center justify-between mt-3 bg-green-400 rounded-2xl shadow-md p-2">
+                                            <p class="ml-2 text-white text-base font-semibold">{{ $page.props.flash.message.success }}</p>
+                                            <button @click="closeFlashMessage()">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white font-bold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
                                     <!-- New Chat -->
                                     <div class="w-full flex items-center justify-end mt-3">
                                         <button @click="newChat()" class="mx-2 bg-white hover:bg-gray-200 p-2 px-3 rounded-full shadow-md">
@@ -21,7 +39,7 @@
 
                                     <div v-if="roomsLoaded.data.length > 0">
                                         <div id="rooms">
-                                            <p class="w-full mx-2 px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
+                                            <p class="w-full mx-2 px-2 flex items-center font-semibold text-md text-gray-500 mt-3 mb-2">
                                                 Seus Canais de Conversa
                                             </p>
                                             <div v-for="room in roomsLoaded.data" :key="room.key" class="mx-2 mb-4">
@@ -29,7 +47,7 @@
                                                     <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">
-                                                                <img :src="room.image" :alt="room.title" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                                <img :src="room.profile_photo_url" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                                 <div class="flex flex-col">
                                                                     <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                         {{ room.title }}
@@ -44,7 +62,7 @@
                                                 </div>
                                             </div>
                                             <div v-if="roomsLoaded.next_page_url != null" class="mx-2 mb-4">
-                                                <button @click="loadMoreUsers()" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                                <button @click="loadMoreRooms()" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                             </div>
                                         </div>
                                     </div>
@@ -105,48 +123,33 @@
                 }
             },
 
+            closeFlashMessage(){
+                this.$page.props.flash = {message: null}
+            },
+
             newChat(){
                 return Inertia.get(route('web.newChatRoom'))
             },
 
-            // loadMoreUsers: function(){
-            //     if(this.chattersLoaded.next_page_url !== null){
-            //         axios.get(this.chattersLoaded.next_page_url).then(response => {
-            //             this.chattersLoaded = {
-            //                 ...response.data,
-            //                 data: [...this.chattersLoaded.data, ...response.data.data]
-            //             }
-
-            //             // axios.get(route('api.getChatNotifications', this.$page.props.user.id)).then(response => {
-            //             //     if(response.data.chat_notification != null){
-            //             //         this.chat_notification = response.data.chat_notification
-
-            //             //         let counter = 1
-            //             //         this.chattersLoaded.data.filter((user) => {
-            //             //             this.chat_notification.forEach(notific => {
-            //             //                 if(user.id === notific.user_from ){
-            //             //                     user.chat_notification = true
-            //             //                     user.chatNotificationCounter = counter
-            //             //                     user.last_notification = notific.created_at
-            //             //                     counter++
-            //             //                 }
-            //             //             })
-            //             //             counter = 1
-            //             //         })
-            //             //     }
-            //             // })
-            //         })
-            //     }
-            // },
+            loadMoreRooms: function(){
+                if(this.roomsLoaded.next_page_url !== null){
+                    axios.get(this.roomsLoaded.next_page_url).then(response => {
+                        this.roomsLoaded = {
+                            ...response.data,
+                            data: [...this.roomsLoaded.data, ...Object.values(response.data.data)]
+                        }
+                    })
+                }
+            },
 
             goToRoomPage(roomKey){
                 return Inertia.get(route('web.chatRoom', roomKey))
             },
         },
 
-        beforeMount(){
-            console.log(this.rooms)
-        },
+        mounted(){
+            console.log(this.$page.props)
+        }
     })
 </script>
 

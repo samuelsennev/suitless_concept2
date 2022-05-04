@@ -49,8 +49,6 @@ window.Echo.private(`notification.channel.user.${persisted_state.user.id}`).list
             break;
     }
 
-    // console.log(persisted_state.user.feed_notifications)
-
     document.getElementById('notification_banner').style.top = "-170px"
     document.getElementById('notification_banner').classList.value += " transform translate-y-full transition-transform ease-out duration-500"
     document.getElementById('notification_card').classList.value += " transform translate-y-full transition-transform ease-out duration-500"

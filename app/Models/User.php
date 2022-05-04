@@ -95,36 +95,34 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     public function canJoinRoom($room_key){
-        $room = ChatRoomAllowedUser::with(
-            'allowedUsers'
-        )->where(
-            'room_key', $room_key
-        )->first();
+        $status = false;
+
+        $room = ChatRoom::where('key', $room_key)->first();
 
         if($room->user_host == Auth::user()->id){
-            return true;
+            $status = true;
+        } else {
+            $isAllowed = $room->allowedUsers()->where('user_allowed', Auth::user()->id)->first();
+
+            if($isAllowed){
+                $status = true;
+            }
         }
 
-        $allowed = [];
-
-        foreach($room->allowedUsers as $user){
-            array_push($allowed, $user->id);
-        }
-
-        if(in_array(Auth::user()->id, $allowed)){
-            return true;
-        }
-
-        return false;
+        return $status;
     }
 
-    public function chat_rooms_hosted(){
-        return $this->hasMany(ChatRoom::class, 'user_host', 'id');
-    }
+    // public function chat_rooms(){
+    //     $this->
+    // }
 
-    public function chat_rooms_allowed(){
-        return $this->hasMany(ChatRoomAllowedUser::class, 'user_allowed', 'id');
-    }
+    // public function chat_rooms_hosted(){
+    //     return $this->hasMany(ChatRoom::class, 'user_host', 'id');
+    // }
+
+    // public function chat_rooms_allowed(){
+    //     return $this->hasMany(ChatRoomAllowedUser::class, 'user_allowed', 'id');
+    // }
 
     public function ideas() {
         return $this->hasMany(Idea:: class, 'user_id', 'id');

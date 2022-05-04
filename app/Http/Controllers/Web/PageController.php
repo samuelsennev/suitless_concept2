@@ -191,77 +191,76 @@ class PageController extends Controller
     }
 
     public function chatRoomsPage(Request $request){
-        $hosted = Auth::user()->chat_rooms_hosted;
-        $allowed = Auth::user()->chat_rooms_allowed;
+        $rooms = ChatRoom::select(
+            'chat_rooms.id',
+            'chat_rooms.key',
+            'chat_rooms.title'
+        )->leftJoin(
+            'chat_room_allowed_users', 'chat_room_allowed_users.room_key', '=', 'chat_rooms.key'
+        )->where(
+            'chat_rooms.user_host', Auth::user()->id
+        )->orWhere(
+            'chat_room_allowed_users.user_allowed', Auth::user()->id
+        )->orderByDesc(
+            'chat_rooms.created_at'
+        )->paginate(5);
 
-        dd("RETORNAR OS CANAIS DE CHAT DO USUÁRIO LOGADO!!!!");
+        if($request->wantsJson()){
+            return $rooms;
+        }
 
-        // return Inertia::render('Chat/Rooms', [
-        //     'rooms' => $rooms
-        // ]);
+        return Inertia::render('Chat/Rooms', [
+            'rooms' => $rooms
+        ]);
     }
 
     public function chatRoom($room_key){
+        $status = false;
+
         $room = ChatRoom::where('key', $room_key)->first();
+
+        if(!$room){
+            return redirect()->route('web.chatRoomsPage')->with(['message' => ['error' => 'Opsss... esse canal não existe!']]);
+        }
+
+        if($room->user_host == Auth::user()->id){
+            $status = true;
+        } else {
+            $isAllowed = $room->allowedUsers()->where('user_allowed', Auth::user()->id)->count() > 0 ? true : false;
+
+            $status = $isAllowed;
+        }
+
+        $room->host;
 
         return Inertia::render('Chat/Room', [
             'roomFound' => $room
         ]);
-
-
-        // $userNameExploded = explode("_", $user_name);
-        // $user_to_id = end($userNameExploded);
-
-        // array_pop($userNameExploded);
-
-        // $userToName = implode(' ', $userNameExploded);
-
-        // $user = User::select(
-        //     'id',
-        //     'name',
-        //     'profile_photo_path',
-        //     'bio',
-        //     'role'
-        // )->where(
-        //     'users.id', '=', $user_to_id
-        // )->where(
-        //     'name', '=', $userToName
-        // )->first();
-
-        // if(!$user){
-        //     return redirect()->back()->with(['message' => 'Não encontramos esse usuário...']);
-        // }
-
-        // $user_from_id = Auth::user()->id;
-
-        // $messages = Message::where(
-        //     function($query) use ($user_from_id, $user_to_id) {
-        //         $query->where([
-        //             'user_from' => $user_from_id,
-        //             'user_to' => $user_to_id,
-        //         ]);
-        //     }
-        // )->orWhere(
-        //     function($query) use ($user_from_id, $user_to_id) {
-        //         $query->where([
-        //             'user_from' => $user_to_id,
-        //             'user_to' => $user_from_id,
-        //         ]);
-        //     }
-        // )->orderBy('created_at', 'ASC')->get();
-
-        // return Inertia::render('Chat/TalkBox', [
-        //     'userFound' => $user,
-        //     'messages' => $messages
-        // ]);
     }
 
     public function chatRoomInfo($room_key){
         $room = ChatRoom::where('key', $room_key)->first();
 
-        return Inertia::render('Chat/RoomInfo', [
-            'roomFound' => $room
-        ]);
+        if($room){
+            $room->host;
+
+            $participants = User::select(
+                'id',
+                'name',
+                'profile_photo_path',
+                'role',
+                'last_seen'
+            )->whereIn(
+                'id', $room->allowedUsers()->select('user_allowed')->get()
+            )->get();
+    
+            return Inertia::render('Chat/RoomInfo', [
+                'roomFound' => $room,
+                'roomParticipants' => $participants
+            ]);
+        }
+
+        return redirect()->route('web.chatRoomsPage')->with(['message' => ['error' => 'Opsss... esse canal não existe!']]);
     }
 
     public function newChatRoom(){

@@ -78,9 +78,9 @@
                                             </div>
                                         </div>
                                         <div class="mx-2">
-                                            <button @click="showUsers()" class="w-full mt-4 p-2 hover:bg-gray-200 rounded-2xl">
-                                                <p>Selecionar</p>
-                                            </button>
+                                            <div @click="showUsers()" class="w-full mt-4 p-2 hover:bg-gray-200 hover:cursor-pointer rounded-2xl">
+                                                <p class="w-full text-center">Selecionar</p>
+                                            </div>
                                         </div>
 
                                         <div v-if="show_store_button">
@@ -168,6 +168,7 @@
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import moment from 'moment'
     import SuitlessMessageCard from '@/Components/SuitlessMessageCard.vue'
+    import { Inertia } from '@inertiajs/inertia'
 
     export default defineComponent({
         components: {
@@ -204,39 +205,39 @@
         },
         
         methods: {
-            selectNewPhoto() {
-                this.$refs.photo.click();
-            },
+            // selectNewPhoto() {
+            //     this.$refs.photo.click();
+            // },
 
-            updatePhotoPreview() {
-                const photo = this.$refs.photo.files[0];
+            // updatePhotoPreview() {
+            //     const photo = this.$refs.photo.files[0];
 
-                if (! photo) return;
+            //     if (! photo) return;
 
-                const reader = new FileReader();
+            //     const reader = new FileReader();
 
-                reader.onload = (e) => {
-                    this.photoPreview = e.target.result;
-                };
+            //     reader.onload = (e) => {
+            //         this.photoPreview = e.target.result;
+            //     };
 
-                reader.readAsDataURL(photo);
-            },
+            //     reader.readAsDataURL(photo);
+            // },
 
-            deletePhoto() {
-                this.$inertia.delete(route('current-user-photo.destroy'), {
-                    preserveScroll: true,
-                    onSuccess: () => {
-                        this.photoPreview = null;
-                        this.clearPhotoFileInput();
-                    },
-                });
-            },
+            // deletePhoto() {
+            //     this.$inertia.delete(route('current-user-photo.destroy'), {
+            //         preserveScroll: true,
+            //         onSuccess: () => {
+            //             this.photoPreview = null;
+            //             this.clearPhotoFileInput();
+            //         },
+            //     });
+            // },
 
-            clearPhotoFileInput() {
-                if (this.$refs.photo?.value) {
-                    this.$refs.photo.value = null;
-                }
-            },
+            // clearPhotoFileInput() {
+            //     if (this.$refs.photo?.value) {
+            //         this.$refs.photo.value = null;
+            //     }
+            // },
 
             formatDate: function(value) {
                 moment.locale('pt-br');
@@ -325,7 +326,7 @@
                         return this.newChatRoomForm.errors = response.data.errors
                     }
 
-                    return Inertia.get(route('chatTalkers'))
+                    return Inertia.get(route('web.chatRoom', response.data.chatRoomKey))
                 })
             }
         },

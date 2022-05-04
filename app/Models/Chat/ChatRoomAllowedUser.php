@@ -13,15 +13,12 @@ class ChatRoomAllowedUser extends Model
     protected $guarded = [
         'id',
         'room_key',
-        'user_host',
+        'user_allowed',
         'created_at',
+        'updated_at'
     ];
 
     public function chatRoom(){
         return $this->belongsTo(ChatRoom::class, 'room_key', 'key');
-    }
-
-    public function allowedUsers(){
-        return $this->hasMany(User::class, 'id', 'user_allowed');
     }
 }
