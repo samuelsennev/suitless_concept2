@@ -108,6 +108,9 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::post('/store', [ChatRoomController::class, 'storeChatRoom'])->name('api.storeChatRoom');
             Route::put('/update/{roomKey}', [ChatRoomController::class, 'updateChatRoom'])->name('api.updateChatRoom');
             Route::delete('/delete/{roomKey}', [ChatRoomController::class, 'destroyChatRoom'])->name('api.destroyChatRoom');
+
+            Route::post('/{roomKey}/adicionar/{userId}', [ChatRoomController::class, 'addParticipant'])->name('api.addParticipant');
+            Route::delete('/{roomKey}/remover/{userId}', [ChatRoomController::class, 'removeParticipant'])->name('api.removeParticipant');
         });
     });
 

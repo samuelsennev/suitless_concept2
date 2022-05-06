@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Chat\ChatRoom;
 use App\Models\Chat\ChatRoomAllowedUser;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use App\Models\Notification\ChatNotification;
 use App\Models\Notification\PartnershipNotification;
 use App\Models\Notification\PostNotification;
@@ -69,6 +70,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     protected $guarded = [
         'id',
+        'chat_rooms'
     ];
 
     /**
@@ -86,7 +88,7 @@ class User extends Authenticatable implements MustVerifyEmail
      * @var array
      */
     protected $appends = [
-        'profile_photo_url'
+        'profile_photo_url',
     ];
 
     protected function defaultProfilePhotoUrl()
@@ -112,17 +114,42 @@ class User extends Authenticatable implements MustVerifyEmail
         return $status;
     }
 
-    // public function chat_rooms(){
-    //     $this->
-    // }
+    protected function chatRooms(): Attribute {
+        return new Attribute(
+            get: fn() => $this->chat_rooms(),
+        );
+    }
 
-    // public function chat_rooms_hosted(){
-    //     return $this->hasMany(ChatRoom::class, 'user_host', 'id');
-    // }
+    public function chat_rooms(){
+        $hosted = ChatRoom::select(
+            'chat_rooms.key',
+            'chat_rooms.title',
+            'chat_rooms.profile_photo_path',
+            'chat_rooms.created_at'
+        )->leftJoin(
+            'chat_room_allowed_users', function($join){
+                $join->on(
+                    'chat_room_allowed_users.user_allowed', 'chat_rooms.user_host'
+                );
+            }
+        )->where(
+            'chat_rooms.user_host', $this->id
+        )->paginate(5);
+        
+        dd($hosted);
+        // $allowed = ChatRoom::select(
+        //     'chat_rooms.key',
+        //     'chat_rooms.title',
+        //     'chat_rooms.profile_photo_path',
+        //     'chat_rooms.created_at'
+        // )->join(
+        //     'chat_room_allowed_users', 'chat_room_allowed_users.room_key', 'chat_rooms.key'
+        // )->where(
+        //     'user_allowed', $this->id
+        // )->paginate(5);
 
-    // public function chat_rooms_allowed(){
-    //     return $this->hasMany(ChatRoomAllowedUser::class, 'user_allowed', 'id');
-    // }
+        // return [$hosted, $allowed];
+    }
 
     public function ideas() {
         return $this->hasMany(Idea:: class, 'user_id', 'id');

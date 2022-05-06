@@ -73,8 +73,7 @@
 
                                     <div v-if="show_update_room_form && user.id == roomFound.host.id" class="p-3 mb-3 bg-white shadow-md rounded-2xl w-full" id="update_room_card">
                                         <div class="flex items-center justify-end">
-                                            <button 
-                                                @click="closeUpdateForm()" 
+                                            <button @click="closeUpdateForm()" 
                                                 class="bg-gray-200 mb-3 p-2 hover:bg-gray-300 rounded-full flex items-center">
                                                 <div class="flex inline-flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -110,7 +109,6 @@
                                                     type="text" 
                                                     placeholder="Título do canal" 
                                                     v-model="updateRoomForm.room_title"
-                                                    :value="updateRoomForm.room_title"
                                                     class="text-sm font-semibold 
                                                     rounded-2xl h-12 p-2 w-full border-transparent 
                                                     focus:border-transparent focus:ring-0 bg-gray-200">
@@ -128,7 +126,6 @@
                                                     name="new_room_description"
                                                     placeholder="Descrição do Canal"
                                                     v-model="updateRoomForm.room_description"
-                                                    :value="updateRoomForm.room_description"
                                                     @input="resize($event)"></textarea>
                                                 <p class="w-full px-2 text-right text-gray-500 font-bold text-xs" id="description_character_counter">*Máximo: 100 caracteres</p>
                                             </div>
@@ -172,16 +169,16 @@
                                     </div>
 
                                     <!-- Room participants -->
-                                    <div class="w-full">
+                                    <div class="w-full" id="room_participants">
                                         <div class="w-full flex items-center">
                                             <p class="w-full text-gray-500 text-lg font-semibold">Com acesso ao canal</p>
-                                            <button v-if="user.id == roomFound.host.id" class="p-2 hover:bg-gray-300 rounded-full">
+                                            <button v-if="user.id == roomFound.host.id" @click="showAddUsersToChannel()" class="p-2 hover:bg-gray-300 rounded-full">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 font-light text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                                                 </svg>
                                             </button>
                                         </div>
-                                        <div class="grid grid-cols-1 mt-2">
+                                        <div class="grid grid-cols-1 mt-1">
                                             <div class="mb-2 bg-white p-3 rounded-2xl shadow-md">
                                                 <div class="w-full flex items-center justify-between">
                                                     <div class="flex items-center">
@@ -222,8 +219,26 @@
                                                             </span>
                                                         </div>
                                                     </div>
+                                                    <div v-if="roomFound.host.id == $page.props.user.id" class="flex items-center">
+                                                        <button @click="removeParticipant(participant)" class="bg-red-400 hover:bg-red-500 p-2 rounded-2xl shadow-md mx-2">
+                                                            <p class="text-white font-bold">Remover</p>
+                                                        </button>
+                                                    </div>
                                                 </div>
                                             </div>
+                                        </div>
+                                    </div>
+                                    <div v-if="show_add_users_card" class="w-full" id="add_user_to_room">
+                                        <div class="w-full flex items-center">
+                                            <p class="w-full text-gray-500 text-lg font-semibold">Adicionar novos participantes</p>
+                                            <button @click="closeAddUserToChannel()" class="p-2 hover:bg-gray-300 rounded-full">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                        <div class="grid grid-cols-1">
+                                            <search-form :content_type="1" :isInChatRoom="true" :roomParticipants="roomParticipants"></search-form>
                                         </div>
                                     </div>
                                 </div>
@@ -246,13 +261,15 @@
     import moment from 'moment';
     import store from '@/store';
     import { Inertia } from '@inertiajs/inertia'
+    import SearchForm from '@/Components/SearchForm.vue'
 
     export default defineComponent({
         components: {
             AppLayout,
             ChatRoomLayout,
             JetNavLink,
-            JetApplicationLogo
+            JetApplicationLogo,
+            SearchForm
         },
 
         props: {
@@ -278,8 +295,8 @@
                 }),
 
                 show_update_button: false,
-
                 show_update_room_form: false,
+                show_add_users_card: false,
 
                 destroy_room_confirmation: false,
                 deleteRoomError: null,
@@ -423,6 +440,35 @@
                     this.roomFound.description = response.data.room_updated.description
 
                     this.closeUpdateForm()
+                })
+            },
+
+            showAddUsersToChannel(){
+                var participants_div = document.getElementById('room_participants')
+
+                participants_div.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
+
+                setTimeout(() => {
+                    participants_div.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+                    participants_div.classList.add('hidden')
+
+                    this.show_add_users_card = true
+                }, 300)
+            },
+
+            closeAddUserToChannel(){
+                return Inertia.get(route(route().current(), this.roomFound.key))
+            },
+
+            removeParticipant(participant){
+                axios.delete(route('api.removeParticipant', {roomKey: this.roomFound.key, userId: participant.id})).then(response => {
+                    if(!response.data.errors){
+                        var index = this.roomParticipants.indexOf(participant)
+
+                        if(index > - 1){
+                            this.roomParticipants.splice(index, 1)
+                        }
+                    }
                 })
             },
 

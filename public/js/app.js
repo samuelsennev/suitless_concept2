@@ -20392,7 +20392,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Components_UserCard_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Components/UserCard.vue */ "./resources/js/Components/UserCard.vue");
 /* harmony import */ var _Components_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Components/IdeaCard.vue */ "./resources/js/Components/IdeaCard.vue");
 /* harmony import */ var _SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./SuitlessMessageCard.vue */ "./resources/js/Components/SuitlessMessageCard.vue");
-/* harmony import */ var _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @inertiajs/inertia */ "./node_modules/@inertiajs/inertia/dist/index.js");
+/* harmony import */ var _Jetstream_NavLink_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Jetstream/NavLink.vue */ "./resources/js/Jetstream/NavLink.vue");
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
 
 function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -20420,12 +20420,25 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   components: {
     UserCard: _Components_UserCard_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     Idea: _Components_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
-    SuitlessMessageCard: _SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+    SuitlessMessageCard: _SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    JetNavLink: _Jetstream_NavLink_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
   },
   props: {
     last_search: {
+      type: String
+    },
+    content_type: {
+      type: Number
+    },
+    // [1] for only users / [2] for only posts / [3] for both
+    isInChatRoom: {
+      type: Boolean
+    },
+    // if the search component is in chatRoomInfo
+    roomParticipants: {
       type: Object
-    }
+    } // if the search component is in chatRoomInfo
+
   },
   data: function data() {
     return {
@@ -20433,10 +20446,12 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         method: 'POST',
         search_content: ''
       }),
+      lastSearch: this.last_search,
       searchUserResponse: {
         message: ""
       },
-      searchResults: {}
+      searchResults: {},
+      roomParticipantsLoaded: this.roomParticipants
     };
   },
   methods: {
@@ -20455,7 +20470,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (this.searchForm.search_content.trim() != null || this.searchForm.search_content.trim() != '') {
         this.searchForm.errors = null;
         axios.post(route('api.search'), {
-          busca: this.searchForm.search_content
+          busca: this.searchForm.search_content,
+          content_type: this.content_type
         }).then(function (response) {
           if (response.data.errors) {
             return _this.searchForm.errors = response.data.errors;
@@ -20466,6 +20482,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
             _this.searchForm.error = null;
             var search_content = _this.searchForm.search_content;
             _this.searchUserResponse.message = "Resultados com: \"".concat(search_content, "\"");
+            _this.lastSearch = search_content;
 
             _this.searchForm.reset();
 
@@ -20479,29 +20496,57 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
         this.searchForm.errors = 'Você precisa digitar alguma coisa...';
       }
     },
-    loadMoreRecords: function loadMoreRecords(dataType) {
+    isUserOnline: function isUserOnline(userLastSeen) {
+      var now = new Date().getTime();
+      var last_seen = new Date(userLastSeen).getTime();
+      return now - last_seen <= 7 * 60 * 1000 ? true : false;
+    },
+    // If the search component is in chatRoomInfo
+    isRoomParticipant: function isRoomParticipant(participantId) {
+      if (Object.values(this.roomParticipantsLoaded).find(function (user) {
+        return user.id == participantId;
+      })) {
+        return true;
+      }
+
+      return false;
+    },
+    addUserToChatRoom: function addUserToChatRoom(roomKey, user) {
       var _this2 = this;
+
+      axios.post(route('api.addParticipant', {
+        roomKey: roomKey,
+        userId: user.id
+      })).then(function (response) {
+        if (response.data.status == 'stored') {
+          return _this2.roomParticipantsLoaded = response.data.allowed_users;
+        }
+      });
+    },
+    loadMoreRecords: function loadMoreRecords(dataType) {
+      var _this3 = this;
 
       if (dataType == 1) {
         axios.post(this.searchResults.users.next_page_url, {
           'loadMoreUsers': true
         }).then(function (response) {
-          _this2.searchResults.users = _objectSpread(_objectSpread({}, response.data), {}, {
-            data: [].concat(_toConsumableArray(_this2.searchResults.users.data), _toConsumableArray(response.data.data))
+          _this3.searchResults.users = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this3.searchResults.users.data), _toConsumableArray(response.data.data))
           });
         });
       } else {
         axios.post(this.searchResults.ideas.next_page_url, {
           'loadMoreIdeas': true
         }).then(function (response) {
-          _this2.searchResults.ideas = _objectSpread(_objectSpread({}, response.data), {}, {
-            data: [].concat(_toConsumableArray(_this2.searchResults.ideas.data), _toConsumableArray(response.data.data))
+          _this3.searchResults.ideas = _objectSpread(_objectSpread({}, response.data), {}, {
+            data: [].concat(_toConsumableArray(_this3.searchResults.ideas.data), _toConsumableArray(response.data.data))
           });
         });
       }
     },
     resetSearch: function resetSearch() {
-      return _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_4__.Inertia.get(route(route().current()));
+      this.searchForm.reset();
+      return this.searchResults = {};
     }
   }
 }));
@@ -23384,6 +23429,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_6__);
 /* harmony import */ var _store__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @/store */ "./resources/js/store.js");
 /* harmony import */ var _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @inertiajs/inertia */ "./node_modules/@inertiajs/inertia/dist/index.js");
+/* harmony import */ var _Components_SearchForm_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @/Components/SearchForm.vue */ "./resources/js/Components/SearchForm.vue");
+
 
 
 
@@ -23398,7 +23445,8 @@ __webpack_require__.r(__webpack_exports__);
     AppLayout: _Layouts_AppLayout_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     ChatRoomLayout: _Layouts_ChatRoomLayout_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     JetNavLink: _Jetstream_NavLink_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
-    JetApplicationLogo: _Jetstream_ApplicationLogo_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
+    JetApplicationLogo: _Jetstream_ApplicationLogo_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+    SearchForm: _Components_SearchForm_vue__WEBPACK_IMPORTED_MODULE_9__["default"]
   },
   props: {
     roomFound: Object,
@@ -23420,6 +23468,7 @@ __webpack_require__.r(__webpack_exports__);
       }),
       show_update_button: false,
       show_update_room_form: false,
+      show_add_users_card: false,
       destroy_room_confirmation: false,
       deleteRoomError: null
     };
@@ -23550,41 +23599,71 @@ __webpack_require__.r(__webpack_exports__);
         _this3.closeUpdateForm();
       });
     },
-    closeUpdateRoomErrorAlert: function closeUpdateRoomErrorAlert() {
+    showAddUsersToChannel: function showAddUsersToChannel() {
       var _this4 = this;
+
+      var participants_div = document.getElementById('room_participants');
+      participants_div.classList.add('transform', '-translate-x-full', 'transition', 'duration-300');
+      setTimeout(function () {
+        participants_div.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300');
+        participants_div.classList.add('hidden');
+        _this4.show_add_users_card = true;
+      }, 300);
+    },
+    closeAddUserToChannel: function closeAddUserToChannel() {
+      return _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__.Inertia.get(route(route().current(), this.roomFound.key));
+    },
+    removeParticipant: function removeParticipant(participant) {
+      var _this5 = this;
+
+      axios__WEBPACK_IMPORTED_MODULE_5___default()["delete"](route('api.removeParticipant', {
+        roomKey: this.roomFound.key,
+        userId: participant.id
+      })).then(function (response) {
+        if (!response.data.errors) {
+          var index = _this5.roomParticipants.indexOf(participant);
+
+          if (index > -1) {
+            _this5.roomParticipants.splice(index, 1);
+          }
+        }
+      });
+    },
+    closeUpdateRoomErrorAlert: function closeUpdateRoomErrorAlert() {
+      var _this6 = this;
 
       var update_room_error_alert = document.getElementById('update_room_error_alert');
       update_room_error_alert.classList.add('transform', '-translate-y-full', 'transition', 'duration-300');
       setTimeout(function () {
         update_room_error_alert.classList.remove('transform', '-translate-y-full', 'transition', 'duration-300');
-        _this4.updateRoomForm.errors = {};
+        _this6.updateRoomForm.errors = {};
       }, 300);
     },
     // Destroy Room Section
     showDestroyRoomMessage: function showDestroyRoomMessage() {
-      var _this5 = this;
+      var _this7 = this;
 
       var interactions_div = document.getElementById('interactions');
       interactions_div.classList.add('transform', '-translate-x-full', 'transition', 'duration-300');
       setTimeout(function () {
         interactions_div.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300');
         interactions_div.classList.add('hidden');
-        _this5.destroy_room_confirmation = true;
+        _this7.destroy_room_confirmation = true;
       }, 300);
     },
     destroyRoom: function destroyRoom() {
-      var _this6 = this;
+      var _this8 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_5___default()["delete"](route('api.destroyChatRoom', this.roomFound.key)).then(function (response) {
         if (response.data.error) {
-          _this6.deleteRoomError = response.data.error;
+          _this8.deleteRoomError = response.data.error;
         }
 
         return _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__.Inertia.get(route('web.chatRoomsPage'));
       });
     },
     closeDestroyRoomMessage: function closeDestroyRoomMessage() {
-      var _this7 = this;
+      var _this9 = this;
 
       var interactions_div = document.getElementById('interactions');
       var destroy_room_message = document.getElementById('destroy_room_message');
@@ -23593,17 +23672,17 @@ __webpack_require__.r(__webpack_exports__);
         destroy_room_message.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300');
         destroy_room_message.classList.add('hidden');
         interactions_div.classList.remove('hidden');
-        _this7.destroy_room_confirmation = false;
+        _this9.destroy_room_confirmation = false;
       }, 300);
     },
     closeErrorAlert: function closeErrorAlert() {
-      var _this8 = this;
+      var _this10 = this;
 
       var error_message_alert = document.getElementById('error_message_alert');
       error_message_alert.classList.add('transform', '-translate-y-full', 'transition', 'duration-300');
       setTimeout(function () {
         error_message_alert.classList.remove('transform', '-translate-y-full', 'transition', 'duration-300');
-        _this8.destroy_room_confirmation = null;
+        _this10.destroy_room_confirmation = null;
       }, 300);
     }
   }
@@ -26452,7 +26531,7 @@ __webpack_require__.r(__webpack_exports__);
     SearchForm: _Components_SearchForm_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
   },
   props: {
-    last_search: Object
+    last_search: String
   }
 }));
 
@@ -28567,41 +28646,88 @@ var _hoisted_12 = {
 var _hoisted_13 = {
   "class": "max-w-md flex items-center font-semibold text-md text-gray-500"
 };
+var _hoisted_14 = {
+  key: 1
+};
 
-var _hoisted_14 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_15 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "w-full text-center font-semibold text-md text-gray-500 mb-1"
 }, "Pessoas encontradas", -1
 /* HOISTED */
 );
 
-var _hoisted_15 = {
-  key: 1
-};
 var _hoisted_16 = {
   key: 0
 };
 var _hoisted_17 = {
-  key: 2,
-  "class": "mb-4"
+  key: 0
+};
+var _hoisted_18 = {
+  "class": "w-full flex items-center justify-between"
+};
+var _hoisted_19 = {
+  "class": "flex items-center"
+};
+var _hoisted_20 = ["src", "alt"];
+var _hoisted_21 = {
+  key: 0,
+  "class": "w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"
+};
+var _hoisted_22 = {
+  "class": "flex flex-col"
+};
+var _hoisted_23 = {
+  "class": "text-sm text-gray-500 dark:text-white ml-2"
+};
+var _hoisted_24 = {
+  key: 0,
+  "class": "flex items-center"
 };
 
-var _hoisted_18 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_25 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+  "class": "bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold"
+}, " Membro ", -1
+/* HOISTED */
+);
+
+var _hoisted_26 = [_hoisted_25];
+var _hoisted_27 = {
+  key: 1
+};
+var _hoisted_28 = ["onClick"];
+var _hoisted_29 = {
+  key: 1
+};
+var _hoisted_30 = {
+  key: 2
+};
+var _hoisted_31 = {
+  key: 1,
+  "class": "mb-4"
+};
+var _hoisted_32 = {
+  key: 2
+};
+
+var _hoisted_33 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "w-full text-center font-semibold text-md text-gray-500 mb-1"
 }, "Ideias encontradas", -1
 /* HOISTED */
 );
 
-var _hoisted_19 = {
-  key: 3
-};
-var _hoisted_20 = {
+var _hoisted_34 = {
   key: 0
 };
-var _hoisted_21 = {
-  key: 4
+var _hoisted_35 = {
+  key: 0
+};
+var _hoisted_36 = {
+  key: 1
 };
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_suitless_message_card = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("suitless-message-card");
+
+  var _component_jet_nav_link = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-nav-link");
 
   var _component_user_card = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("user-card");
 
@@ -28627,7 +28753,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
   /* NEED_PATCH */
   ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.searchForm.search_content]]), _hoisted_6])])], 32
   /* HYDRATE_EVENTS */
-  )]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Results Section "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_7, [Object.entries(_ctx.searchResults).length === 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_8, [_ctx.last_search ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_9, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_10, "Última pesquisa: \"" + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.last_search.content) + "\"", 1
+  )]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Results Section "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_7, [Object.entries(_ctx.searchResults).length === 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_8, [_ctx.lastSearch ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_9, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_10, "Última pesquisa: \"" + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.lastSearch) + "\"", 1
   /* TEXT */
   )])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_suitless_message_card, {
     message: 'Pesquise por áreas de atuação, nome de alguém, ideias, qualquer coisa! :)'
@@ -28638,7 +28764,43 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     onClick: _cache[2] || (_cache[2] = function ($event) {
       return _ctx.resetSearch();
     })
-  }, "Limpar pesquisa")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _hoisted_14, _ctx.searchResults.users.data.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_15, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.searchResults.users.data, function (user) {
+  }, "Limpar pesquisa")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.content_type == 1 || _ctx.content_type == 3 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_14, [_hoisted_15, _ctx.searchResults.users.data.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_16, [_ctx.isInChatRoom ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_17, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.searchResults.users.data, function (user) {
+    return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+      key: user.id,
+      "class": "mb-2 bg-white p-3 rounded-2xl shadow-md"
+    }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_19, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+      src: user.profile_photo_url,
+      alt: user.name,
+      "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
+    }, null, 8
+    /* PROPS */
+    , _hoisted_20), _ctx.isUserOnline(user.last_seen) ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_21)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_22, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
+      href: _ctx.route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id),
+      "class": "font-bold text-base text-black dark:text-white ml-2 hover:underline"
+    }, {
+      "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+        return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)((0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.name), 1
+        /* TEXT */
+        )];
+      }),
+      _: 2
+      /* DYNAMIC */
+
+    }, 1032
+    /* PROPS, DYNAMIC_SLOTS */
+    , ["href"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_23, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(user.role), 1
+    /* TEXT */
+    )])]), _ctx.isRoomParticipant(user.id) ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_24, _hoisted_26)) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_27, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+      onClick: function onClick($event) {
+        return _ctx.addUserToChatRoom(_ctx.$page.props.roomFound.key, user);
+      },
+      "class": "bg-indigo-500 text-white p-2 rounded-2xl shadow-md mx-2 font-bold"
+    }, " Adicionar ", 8
+    /* PROPS */
+    , _hoisted_28)]))])]);
+  }), 128
+  /* KEYED_FRAGMENT */
+  ))])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_29, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.searchResults.users.data, function (user) {
     return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
       key: user.id,
       "class": "mb-4"
@@ -28658,16 +28820,16 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     , ["userId", "userName", "userProfilePhoto", "lastSeen", "userBio", "userRole", "userIntention", "userOccupationAreas", "userExperiences", "userGraduations"])]);
   }), 128
   /* KEYED_FRAGMENT */
-  )), _ctx.searchResults.users.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_16, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+  ))])), _ctx.searchResults.users.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_30, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
     onClick: _cache[3] || (_cache[3] = function ($event) {
       return _ctx.loadMoreRecords(1);
     }),
     "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
-  }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_17, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_suitless_message_card, {
+  }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_31, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_suitless_message_card, {
     message: 'Nenhuma pessoa encontrada... :('
   }, null, 8
   /* PROPS */
-  , ["message"])])), _hoisted_18, _ctx.searchResults.ideas.data.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_19, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.searchResults.ideas.data, function (idea) {
+  , ["message"])]))])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.content_type == 2 || _ctx.content_type == 3 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_32, [_hoisted_33, _ctx.searchResults.ideas.data.length > 0 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_34, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.searchResults.ideas.data, function (idea) {
     return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
       key: idea.id,
       "class": "mb-4"
@@ -28688,16 +28850,16 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     , ["ideaId", "title", "description", "joinRequestsCounter", "joinRequests", "createdAt", "updatedAt", "authorId", "authorName", "authorProfilePhoto", "authorLastSeen"])]);
   }), 128
   /* KEYED_FRAGMENT */
-  )), _ctx.searchResults.ideas.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_20, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+  )), _ctx.searchResults.ideas.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_35, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
     onClick: _cache[4] || (_cache[4] = function ($event) {
       return _ctx.loadMoreRecords(2);
     }),
     "class": "w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md"
-  }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_21, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_suitless_message_card, {
+  }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_36, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_suitless_message_card, {
     message: 'Nenhuma ideia encontrada... :('
   }, null, 8
   /* PROPS */
-  , ["message"])]))]))])], 64
+  , ["message"])]))])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]))])], 64
   /* STABLE_FRAGMENT */
   );
 }
@@ -36175,106 +36337,100 @@ var _hoisted_46 = {
   "class": "w-full",
   id: "chat_room_title"
 };
-var _hoisted_47 = ["value"];
 
-var _hoisted_48 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_47 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "w-full px-2 text-right mt-1 text-gray-500 font-bold text-xs",
   id: "title_character_counter"
 }, "*Máximo: 25 caracteres", -1
 /* HOISTED */
 );
 
-var _hoisted_49 = {
+var _hoisted_48 = {
   "class": "w-full mt-1"
 };
-var _hoisted_50 = ["value"];
 
-var _hoisted_51 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_49 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "w-full px-2 text-right text-gray-500 font-bold text-xs",
   id: "description_character_counter"
 }, "*Máximo: 100 caracteres", -1
 /* HOISTED */
 );
 
-var _hoisted_52 = {
+var _hoisted_50 = {
   key: 1
 };
 
-var _hoisted_53 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
+var _hoisted_51 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
   "class": "my-3"
 }, null, -1
 /* HOISTED */
 );
 
-var _hoisted_54 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+var _hoisted_52 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
   type: "submit",
   "class": "w-full p-2 bg-indigo-500 rounded-xl text-white hover:bg-indigo-400"
 }, "Atualizar Canal", -1
 /* HOISTED */
 );
 
-var _hoisted_55 = [_hoisted_53, _hoisted_54];
-var _hoisted_56 = {
+var _hoisted_53 = [_hoisted_51, _hoisted_52];
+var _hoisted_54 = {
   "class": "w-full my-3"
 };
 
-var _hoisted_57 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_55 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "w-full text-gray-500 text-lg font-semibold"
 }, "Online nesse canal", -1
 /* HOISTED */
 );
 
-var _hoisted_58 = {
+var _hoisted_56 = {
   "class": "grid grid-cols-1 mt-2"
 };
-var _hoisted_59 = {
+var _hoisted_57 = {
   "class": "w-full flex items-center justify-between"
 };
-var _hoisted_60 = {
+var _hoisted_58 = {
   "class": "flex items-center"
 };
-var _hoisted_61 = ["src", "alt"];
-var _hoisted_62 = {
+var _hoisted_59 = ["src", "alt"];
+var _hoisted_60 = {
   key: 0,
   "class": "w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"
 };
-var _hoisted_63 = {
+var _hoisted_61 = {
   "class": "flex flex-col"
 };
-var _hoisted_64 = {
+var _hoisted_62 = {
   "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
-var _hoisted_65 = {
+var _hoisted_63 = {
   key: 0,
   "class": "flex items-center"
 };
 
-var _hoisted_66 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
+var _hoisted_64 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
   "class": "bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold"
 }, " Admin ", -1
 /* HOISTED */
 );
 
-var _hoisted_67 = [_hoisted_66];
-var _hoisted_68 = {
-  "class": "w-full"
+var _hoisted_65 = [_hoisted_64];
+var _hoisted_66 = {
+  "class": "w-full",
+  id: "room_participants"
 };
-var _hoisted_69 = {
+var _hoisted_67 = {
   "class": "w-full flex items-center"
 };
 
-var _hoisted_70 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_68 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "w-full text-gray-500 text-lg font-semibold"
 }, "Com acesso ao canal", -1
 /* HOISTED */
 );
 
-var _hoisted_71 = {
-  key: 0,
-  "class": "p-2 hover:bg-gray-300 rounded-full"
-};
-
-var _hoisted_72 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+var _hoisted_69 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
   xmlns: "http://www.w3.org/2000/svg",
   "class": "h-5 w-5 font-light text-gray-500",
   fill: "none",
@@ -36289,32 +36445,32 @@ var _hoisted_72 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_73 = [_hoisted_72];
-var _hoisted_74 = {
-  "class": "grid grid-cols-1 mt-2"
+var _hoisted_70 = [_hoisted_69];
+var _hoisted_71 = {
+  "class": "grid grid-cols-1 mt-1"
 };
-var _hoisted_75 = {
+var _hoisted_72 = {
   "class": "mb-2 bg-white p-3 rounded-2xl shadow-md"
 };
-var _hoisted_76 = {
+var _hoisted_73 = {
   "class": "w-full flex items-center justify-between"
 };
-var _hoisted_77 = {
+var _hoisted_74 = {
   "class": "flex items-center"
 };
-var _hoisted_78 = ["src", "alt"];
-var _hoisted_79 = {
+var _hoisted_75 = ["src", "alt"];
+var _hoisted_76 = {
   key: 0,
   "class": "w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"
 };
-var _hoisted_80 = {
+var _hoisted_77 = {
   "class": "flex flex-col"
 };
-var _hoisted_81 = {
+var _hoisted_78 = {
   "class": "text-sm text-gray-500 dark:text-white ml-2"
 };
 
-var _hoisted_82 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_79 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "flex items-center"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", {
   "class": "bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold"
@@ -36322,27 +36478,76 @@ var _hoisted_82 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_83 = {
+var _hoisted_80 = {
   "class": "w-full flex items-center justify-between"
 };
-var _hoisted_84 = {
+var _hoisted_81 = {
   "class": "flex items-center"
 };
-var _hoisted_85 = ["src", "alt"];
-var _hoisted_86 = {
+var _hoisted_82 = ["src", "alt"];
+var _hoisted_83 = {
   key: 0,
   "class": "w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"
 };
-var _hoisted_87 = {
+var _hoisted_84 = {
   "class": "flex flex-col"
 };
-var _hoisted_88 = {
+var _hoisted_85 = {
   "class": "text-sm text-gray-500 dark:text-white ml-2"
+};
+var _hoisted_86 = {
+  key: 0,
+  "class": "flex items-center"
+};
+var _hoisted_87 = ["onClick"];
+
+var _hoisted_88 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "text-white font-bold"
+}, "Remover", -1
+/* HOISTED */
+);
+
+var _hoisted_89 = [_hoisted_88];
+var _hoisted_90 = {
+  key: 2,
+  "class": "w-full",
+  id: "add_user_to_room"
+};
+var _hoisted_91 = {
+  "class": "w-full flex items-center"
+};
+
+var _hoisted_92 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "w-full text-gray-500 text-lg font-semibold"
+}, "Adicionar novos participantes", -1
+/* HOISTED */
+);
+
+var _hoisted_93 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-5 w-5 text-gray-600",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor",
+  "stroke-width": "2"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  d: "M6 18L18 6M6 6l12 12"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_94 = [_hoisted_93];
+var _hoisted_95 = {
+  "class": "grid grid-cols-1"
 };
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _this = this;
 
   var _component_jet_nav_link = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-nav-link");
+
+  var _component_search_form = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("search-form");
 
   var _component_chat_room_layout = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("chat-room-layout");
 
@@ -36439,11 +36644,10 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             "onUpdate:modelValue": _cache[8] || (_cache[8] = function ($event) {
               return _ctx.updateRoomForm.room_title = $event;
             }),
-            value: _ctx.updateRoomForm.room_title,
             "class": "text-sm font-semibold rounded-2xl h-12 p-2 w-full border-transparent focus:border-transparent focus:ring-0 bg-gray-200"
-          }, null, 8
-          /* PROPS */
-          , _hoisted_47), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.updateRoomForm.room_title]]), _hoisted_48]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_49, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("textarea", {
+          }, null, 512
+          /* NEED_PATCH */
+          ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.updateRoomForm.room_title]]), _hoisted_47]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_48, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("textarea", {
             "class": "chat_room_description w-full resize-none font-semibold text-sm outline-none text-gray-500 mt-1 bg-gray-200 rounded-2xl border-transparent focus:border-transparent focus:ring-0 overflow-y-hidden",
             id: "new_room_description",
             name: "new_room_description",
@@ -36451,25 +36655,24 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             "onUpdate:modelValue": _cache[9] || (_cache[9] = function ($event) {
               return _ctx.updateRoomForm.room_description = $event;
             }),
-            value: _ctx.updateRoomForm.room_description,
             onInput: _cache[10] || (_cache[10] = function ($event) {
               return _ctx.resize($event);
             })
-          }, null, 40
-          /* PROPS, HYDRATE_EVENTS */
-          , _hoisted_50), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.updateRoomForm.room_description]]), _hoisted_51]), _ctx.show_update_button ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_52, _hoisted_55)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)], 32
+          }, null, 544
+          /* HYDRATE_EVENTS, NEED_PATCH */
+          ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.updateRoomForm.room_description]]), _hoisted_49]), _ctx.show_update_button ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_50, _hoisted_53)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)], 32
           /* HYDRATE_EVENTS */
-          )])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Users active in this channel "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_56, [_hoisted_57, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_58, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.users_in_this_channel, function (participant) {
+          )])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Users active in this channel "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_54, [_hoisted_55, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_56, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.users_in_this_channel, function (participant) {
             return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
               key: participant.id,
               "class": "mb-2 bg-white p-3 rounded-2xl shadow-md"
-            }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_59, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_60, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+            }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_57, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_58, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
               src: participant.profile_photo_url,
               alt: participant.name,
               "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
             }, null, 8
             /* PROPS */
-            , _hoisted_61), _ctx.isUserOnline(participant.last_seen) ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_62)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_63, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
+            , _hoisted_59), _ctx.isUserOnline(participant.last_seen) ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_60)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_61, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
               href: _ctx.route('get-userPage', participant.name.replaceAll(' ', '_') + '_' + participant.id),
               "class": "font-bold text-base text-black dark:text-white ml-2 hover:underline"
             }, {
@@ -36483,18 +36686,24 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
             }, 1032
             /* PROPS, DYNAMIC_SLOTS */
-            , ["href"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_64, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(participant.role), 1
+            , ["href"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_62, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(participant.role), 1
             /* TEXT */
-            )])]), _ctx.roomFound.host.id == participant.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_65, _hoisted_67)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])]);
+            )])]), _ctx.roomFound.host.id == participant.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_63, _hoisted_65)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])]);
           }), 128
           /* KEYED_FRAGMENT */
-          ))])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Room participants "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_68, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_69, [_hoisted_70, _ctx.user.id == _ctx.roomFound.host.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", _hoisted_71, _hoisted_73)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_74, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_75, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_76, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_77, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+          ))])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Room participants "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_66, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_67, [_hoisted_68, _ctx.user.id == _ctx.roomFound.host.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
+            key: 0,
+            onClick: _cache[12] || (_cache[12] = function ($event) {
+              return _ctx.showAddUsersToChannel();
+            }),
+            "class": "p-2 hover:bg-gray-300 rounded-full"
+          }, _hoisted_70)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_71, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_72, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_73, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_74, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
             src: _ctx.roomFound.host.profile_photo_url,
             alt: _ctx.roomFound.host.name,
             "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
           }, null, 8
           /* PROPS */
-          , _hoisted_78), _ctx.isUserOnline(_ctx.roomFound.host.last_seen) ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_79)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_80, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
+          , _hoisted_75), _ctx.isUserOnline(_ctx.roomFound.host.last_seen) ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_76)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_77, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
             href: _ctx.route('get-userPage', _ctx.roomFound.host.name.replaceAll(' ', '_') + '_' + _ctx.roomFound.host.id),
             "class": "font-bold text-base text-black dark:text-white ml-2 hover:underline"
           }, {
@@ -36508,19 +36717,19 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
           }, 8
           /* PROPS */
-          , ["href"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_81, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.roomFound.host.role), 1
+          , ["href"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_78, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.roomFound.host.role), 1
           /* TEXT */
-          )])]), _hoisted_82])]), ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.roomParticipants, function (participant) {
+          )])]), _hoisted_79])]), ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.roomParticipants, function (participant) {
             return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
               key: participant.id,
               "class": "mb-2 bg-white p-3 rounded-2xl shadow-md"
-            }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_83, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_84, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+            }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_80, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_81, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
               src: participant.profile_photo_url,
               alt: participant.name,
               "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
             }, null, 8
             /* PROPS */
-            , _hoisted_85), _ctx.isUserOnline(participant.last_seen) ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_86)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_87, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
+            , _hoisted_82), _ctx.isUserOnline(participant.last_seen) ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", _hoisted_83)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_84, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_nav_link, {
               href: _ctx.route('get-userPage', participant.name.replaceAll(' ', '_') + '_' + participant.id),
               "class": "font-bold text-base text-black dark:text-white ml-2 hover:underline"
             }, {
@@ -36534,12 +36743,30 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
             }, 1032
             /* PROPS, DYNAMIC_SLOTS */
-            , ["href"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_88, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(participant.role), 1
+            , ["href"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_85, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(participant.role), 1
             /* TEXT */
-            )])])])]);
+            )])]), _ctx.roomFound.host.id == _ctx.$page.props.user.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_86, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+              onClick: function onClick($event) {
+                return _ctx.removeParticipant(participant);
+              },
+              "class": "bg-red-400 hover:bg-red-500 p-2 rounded-2xl shadow-md mx-2"
+            }, _hoisted_89, 8
+            /* PROPS */
+            , _hoisted_87)])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])]);
           }), 128
           /* KEYED_FRAGMENT */
-          ))])])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])];
+          ))])]), _ctx.show_add_users_card ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_90, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_91, [_hoisted_92, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+            onClick: _cache[13] || (_cache[13] = function ($event) {
+              return _ctx.closeAddUserToChannel();
+            }),
+            "class": "p-2 hover:bg-gray-300 rounded-full"
+          }, _hoisted_94)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_95, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_search_form, {
+            content_type: 1,
+            isInChatRoom: true,
+            roomParticipants: _ctx.roomParticipants
+          }, null, 8
+          /* PROPS */
+          , ["roomParticipants"])])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])];
         }),
         _: 1
         /* STABLE */
@@ -44194,7 +44421,8 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       }, 8
       /* PROPS */
       , ["href"])])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Search Form "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_search_form, {
-        last_search: _ctx.last_search
+        last_search: _ctx.last_search,
+        content_type: 3
       }, null, 8
       /* PROPS */
       , ["last_search"])])])])])])])];

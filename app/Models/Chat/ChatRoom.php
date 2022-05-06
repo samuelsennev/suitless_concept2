@@ -3,8 +3,10 @@
 namespace App\Models\Chat;
 
 use App\Models\User;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Jetstream\HasProfilePhoto;
 
 class ChatRoom extends Model
@@ -22,7 +24,8 @@ class ChatRoom extends Model
 
     protected $guarded = [
         'id',
-        'created_at'
+        'key',
+        'created_at',
     ];
 
     protected $appends = [
@@ -34,11 +37,11 @@ class ChatRoom extends Model
         return asset('storage/profile-photos/default_no_gender.jpg');
     }
 
-    public function host(){
-        return $this->belongsTo(User::class, 'user_host', 'id');
-    }
-
     public function allowedUsers(){
         return $this->hasMany(ChatRoomAllowedUser::class, 'room_key', 'key');
+    }
+
+    public function host(){
+        return $this->belongsTo(User::class, 'user_host', 'id');
     }
 }

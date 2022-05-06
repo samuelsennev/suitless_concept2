@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Chat;
 use App\Http\Controllers\Controller;
 use App\Models\Chat\ChatRoom;
 use App\Models\Chat\ChatRoomAllowedUser;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -35,10 +36,10 @@ class ChatRoomController extends Controller
 
         if(count($request->room_participants) > 0){
             foreach($request->room_participants as $room_participant){
-                $allow_room_participan = new ChatRoomAllowedUser();
-                $allow_room_participan->room_key = $room->key;
-                $allow_room_participan->user_allowed = $room_participant;
-                $allow_room_participan->save();
+                $allow_room_participant = new ChatRoomAllowedUser();
+                $allow_room_participant->room_key = $room->key;
+                $allow_room_participant->user_allowed = $room_participant;
+                $allow_room_participant->save();
             }
         }
 
@@ -118,6 +119,58 @@ class ChatRoomController extends Controller
 
         return response()->json([
             'error' => 'Opsss... esse canal não existe!'
+        ], Response::HTTP_OK);
+    }
+
+    public function addParticipant($roomKey, $userId){
+        $room = ChatRoom::where('key', $roomKey)->first();
+        $user = User::where('id', $userId)->first();
+
+        if($room && $user){
+            $allow_room_participant = new ChatRoomAllowedUser();
+            $allow_room_participant->room_key = $room->key;
+            $allow_room_participant->user_allowed = $user->id;
+            $allow_room_participant->save();
+
+            $allowed_users = User::select(
+                'id',
+                'name',
+                'profile_photo_path',
+                'role',
+                'last_seen'
+            )->whereIn(
+                'id', $room->allowedUsers()->select('user_allowed')->get()
+            )->get();
+
+            return response()->json([
+                'status' => 'stored',
+                'allowed_users' => $allowed_users
+            ], Response::HTTP_OK);
+        }
+
+        return response()->json([
+            'error' => 'Canal de chat e/ou usuário não existe(em)'
+        ], Response::HTTP_OK);
+    }
+
+    public function removeParticipant($roomKey, $userId){
+        $room = ChatRoom::where('key', $roomKey)->first();
+        $user = User::where('id', $userId)->first();
+
+        if($room && $user){
+            $participant_allowed = $room->allowedUsers()->where('user_allowed', $userId)->first();
+
+            if($participant_allowed){
+                $participant_allowed->delete();
+            }
+
+            return response()->json([
+                'status' => 'updated',
+            ], Response::HTTP_OK);
+        }
+
+        return response()->json([
+            'error' => 'Canal de chat e/ou usuário não existe(em)'
         ], Response::HTTP_OK);
     }
 }

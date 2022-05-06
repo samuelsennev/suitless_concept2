@@ -31,8 +31,8 @@
     <!-- Results Section -->
     <div id="resultsFound">
         <div v-if="Object.entries(searchResults).length === 0">
-            <div v-if="last_search" class="mb-3 mx-2">
-                <p class="w-full text-gray-600 text-base">Última pesquisa: "{{ last_search.content }}"</p>
+            <div v-if="lastSearch" class="mb-3 mx-2">
+                <p class="w-full text-gray-600 text-base">Última pesquisa: "{{ lastSearch }}"</p>
             </div>
             <suitless-message-card :message="'Pesquise por áreas de atuação, nome de alguém, ideias, qualquer coisa! :)'"></suitless-message-card>
         </div>
@@ -44,55 +44,90 @@
                 <button class="p-3 rounded-2xl shadow-md bg-white font-semibold text-base text-red-500" @click="resetSearch()">Limpar pesquisa</button>
             </div>
 
-
-            <p class="w-full text-center font-semibold text-md text-gray-500 mb-1">Pessoas encontradas</p>
-            <div v-if="searchResults.users.data.length > 0">
-                <div  v-for="user in searchResults.users.data" :key="user.id" class="mb-4">
-                    <user-card
-                        :userId="user.id"
-                        :userName="user.name"
-                        :userProfilePhoto="user.profile_photo_url"
-                        :lastSeen="user.last_seen"
-                        :userBio="user.bio"
-                        :userRole="user.role"
-                        :userIntention="user.intention"
-                        :userOccupationAreas="user.occupation_areas"
-                        :userExperiences="user.experiences"
-                        :userGraduations="user.graduations">
-                    </user-card>
+            <div v-if="content_type == 1 || content_type == 3">
+                <p class="w-full text-center font-semibold text-md text-gray-500 mb-1">Pessoas encontradas</p>
+                <div v-if="searchResults.users.data.length > 0">
+                    <div v-if="isInChatRoom">
+                        <div v-for="user in searchResults.users.data" :key="user.id" class="mb-2 bg-white p-3 rounded-2xl shadow-md">
+                            <div class="w-full flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
+                                    <span v-if="isUserOnline(user.last_seen)" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
+                                    <div class="flex flex-col">
+                                        <jet-nav-link 
+                                        :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" 
+                                        class="font-bold text-base text-black dark:text-white ml-2 hover:underline">
+                                            {{ user.name }}
+                                        </jet-nav-link>
+                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                            {{ user.role }}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div v-if="isRoomParticipant(user.id)" class="flex items-center">
+                                    <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
+                                        Membro
+                                    </span>
+                                </div>
+                                <div v-else>
+                                    <button @click="addUserToChatRoom($page.props.roomFound.key, user)" class="bg-indigo-500 text-white p-2 rounded-2xl shadow-md mx-2 font-bold">
+                                        Adicionar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else>
+                        <div v-for="user in searchResults.users.data" :key="user.id" class="mb-4">
+                            <user-card
+                                :userId="user.id"
+                                :userName="user.name"
+                                :userProfilePhoto="user.profile_photo_url"
+                                :lastSeen="user.last_seen"
+                                :userBio="user.bio"
+                                :userRole="user.role"
+                                :userIntention="user.intention"
+                                :userOccupationAreas="user.occupation_areas"
+                                :userExperiences="user.experiences"
+                                :userGraduations="user.graduations">
+                            </user-card>
+                        </div>
+                    </div>
+                    <div v-if="searchResults.users.next_page_url != null">
+                        <button @click="loadMoreRecords(1)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                    </div>
                 </div>
-                <div v-if="searchResults.users.next_page_url != null">
-                    <button @click="loadMoreRecords(1)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                <div v-else class="mb-4">
+                    <suitless-message-card :message="'Nenhuma pessoa encontrada... :('"></suitless-message-card>
                 </div>
             </div>
-            <div v-else class="mb-4">
-                <suitless-message-card :message="'Nenhuma pessoa encontrada... :('"></suitless-message-card>
-            </div>
 
-            <p class="w-full text-center font-semibold text-md text-gray-500 mb-1">Ideias encontradas</p>
-            <div v-if="searchResults.ideas.data.length > 0">
-                <div  v-for="idea in searchResults.ideas.data" :key="idea.id" class="mb-4">
-                    <idea 
-                        :ideaId="idea.id"
-                        :title="idea.title"
-                        :description="idea.description"
-                        :joinRequestsCounter="idea.join_requests.length"
-                        :joinRequests="idea.join_requests"
-                        :createdAt="idea.created_at"
-                        :updatedAt="idea.updated_at"
-                        :authorId="idea.author.id"
-                        :authorName="idea.author.name"
-                        :authorProfilePhoto="idea.author.profile_photo_url"
-                        :authorLastSeen="idea.author.last_seen"
-                    ></idea>
-                </div>
+            <div v-if="content_type == 2 || content_type == 3">
+                <p class="w-full text-center font-semibold text-md text-gray-500 mb-1">Ideias encontradas</p>
+                <div v-if="searchResults.ideas.data.length > 0">
+                    <div  v-for="idea in searchResults.ideas.data" :key="idea.id" class="mb-4">
+                        <idea 
+                            :ideaId="idea.id"
+                            :title="idea.title"
+                            :description="idea.description"
+                            :joinRequestsCounter="idea.join_requests.length"
+                            :joinRequests="idea.join_requests"
+                            :createdAt="idea.created_at"
+                            :updatedAt="idea.updated_at"
+                            :authorId="idea.author.id"
+                            :authorName="idea.author.name"
+                            :authorProfilePhoto="idea.author.profile_photo_url"
+                            :authorLastSeen="idea.author.last_seen"
+                        ></idea>
+                    </div>
 
-                <div v-if="searchResults.ideas.next_page_url != null">
-                    <button @click="loadMoreRecords(2)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                    <div v-if="searchResults.ideas.next_page_url != null">
+                        <button @click="loadMoreRecords(2)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                    </div>
                 </div>
-            </div>
-            <div v-else>
-                <suitless-message-card :message="'Nenhuma ideia encontrada... :('"></suitless-message-card>
+                <div v-else>
+                    <suitless-message-card :message="'Nenhuma ideia encontrada... :('"></suitless-message-card>
+                </div>
             </div>
         </div>
     </div>
@@ -103,17 +138,21 @@
     import UserCard from '@/Components/UserCard.vue'
     import Idea from '@/Components/IdeaCard.vue'
     import SuitlessMessageCard from './SuitlessMessageCard.vue'
-    import { Inertia } from '@inertiajs/inertia'
+    import JetNavLink from '@/Jetstream/NavLink.vue'
 
     export default defineComponent({
         components: { 
             UserCard,
             Idea,
             SuitlessMessageCard,
+            JetNavLink
         },
 
         props: {
-            last_search: { type: Object }
+            last_search: { type: String },
+            content_type: { type: Number }, // [1] for only users / [2] for only posts / [3] for both
+            isInChatRoom: { type: Boolean }, // if the search component is in chatRoomInfo
+            roomParticipants: { type: Object } // if the search component is in chatRoomInfo
         },
 
         data() {
@@ -123,11 +162,15 @@
                     search_content: '',
                 }),
 
+                lastSearch: this.last_search,
+
                 searchUserResponse: {
                     message: "",
                 },
 
                 searchResults: {},
+
+                roomParticipantsLoaded: this.roomParticipants
             }
         },
 
@@ -145,7 +188,8 @@
                 if(this.searchForm.search_content.trim() != null || this.searchForm.search_content.trim() != ''){
                     this.searchForm.errors = null
                     axios.post(route('api.search'), {
-                        busca: this.searchForm.search_content
+                        busca: this.searchForm.search_content,
+                        content_type: this.content_type
                     }).then(response => {
                         if(response.data.errors){
                             return this.searchForm.errors = response.data.errors
@@ -158,8 +202,10 @@
                             var search_content = this.searchForm.search_content
                             this.searchUserResponse.message = `Resultados com: "${search_content}"`
 
+                            this.lastSearch = search_content
+                            
                             this.searchForm.reset()
-
+                            
                             return
                         } else {
                             this.searchUserResponse.message = `Não encontramos nada com: "${this.searchForm.search_content}" :(`
@@ -169,6 +215,30 @@
                 } else {
                     this.searchForm.errors = 'Você precisa digitar alguma coisa...'
                 }
+            },
+
+            isUserOnline(userLastSeen){
+                var now = new Date().getTime()
+                var last_seen = new Date(userLastSeen).getTime()
+
+                return now - last_seen <= (7 * 60) * 1000 ? true : false
+            },
+
+            // If the search component is in chatRoomInfo
+            isRoomParticipant(participantId){
+                if(Object.values(this.roomParticipantsLoaded).find((user) => user.id == participantId)){
+                    return true
+                }
+
+                return false
+            },
+
+            addUserToChatRoom(roomKey, user){
+                axios.post(route('api.addParticipant', {roomKey: roomKey, userId: user.id})).then(response => {
+                    if(response.data.status == 'stored'){
+                        return this.roomParticipantsLoaded = response.data.allowed_users
+                    }
+                })
             },
 
             loadMoreRecords(dataType){
@@ -190,7 +260,8 @@
             },
 
             resetSearch(){
-                return Inertia.get(route(route().current()))
+                this.searchForm.reset()
+                return this.searchResults = {}
             }
         }
     })

@@ -2,7 +2,7 @@
 
 namespace App\Models\Chat;
 
-use App\Models\User;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -18,7 +18,17 @@ class ChatRoomAllowedUser extends Model
         'updated_at'
     ];
 
-    public function chatRoom(){
+    protected $append = [
+        'chat_room'
+    ];
+
+    protected function chatRoom(): Attribute {
+        return new Attribute(
+            get: fn() => $this->chat_room(),
+        );
+    }
+
+    public function chat_room(){
         return $this->belongsTo(ChatRoom::class, 'room_key', 'key');
     }
 }

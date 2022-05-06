@@ -159,10 +159,8 @@ class PageController extends Controller
             'created_at'
         )->first();
 
-        // dd($lastSearch);
-
         return Inertia::render('SearchPage', [
-            'last_search' => $lastSearch
+            'last_search' => $lastSearch->content
         ]);
     }
 
@@ -191,19 +189,15 @@ class PageController extends Controller
     }
 
     public function chatRoomsPage(Request $request){
-        $rooms = ChatRoom::select(
-            'chat_rooms.id',
-            'chat_rooms.key',
-            'chat_rooms.title'
-        )->leftJoin(
-            'chat_room_allowed_users', 'chat_room_allowed_users.room_key', '=', 'chat_rooms.key'
-        )->where(
-            'chat_rooms.user_host', Auth::user()->id
-        )->orWhere(
-            'chat_room_allowed_users.user_allowed', Auth::user()->id
-        )->orderByDesc(
-            'chat_rooms.created_at'
-        )->paginate(5);
+        $rooms_collection = Auth::user()->chat_rooms;
+
+        $rooms = collect();
+
+        foreach($rooms_collection as $room){
+            $rooms->push($room);
+        }
+
+        dd($rooms);
 
         if($request->wantsJson()){
             return $rooms;
