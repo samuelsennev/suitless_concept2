@@ -121,7 +121,7 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     public function chat_rooms(){
-        $hosted = ChatRoom::select(
+        $rooms = ChatRoom::select(
             'chat_rooms.key',
             'chat_rooms.title',
             'chat_rooms.profile_photo_path',
@@ -129,26 +129,20 @@ class User extends Authenticatable implements MustVerifyEmail
         )->leftJoin(
             'chat_room_allowed_users', function($join){
                 $join->on(
-                    'chat_room_allowed_users.user_allowed', 'chat_rooms.user_host'
+                    'chat_room_allowed_users.room_key', 'chat_rooms.key'
+                )->where(
+                    'chat_room_allowed_users.user_allowed', $this->id
                 );
             }
         )->where(
+            'chat_room_allowed_users.user_allowed', $this->id
+        )->orWhere(
             'chat_rooms.user_host', $this->id
+        )->orderByDesc(
+            'chat_rooms.created_at'
         )->paginate(5);
-        
-        dd($hosted);
-        // $allowed = ChatRoom::select(
-        //     'chat_rooms.key',
-        //     'chat_rooms.title',
-        //     'chat_rooms.profile_photo_path',
-        //     'chat_rooms.created_at'
-        // )->join(
-        //     'chat_room_allowed_users', 'chat_room_allowed_users.room_key', 'chat_rooms.key'
-        // )->where(
-        //     'user_allowed', $this->id
-        // )->paginate(5);
 
-        // return [$hosted, $allowed];
+        return $rooms;
     }
 
     public function ideas() {

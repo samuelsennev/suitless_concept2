@@ -189,15 +189,7 @@ class PageController extends Controller
     }
 
     public function chatRoomsPage(Request $request){
-        $rooms_collection = Auth::user()->chat_rooms;
-
-        $rooms = collect();
-
-        foreach($rooms_collection as $room){
-            $rooms->push($room);
-        }
-
-        dd($rooms);
+        $rooms = Auth::user()->chat_rooms;
 
         if($request->wantsJson()){
             return $rooms;
