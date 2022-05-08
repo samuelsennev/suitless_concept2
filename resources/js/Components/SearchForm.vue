@@ -103,7 +103,7 @@
             </div>
 
             <div v-if="content_type == 2 || content_type == 3">
-                <p class="w-full text-center font-semibold text-md text-gray-500 mb-1">Ideias encontradas</p>
+                <p class="w-full text-center font-semibold text-md text-gray-500 mt-3 mb-1">Ideias encontradas</p>
                 <div v-if="searchResults.ideas.data.length > 0">
                     <div  v-for="idea in searchResults.ideas.data" :key="idea.id" class="mb-4">
                         <idea 

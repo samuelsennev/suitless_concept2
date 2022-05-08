@@ -229,20 +229,10 @@ class PageController extends Controller
 
         if($room){
             $room->host;
-
-            $participants = User::select(
-                'id',
-                'name',
-                'profile_photo_path',
-                'role',
-                'last_seen'
-            )->whereIn(
-                'id', $room->allowedUsers()->select('user_allowed')->get()
-            )->get();
+            $room->allowed_users;
     
             return Inertia::render('Chat/RoomInfo', [
                 'roomFound' => $room,
-                'roomParticipants' => $participants
             ]);
         }
 

@@ -214,7 +214,7 @@ class SearchController extends Controller
                     'role', 'LIKE', "%{$request->busca}%"
                 );
             }
-        )->paginate(3);
+        )->paginate(5);
 
         $ideas = Idea::with(
             'author',
@@ -227,7 +227,7 @@ class SearchController extends Controller
                     'description', 'LIKE', "%{$request->busca}%"
                 );
             }
-        )->paginate(3);
+        )->paginate(5);
         
         if($request->has('loadMoreUsers')){
             return $users;

@@ -124,6 +124,7 @@ class User extends Authenticatable implements MustVerifyEmail
         $rooms = ChatRoom::select(
             'chat_rooms.key',
             'chat_rooms.title',
+            'chat_rooms.description',
             'chat_rooms.profile_photo_path',
             'chat_rooms.created_at'
         )->leftJoin(

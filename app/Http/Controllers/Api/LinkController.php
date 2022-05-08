@@ -27,7 +27,6 @@ class LinkController extends Controller
     }
 
     public function storeLink(Request $request, User $user){
-
         if($user->isAdmin == 1){
             $links = array();
 

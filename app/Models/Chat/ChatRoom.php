@@ -29,16 +29,32 @@ class ChatRoom extends Model
     ];
 
     protected $appends = [
-        'profile_photo_url'
+        'profile_photo_url',
+        'allowed_users'
     ];
+
+    protected function allowedUsers(): Attribute {
+        return new Attribute(
+            get: fn() => $this->allowed_users(),
+        );
+    }
+
+    public function allowed_users(){
+        $users = User::select(
+            'users.id',
+            'users.name', 
+            'profile_photo_path',
+            'last_seen'
+        )->join(
+            'chat_room_allowed_users', 'users.id', 'chat_room_allowed_users.user_allowed'
+        )->limit(10)->get();
+
+        return $users;
+    }
 
     protected function defaultProfilePhotoUrl()
     {
         return asset('storage/profile-photos/default_no_gender.jpg');
-    }
-
-    public function allowedUsers(){
-        return $this->hasMany(ChatRoomAllowedUser::class, 'room_key', 'key');
     }
 
     public function host(){

@@ -137,41 +137,10 @@
                                         </form>
                                     </div>
 
-                                    <!-- Users active in this channel -->
-                                    <div class="w-full my-3">
-                                        <p class="w-full text-gray-500 text-lg font-semibold">Online nesse canal</p>
-                                        <div class="grid grid-cols-1 mt-2">
-                                            <div v-for="participant in users_in_this_channel" :key="participant.id"
-                                            class="mb-2 bg-white p-3 rounded-2xl shadow-md">
-                                                <div class="w-full flex items-center justify-between">
-                                                    <div class="flex items-center">
-                                                        <img :src="participant.profile_photo_url" :alt="participant.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
-                                                        <span v-if="isUserOnline(participant.last_seen)" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
-                                                        <div class="flex flex-col">
-                                                            <jet-nav-link 
-                                                            :href="route('get-userPage', participant.name.replaceAll(' ', '_') + '_' + participant.id)" 
-                                                            class="font-bold text-base text-black dark:text-white ml-2 hover:underline">
-                                                                {{ participant.name }}
-                                                            </jet-nav-link>
-                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
-                                                                {{ participant.role }}
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                    <div v-if="roomFound.host.id == participant.id" class="flex items-center">
-                                                        <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
-                                                            Admin
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
                                     <!-- Room participants -->
                                     <div class="w-full" id="room_participants">
                                         <div class="w-full flex items-center">
-                                            <p class="w-full text-gray-500 text-lg font-semibold">Com acesso ao canal</p>
+                                            <p class="w-full text-gray-500 text-lg font-semibold">Participantes</p>
                                             <button v-if="user.id == roomFound.host.id" @click="showAddUsersToChannel()" class="p-2 hover:bg-gray-300 rounded-full">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 font-light text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
@@ -202,7 +171,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div v-for="participant in roomParticipants" :key="participant.id"
+                                            <div v-for="participant in roomFound.allowed_users" :key="participant.id"
                                             class="mb-2 bg-white p-3 rounded-2xl shadow-md">
                                                 <div class="w-full flex items-center justify-between">
                                                     <div class="flex items-center">

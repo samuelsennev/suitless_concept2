@@ -146,10 +146,6 @@
                 return Inertia.get(route('web.chatRoom', roomKey))
             },
         },
-
-        mounted(){
-            console.log(this.$page.props)
-        }
     })
 </script>
 
