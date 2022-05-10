@@ -52,8 +52,11 @@
                                                                     <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                         {{ room.title }}
                                                                     </span>
-                                                                    <span class="text-sm text-gray-500 ml-2">
-                                                                        Fulano: [última mensagem]
+                                                                    <span v-if="room.last_message" class="text-sm text-gray-500 ml-2">
+                                                                        {{ room.last_message.user_from_name }}: {{ room.last_message.content }}
+                                                                    </span>
+                                                                    <span v-else class="text-sm text-gray-500 ml-2">
+                                                                        Novo canal
                                                                     </span>
                                                                 </div>
                                                             </div>
@@ -146,6 +149,10 @@
                 return Inertia.get(route('web.chatRoom', roomKey))
             },
         },
+
+        mounted(){
+            console.log(this.roomsLoaded)
+        }
     })
 </script>
 

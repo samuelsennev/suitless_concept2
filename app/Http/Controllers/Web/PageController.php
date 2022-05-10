@@ -201,27 +201,31 @@ class PageController extends Controller
     }
 
     public function chatRoom($room_key){
-        $status = false;
+        $isAllowed = false;
 
         $room = ChatRoom::where('key', $room_key)->first();
+        $host = $room->host;
+        $allowed_users = $room->allowed_users;
 
         if(!$room){
             return redirect()->route('web.chatRoomsPage')->with(['message' => ['error' => 'Opsss... esse canal não existe!']]);
         }
 
-        if($room->user_host == Auth::user()->id){
-            $status = true;
+        if($host->id == Auth::user()->id){
+            $isAllowed = true;
         } else {
-            $isAllowed = $room->allowedUsers()->where('user_allowed', Auth::user()->id)->count() > 0 ? true : false;
-
-            $status = $isAllowed;
+            $isAllowed = $allowed_users->where('id', Auth::user()->id)->first() ? true : false;
         }
 
-        $room->host;
+        $room->messages;
 
-        return Inertia::render('Chat/Room', [
-            'roomFound' => $room
-        ]);
+        if($isAllowed){
+            return Inertia::render('Chat/Room', [
+                'roomFound' => $room
+            ]);
+        }
+
+        return redirect()->route('web.chatRoomsPage')->with(['message' => ['error' => 'Você não tem permissão para isso...']]);
     }
 
     public function chatRoomInfo($room_key){

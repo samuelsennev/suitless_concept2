@@ -148,29 +148,6 @@
                                             </button>
                                         </div>
                                         <div class="grid grid-cols-1 mt-1">
-                                            <div class="mb-2 bg-white p-3 rounded-2xl shadow-md">
-                                                <div class="w-full flex items-center justify-between">
-                                                    <div class="flex items-center">
-                                                        <img :src="roomFound.host.profile_photo_url" :alt="roomFound.host.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
-                                                        <span v-if="isUserOnline(roomFound.host.last_seen)" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
-                                                        <div class="flex flex-col">
-                                                            <jet-nav-link 
-                                                            :href="route('get-userPage', roomFound.host.name.replaceAll(' ', '_') + '_' + roomFound.host.id)" 
-                                                            class="font-bold text-base text-black dark:text-white ml-2 hover:underline">
-                                                                {{ roomFound.host.name }}
-                                                            </jet-nav-link>
-                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
-                                                                {{ roomFound.host.role }}
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                    <div class="flex items-center">
-                                                        <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
-                                                            Admin
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
                                             <div v-for="participant in roomFound.allowed_users" :key="participant.id"
                                             class="mb-2 bg-white p-3 rounded-2xl shadow-md">
                                                 <div class="w-full flex items-center justify-between">
@@ -189,7 +166,12 @@
                                                         </div>
                                                     </div>
                                                     <div v-if="roomFound.host.id == $page.props.user.id" class="flex items-center">
-                                                        <button @click="removeParticipant(participant)" class="bg-red-400 hover:bg-red-500 p-2 rounded-2xl shadow-md mx-2">
+                                                        <div v-if="participant.id == roomFound.host.id" class="flex items-center">
+                                                            <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
+                                                                Admin
+                                                            </span>
+                                                        </div>
+                                                        <button v-else @click="removeParticipant(participant)" class="bg-red-400 hover:bg-red-500 p-2 rounded-2xl shadow-md mx-2">
                                                             <p class="text-white font-bold">Remover</p>
                                                         </button>
                                                     </div>

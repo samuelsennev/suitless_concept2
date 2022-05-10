@@ -2,6 +2,7 @@
 
 namespace App\Models\Chat;
 
+use App\Models\Message;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -29,8 +30,9 @@ class ChatRoom extends Model
     ];
 
     protected $appends = [
+        'allowed_users',
+        'last_message',
         'profile_photo_url',
-        'allowed_users'
     ];
 
     protected function allowedUsers(): Attribute {
@@ -40,16 +42,50 @@ class ChatRoom extends Model
     }
 
     public function allowed_users(){
-        $users = User::select(
+        $host = User::select(
+            'id',
+            'name',
+            'role',
+            'last_seen'
+        )->where(
+            'id', $this->user_host
+        )->get();
+
+        $users_allowed = User::select(
             'users.id',
-            'users.name', 
-            'profile_photo_path',
+            'users.name',
+            'role',
             'last_seen'
         )->join(
             'chat_room_allowed_users', 'users.id', 'chat_room_allowed_users.user_allowed'
-        )->limit(10)->get();
+        )->where(
+            'chat_room_allowed_users.room_key', $this->key 
+        )->get();
+
+        $users = $host->merge($users_allowed);
 
         return $users;
+    }
+
+    protected function lastMessage(): Attribute {
+        return new Attribute(
+            get: fn() => $this->last_message(),
+        );
+    }
+
+    public function last_message(){
+        $last_message = Message::select(
+            'messages.content',
+            'users.name as user_from_name'
+        )->join(
+            'users', 'messages.user_from', '=', 'users.id'
+        )->where(
+            'messages.room_key', $this->key
+        )->orderByDesc(
+            'messages.created_at'
+        )->first();
+
+        return $last_message;
     }
 
     protected function defaultProfilePhotoUrl()
@@ -59,5 +95,9 @@ class ChatRoom extends Model
 
     public function host(){
         return $this->belongsTo(User::class, 'user_host', 'id');
+    }
+
+    public function messages(){
+        return $this->hasMany(Message::class, 'room_key', 'key');
     }
 }

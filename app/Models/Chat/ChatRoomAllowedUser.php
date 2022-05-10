@@ -18,7 +18,7 @@ class ChatRoomAllowedUser extends Model
         'updated_at'
     ];
 
-    protected $append = [
+    protected $appends = [
         'chat_room'
     ];
 

@@ -17,17 +17,17 @@ class SendMessage implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     public $message;
-    public $room_key;
+    public $chat_room;
     
     /**
      * Create a new event instance.
      *
      * @return void
      */
-    public function __construct(Message $message, ChatRoom $room_key)
+    public function __construct(Message $message, ChatRoom $chat_room)
     {
         $this->message = $message;
-        $this->room_key = $room_key;
+        $this->chat_room = $chat_room;
     }
 
     /**
@@ -37,7 +37,7 @@ class SendMessage implements ShouldBroadcast
      */
     public function broadcastOn()
     {
-        return new PresenceChannel('chat.room.' . $this->room_key);
+        return new PresenceChannel('chat.room.' . $this->chat_room->key);
     }
 
     public function broadcastAs()

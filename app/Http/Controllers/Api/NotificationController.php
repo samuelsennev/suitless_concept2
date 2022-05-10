@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Events\Notification\SendNotifications;
 use Illuminate\Support\Facades\Event;
 use App\Http\Controllers\Controller;
+use App\Models\Chat\ChatRoom;
 use App\Models\Notification;
 use App\Models\Partnership;
 use App\Models\Post;
@@ -23,48 +24,42 @@ class NotificationController extends Controller
 {
     // CHAT SECTION
     public function storeChatNotific(Request $request){
-        $notification = new ChatNotification();
-        $notification->user_from = $request->user_from;
-        $notification->user_to = $request->user_to;
+        if(count($request->user_to) > 0){
+            $room = ChatRoom::where('key', $request->room_key)->first();
 
-        $partnership = Partnership::select(
-            'id'
-        )->where(
-            function ($query) use ($request){
-                $query->where([
-                    'user_from' => $request->user_from,
-                    'user_to' => $request->user_to
-                ])->orWhere([
-                    'user_from' => $request->user_to,
-                    'user_to' => $request->user_from
-                ]);
+            if($room){
+                foreach($request->user_to as $user_to){
+                    $notification = new ChatNotification();
+                    $notification->user_from = $request->user_from;
+                    $notification->user_to = $user_to;
+                    $notification->room_key = $request->room_key;
+                    $notification->content = "{$room->name} tem uma nova mensagem...";
+                    $notification->readed = 0;
+                    $notification->save();
+                }
+
+                if(strlen($room->last_message) > 30){
+                    $chat_message = str_split($room->last_message, 10)[0] . "..."; 
+                } else {
+                    $chat_message = $room->last_message;
+                }
+    
+                // $message = $notification->content;
+                // $user_from = User::find($notification->user_from);
+                // $user_to = User::find($notification->user_to);
+                // $notification_type = 2;
+    
+                // Event::dispatch(new SendNotifications($message, $chat_message, $user_from, $user_to, $notification_type));
+    
+                return response()->json([
+                    'last_notification' => $notification->created_at
+                ], Response::HTTP_OK);
             }
-        )->where(
-            'status', '=', 0
-        )->first();
 
-        $notification->partnership_id = $partnership->id;
-        $notification->content = 'chat';
-        $notification->readed = 0;
-        $notification->save();
-
-        $user_from = User::find($request->user_from);
-        $user_to = User::find($request->user_to);
-
-        $message = explode(" ", $user_from->name)[0] . " enviou uma mensagem:";
-
-        if(strlen($request->chat_message) > 30){
-            $chat_message = str_split($request->chat_message, 10)[0] . "..."; 
-        } else {
-            $chat_message = $request->chat_message;
+            return response()->json([
+                'error' => 'Esse canal não existe...'
+            ], Response::HTTP_OK);
         }
-
-        $notification_type = 2;
-        Event::dispatch(new SendNotifications($message, $chat_message, $user_from, $user_to, $notification_type));
-
-        return response()->json([
-            'last_notification' => $notification->created_at
-        ], Response::HTTP_OK);
     }
 
     static public function getChatNotific($userId){

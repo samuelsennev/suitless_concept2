@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Api\Chat;
 
 use App\Events\Chat\SendMessage;
 use App\Events\Notification\SendNotifications;
+use App\Http\Controllers\Api\NotificationController;
+// use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Controller;
+use App\Models\Chat\ChatRoom;
 use App\Models\Chat\Chatter;
 use App\Models\Message;
 use App\Models\Notification;
@@ -18,26 +21,21 @@ use Symfony\Component\HttpFoundation\Response;
 
 class MessageController extends Controller
 {
-    public function listMessages(User $user)
+    public function listMessages(ChatRoom $chatRoom)
     {
         $user_from = Auth::user()->id;
-        $user_to = $user->id;
+        $chat_room_key = $chatRoom->key;
 
         $messages = Message::where(
-            function($query) use ($user_from, $user_to) {
+            function($query) use ($user_from, $chat_room_key) {
                 $query->where([
                     'user_from' => $user_from,
-                    'user_to' => $user_to,
-                ]);
-            }
-        )->orWhere(
-            function($query) use ($user_from, $user_to) {
-                $query->where([
-                    'user_from' => $user_to,
-                    'user_to' => $user_from,
+                    'room_key' => $chat_room_key,
                 ]);
             }
         )->orderBy('created_at', 'ASC')->get();
+
+        dd($messages);
 
         return response()->json([
             'messages' => $messages
@@ -66,43 +64,27 @@ class MessageController extends Controller
             return response()->json([
                 'error' => 'Você precisa digitar alguma coisa!'
             ], Response::HTTP_OK);
-        } else {
+        }
+
+        $room = ChatRoom::where('key', $request->room_key)->first();
+
+        if($room){
             $message = new Message();
             $message->user_from = Auth::user()->id;
-            $message->user_to = $request->user_to;
+            $message->room_key = $request->room_key;
             $message->content = $request->content;
             $message->save();
+            
+            broadcast(new SendMessage($message, $room))->toOthers();
 
-            $user_to = User::find($request->user_to);
-
-            // check if user_from is already talking with user_to or if it is a new convesation
-            $chatting = Chatter::where(
-                function($query) use ($user_to){
-                    $query->where([
-                        'user_from' => Auth::user()->id,
-                        'user_to' => $user_to->id
-                    ])->orWhere([
-                        'user_from' => $user_to->id,
-                        'user_to' => Auth::user()->id
-                    ]);
-                }
-            )->first();
-
-            if(!$chatting){
-                $chatters = new Chatter();
-                $chatters->user_from = Auth::user()->id;
-                $chatters->user_to = $user_to->id;
-
-                // 1 for active
-                // 0 for !active
-                $chatters->status = 1;
-
-                $chatters->save(); 
-            }
-
-
-            Event::dispatch(new SendMessage($message, $user_to));
+            return response()->json([
+                'status' => 'sent.'
+            ]);
         }
+
+        return response()->json([
+            'error' => 'Esse canal não existe...'
+        ], Response::HTTP_OK);
     }
 
     /**

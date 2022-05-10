@@ -236,7 +236,7 @@
             addUserToChatRoom(roomKey, user){
                 axios.post(route('api.addParticipant', {roomKey: roomKey, userId: user.id})).then(response => {
                     if(response.data.status == 'stored'){
-                        return this.roomParticipantsLoaded = response.data.allowed_users
+                        return this.roomParticipantsLoaded = response.data.allowed_users_updated
                     }
                 })
             },

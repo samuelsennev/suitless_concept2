@@ -97,21 +97,17 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     public function canJoinRoom($room_key){
-        $status = false;
+        $isAllowed = false;
 
         $room = ChatRoom::where('key', $room_key)->first();
 
         if($room->user_host == Auth::user()->id){
-            $status = true;
+            $isAllowed = true;
         } else {
-            $isAllowed = $room->allowedUsers()->where('user_allowed', Auth::user()->id)->first();
-
-            if($isAllowed){
-                $status = true;
-            }
+            $isAllowed = $room->allowed_users->where('id', Auth::user()->id)->first() ? true : false;
         }
 
-        return $status;
+        return $isAllowed;
     }
 
     protected function chatRooms(): Attribute {

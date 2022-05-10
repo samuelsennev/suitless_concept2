@@ -12,6 +12,7 @@
         components: {
             Link,
         },
+
         props: ['href', 'active'],
 
         computed: {

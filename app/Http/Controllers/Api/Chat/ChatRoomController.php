@@ -132,19 +132,11 @@ class ChatRoomController extends Controller
             $allow_room_participant->user_allowed = $user->id;
             $allow_room_participant->save();
 
-            $allowed_users = User::select(
-                'id',
-                'name',
-                'profile_photo_path',
-                'role',
-                'last_seen'
-            )->whereIn(
-                'id', $room->allowedUsers()->select('user_allowed')->get()
-            )->get();
+            $allowed_users_updated = $room->allowed_users;
 
             return response()->json([
                 'status' => 'stored',
-                'allowed_users' => $allowed_users
+                'allowed_users_updated' => $allowed_users_updated
             ], Response::HTTP_OK);
         }
 
@@ -158,7 +150,14 @@ class ChatRoomController extends Controller
         $user = User::where('id', $userId)->first();
 
         if($room && $user){
-            $participant_allowed = $room->allowedUsers()->where('user_allowed', $userId)->first();
+            $participant_allowed = ChatRoomAllowedUser::where(
+                function($query) use ($roomKey, $userId){
+                    $query->where([
+                        'room_key' => $roomKey,
+                        'user_allowed' => $userId,
+                    ]);
+                }
+            )->first();
 
             if($participant_allowed){
                 $participant_allowed->delete();
