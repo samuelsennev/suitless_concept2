@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Chat\ChatRoom;
 use App\Models\Notification;
 use App\Models\Partnership;
-use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -33,24 +32,23 @@ class NotificationController extends Controller
                     $notification->user_from = $request->user_from;
                     $notification->user_to = $user_to;
                     $notification->room_key = $request->room_key;
-                    $notification->content = "{$room->name} tem uma nova mensagem...";
-                    $notification->readed = 0;
+                    $notification->content = $room->title;
                     $notification->save();
+                    
+                    if(strlen($room->last_message->content) > 30){
+                        $chat_message = str_split($room->last_message->content, 10)[0] . "..."; 
+                    } else {
+                        $chat_message = $room->last_message->content;
+                    }
+        
+                    $message = $notification->content;
+                    $user_from = User::find($notification->user_from);
+                    $user_to = User::find($notification->user_to);
+                    $notification_type = 2;
+        
+                    Event::dispatch(new SendNotifications($message, $chat_message, $room->key, $user_from, $user_to, $notification_type));
                 }
 
-                if(strlen($room->last_message) > 30){
-                    $chat_message = str_split($room->last_message, 10)[0] . "..."; 
-                } else {
-                    $chat_message = $room->last_message;
-                }
-    
-                // $message = $notification->content;
-                // $user_from = User::find($notification->user_from);
-                // $user_to = User::find($notification->user_to);
-                // $notification_type = 2;
-    
-                // Event::dispatch(new SendNotifications($message, $chat_message, $user_from, $user_to, $notification_type));
-    
                 return response()->json([
                     'last_notification' => $notification->created_at
                 ], Response::HTTP_OK);
@@ -76,11 +74,20 @@ class NotificationController extends Controller
         ]);
     }
 
-    public function destroyChatNotific(Request $request){
-        $notification = ChatNotification::where('user_from', '=', $request->user_from)->where('user_to', '=', $request->user_to)->where('content', '=', 'chat')->delete();
-        
+    public function destroyChatNotific($room_key){
+        $notifications = ChatNotification::where(
+            'room_key', $room_key
+        )->where(
+            'user_to', Auth::user()->id,
+        )->delete();
+
+        $notifications_counter = ChatNotification::where(
+            'user_to', Auth::user()->id
+        )->count();
+
         return response()->json([
-            'chat_notification' => 'Notificação foi excluída'
+            'chat_notification' => 'deleted.',
+            'notifications_left' => $notifications_counter
         ], Response::HTTP_OK);
     }
 
@@ -89,6 +96,7 @@ class NotificationController extends Controller
         $notification = new PartnershipNotification();
         $notification->user_from = Auth::user()->id;
         $notification->user_to = $request->user_to;
+
         $partnership = Partnership::select(
             'id'
         )->where(
@@ -106,7 +114,7 @@ class NotificationController extends Controller
         $message = explode(" ", Auth::user()->name)[0] . " enviou um convite de parceria.";
 
         $notification_type = 3;
-        Event::dispatch(new SendNotifications($message, null, Auth::user(), $user_to, $notification_type));
+        Event::dispatch(new SendNotifications($message, null, null, Auth::user(), $user_to, $notification_type));
     }
 
     static public function getPartnerNotific($userId){
@@ -129,7 +137,11 @@ class NotificationController extends Controller
                 'content', '=', $request->notification_content
             )->delete();
         } else {
-            $notification = PartnershipNotification::where('user_to', '=', $user_to->id)->where('content', '=', $request->notification_content)->delete();
+            $notification = PartnershipNotification::where(
+                'user_to', '=', $user_to->id
+            )->where(
+                'content', '=', $request->notification_content
+            )->delete();
         }
 
         return response()->json([
@@ -190,7 +202,7 @@ class NotificationController extends Controller
 
         // $type refers to the type of the notification
         $notification_type = 1;
-        Event::dispatch(new SendNotifications($message, null, Auth::user(), $user_to, $notification_type));
+        Event::dispatch(new SendNotifications($message, null, null, Auth::user(), $user_to, $notification_type));
 
         return response()->json([
             'message' => 'Notification Sent',

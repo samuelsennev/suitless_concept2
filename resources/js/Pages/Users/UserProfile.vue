@@ -10,19 +10,26 @@
                                 <div id="partnersFound">
                                     <div class="shadow-md rounded-2xl mb-3 p-3 bg-white dark:bg-gray-700 mx-2">
                                         <div class="w-full">
-                                            <div class="flex items-center">
-                                                <img :src="userFound.profile_photo_url" :alt="userFound.name" class="h-20 w-20 rounded-full inline-block object-cover flex-shrink-0">
-                                                <span v-if="isUserOnline()" class="w-5 h-5 rounded-full bg-green-400 absolute z-0 ml-14 mt-14 border-2 border-white"></span>
-                                                <div class="flex flex-col">
-                                                    <span class="font-bold text-xl text-black dark:text-white ml-2">
-                                                        {{ userFound.name }}
-                                                    </span>
-                                                    <div v-if="userFound.role != null">
-                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
-                                                            {{ userFound.role }}
+                                            <div class="flex justify-between">
+                                                <div class="w-full flex items-center">
+                                                    <img :src="userFound.profile_photo_url" :alt="userFound.name" class="h-20 w-20 rounded-full inline-block object-cover flex-shrink-0">
+                                                    <span v-if="isUserOnline()" class="w-5 h-5 rounded-full bg-green-400 absolute z-0 ml-14 mt-14 border-2 border-white"></span>
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-xl text-black dark:text-white ml-2">
+                                                            {{ userFound.name }}
                                                         </span>
+                                                        <div v-if="userFound.role != null">
+                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ userFound.role }}
+                                                            </span>
+                                                        </div>
                                                     </div>
                                                 </div>
+                                                <!-- <button class="w-9 h-9 p-2 hover:bg-gray-200 hover:rotate-90 transition rounded-full">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor">
+                                                        <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                                                    </svg>
+                                                </button> -->
                                             </div>
                                             <div class="w-full my-4 mx-2">
                                                 <p class="text-base text-gray-500 dark:text-white ml-2">
@@ -32,64 +39,20 @@
                                         </div>
 
                                         <!-- Partnership request section -->
-                                        <div v-if="partnershipResponseMessage.message">
-                                            <div class="mx-3">
-                                                <div class="text-sm p-3 mb-3 w-full my-auto inline-flex flex flex-col font-semibold text-sm bg-gray-100 rounded-lg shadow-lg text-center">
-                                                    <p class="flex mx-auto" style="word-wrap: break-word">
-                                                        {{ partnershipResponseMessage.message }}
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="my-2 flex flex-center justify-between">
-                                            <div v-if="partnership == null" class="w-full">
-                                                <jet-nav-link :href="route('send-invite-page', userFound.name.replaceAll(' ', '_') + '_' + userFound.id)" class="w-full p-3 shadow-md rounded-2xl bg-gray-100 inline-block hover:bg-gray-200">
-                                                    <p class="w-full text-center font-semibold text-base">Enviar Convite</p>
-                                                </jet-nav-link>
-                                            </div>
-
-                                            <div v-else-if="sentInvite == true && partnership != true" class="w-full">
-                                                <button class="w-full p-3 shadow-md rounded-2xl bg-gray-300 inline-block focus:bg-gray-400 text-gray-500 transition" @click="destroyPartnership(partnershipId)">
-                                                    <p class="w-full text-center font-semibold text-base">Cancelar Convite</p>
-                                                </button>
-                                            </div>
-
-                                            <div v-else-if="receivedInvite == true && partnership != true" class="w-full">
-                                                <jet-button @click="acceptPartnership(partnershipId)" class="w-full rounded-2xl mt-2 shadow-md">
-                                                    <p class="w-full text-center">Aceitar Convite</p>
-                                                </jet-button>
-                                            </div>
-
-                                            <div v-else-if="receivedInvite != null && partnership != true" class="w-full">
-                                                <button class="w-full rounded-2xl shadow-md bg-gray-400 hover:bg-gray-300 hover:text-white" v-if="sentInvite == true" @click="cancelPartnershipInvite(partnershipId)">
-                                                    <div class="text-sm">
-                                                        <p 
-                                                            class="p-2 mx-auto w-full my-auto inline-flex flex flex-col font-semibold text-sm text-gray-100 text-center" 
-                                                            style="word-wrap: break-word;">
-                                                            Cancelar Convite
-                                                        </p>
-                                                    </div>
-                                                </button>
-                                            </div>
-
-
-                                            <div v-else class="w-full grid grid-cols-2">
-                                                <div class="mx-1">
-                                                    <button class="w-full p-3 shadow-md rounded-2xl bg-red-500 inline-block hover:bg-red-400 text-white transition" v-if="partnership == true" @click="destroyPartnership(partnershipId)">
-                                                        <p class="w-full text-center font-semibold text-sm">Desfazer Parceria</p>
+                                        <div id="partnerstips">
+                                            <div class="mt-2 flex items-center justify-between" id="partnership_actions">
+                                                <div class="w-full">
+                                                    <button :class="partnershipButton.classList" 
+                                                        @click="dispatchPartnershipAction()" id="dispatch_button">
+                                                        <p class="w-full text-center font-semibold text-base" id="dispatch_button_text">{{ partnershipButton.textContent }}</p>
                                                     </button>
-                                                </div>
-                                                <div class="mx-1">
-                                                    <jet-nav-link class="w-full p-3 shadow-md rounded-2xl bg-gray-100 inline-block hover:bg-gray-200" v-if="partnership == true" :href="route('chatTalkBox', userFound.name)">
-                                                        <p class="w-full text-center font-semibold text-sm">Enviar Mensagem</p>
-                                                    </jet-nav-link>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                     
                                     <!-- Interested Areas -->
-                                    <div class="w-full mt-3">
+                                    <div class="w-full mt-3" id="interested_areas">
                                         <div class="flex flex-col">
                                             <div class="w-full">
                                                 <p class="text-base font-semibold mx-2 text-gray-600">
@@ -110,154 +73,161 @@
                                     </div>
                                     
                                     <!-- Experiences -->
-                                    <div class="w-full mt-3">
-                                        <p class="text-base font-semibold mx-2 text-gray-600">
-                                            Experiências
-                                        </p>
-                                    </div>
-                                    <div v-if="userFound.experiences.length > 0">
-                                        <div v-for="user_experience in userFound.experiences" :key="user_experience.id" class="shadow-md rounded-2xl my-2 p-3 bg-white mx-2">
-                                            <!-- Experience Header -->
-                                            <div class="flex items-center justify-between mb-4">
-                                                <div class="flex items-center">
-                                                    <img :src="userFound.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
-                                                    <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
+                                    <div id="experiences">
+                                        <div class="w-full mt-3">
+                                            <p class="text-base font-semibold mx-2 text-gray-600">
+                                                Experiências
+                                            </p>
+                                        </div>
+                                        <div v-if="userFound.experiences.length > 0">
+                                            <div v-for="user_experience in userFound.experiences" :key="user_experience.id" class="shadow-md rounded-2xl my-2 p-3 bg-white mx-2">
+                                                <!-- Experience Header -->
+                                                <div class="flex items-center justify-between mb-4">
+                                                    <div class="flex items-center">
+                                                        <img :src="userFound.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                        <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
+                                                        <div class="flex flex-col">
+                                                            <span class="font-bold text-sm text-black dark:text-white ml-2">
+                                                                {{ userFound.name }}
+                                                            </span>
+                                                            <span v-if="user_experience.created_at == user_experience.updated_at" :id="`experience_${user_experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(user_experience.created_at).getTime()) }}
+                                                            </span>
+                                                            <span v-else :id="`experience_${user_experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(user_experience.created_at).getTime()) }} (Editado)
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Experience body -->
+                                                <div class="flex items-center justify-between space-x-12">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-sm text-black dark:text-white ml-2">
-                                                            {{ userFound.name }}
+                                                        <span class="font-bold text-lg text-black dark:text-white ml-2">
+                                                            {{ user_experience.experience }}
                                                         </span>
-                                                        <span v-if="user_experience.created_at == user_experience.updated_at" :id="`experience_${user_experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
-                                                            {{ formatDate(new Date().getTime(), new Date(user_experience.created_at).getTime()) }}
-                                                        </span>
-                                                        <span v-else :id="`experience_${user_experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
-                                                            {{ formatDate(new Date().getTime(), new Date(user_experience.created_at).getTime()) }} (Editado)
+                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ user_experience.locale }} - {{ user_experience.experience_date }}
                                                         </span>
                                                     </div>
                                                 </div>
                                             </div>
-                                            
-                                            <!-- Experience body -->
-                                            <div class="flex items-center justify-between space-x-12">
-                                                <div class="flex flex-col">
-                                                    <span class="font-bold text-lg text-black dark:text-white ml-2">
-                                                        {{ user_experience.experience }}
-                                                    </span>
-                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
-                                                        {{ user_experience.locale }} - {{ user_experience.experience_date }}
-                                                    </span>
-                                                </div>
-                                            </div>
                                         </div>
-                                    </div>
-                                    <div v-else class="w-full mt-2">
-                                        <p class="w-full text-center text-gray-500">Ainda não adicionou</p>
+                                        <div v-else class="w-full mt-2">
+                                            <p class="w-full text-center text-gray-500">Ainda não adicionou</p>
+                                        </div>
                                     </div>
 
                                     <!-- Certificates -->
-                                    <div class="w-full mt-3">
-                                        <p class="text-base font-semibold mx-2 text-gray-600">
-                                            Certificados
-                                        </p>
-                                    </div>
-                                    
-                                    <div v-if="userFound.graduations.length > 0">
-                                        <div v-for="user_graduation in userFound.graduations" :key="user_graduation.id" class="shadow-md rounded-2xl my-2 p-3 bg-white mx-2">
-                                            <!-- Certificate Header -->
-                                            <div class="flex items-center justify-between mb-4">
-                                                <div class="flex items-center">
-                                                    <img :src="userFound.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
-                                                    <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
+                                    <div id="certificates">
+                                        <div class="w-full mt-3">
+                                            <p class="text-base font-semibold mx-2 text-gray-600">
+                                                Certificados
+                                            </p>
+                                        </div>
+                                        
+                                        <div v-if="userFound.graduations.length > 0">
+                                            <div v-for="user_graduation in userFound.graduations" :key="user_graduation.id" class="shadow-md rounded-2xl my-2 p-3 bg-white mx-2">
+                                                <!-- Certificate Header -->
+                                                <div class="flex items-center justify-between mb-4">
+                                                    <div class="flex items-center">
+                                                        <img :src="userFound.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                        <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
+                                                        <div class="flex flex-col">
+                                                            <span class="font-bold text-sm text-black dark:text-white ml-2">
+                                                                {{ userFound.name }}
+                                                            </span>
+                                                            <span v-if="user_graduation.created_at == user_graduation.updated_at" :id="`graduation_${user_graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(user_graduation.created_at).getTime()) }}
+                                                            </span>
+                                                            <span v-else :id="`graduation_${user_graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                {{ formatDate(new Date().getTime(), new Date(user_graduation.created_at).getTime()) }} (Editado)
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                                <!-- Certificates body -->
+                                                <div class="flex items-center justify-between space-x-12">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-sm text-black dark:text-white ml-2">
-                                                            {{ userFound.name }}
+                                                        <span class="font-bold text-lg text-black dark:text-white ml-2">
+                                                            {{ user_graduation.course }}
                                                         </span>
-                                                        <span v-if="user_graduation.created_at == user_graduation.updated_at" :id="`graduation_${user_graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
-                                                            {{ formatDate(new Date().getTime(), new Date(user_graduation.created_at).getTime()) }}
-                                                        </span>
-                                                        <span v-else :id="`graduation_${user_graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
-                                                            {{ formatDate(new Date().getTime(), new Date(user_graduation.created_at).getTime()) }} (Editado)
+                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            {{ user_graduation.locale }} - {{ user_graduation.graduation_date }}
                                                         </span>
                                                     </div>
                                                 </div>
                                             </div>
-                                            
-                                            <!-- Certificates body -->
-                                            <div class="flex items-center justify-between space-x-12">
-                                                <div class="flex flex-col">
-                                                    <span class="font-bold text-lg text-black dark:text-white ml-2">
-                                                        {{ user_graduation.course }}
-                                                    </span>
-                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
-                                                        {{ user_graduation.locale }} - {{ user_graduation.graduation_date }}
-                                                    </span>
-                                                </div>
-                                            </div>
+                                        </div>
+                                        <div v-else class="w-full mt-2">
+                                            <p class="w-full text-center text-gray-500">Ainda não adicionou</p>
                                         </div>
                                     </div>
-                                    <div v-else class="w-full mt-2">
-                                        <p class="w-full text-center text-gray-500">Ainda não adicionou</p>
-                                    </div>
+
+                                    <hr class="border border-gray-100">
 
                                     <!-- IDEAS SECTION -->
-                                    <hr class="border border-gray-100">
-                                    <div class="w-full mt-3">
-                                        <p class="text-base font-semibold mx-2 text-gray-600">
-                                            Ideias
-                                        </p>
-                                    </div>
-                                    <!-- Ideas -->
-                                    <div v-if="userIdeasLoaded.data.length > 0">
-                                        <div v-for="idea in userIdeasLoaded.data" :key="idea.id" class="my-2 mx-2">
-                                            <idea 
-                                                :ideaId="idea.id"
-                                                :title="idea.title"
-                                                :description="idea.description"
-                                                :joinRequestsCounter="idea.join_requests.length"
-                                                :joinRequests="idea.join_requests"
-                                                :createdAt="idea.created_at"
-                                                :updatedAt="idea.updated_at"
-                                                :authorId="userFound.id"
-                                                :authorName="userFound.name"
-                                                :authorProfilePhoto="userFound.profile_photo_url"
-                                                :authorLastSeen="userFound.last_seen"
-                                            ></idea>
+                                    <div id="ideas">
+                                        <div class="w-full mt-3">
+                                            <p class="text-base font-semibold mx-2 text-gray-600">
+                                                Ideias
+                                            </p>
                                         </div>
-                                        <div v-if="userIdeasLoaded.next_page_url != null" class="mx-2">
-                                            <button @click="loadMoreRecords(1)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                        <!-- Ideas -->
+                                        <div v-if="userIdeasLoaded.data.length > 0">
+                                            <div v-for="idea in userIdeasLoaded.data" :key="idea.id" class="my-2 mx-2">
+                                                <idea 
+                                                    :ideaId="idea.id"
+                                                    :title="idea.title"
+                                                    :description="idea.description"
+                                                    :joinRequestsCounter="idea.join_requests.length"
+                                                    :joinRequests="idea.join_requests"
+                                                    :createdAt="idea.created_at"
+                                                    :updatedAt="idea.updated_at"
+                                                    :authorId="userFound.id"
+                                                    :authorName="userFound.name"
+                                                    :authorProfilePhoto="userFound.profile_photo_url"
+                                                    :authorLastSeen="userFound.last_seen"
+                                                ></idea>
+                                            </div>
+                                            <div v-if="userIdeasLoaded.next_page_url != null" class="mx-2">
+                                                <button @click="loadMoreRecords(1)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div v-else class="w-full mt-2">
-                                        <p class="w-full text-center text-gray-500">Ainda não adicionou</p>
-                                    </div>
+                                        <div v-else class="w-full mt-2">
+                                            <p class="w-full text-center text-gray-500">Ainda não adicionou</p>
+                                        </div>
 
-                                    <div class="w-full mt-6">
-                                        <p class="text-base font-semibold mx-2 text-gray-600">
-                                            Ideias que esse usuário tem interesse
-                                        </p>
-                                    </div>
-                                    <!-- Ideas -->
-                                    <div v-if="userJoinRequestsLoaded.data.length > 0">
-                                        <div v-for="joinRequest in userJoinRequestsLoaded.data" :key="joinRequest.id" class="my-2 mx-2">
-                                            <idea 
-                                                :ideaId="joinRequest.idea.id"
-                                                :title="joinRequest.idea.title"
-                                                :description="joinRequest.idea.description"
-                                                :joinRequestsCounter="joinRequest.idea.join_requests.length"
-                                                :joinRequests="joinRequest.idea.join_requests"
-                                                :createdAt="joinRequest.idea.created_at"
-                                                :updatedAt="joinRequest.idea.updated_at"
-                                                :authorId="joinRequest.idea.author.id"
-                                                :authorName="joinRequest.idea.author.name"
-                                                :authorProfilePhoto="joinRequest.idea.author.profile_photo_url"
-                                                :authorLastSeen="joinRequest.idea.author.last_seen"
-                                            ></idea>
+                                        <div class="w-full mt-6">
+                                            <p class="text-base font-semibold mx-2 text-gray-600">
+                                                Ideias que esse usuário tem interesse
+                                            </p>
                                         </div>
-                                        <div v-if="userJoinRequestsLoaded.next_page_url != null" class="mx-2">
-                                            <button @click="loadMoreRecords(2)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                        <!-- Ideas -->
+                                        <div v-if="userJoinRequestsLoaded.data.length > 0">
+                                            <div v-for="joinRequest in userJoinRequestsLoaded.data" :key="joinRequest.id" class="my-2 mx-2">
+                                                <idea 
+                                                    :ideaId="joinRequest.idea.id"
+                                                    :title="joinRequest.idea.title"
+                                                    :description="joinRequest.idea.description"
+                                                    :joinRequestsCounter="joinRequest.idea.join_requests.length"
+                                                    :joinRequests="joinRequest.idea.join_requests"
+                                                    :createdAt="joinRequest.idea.created_at"
+                                                    :updatedAt="joinRequest.idea.updated_at"
+                                                    :authorId="joinRequest.idea.author.id"
+                                                    :authorName="joinRequest.idea.author.name"
+                                                    :authorProfilePhoto="joinRequest.idea.author.profile_photo_url"
+                                                    :authorLastSeen="joinRequest.idea.author.last_seen"
+                                                ></idea>
+                                            </div>
+                                            <div v-if="userJoinRequestsLoaded.next_page_url != null" class="mx-2">
+                                                <button @click="loadMoreRecords(2)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div v-else class="w-full mt-2">
-                                        <p class="w-full text-center text-gray-500">Ainda não se interessou por nenhuma</p>
+                                        <div v-else class="w-full mt-2">
+                                            <p class="w-full text-center text-gray-500">Ainda não se interessou por nenhuma</p>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -288,12 +258,19 @@
 
         data() {
             return {
-                receivedInvite: false,
-                sentInvite: false,
-                partnership: false,
-                partnershipId: '',
+                partnership: {
+                    id: null,
+                    status: null,
+                    user_to: null,
+                },
 
-                partnershipResponseMessage: [],
+                partnershipButton: {
+                    action: null,
+                    classList: null,
+                    textContent: null
+                },
+
+                partnershipResponseMessage: '',
 
                 userIdeasLoaded: this.userIdeas,
                 userJoinRequestsLoaded: this.userJoinRequests,
@@ -375,63 +352,110 @@
                 return error
             },
 
-            acceptPartnership: function (partnershipId){
-                axios.post(route('api.updatePartnership', partnershipId)).then(response => {
-                    if(response.data.success){
-                        this.partnership = true
-                        this.sentInvite = false
-                        this.receivedInvite = false
+            renderPartnershipButtons(){
+                if(this.partnership.id != null){
+                    switch (this.partnership.status) {
+                        case '0': {
+                            this.partnershipButton.action = 1
+                            this.partnershipButton.classList = 'w-full p-2 rounded-2xl inline-block transition bg-red-400 hover:bg-red-500 text-white'
+                            this.partnershipButton.textContent = 'Desfazer parceria'
+                            break
+                        }
 
-                        this.partnershipResponseMessage.message = response.data.success.message
+                        case '1': {
+                            if(this.partnership.user_to == this.$page.props.user.id){
+                                // button = '[accept invite] / [refuse invite]'
+                                this.partnershipButton.action = 2
+                                this.partnershipButton.classList = 'w-full p-2 rounded-2xl inline-block transition bg-green-400 hover:bg-green-500 text-white'
+                                this.partnershipButton.textContent = 'Aceitar convite'
+                                break
+                            }
 
-                        axios.post(route('api.storePartnerNotification'), {
-                            user_from: this.$page.props.user.id,
-                            user_to: this.userFound.id,
-                            content: `${this.userFound.name.split(' ')[0]} aceitou o seu convite de parceria`,
-                            partnership_id: partnershipId
+                            this.partnershipButton.action = 3
+                            this.partnershipButton.classList = 'w-full p-2 rounded-2xl inline-block transition bg-gray-200 hover:bg-gray-100 text-gray-500'
+                            this.partnershipButton.textContent = 'Cancelar convite'
+                            break
+                        }
+                    }
+
+                    return this.partnershipButton
+                }
+
+                this.partnershipButton.action = 0
+                this.partnershipButton.classList = 'w-full p-2 rounded-2xl inline-block transition bg-indigo-500 hover:bg-indigo-600 text-white'
+                this.partnershipButton.textContent = 'Enviar convite de parceria'
+
+                return this.partnershipButton.action
+            },
+
+            dispatchPartnershipAction(){
+                switch (this.partnershipButton.action) {
+                    case 0: {
+                        Inertia.get(route('send-invite-page', this.userFound.name.replaceAll(' ', '_') + '_' + this.userFound.id))
+                        break
+                    }
+
+                    case 1: {
+                        axios.delete(route('api.destroyPartnership', this.userFound.id)).then(response => {
+                            if(!response.data.error){
+                                this.partnershipButton.action = 0
+                                this.partnershipButton.classList = 'w-full p-2 rounded-2xl inline-block transition bg-indigo-500 hover:bg-indigo-600 text-white'
+                                this.partnershipButton.textContent = 'Enviar convite de parceria'
+
+                                return
+                            }
+
+                            this.partnershipResponseMessage = response.data.error
                         })
-                    } else if(response.data.error){
-                        this.partnershipResponseMessage.message = response.data.error.message
+                        break
                     }
-                })
-            },
 
-            cancelPartnershipInvite: function(partnershipId){
-                axios.post(route('api.destroyPartnership', partnershipId)).then(response => {
-                    if(response.data.success){
-                        this.partnership = null
-                        this.sentInvite = false
-                        this.receivedInvite = false
+                    case 2: {
+                        axios.put(route('api.updatePartnership', this.partnership.id)).then(response => {
+                            if(!response.data.error){
+                                this.partnershipButton.action = 1
+                                this.partnershipButton.classList = 'w-full p-2 rounded-2xl inline-block transition bg-red-400 hover:bg-red-500 text-white'
+                                this.partnershipButton.textContent = 'Desfazer parceria'
 
-                        axios.post(route('api.destroyPartnerNotification', this.userFound.id), {
-                            action: 'cancelNotification',
-                            notification_content: 'partner request'
+                                this.partnershipResponseMessage = response.data.success
+
+                                axios.delete(route('api.destroyPartnerNotification', this.$page.props.user.id))
+
+                                axios.post(route('api.storePartnerNotification'), {
+                                    user_from: this.$page.props.user.id,
+                                    user_to: this.userFound.id,
+                                    content: `${this.userFound.name.split(' ')[0]} aceitou o seu convite de parceria`,
+                                    partnership_id: this.partnership.id
+                                })
+
+                                return
+                            }
+
+                            this.partnershipResponseMessage = response.data.error
                         })
-
-                        this.partnershipResponseMessage.message = response.data.success.message
-                    } else if(response.data.error){
-                        this.partnershipResponseMessage.message = response.data.error.message
+                        
+                        break
                     }
-                })
-                
+
+                    case 3: {
+                        axios.delete(route('api.destroyPartnership', this.userFound.id)).then(response => {
+                            if(!response.data.error){
+                                this.partnershipButton.action = 0
+                                this.partnershipButton.classList = 'w-full p-2 rounded-2xl inline-block transition bg-indigo-500 hover:bg-indigo-600 text-white'
+                                this.partnershipButton.textContent = 'Enviar convite de parceria'
+
+                                return
+                            }
+
+                            this.partnershipResponseMessage = response.data.error
+                        })
+                        break
+                    }
+                }
             },
 
-            destroyPartnership: function (partnershipId){
-                axios.post(route('api.destroyPartnership', partnershipId)).then(response => {
-                    if(response.data.success){
-                        this.partnership = null
-                        this.sentInvite = false
-                        this.receivedInvite = false
-
-                        this.partnershipResponseMessage.message = response.data.success.message
-                    } else if(response.data.error){
-                        this.partnershipResponseMessage.message = response.data.error.message
-                    }
-                })
-            },
-
-            seePost(postId){
-                Inertia.get(route('seePost', postId))
+            seeIdea(ideaId){
+                Inertia.get(route('seeIdea', ideaId))
             },
 
             loadMoreRecords(dataType){
@@ -458,28 +482,17 @@
         },
         mounted() {
             axios.post(route('api.getPartnership', this.userFound.id)).then(response => {
-                if(response.data.message){
-                    if(response.data.message.status == 0){
-                        this.receivedInvite = false;
-                        this.sentInvite = false;
-                        this.partnership = true;
-                        this.partnershipId = response.data.message.id
-                    } else {
-                        if(response.data.message.user_from == this.userFound.id){
-                            this.receivedInvite = true;
-                            this.sentInvite = false;
-                            this.partnership = false;
-                            this.partnershipId = response.data.message.id
-                        } else if(response.data.message.user_to == this.userFound.id){
-                            this.receivedInvite = false;
-                            this.sentInvite = true;
-                            this.partnership = false;
-                            this.partnershipId = response.data.message.id
-                        }
-                    }
-                } else if(response.data.unknownPartnership){
-                    this.partnership = null;
+                if(response.data.partnership){
+                    this.partnership.id = response.data.partnership.id
+                    this.partnership.status = response.data.partnership.status
+                    this.partnership.user_to = response.data.partnership.user_to
+
+                    return this.renderPartnershipButtons()
                 }
+
+                this.partnership.status = 0
+                this.partnership.user_to = this.userFound.id
+                return this.renderPartnershipButtons()
             })
         }
     })

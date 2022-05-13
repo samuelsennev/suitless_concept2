@@ -1,8 +1,8 @@
 <template>
-    <!-- Edit Post Card -->
+    <!-- Edit Idea Card -->
     <div class="hidden shadow-md rounded-2xl p-4 bg-white w-full mb-4">
         <div class="flex justify-between">
-            <p class="text-gray-500 text-lg font-semibold">Editar post</p>
+            <p class="text-gray-500 text-lg font-semibold">Editar ideia</p>
             <button @click="closeEditIdea()" class="bg-gray-200 rounded-full p-1 text-gray-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -228,13 +228,13 @@
             },
 
             /**
-             * @param ideaFrom - Post is coming from what intention's feed? 1 or 3? 
-             * Because it is displaying the same posts for both Intentions 1 and 3 (looking for projects and looking for projetcs and other users) in the same template, 
-            the edit action is sending axios request for both posts
+             * @param ideaFrom - Idea is coming from what intention's feed? 1 or 3? 
+             * Because it is displaying the same ideas for both Intentions 1 and 3 (looking for projects and looking for projetcs and other users) in the same template, 
+            the edit action is sending axios request for both ideas
             */
             editIdea(ideaFrom){
                 if(ideaFrom === this.$page.props.user.intention){
-                    if(this.editIdeaForm.title == this.postTitle && this.editIdeaForm.description == this.postDescription){
+                    if(this.editIdeaForm.title == this.title && this.editIdeaForm.description == this.description){
                         return this.closeEditIdea()
                     }
 
@@ -245,7 +245,7 @@
                             isPrivate: this.editIdeaForm.isPrivate,
                         }).then(response => {
                             if(!response.data.errors){
-                                // Change the title and the description from the original post to the new ones
+                                // Change the title and the description from the original idea to the new ones
                                 document.getElementById(`idea_${this.ideaId}_title`).textContent = this.editIdeaForm.title
                                 document.getElementById(`idea_${this.ideaId}_description`).textContent = this.editIdeaForm.description
 
@@ -309,7 +309,7 @@
                             document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.add('bg-red-500')
                         }
 
-                        document.getElementById(`edit_idea_${this.ideaId}_alert_message`).textContent = 'Seu post está incompleto...'
+                        document.getElementById(`edit_idea_${this.ideaId}_alert_message`).textContent = 'Sua ideia está incompleta...'
                         
                         if(document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('hidden')){
                             document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.remove('hidden')

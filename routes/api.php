@@ -42,8 +42,6 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
 Route::middleware('auth:sanctum')->group(function(){
     Route::prefix('users')->group(function(){
         Route::get('/me', [UserController::class, 'me'])->name('api.getMe');
-        
-        Route::get('/{user}', [UserController::class, 'show'])->name('api.showUsers');
 
         Route::post('/{user}/salvar-intencao', [UserController::class, 'storeIntention'])->name('api.store-intention');
         Route::put('/{user}/editar-intencao', [UserController::class, 'updateIntention'])->name('api.update-intention');
@@ -78,8 +76,8 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::prefix('partnership')->group(function (){
         Route::post('/status/{userId}', [PartnershipController::class, 'getPartnership'])->name('api.getPartnership');
         Route::post('/enviar-convite/{userId}', [PartnershipController::class, 'sendInvite'])->name('api.sendInvite');
-        Route::post('/aceitar/{partnershipId}', [PartnershipController::class, 'update'])->name('api.updatePartnership');
-        Route::post('/cancelar/{partnershipId}', [PartnershipController::class, 'destroy'])->name('api.destroyPartnership');
+        Route::put('/aceitar/{userId}', [PartnershipController::class, 'update'])->name('api.updatePartnership');
+        Route::delete('/cancelar/{userId}', [PartnershipController::class, 'destroy'])->name('api.destroyPartnership');
     
         // PARTNER REQUEST NOTIFICATION
         Route::prefix('notification')->group(function(){
@@ -94,7 +92,7 @@ Route::middleware('auth:sanctum')->group(function(){
         Route::prefix('notification')->group(function(){
             Route::get('/{userId}', [NotificationController::class, 'getChatNotific'])->name('api.getChatNotifications');
             Route::post('/store', [NotificationController::class, 'storeChatNotific'])->name('api.storeChatNotification');
-            Route::delete('/destroy/{user_from}/{user_to}', [NotificationController::class, 'destroyChatNotific'])->name('api.destroyChatNotification');
+            Route::delete('/destroy/{room_key}', [NotificationController::class, 'destroyChatNotific'])->name('api.destroyChatNotification');
         });
     
         // CHAT MESSAGES

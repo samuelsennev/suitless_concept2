@@ -9,15 +9,14 @@ class JoinRequest extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'idea_id',
-        'user_id',
-        'created_at',
-    ];
+    // protected $fillable = [
+    //     'idea_id',
+    //     'user_id',
+    //     'created_at',
+    // ];
 
     protected $guarded = [
         'id',
-        'post_id',
         'user_id',
         'created_at',
     ];

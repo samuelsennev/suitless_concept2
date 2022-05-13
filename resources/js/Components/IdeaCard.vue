@@ -20,7 +20,7 @@
                 <img :src="authorProfilePhoto" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                 <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                 <div class="flex flex-col">
-                    <jet-nav-link :href="route('get-userPage', authorName.replaceAll(' ', '_') + '_' + authorId)" class="font-bold text-md text-black dark:text-white ml-2">
+                    <jet-nav-link :href="route('get-userPage', authorName.replaceAll(' ', '_') + '_' + authorId)" class="font-bold text-base text-black dark:text-white ml-2">
                         {{ authorName }}
                     </jet-nav-link>
                     <span v-if="createdAt == updatedAt" :id="`idea_${ideaId}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
@@ -49,17 +49,17 @@
                                 class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100" 
                                 style="right: -7px; top: -1px">
                                 <div class="block px-4 py-2 text-xs text-gray-400">
-                                    Seu post
+                                    Sua ideia
                                 </div>
                                 <div class="grid grid-cols-1 px-4 pb-3">
-                                    <button @click="showEditPostCard()" class="w-full pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-gray-200 border-none">
+                                    <button @click="showEditIdeaCard()" class="w-full pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-gray-200 border-none">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="mt-3 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                         </svg>
                                         <p class="ml-2 my-2">Editar</p>
                                     </button>
                                     <div class="mt-3 rounded-2xl text-base border-none">
-                                        <button @click="showDestroyPostCard()" class="w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-500 hover:text-white border-none">
+                                        <button @click="showDestroyIdeaCard()" class="w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-500 hover:text-white border-none">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="mt-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                             </svg>
@@ -102,7 +102,7 @@
             </div>
         </div>
 
-        <!-- Post Interactions Section -->
+        <!-- Idea Interactions Section -->
         <div v-if="!isIdeaPrivate">
             <div v-if="route().current() != 'seeIdea'">
                 <div class="mt-4 border-b border-gray-200"></div>
@@ -116,7 +116,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <span class="ml-2 text-white text-xs sm:text-sm md:text-sm lg:text-base font-semibold md:text-base">Quero participar</span>
+                                <span class="ml-2 text-white text-sm lg:text-base font-semibold md:text-base">Quero participar</span>
                             </button>
                         </div>
                         <div class="mx-1">
@@ -124,7 +124,7 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <span class="ml-2 text-xs sm:text-sm md:text-sm lg:text-base font-semibold md:text-base">Ver informações</span>
+                                <span class="ml-2 text-sm lg:text-base font-semibold  md:text-base">Ver informações</span>
                             </button>
                         </div>
                     </div>
@@ -135,14 +135,15 @@
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
-                            <span class="ml-2 text-xs sm:text-sm md:text-sm lg:text-base font-semibold md:text-base">Ver informações</span>
+                            <span class="ml-2 text-sm lg:text-base font-semibold md:text-base">Ver informações</span>
                         </button>
                     </div>
                 </div>
             </div>
+
             <div v-else>
                 <div v-if="authorId != $page.props.user.id">
-                    <div class="mt-3 grid grid-cols-2 items-center">
+                    <div class="mt-3 w-full items-center">
                         <div class="mx-1">
                             <button 
                                 @click="joinRequest()"
@@ -151,12 +152,45 @@
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
-                                <span class="ml-2 text-white text-xs sm:text-sm md:text-sm lg:text-base font-semibold md:text-base">Quero participar</span>
+                                <span class="ml-2 text-white text-sm lg:text-base font-semibold md:text-base">Quero participar</span>
                             </button>
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div v-if="route().current() == 'seeIdea'">
+        <div v-if="usersInterested.length > 0">
+            <p class="text-gray-500 font-semibold text-md text-center my-3">Usuários que gostariam de participar</p>
+
+            <jet-nav-link v-for="user in usersInterested" :key="user.id" 
+            :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" class="w-full">
+                <div class="w-full shadow-md rounded-2xl p-3 bg-white rounded-2xl p-3 w-full hover:cursor-pointer hover:bg-gray-200 focus:bg-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
+                            <div class="flex flex-col">
+                                <span class="font-bold text-md text-black dark:text-white ml-2">
+                                    {{ user.name }}
+                                </span>
+                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                    {{ user.bio }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
+                                {{ user.role }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </jet-nav-link>     
+            </div>
+        <div v-else>
+            <p class="text-gray-500 font-semibold text-md mt-3">Nenhum mostrou interesse ainda...</p>
         </div>
     </div>
 
@@ -222,12 +256,14 @@
             createdAt: { type: String },
             updatedAt: { type: String },
             origin: { type: Number },
-            isIdeaPrivate: { type: Boolean }
+            isIdeaPrivate: { type: Boolean },
+            usersAssigned: { type: Object }
         },
 
         data(){
             return {
-                join_request_counter: this.joinRequestsCounter
+                join_request_counter: this.joinRequestsCounter,
+                usersInterested: this.usersAssigned
             }
         },
 
@@ -291,7 +327,7 @@
                 return now - last_seen <= (7 * 60) * 1000  ? true : false
             },
 
-            showEditPostCard(){
+            showEditIdeaCard(){
                 document.getElementById(`idea_${this.ideaId}_card`).classList.value += ' transform translate-x-full transition duration-300'
                 
                 setTimeout(() => {
@@ -309,7 +345,7 @@
                 }, 150);
             },
 
-            showDestroyPostCard(){
+            showDestroyIdeaCard(){
                 document.getElementById(`idea_${this.ideaId}_card`).classList.value += ' transform translate-x-full transition duration-300'
                 
                 setTimeout(() => {
@@ -324,18 +360,22 @@
 
                 axios.post(route('api.feed.joinRequest', this.ideaId)).then(response => {
                     if(response.data.joinRequest){
-                        join_button_svg.classList.value = "w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-red-500"
-                        join_button_svg.children[0].children[0].attributes.getNamedItem('d').value = "M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
-                        join_button_svg.children[1].textContent = "Mudei de ideia"
-
-                        this.join_request_counter += 1
-
                         if(this.authorId != this.$page.props.user.id){
                             axios.post(route('api.feed.storeJoinRequestNotification'), {
                                 user_to: this.authorId,
                                 user_from: this.$page.props.user.id,
                                 idea_id: this.ideaId
                             })
+                        }
+    
+                        join_button_svg.classList.value = "w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-red-500"
+                        join_button_svg.children[0].children[0].attributes.getNamedItem('d').value = "M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+                        join_button_svg.children[1].textContent = "Mudei de ideia"
+
+                        this.join_request_counter += 1
+
+                        if(route().current() == 'seeIdea'){
+                            this.usersInterested.push(this.$page.props.user)
                         }
                         
                     } else if(response.data.cancelJoinRequest){
@@ -346,6 +386,14 @@
                         this.join_request_counter -= 1
 
                         axios.delete(route('api.feed.destroyJoinRequestNotification', this.$page.props.user.id))
+
+                        if(route().current() == 'seeIdea'){
+                            var index = Object.values(this.usersInterested).indexOf(this.$page.props.user)
+
+                            if(index > - 1){
+                                this.usersInterested.splice(index, 1)
+                            }
+                        }
 
                         if(route().current() == 'my-ideas'){
                             document.getElementById(`idea_${this.ideaId}_card`).classList.value += ' transform opacity-0 duration-500'

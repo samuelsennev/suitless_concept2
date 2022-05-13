@@ -7,7 +7,7 @@ use App\Models\Chat\ChatRoomAllowedUser;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use App\Models\Notification\ChatNotification;
 use App\Models\Notification\PartnershipNotification;
-use App\Models\Notification\PostNotification;
+use App\Models\Notification\IdeaNotification;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -146,8 +146,8 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Idea:: class, 'user_id', 'id');
     }
 
-    public function idea_join_requests(){
-        return $this->hasMany(Like::class, 'user_id', 'id');
+    public function interested_ideas(){
+        return $this->hasMany(JoinRequest::class, 'user_id', 'id');
     }
 
     public function forums(){
@@ -200,6 +200,6 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     public function feed_notifications() {
-        return $this->hasMany(PostNotification::class, 'user_to', 'id');
+        return $this->hasMany(IdeaNotification::class, 'user_to', 'id');
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Models\Chat;
 
 use App\Models\Message;
+use App\Models\Notification\ChatNotification;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -33,6 +34,7 @@ class ChatRoom extends Model
         'allowed_users',
         'last_message',
         'profile_photo_url',
+        'notification_counter'
     ];
 
     protected function allowedUsers(): Attribute {
@@ -86,6 +88,22 @@ class ChatRoom extends Model
         )->first();
 
         return $last_message;
+    }
+
+    protected function notificationCounter(): Attribute {
+        return new Attribute(
+            get: fn() => $this->notification_counter(),
+        );
+    }
+
+    public function notification_counter(){
+        $notification_counter = ChatNotification::where(
+            'room_key', $this->key
+        )->where(
+            'user_to', Auth::user()->id
+        )->count();
+
+        return $notification_counter;
     }
 
     protected function defaultProfilePhotoUrl()

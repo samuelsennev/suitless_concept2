@@ -101,6 +101,7 @@
     import JetButton from '@/Jetstream/Button.vue'
     import { Link } from '@inertiajs/inertia-vue3'
     import moment from 'moment';
+    import { Inertia } from '@inertiajs/inertia'
 
     export default defineComponent({
         components: {
@@ -113,7 +114,7 @@
         },
 
         props: {
-            userFound: Object, // paginated
+            userFound: Object,
         },
 
         data() {
@@ -133,14 +134,22 @@
                 if(this.sendInviteForm.invite_message.trim() == '' || this.sendInviteForm.invite_message.trim() == null){
                     this.sendInviteForm.error = 'Esse campo precisa ser preenchido'
                 } else {
-                    this.sendInviteForm.post(this.route('api.sendInvite', this.userFound.id), {
-                        onFinish: () => {
+                    axios.post(route('api.sendInvite', this.userFound.id), {
+                        invite_message: this.sendInviteForm.invite_message
+                    }).then(response => {
+                        if(!response.data.error){
                             this.sendInviteForm.reset()
 
                             axios.post(route('api.storePartnerNotification'), {
+                                user_from: this.$page.props.user.id,
                                 user_to: this.userFound.id,
+                                content: `${this.$page.props.user.name.split(' ')[0]} te enviou um convite de parceria!`,
                             })
+
+                            return Inertia.get(route('get-userPage', this.userFound.name.replaceAll(' ', '_') + '_' + this.userFound.id))
                         }
+
+                        this.sendInviteForm.error = response.data.error
                     })
                 }
             },

@@ -123,7 +123,7 @@ class ChatRoomController extends Controller
     }
 
     public function addParticipant($roomKey, $userId){
-        $room = ChatRoom::where('key', $roomKey)->first();
+        $room = ChatRoom::where('key', $roomKey)->where('user_host', Auth::user()->id)->first();
         $user = User::where('id', $userId)->first();
 
         if($room && $user){
@@ -146,7 +146,7 @@ class ChatRoomController extends Controller
     }
 
     public function removeParticipant($roomKey, $userId){
-        $room = ChatRoom::where('key', $roomKey)->first();
+        $room = ChatRoom::where('key', $roomKey)->where('user_host', Auth::user()->id)->first();
         $user = User::where('id', $userId)->first();
 
         if($room && $user){

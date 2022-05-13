@@ -1,9 +1,9 @@
 <template>
-    <!-- Destroy Post Card -->
+    <!-- Destroy Idea Card -->
     <div :id="`destroy_idea_${ideaId}_card`" class="hidden shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
         <div class="flex justify-between">
-            <p class="text-gray-500 text-lg font-semibold">Apagar post</p>
-            <button @click="closeDestroyPostCard()" class="bg-gray-200 rounded-full p-1 text-gray-500">
+            <p class="text-gray-500 text-lg font-semibold">Apagar ideia</p>
+            <button @click="closeDestroyIdeaCard()" class="bg-gray-200 rounded-full p-1 text-gray-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
@@ -11,7 +11,7 @@
         </div>
 
         <div class="p-4 w-full">
-            <!-- Post Header -->
+            <!-- Idea Header -->
             <div class="flex items-center justify-between my-4">
                 <div class="flex items-center">
                     <img :src="authorProfilePhoto" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
@@ -30,7 +30,7 @@
                 </div>
             </div>
             
-            <!-- Post body -->
+            <!-- Idea body -->
             <div class="flex items-center justify-between space-x-12">
                 <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-2">
                     <div class="flex inline-flex items-center">
@@ -54,7 +54,7 @@
         </div>
         
         <div class="flex items-center justify-end mt-4">
-            <jet-button @click="destroyPost(origin)" class="ml-4 shadow-md" onclick="disabled">
+            <jet-button @click="destroyIdea(origin)" class="ml-4 shadow-md" onclick="disabled">
                 Apagar
             </jet-button>
         </div>
@@ -161,11 +161,11 @@
              * Because it is displaying the same ideas for both Intentions 1 and 3 (looking for projects and looking for projetcs and other users) in the same template, 
             the edit action is sending axios request for both ideas
             */
-            destroyPost(ideaForm){            
+            destroyIdea(ideaForm){            
                 if(ideaForm === this.$page.props.user.intention){
                     axios.delete(route('api.destroyIdea', this.ideaId)).then(response => {
                         if(!response.data.errors){
-                            this.closeDestroyPostCard()
+                            this.closeDestroyIdeaCard()
 
                             // Show the success alert
                             if(document.getElementById(`destroy_idea_${this.ideaId}_alert`).classList.contains('bg-red-500')){
@@ -188,11 +188,10 @@
                                 }, 1001)
                             }, 500)
                         } else {
-                            this.destroyPostActionResponse.idea_id = ideaId
-                            this.destroyPostActionResponse.message = response.data.errors
-                            this.destroyPostActionResponse.color = 'bg-red-500'
+                            this.destroyIdeaActionResponse.message = response.data.errors
+                            this.destroyIdeaActionResponse.color = 'bg-red-500'
 
-                            this.closeDestroyPostCard(ideaId)
+                            this.closeDestroyIdeaCard(ideaId)
                         }
                     })
                 }
@@ -200,7 +199,7 @@
                 return
             }, 
 
-            closeDestroyPostCard() {
+            closeDestroyIdeaCard() {
                 document.getElementById(`destroy_idea_${this.ideaId}_card`).classList.value += " transform -translate-x-full transition duration-300"
                 
                 setTimeout(() => {

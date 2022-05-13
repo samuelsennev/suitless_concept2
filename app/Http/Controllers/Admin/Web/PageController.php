@@ -305,7 +305,6 @@ class PageController extends Controller
     }
 
     public function getDashboardPage(){
-        
         // Users
         $totalUsers = User::all()->count();
         $usersWithAccess = User::where('isAllowedToLogin', 1)->count();
@@ -315,12 +314,10 @@ class PageController extends Controller
         $usersLookingForBoth = User::where('intention', 3)->count();
         $usersWithIdeas = User::has('ideas')->count();
 
-        // Ideas and Posts
+        // Ideas
         $totalIdeas = Idea::all()->count();
         $publicIdeas = Idea::where('showable', 0)->count();
         $privateIdeas = Idea::where('showable', 1)->count();
-
-        // $totalPosts = Post::all()->count();
 
         $ideasWithInterestedUsers = Idea::has('join_requests')->where('showable', 0)->count();
 

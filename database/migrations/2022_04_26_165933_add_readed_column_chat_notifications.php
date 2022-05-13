@@ -25,6 +25,8 @@ return new class extends Migration
      */
     public function down()
     {
-        //
+        Schema::table('chat_notifications', function (Blueprint $table) {
+            $table->dropColumn('readed');
+        });
     }
 };

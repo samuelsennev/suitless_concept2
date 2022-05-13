@@ -20,11 +20,10 @@ use Symfony\Component\HttpFoundation\Response;
 class UserController extends Controller
 {
     // USER SECTION
-    public function me()
-    {
+    public function me(){
         $userLogged = Auth::user();
 
-        $userLogged->chat_notifications = ChatNotification::where('readed', 0)->where('user_to', $userLogged->id)->count();
+        $userLogged->chat_notifications = ChatNotification::where('user_to', $userLogged->id)->count();
         $userLogged->partnership_notifications = PartnershipNotification::where('readed', 0)->where('user_to', $userLogged->id)->count();
         $userLogged->feed_notifications = IdeaNotification::where('readed', 0)->where('user_to', $userLogged->id)->count();
 
@@ -67,8 +66,7 @@ class UserController extends Controller
         }
     }
 
-    public function show(User $user)
-    {
+    public function show(User $user){
         return response()->json(['user' => $user], Response::HTTP_OK);
     }        
 

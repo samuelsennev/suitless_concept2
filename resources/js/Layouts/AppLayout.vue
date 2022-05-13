@@ -7,6 +7,31 @@
         <div class="min-h-screen bg-gray-100">
             <nav class="border-b border-gray-300 shadow-sm w-full fixed z-20" style="background-color: #FF7247" id="navbar">
 
+                <!-- Notification Banner -->
+                <div class="mx-3">
+                    <div class="max-w-lg mx-auto relative">
+                        <div @click="gotToNotificationDestination()"
+                        class="absolute w-full my-2 rounded-2xl shadow-sm absolute z-20 bg-gray-100 hover:cursor-pointer border border-gray-200 p-3" 
+                        style="top: -100px;"
+                        id="notification_banner">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <img class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0" id="notification_user_from_photo">
+                                    <div class="flex flex-col">
+                                        <div class="w-full ml-1">
+                                            <p class="font-semibold text-base text-black mx-1" id="notification_content"></p>
+                                        </div>
+                                        <div class="w-full ml-1">
+                                            <p class="hidden text-gray-500 text-sm mx-1" id="notification_content_assigned"></p>
+                                        </div>
+                                        <span class="text-xs md:text-sm text-indigo-600 dark:text-white ml-2 font-bold" id="notification_sent_at"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Primary Navigation Menu -->
                 <div class="max-w-screen lg:mx-20 px-2">
                     <div class="flex justify-between h-16">
@@ -173,7 +198,8 @@
     import JetNavLink from '@/Jetstream/NavLink.vue'
     import JetResponsiveNavLink from '@/Jetstream/ResponsiveNavLink.vue'
     import { Head, Link } from '@inertiajs/inertia-vue3'
-    import store from '../store'
+    import store from '@/store'
+    import { Inertia } from '@inertiajs/inertia'
 
     export default defineComponent({
         props: {
@@ -208,6 +234,23 @@
                 }, {
                     preserveState: false
                 })
+            },
+
+            gotToNotificationDestination(){
+                var notification_type = document.getElementById('notification_banner').getAttribute('data-type')
+
+                switch (notification_type){
+                    case '1':
+                        Inertia.get(route('get-notificationsPage'))
+                        break;
+                    case '2':
+                        var room_key = document.getElementById('notification_banner').getAttribute('room-key')
+                        Inertia.get(route('web.chatRoom', room_key))
+                        break;
+                    case '3':
+                        Inertia.get(route('show-received-invites'))
+                        break;
+                }
             },
 
             logout() {

@@ -22,8 +22,4 @@ class Forum extends Model
     public function user(){
         return $this->belongsTo(User::class, 'user_id', 'id');
     }
-
-    public function posts(){
-        return $this->hasMany(Post::class, 'forum_id', 'id');
-    }
 }

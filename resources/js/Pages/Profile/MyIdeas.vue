@@ -180,21 +180,7 @@
                                         </div>
                                     </div>
                                     <div v-else>
-                                        <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
-                                            <div class="flex items-center justify-between">
-                                                <div class="flex items-center">
-                                                    <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
-                                                    <div class="flex flex-col">
-                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
-                                                            Time Suitless
-                                                        </span>
-                                                        <span class="text-sm text-gray-500 text-center ml-2">
-                                                            Já falei, não perde tempo não...
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <suitless-message-card :message="'Já falei, não perde tempo não...'"></suitless-message-card>
                                     </div>
                                 </div>
 
@@ -238,21 +224,7 @@
                                         </div>
                                     </div>
                                     <div v-else>
-                                        <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700">
-                                            <div class="flex items-center justify-between">
-                                                <div class="flex items-center">
-                                                    <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
-                                                    <div class="flex flex-col">
-                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
-                                                            Time Suitless
-                                                        </span>
-                                                        <span class="text-sm text-gray-500 text-center ml-2">
-                                                            Já falei, não perde tempo não...
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <suitless-message-card :message="'Se estiver com receio de mostrar a sua ideia para o público, crie uma que só você terá acesso, mudando a privacidade dela quando quiser ;)'"></suitless-message-card>
                                     </div>
                                 </div>
 
@@ -309,6 +281,7 @@
     import { Inertia } from '@inertiajs/inertia'
     import Idea from '../../Components/IdeaCard.vue'
     import SuitlessMessageCard from '../../Components/SuitlessMessageCard.vue'
+    import SuitlessMessageCard1 from '../../Components/SuitlessMessageCard.vue'
 
     export default defineComponent({
         components: {

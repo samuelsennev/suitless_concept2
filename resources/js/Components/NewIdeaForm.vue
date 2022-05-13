@@ -12,7 +12,7 @@
             </div>
         </div>
 
-        <!-- Store Post Form -->
+        <!-- Store Idea Form -->
         <div class="hidden" id="store_idea_form">
             <div class="w-full flex items-center justify-between">
                 <p class="text-gray-500 text-base font-semibold mb-3">Nova Ideia</p>
@@ -23,7 +23,7 @@
                 </button>
             </div>
 
-            <!-- Alert PostForm errors -->
+            <!-- Alert IdeaForm errors -->
             <div v-if="newIdeaForm.errors.length > 0">
                 <div id="store_idea_error_alert" class="mt-1 mb-3 rounded-2xl shadow-lg container bg-red-500 text-white text-sm font-bold p-2 relative" role="alert">
                     <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -218,7 +218,7 @@
                     })
                 } else {
                     document.getElementById('store_idea_button').classList.add('disabled')
-                    this.newIdeaForm.errors = this.errorFormat([{post: 'Seu post está incompleto.'}])
+                    this.newIdeaForm.errors = this.errorFormat([{idea: 'Sua ideia está incompleta.'}])
                 }
             },
 

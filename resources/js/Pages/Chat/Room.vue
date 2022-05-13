@@ -36,9 +36,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="messages shadow-md w-full flex flex-col bg-white overflow-y-auto p-6 overflow-y-auto overflow-hidden">
+                            <div class="messages shadow-md w-full flex flex-col bg-white overflow-y-auto p-3 overflow-y-auto overflow-hidden">
                                 <div v-for="message in messages" :key="message.id" class="message">
-                                    <div v-if="message.user_from == auth.user.id" class="w-full mb-3 block text-right">
+                                    <div v-if="message.user_from == auth.user.id" class="w-full block text-right">
                                         <div class="bg-gray-200 text-right rounded-2xl p-2 px-3 inline-block p-2 rounded-md overflow-hidden" 
                                             style="max-width: 75%; word-wrap: break-word">
                                             <p class="w-full py-2" style="word-wrap: break-word">{{ message.content }}</p>
@@ -49,11 +49,11 @@
                                         <div class="bg-gray-100 text-left rounded-2xl p-2 px-3 inline-block p-2 rounded-md overflow-hidden" style="max-width: 75%; word-wrap: break-word">
                                             <div class="flex items-center" style="word-wrap: break-word">
                                                 <img :src="message.user_from_data.profile_photo_url" :alt="message.user_from_data.name" class="h-10 w-10 rounded-full mr-2 inline-block object-cover flex-shrink-0">
-                                                <!-- <jet-nav-link 
+                                                <jet-nav-link 
                                                 :href="route('get-userPage', message.user_from_data.name.replaceAll(' ', '_') + '_' + message.user_from_data.id)" 
                                                 class="font-bold text-base text-black dark:text-white mr-2 hover:underline" style="word-wrap: break-word">
                                                     {{ message.user_from_data.name.split(' ')[0] }} 
-                                                </jet-nav-link> -->
+                                                </jet-nav-link>
                                                 <span class="text-sm text-gray-500 dark:text-white" style="word-wrap: break-word">
                                                     ({{ message.user_from_data.role }})
                                                 </span>
@@ -65,7 +65,18 @@
                                 </div>
                             </div>
                             <div class="w-full shadow-md border-t border-gray-100 bg-white p-3 rounded-b-2xl">
-                                <span class="mb-3 text-red-400 font-semibold">{{ sendMessageForm.error.message }}</span>
+                                <div v-if="sendMessageForm.error" class="mb-2 rounded-2xl container flex items-center bg-red-500 text-white text-sm font-bold px-4 py-2 relative" role="alert">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <p>{{ sendMessageForm.error }}</p>
+                                    <button @click="sendMessageForm.error = null" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                            <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                            </path>
+                                        </svg>
+                                    </button>
+                                </div>
                                 <form v-on:submit.prevent="sendMessage">
                                     <div class="flex overflow-hidden">
                                         <input v-model="sendMessageForm.message" type="text" class="flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-transparent focus:border-transparent focus:ring-0 rounded-md">
@@ -140,6 +151,7 @@
                 }
             },
 
+            //user is online on Suitless?
             isUserOnline(userLastSeen){
                 var now = new Date().getTime()
                 var last_seen = new Date(userLastSeen).getTime()
@@ -173,38 +185,36 @@
                     'room_key': this.roomFound.key,
                 }).then(response => {
                     if(response.data.error){
-                        this.error.message = response.data.error
-                    } else {
-                        this.messages.push({
-                            'user_from': this.user.id,
-                            'room_key': this.roomFound.key,
-                            'content': this.sendMessageForm.message,
-                            'created_at': new Date().toISOString(),
-                            'updated_at': new Date().toISOString(),
-                            'user_from_data': this.user
-                        })
+                        this.sendMessageForm.error = response.data.error
 
-                        this.sendNotificationToOfflineUsers()
-
-                        this.sendMessageForm.reset()
+                        return
                     }
+
+                    this.messages.push({
+                        'user_from': this.user.id,
+                        'room_key': this.roomFound.key,
+                        'content': this.sendMessageForm.message,
+                        'created_at': new Date().toISOString(),
+                        'updated_at': new Date().toISOString(),
+                        'user_from_data': this.user
+                    })
+
+                    this.sendNotificationToOfflineUsers()
+
+                    this.sendMessageForm.reset()
+
+                    return
                 });
 
                 this.scrollToBottom();
             },
 
             getOfflineUsers(){
-                this.roomFound.allowed_users.forEach(user => {
-                    this.offline_users.push(user.id)
-                })
+                var users = this.roomFound.allowed_users
 
-                this.users_in_this_channel.forEach(online_user => {
-                    if(this.offline_users.includes(online_user.id)){
-                        var index = this.offline_users.indexOf(online_user.id)
-                        
-                        if(index > - 1){
-                            this.offline_users.splice(index, 1)
-                        }
+                users.forEach(user => {
+                    if(!Object.values(this.users_in_this_channel).find(online_user => online_user.id == user.id)){
+                        this.offline_users.push(user.id)
                     }
                 })
 
@@ -225,6 +235,12 @@
             },
         },
 
+        beforeCreate(){
+            axios.delete(route('api.destroyChatNotification', this.roomFound.key)).then(response => {
+                this.user.chat_notifications = response.data.notifications_left
+            })
+        },
+
         mounted() {
             this.scrollToBottom()
 
@@ -234,20 +250,48 @@
                 })
 
                 this.getOfflineUsers()
+            })
+            
+            .joining((user) => {
+                var index = this.offline_users.indexOf(user.id)
                 
-            }).joining((user) => {
-                console.log(user.name + ' is joining.')
+                //if user joining is included in offline_users, remove him(her)
+                if(index > - 1){
+                    this.offline_users.splice(index, 1)
+                }
 
-            }).leaving((user) => {
-                console.log(user.name + ' is leaving.')
+                //if user joining is not in users_in_this_chat, include him(her)
+                if(!Object.values(this.users_in_this_channel).find(user_online => user_online.id == user.id)){
+                    this.users_in_this_channel.unshift(user)
+                }
+            })
+            
+            .leaving((user) => {
+                var user_leaving = Object.values(this.users_in_this_channel).find(user_online => user_online.id == user.id)
 
-            }).listen('.SendMessage', (e) => {
+                if(user_leaving != null){
+                    var index = this.users_in_this_channel.indexOf(user_leaving)
+
+                    this.users_in_this_channel.splice(index, 1)
+                }
+
+                //if user leaving is not in offline_users, include him(her)
+                if(!this.offline_users.includes(user.id)){
+                    this.offline_users.push(user.id)
+                }
+            })
+            
+            .listen('.SendMessage', (e) => {
                 this.messages.push(e.message)
                 
                 setTimeout(() => {
                     this.scrollToBottom()
                 }, 1)
             })
+        },
+
+        beforeUnmount(){
+            Echo.leave(`chat.room.${this.roomFound.key}`)
         },
     })
 </script>

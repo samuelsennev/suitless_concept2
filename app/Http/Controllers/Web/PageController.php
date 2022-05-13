@@ -180,7 +180,7 @@ class PageController extends Controller
             $url = url()->previous();
             $route = app('router')->getRoutes($url)->match(app('request')->create($url))->getName();
     
-            return Inertia::render('SeePost', [
+            return Inertia::render('SeeIdea', [
                 'ideaFound' => $idea,
                 'usersAssigned' => $usersAssigned,
                 'previousRoute' => $route,
@@ -430,7 +430,7 @@ class PageController extends Controller
             'users.profile_photo_path',
             'users.bio',
             'users.role',
-            'partnerships.created_at as received_at',
+            'partnerships.created_at as sent_at',
             'partnerships.message as invite_message'
         )->join('partnerships', function ($join) {
             $join->on('users.id', '=', 'partnerships.user_from')->orOn('users.id', '=', 'partnerships.user_to');
@@ -668,6 +668,8 @@ class PageController extends Controller
             )->where(
                 'user_id', '=', $userFound->id
             )->paginate(3);
+
+            //partnership between $userFound and 'me' is on the UserProfile.vue, inside mounted()
 
             return Inertia::render('Users/UserProfile', [
                 'userFound' => $userFound,

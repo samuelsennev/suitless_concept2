@@ -17,7 +17,6 @@ class ChatNotification extends Model
         'user_to',
         'room_key',
         'content',
-        'readed'
     ];
 
     protected $table = 'chat_notifications';

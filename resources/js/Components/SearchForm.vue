@@ -150,7 +150,7 @@
 
         props: {
             last_search: { type: String },
-            content_type: { type: Number }, // [1] for only users / [2] for only posts / [3] for both
+            content_type: { type: Number }, // [1] for only users / [2] for only ideas / [3] for both
             isInChatRoom: { type: Boolean }, // if the search component is in chatRoomInfo
             roomParticipants: { type: Object } // if the search component is in chatRoomInfo
         },

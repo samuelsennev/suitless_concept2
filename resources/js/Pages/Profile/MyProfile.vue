@@ -139,7 +139,7 @@
 
                                     <!-- EXPERIENCE SECTION -->
                                     <div v-for="experience in userExperiences" :key="experience.id" class="my-4">
-                                        <!-- Alert "Destroy Post" -->
+                                        <!-- Alert "Destroy Experience" -->
                                         <div v-if="destroyExpActionResponse.message && destroyExpActionResponse.experience_id == experience.id" 
                                             :id="`alert_destroy_exp_${experience.id}`" 
                                             :class="'mb-4 rounded-2xl container ' + destroyExpActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" role="alert">
@@ -157,7 +157,7 @@
                                             </button>
                                         </div>
                                         <div :id="`experience_${experience.id}_card`" class="shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
-                                            <!-- Alert "Edit Post" -->
+                                            <!-- Alert "Edit Experience" -->
                                             <div v-if="editExpActionResponse.message && editExpActionResponse.experience_id == experience.id" 
                                                 :id="`alert_edit_exp_${experience.id}`" 
                                                 :class="'mb-4 rounded-2xl container ' + editExpActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" 
@@ -421,7 +421,7 @@
 
                                     <!-- Graduations -->
                                     <div v-for="graduation in userGraduations" :key="graduation.id" class="my-4">
-                                        <!-- Alert "Destroy Post" -->
+                                        <!-- Alert "Destroy Graduation" -->
                                         <div v-if="destroyGradActionResponse.message && destroyGradActionResponse.graduation_id == graduation.id" 
                                             :id="`alert_destroy_grad_${graduation.id}`" 
                                             :class="'mb-4 rounded-2xl container ' + destroyGradActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" role="alert">
@@ -441,7 +441,7 @@
 
                                         <!-- Graduation -->
                                         <div :id="`graduation_${graduation.id}_card`" class="shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
-                                            <!-- Alert "Edit Post" -->
+                                            <!-- Alert "Edit Graduation" -->
                                             <div v-if="editGradActionResponse.message && editGradActionResponse.graduation_id == graduation.id" 
                                                 :id="`alert_edit_grad_${graduation.id}`" 
                                                 :class="'mb-4 rounded-2xl container ' + editGradActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" 
@@ -1032,7 +1032,7 @@
                         this.destroyExpActionResponse.message = response.data.message
                         this.destroyExpActionResponse.color = 'bg-green-400'
 
-                        this.closeDestroyExpCard(experienceId, 'destroyPostMethod')
+                        this.closeDestroyExpCard(experienceId, 'destroyExpMethod')
                     } else {
                         this.destroyExpActionResponse.experience_id = experienceId
                         this.destroyExpActionResponse.message = response.data.errors
@@ -1043,7 +1043,7 @@
                 })
             },
 
-            closeDestroyExpCard(experienceId, origin = 'feed') {
+            closeDestroyExpCard(experienceId, origin = 'profile') {
                 document.getElementById(`destroy_experience_${experienceId}_card`).classList.value += " transform -translate-x-full transition duration-300"
                 
                 setTimeout(() => {
@@ -1169,7 +1169,7 @@
                     preserveScroll: true
                 }).then(response => {
                     if(!response.data.errors){
-                        this.closeDestroyGradCard(gradId, 'destroyPostMethod')
+                        this.closeDestroyGradCard(gradId, 'destroyGradMethod')
 
                         this.destroyGradActionResponse.graduation_id = gradId
                         this.destroyGradActionResponse.message = response.data.message
@@ -1184,7 +1184,7 @@
                 })
             },
 
-            closeDestroyGradCard(graduationId, origin = 'feed') {
+            closeDestroyGradCard(graduationId, origin = 'profile') {
                 document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value += " transform -translate-x-full transition duration-300"
                 
                 setTimeout(() => {
@@ -1210,8 +1210,8 @@
                 return Inertia.get(route('my-ideas'))
             },
 
-            seePost(postId){
-                Inertia.get(route('seePost', postId))
+            seeIdea(ideaId){
+                Inertia.get(route('seeIost', ideaId))
             }
         },
         

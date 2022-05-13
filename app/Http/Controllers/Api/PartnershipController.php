@@ -16,8 +16,7 @@ class PartnershipController extends Controller
     public function getPartnership($userId) {
         $partnership = Partnership::select(
             'id',
-            'status',
-            'user_from',
+            'status', // 0 = partners; 1 = pendent
             'user_to'
         )->where(
             function($query) use ($userId) {
@@ -37,11 +36,11 @@ class PartnershipController extends Controller
 
         if($partnership) {
             return response()->json([
-                'message' => $partnership
+                'partnership' => $partnership
             ], Response::HTTP_OK);
         } else {
             return response()->json([
-                'unknownPartnership' => 'true'
+                'partnership' => null
             ]);
         }
     }
@@ -67,13 +66,15 @@ class PartnershipController extends Controller
             $user_name = implode("_", $user_name);
             $user_name = "{$user_name}_{$user->id}";
 
-            return redirect()->route('get-userPage', $user_name);
+            return response()->json([
+                'success' => 'sent.'
+            ], Response::HTTP_OK);
         } else {
-            return redirect()->back();
+            return response()->json([
+                'error' => 'Usuário não existe...'
+            ], Response::HTTP_OK);
         }
     }
-
-    // Store partnership function is inside Web/UserController because it redirects back to the user's page... (API Impossible)
 
     public function update($partnershipId){
         $partnership = Partnership::find($partnershipId);
@@ -98,23 +99,40 @@ class PartnershipController extends Controller
         }
     }
 
-    public function destroy($partnershipId){
-        $partnership = Partnership::find($partnershipId);
-        $partnershipNotification = PartnershipNotification::where('partnership_id', '=', $partnershipId)->delete();
+    public function destroy($userId){
+        $partnership = Partnership::where(
+            function($query) use ($userId){
+                $query->where([
+                    'user_from' => Auth::user()->id,
+                    'user_to' => $userId,
+                ])->orWhere([
+                    'user_to' => Auth::user()->id,
+                    'user_from' => $userId,
+                ]);
+            }
+        )->first();
+
+        $partnershipNotification = PartnershipNotification::where(
+            function($query) use ($userId){
+                $query->where([
+                    'user_from' => Auth::user()->id,
+                    'user_to' => $userId,
+                ])->orWhere([
+                    'user_to' => Auth::user()->id,
+                    'user_from' => $userId,
+                ]);
+            }
+        )->delete();
 
         if($partnership){
             $partnership->delete();
             
             return response()->json([
-                'success' => [
-                    'message' => 'Poxa, que pena... qualquer coisa é só enviar outro convite!'
-                ]
+                'status' => 'success'
             ], Response::HTTP_OK);
         } else {
             return response()->json([
-                'error' => [
-                    'message' => 'Esse convite de parceria não existe...'
-                ]
+                'error' => 'Esse convite de parceria não existe...'
             ], Response::HTTP_OK);
         }
     }

@@ -19,9 +19,10 @@ class SendNotifications implements ShouldBroadcast
     private $data_assigned;
     private $user_from;
     private $user_to;
+    private $chat_room;
 
     /* 
-    Type = 1: post notification
+    Type = 1: idea notification
     Type = 2: chat notification
     Type = 3: partnership notification (request received or accepted)
     **/
@@ -32,10 +33,11 @@ class SendNotifications implements ShouldBroadcast
      *
      * @return void
      */
-    public function __construct($message, $data_assigned, User $user_from, User $user_to, $type)
+    public function __construct($message, $data_assigned, $chat_room, User $user_from, User $user_to, $type)
     {
         $this->message = $message;
         $this->data_assigned = $data_assigned;
+        $this->chat_room = $chat_room;
         $this->user_from = $user_from;
         $this->user_to = $user_to;
         $this->type = $type;
@@ -61,6 +63,7 @@ class SendNotifications implements ShouldBroadcast
         return [
             'message' => $this->message,
             'data_assigned' => $this->data_assigned,
+            'chat_room' => $this->chat_room,
             'user_from_name' => $this->user_from->name,
             'user_from_profile_photo' => $this->user_from->profile_photo_url,
             'type' => $this->type,
