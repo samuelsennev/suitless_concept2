@@ -151,7 +151,6 @@ class PageController extends Controller
         $lastSearch = DB::table(
             'generalized_searches'
         )->select(
-            'id', 
             'content'
         )->where(
             'user_from', '=', Auth::user()->id
@@ -159,9 +158,14 @@ class PageController extends Controller
             'created_at'
         )->first();
 
-        return Inertia::render('SearchPage', [
-            'last_search' => $lastSearch->content
-        ]);
+        if($lastSearch){
+            return Inertia::render('SearchPage', [
+                'last_search' => $lastSearch
+            ]);
+        }
+
+        return Inertia::render('SearchPage');
+
     }
 
     public function seeIdea(Idea $idea){

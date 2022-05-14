@@ -38,7 +38,7 @@
                             </div>
                             <div class="messages shadow-md w-full flex flex-col bg-white overflow-y-auto p-3 overflow-y-auto overflow-hidden">
                                 <div v-for="message in messages" :key="message.id" class="message">
-                                    <div v-if="message.user_from == auth.user.id" class="w-full block text-right">
+                                    <div v-if="message.user_from == $page.props.user.id" class="w-full block text-right">
                                         <div class="bg-gray-200 text-right rounded-2xl p-2 px-3 inline-block p-2 rounded-md overflow-hidden" 
                                             style="max-width: 75%; word-wrap: break-word">
                                             <p class="w-full py-2" style="word-wrap: break-word">{{ message.content }}</p>
@@ -65,12 +65,12 @@
                                 </div>
                             </div>
                             <div class="w-full shadow-md border-t border-gray-100 bg-white p-3 rounded-b-2xl">
-                                <div v-if="sendMessageForm.error" class="mb-2 rounded-2xl container flex items-center bg-red-500 text-white text-sm font-bold px-4 py-2 relative" role="alert">
+                                <div v-if="error.message" class="mb-2 rounded-2xl container flex items-center bg-red-500 text-white text-sm font-bold px-4 py-2 relative" role="alert">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
-                                    <p>{{ sendMessageForm.error }}</p>
-                                    <button @click="sendMessageForm.error = null" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                    <p>{{ error.message }}</p>
+                                    <button @click="error.message = null" class="absolute top-0 bottom-0 right-0 px-4 items-center">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
                                             <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
                                             </path>
@@ -79,7 +79,7 @@
                                 </div>
                                 <form v-on:submit.prevent="sendMessage">
                                     <div class="flex overflow-hidden">
-                                        <input v-model="sendMessageForm.message" type="text" class="flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-transparent focus:border-transparent focus:ring-0 rounded-md">
+                                        <input v-model="message" type="text" class="flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-transparent focus:border-transparent focus:ring-0 rounded-md">
                                         <button type="submit" class="px-6 rounded-md bg-indigo-500 hover:bg-indigo-600 text-white py-2">
                                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -103,8 +103,8 @@
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import axios from 'axios'
     import moment from 'moment';
-    import store from '@/store';
     import { Inertia } from '@inertiajs/inertia'
+    import store from '@/store'
 
     export default defineComponent({
         components: {
@@ -115,7 +115,6 @@
 
         props: {
             roomFound: Object,
-            auth: Object,
         },
 
         data() {
@@ -125,21 +124,11 @@
 
                 messages: this.roomFound.messages,
 
-                sendMessageForm: this.$inertia.form({
-                    method: '_POST',
-                    message: '',
-                    error: '',
-                }),
+                message: '',
 
                 error: {
                     message: ""
                 },
-            }
-        },
-
-        computed: {
-            user() {
-                return store.state.user;
             }
         },
         
@@ -181,19 +170,18 @@
             
             sendMessage: async function() {
                 await axios.post(route('api.storeMessage'), {
-                    'content': this.sendMessageForm.message,
+                    'content': this.message,
                     'room_key': this.roomFound.key,
                 }).then(response => {
                     if(response.data.error){
-                        this.sendMessageForm.error = response.data.error
-
+                        this.error.message = response.data.error
                         return
                     }
 
                     this.messages.push({
-                        'user_from': this.user.id,
+                        'user_from': this.$page.props.user.id,
                         'room_key': this.roomFound.key,
-                        'content': this.sendMessageForm.message,
+                        'content': this.message,
                         'created_at': new Date().toISOString(),
                         'updated_at': new Date().toISOString(),
                         'user_from_data': this.user
@@ -201,7 +189,7 @@
 
                     this.sendNotificationToOfflineUsers()
 
-                    this.sendMessageForm.reset()
+                    this.message = ''
 
                     return
                 });
@@ -223,7 +211,7 @@
 
             sendNotificationToOfflineUsers(){
                 axios.post(route('api.storeChatNotification'), {
-                    'user_from': this.user.id,
+                    'user_from': this.$page.props.user.id,
                     'user_to': this.offline_users,
                     'room_key': this.roomFound.key,
                     'content': `Você tem uma nova mensagem no canal ${this.roomFound.title}`
@@ -235,14 +223,12 @@
             },
         },
 
-        beforeCreate(){
-            axios.delete(route('api.destroyChatNotification', this.roomFound.key)).then(response => {
-                this.user.chat_notifications = response.data.notifications_left
-            })
-        },
-
         mounted() {
             this.scrollToBottom()
+
+            axios.delete(route('api.destroyChatNotification', this.roomFound.key)).then(response => {
+                store.state.user.chat_notifications = response.data.notifications_left
+            })
 
             Echo.join(`chat.room.${this.roomFound.key}`).here((users) => {
                 users.forEach(user => {
@@ -271,7 +257,6 @@
 
                 if(user_leaving != null){
                     var index = this.users_in_this_channel.indexOf(user_leaving)
-
                     this.users_in_this_channel.splice(index, 1)
                 }
 

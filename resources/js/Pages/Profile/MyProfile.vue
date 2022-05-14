@@ -699,10 +699,10 @@
                                             :joinRequests="joinRequest.idea.join_requests"
                                             :createdAt="joinRequest.idea.created_at"
                                             :updatedAt="joinRequest.idea.updated_at"
-                                            :authorId="$page.props.user.id"
-                                            :authorName="$page.props.user.name"
-                                            :authorProfilePhoto="$page.props.user.profile_photo_url"
-                                            :authorLastSeen="$page.props.user.last_seen"
+                                            :authorId="joinRequest.idea.author.id"
+                                            :authorName="joinRequest.idea.author.name"
+                                            :authorProfilePhoto="joinRequest.idea.author.profile_photo_url"
+                                            :authorLastSeen="joinRequest.idea.author.last_seen"
                                         ></idea>
                                     </div>
                                     <div v-if="userJoinRequestsLoaded.next_page_url != null" class="mx-2">

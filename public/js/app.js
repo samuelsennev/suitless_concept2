@@ -23219,8 +23219,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_5__);
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var _store__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @/store */ "./resources/js/store.js");
-/* harmony import */ var _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @inertiajs/inertia */ "./node_modules/@inertiajs/inertia/dist/index.js");
+/* harmony import */ var _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @inertiajs/inertia */ "./node_modules/@inertiajs/inertia/dist/index.js");
+/* harmony import */ var _store__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @/store */ "./resources/js/store.js");
 
 
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
@@ -23242,28 +23242,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     JetApplicationLogo: _Jetstream_ApplicationLogo_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
   },
   props: {
-    roomFound: Object,
-    auth: Object
+    roomFound: Object
   },
   data: function data() {
     return {
       users_in_this_channel: [],
       offline_users: [],
       messages: this.roomFound.messages,
-      sendMessageForm: this.$inertia.form({
-        method: '_POST',
-        message: '',
-        error: ''
-      }),
+      message: '',
       error: {
         message: ""
       }
     };
-  },
-  computed: {
-    user: function user() {
-      return _store__WEBPACK_IMPORTED_MODULE_7__["default"].state.user;
-    }
   },
   methods: {
     formatDate: function formatDate(value) {
@@ -23293,7 +23283,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       setTimeout(function () {
         chat_room_message_box.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300');
         chat_room_message_box.classList.add('hidden');
-        _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__.Inertia.get(route('web.chatRoomInfo', _this.roomFound.key));
+        _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_7__.Inertia.get(route('web.chatRoomInfo', _this.roomFound.key));
       }, 300);
     },
     sendMessage: function () {
@@ -23306,18 +23296,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               case 0:
                 _context.next = 2;
                 return axios__WEBPACK_IMPORTED_MODULE_5___default().post(route('api.storeMessage'), {
-                  'content': this.sendMessageForm.message,
+                  'content': this.message,
                   'room_key': this.roomFound.key
                 }).then(function (response) {
                   if (response.data.error) {
-                    _this2.sendMessageForm.error = response.data.error;
+                    _this2.error.message = response.data.error;
                     return;
                   }
 
                   _this2.messages.push({
-                    'user_from': _this2.user.id,
+                    'user_from': _this2.$page.props.user.id,
                     'room_key': _this2.roomFound.key,
-                    'content': _this2.sendMessageForm.message,
+                    'content': _this2.message,
                     'created_at': new Date().toISOString(),
                     'updated_at': new Date().toISOString(),
                     'user_from_data': _this2.user
@@ -23325,8 +23315,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
                   _this2.sendNotificationToOfflineUsers();
 
-                  _this2.sendMessageForm.reset();
-
+                  _this2.message = '';
                   return;
                 });
 
@@ -23362,67 +23351,63 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     sendNotificationToOfflineUsers: function sendNotificationToOfflineUsers() {
       axios__WEBPACK_IMPORTED_MODULE_5___default().post(route('api.storeChatNotification'), {
-        'user_from': this.user.id,
+        'user_from': this.$page.props.user.id,
         'user_to': this.offline_users,
         'room_key': this.roomFound.key,
         'content': "Voc\xEA tem uma nova mensagem no canal ".concat(this.roomFound.title)
       });
     },
     exitRoom: function exitRoom() {
-      _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__.Inertia.get(route('web.chatRoomsPage'));
+      _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_7__.Inertia.get(route('web.chatRoomsPage'));
     }
   },
-  beforeCreate: function beforeCreate() {
+  mounted: function mounted() {
     var _this4 = this;
 
-    axios__WEBPACK_IMPORTED_MODULE_5___default()["delete"](route('api.destroyChatNotification', this.roomFound.key)).then(function (response) {
-      _this4.user.chat_notifications = response.data.notifications_left;
-    });
-  },
-  mounted: function mounted() {
-    var _this5 = this;
-
     this.scrollToBottom();
+    axios__WEBPACK_IMPORTED_MODULE_5___default()["delete"](route('api.destroyChatNotification', this.roomFound.key)).then(function (response) {
+      _store__WEBPACK_IMPORTED_MODULE_8__["default"].state.user.chat_notifications = response.data.notifications_left;
+    });
     Echo.join("chat.room.".concat(this.roomFound.key)).here(function (users) {
       users.forEach(function (user) {
-        _this5.users_in_this_channel.unshift(user);
+        _this4.users_in_this_channel.unshift(user);
       });
 
-      _this5.getOfflineUsers();
+      _this4.getOfflineUsers();
     }).joining(function (user) {
-      var index = _this5.offline_users.indexOf(user.id); //if user joining is included in offline_users, remove him(her)
+      var index = _this4.offline_users.indexOf(user.id); //if user joining is included in offline_users, remove him(her)
 
 
       if (index > -1) {
-        _this5.offline_users.splice(index, 1);
+        _this4.offline_users.splice(index, 1);
       } //if user joining is not in users_in_this_chat, include him(her)
 
 
-      if (!Object.values(_this5.users_in_this_channel).find(function (user_online) {
+      if (!Object.values(_this4.users_in_this_channel).find(function (user_online) {
         return user_online.id == user.id;
       })) {
-        _this5.users_in_this_channel.unshift(user);
+        _this4.users_in_this_channel.unshift(user);
       }
     }).leaving(function (user) {
-      var user_leaving = Object.values(_this5.users_in_this_channel).find(function (user_online) {
+      var user_leaving = Object.values(_this4.users_in_this_channel).find(function (user_online) {
         return user_online.id == user.id;
       });
 
       if (user_leaving != null) {
-        var index = _this5.users_in_this_channel.indexOf(user_leaving);
+        var index = _this4.users_in_this_channel.indexOf(user_leaving);
 
-        _this5.users_in_this_channel.splice(index, 1);
+        _this4.users_in_this_channel.splice(index, 1);
       } //if user leaving is not in offline_users, include him(her)
 
 
-      if (!_this5.offline_users.includes(user.id)) {
-        _this5.offline_users.push(user.id);
+      if (!_this4.offline_users.includes(user.id)) {
+        _this4.offline_users.push(user.id);
       }
     }).listen('.SendMessage', function (e) {
-      _this5.messages.push(e.message);
+      _this4.messages.push(e.message);
 
       setTimeout(function () {
-        _this5.scrollToBottom();
+        _this4.scrollToBottom();
       }, 1);
     });
   },
@@ -23810,9 +23795,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     goToRoomPage: function goToRoomPage(roomKey) {
       return _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_6__.Inertia.get(route('web.chatRoom', roomKey));
     }
-  },
-  mounted: function mounted() {
-    console.log(this.roomsLoaded.data);
   }
 }));
 
@@ -36146,7 +36128,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
           key: message.id,
           "class": "message"
-        }, [message.user_from == _ctx.auth.user.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_20, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_21, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_22, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(message.content), 1
+        }, [message.user_from == _ctx.$page.props.user.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_20, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_21, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_22, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(message.content), 1
         /* TEXT */
         ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_23, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(message.created_at)), 1
         /* TEXT */
@@ -36182,11 +36164,11 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         )])]))]);
       }), 128
       /* KEYED_FRAGMENT */
-      ))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_31, [_ctx.sendMessageForm.error ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_32, [_hoisted_33, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.sendMessageForm.error), 1
+      ))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_31, [_ctx.error.message ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_32, [_hoisted_33, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.error.message), 1
       /* TEXT */
       ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
         onClick: _cache[2] || (_cache[2] = function ($event) {
-          return _ctx.sendMessageForm.error = null;
+          return _ctx.error.message = null;
         }),
         "class": "absolute top-0 bottom-0 right-0 px-4 items-center"
       }, _hoisted_35)])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
@@ -36195,13 +36177,13 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         }, ["prevent"]))
       }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_36, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
         "onUpdate:modelValue": _cache[3] || (_cache[3] = function ($event) {
-          return _ctx.sendMessageForm.message = $event;
+          return _ctx.message = $event;
         }),
         type: "text",
         "class": "flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-transparent focus:border-transparent focus:ring-0 rounded-md"
       }, null, 512
       /* NEED_PATCH */
-      ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.sendMessageForm.message]]), _hoisted_37])], 32
+      ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.message]]), _hoisted_37])], 32
       /* HYDRATE_EVENTS */
       )])])])])])])];
     }),
@@ -37140,7 +37122,7 @@ var _hoisted_22 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
   "class": "flex items-center"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "text-base text-gray-600 leading-7 font-semibold"
-}, "Como foi a sua experiência no ambiente \"Encontrar\"?")], -1
+}, "Como foi a sua experiência com a área de pesquisa?")], -1
 /* HOISTED */
 );
 
@@ -37163,7 +37145,7 @@ var _hoisted_25 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
   "class": "flex items-center"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "text-base text-gray-600 leading-7 font-semibold"
-}, "Como foi a sua experiência no ambiente \"Parcerias\"?")], -1
+}, "Como foi a sua experiência a área de parcerias?")], -1
 /* HOISTED */
 );
 
@@ -42508,10 +42490,10 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           joinRequests: joinRequest.idea.join_requests,
           createdAt: joinRequest.idea.created_at,
           updatedAt: joinRequest.idea.updated_at,
-          authorId: _ctx.$page.props.user.id,
-          authorName: _ctx.$page.props.user.name,
-          authorProfilePhoto: _ctx.$page.props.user.profile_photo_url,
-          authorLastSeen: _ctx.$page.props.user.last_seen
+          authorId: joinRequest.idea.author.id,
+          authorName: joinRequest.idea.author.name,
+          authorProfilePhoto: joinRequest.idea.author.profile_photo_url,
+          authorLastSeen: joinRequest.idea.author.last_seen
         }, null, 8
         /* PROPS */
         , ["ideaId", "title", "description", "joinRequestsCounter", "joinRequests", "createdAt", "updatedAt", "authorId", "authorName", "authorProfilePhoto", "authorLastSeen"])]);
@@ -45827,10 +45809,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex_persistedstate__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex-persistedstate */ "./node_modules/vuex-persistedstate/dist/vuex-persistedstate.es.js");
 
 
-
-/**
- * Set up the user_logged
- */
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (new vuex__WEBPACK_IMPORTED_MODULE_2__["default"].Store({
   state: {

@@ -47,14 +47,14 @@
                                                             <jet-input-error :message="errorFormat(feedbackForm.errors.experience)" class="mt-2 font-semibold" />
                                                         </div>
                                                         <div class="flex items-center">
-                                                            <div class="text-base text-gray-600 leading-7 font-semibold">Como foi a sua experiência no ambiente "Encontrar"?</div>
+                                                            <div class="text-base text-gray-600 leading-7 font-semibold">Como foi a sua experiência com a área de pesquisa?</div>
                                                         </div>
                                                         <div class="w-full my-3">
                                                             <input class="w-full px-4 border-none outline-none bg-gray-200 rounded-lg" type="text" max-length="100" name="ambiente_encontrar" id="ambiente_encontrar" placeholder="Sua resposta">
                                                             <jet-input-error :message="errorFormat(feedbackForm.errors.ambiente_encontrar)" class="mt-2 font-semibold" />
                                                         </div>
                                                         <div class="flex items-center">
-                                                            <div class="text-base text-gray-600 leading-7 font-semibold">Como foi a sua experiência no ambiente "Parcerias"?</div>
+                                                            <div class="text-base text-gray-600 leading-7 font-semibold">Como foi a sua experiência a área de parcerias?</div>
                                                         </div>
                                                         <div class="w-full my-3">
                                                             <input class="w-full px-4 border-none outline-none bg-gray-200 rounded-lg" type="text" max-length="100" name="ambiente_parcerias" id="ambiente_parcerias" placeholder="Sua resposta">

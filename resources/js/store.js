@@ -2,9 +2,6 @@ import axios from 'axios'
 import Vuex from 'vuex'
 import createPersistedState from 'vuex-persistedstate'
 
-/**
- * Set up the user_logged
- */
 export default new Vuex.Store({
     state: {
         user: {}
