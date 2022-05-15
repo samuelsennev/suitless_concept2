@@ -31,7 +31,7 @@
             </div>
 
             <div class="flex items-center justify-end mt-4">
-                <Link :href="route('register')" class="bg-gray-50 rounded-lg shadow-md p-2 text-sm text-gray-600 hover:bg-gray-100">
+                <Link :href="route('register')" class="bg-gray-50 rounded-lg shadow-md p-2 font-semibold text-sm text-gray-500 hover:bg-gray-200 transition">
                     Criar conta
                 </Link>
 
@@ -40,11 +40,11 @@
                 </jet-button>
             </div>
 
-            <hr class="my-6">
+            <hr class="my-4">
 
-            <div class="flex items-center justify-center my-3">
-                <Link v-if="canResetPassword" :href="route('password.request')" class="bg-gray-50 rounded-lg shadow-md p-2 text-gray-600 hover:bg-gray-100">
-                    Puts, esqueci minha senha...
+            <div class="w-full flex items-center justify-center mb-2">
+                <Link v-if="canResetPassword" :href="route('password.request')" class="w-full bg-gray-100 rounded-2xl shadow-md p-2 hover:bg-gray-200 transition">
+                    <p class="w-full font-semibold text-gray-500 text-center">Puts, esqueci minha senha...</p>
                 </Link>
             </div>
         </form>

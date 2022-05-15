@@ -22585,20 +22585,45 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       form: this.$inertia.form({
-        nome: '',
-        email: '',
-        bio: '',
-        atuacao: '',
-        cod_area: '',
-        numero_celular: '',
-        dia_nascimento: '',
-        mes_nascimento: '',
-        ano_nascimento: '',
-        password: '',
-        password_confirmation: '',
+        nome: {
+          value: '',
+          isValid: false
+        },
+        email: {
+          value: '',
+          isValid: false
+        },
+        bio: {
+          value: '',
+          isValid: true
+        },
+        atuacao: {
+          value: 'Executivo',
+          isValid: true
+        },
+        numero_celular: {
+          value: '',
+          isValid: false
+        },
+        data_nascimento: {
+          value: '',
+          isValid: false
+        },
+        password: {
+          value: '',
+          isValid: false
+        },
+        password_confirmation: {
+          value: '',
+          isValid: false
+        },
         // terms: false,
         linkId: null
       }),
+      show_submit_button: false,
+      show_next_card_button: true,
+      show_previous_card_button: false,
+      current_card_index: 0,
       validLink: null,
       undefinedLinkMessage: '',
       submitEvent: 0
@@ -22634,130 +22659,205 @@ __webpack_require__.r(__webpack_exports__);
         return moment__WEBPACK_IMPORTED_MODULE_9___default()(value, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY HH:mm");
       }
     },
-    submit: function submit() {
+    previousCard: function previousCard() {
+      var current_card = document.getElementById("card_".concat(this.current_card_index));
+      this.current_card_index -= 1;
+
+      if (this.current_card_index == 0) {
+        this.show_next_card_button = true;
+        this.show_previous_card_button = false;
+      } else {
+        this.show_previous_card_button = true;
+      }
+
+      var previous_card = document.getElementById("card_".concat(this.current_card_index));
+      current_card.classList.add('transform', 'translate-x-full', 'transition', 'duration-300');
+      setTimeout(function () {
+        current_card.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300');
+        current_card.classList.add('hidden');
+        previous_card.classList.remove('hidden');
+      }, 300);
+    },
+    nextCard: function nextCard() {
       var _this2 = this;
 
-      this.form.atuacao = document.getElementById('role').value;
-      document.getElementById('phone_message').style.display = 'none';
-      document.getElementById('birthday_day_message').style.display = 'none';
-      document.getElementById('birthday_month_message').style.display = 'none';
-      document.getElementById('birthday_year_message').style.display = 'none';
+      var current_card = document.getElementById("card_".concat(this.current_card_index));
+      current_card.childNodes.forEach(function (child) {
+        if (child.nodeName == 'INPUT' || child.nodeName == 'SELECT') {
+          if (_this2.form[child.getAttribute('id')].isValid) {
+            _this2.current_card_index += 1;
+
+            if (_this2.current_card_index == 6) {
+              _this2.show_next_card_button = false;
+              _this2.show_previous_card_button = true;
+              _this2.show_submit_button = true;
+            } else {
+              _this2.show_previous_card_button = true;
+            }
+
+            var next_card = document.getElementById("card_".concat(_this2.current_card_index));
+            current_card.classList.add('transform', '-translate-x-full', 'transition', 'duration-300');
+            setTimeout(function () {
+              current_card.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300');
+              current_card.classList.add('hidden');
+              next_card.classList.remove('hidden');
+            }, 300);
+          }
+        } else {
+          child.childNodes.forEach(function (grandchild) {
+            if (grandchild.nodeName == 'INPUT') {
+              if (_this2.form[grandchild.getAttribute('id')].isValid) {
+                _this2.current_card_index += 1;
+
+                if (_this2.current_card_index == 6) {
+                  _this2.show_next_card_button = false;
+                  _this2.show_previous_card_button = true;
+                  _this2.show_submit_button = true;
+                } else {
+                  _this2.show_previous_card_button = true;
+                }
+
+                var next_card = document.getElementById("card_".concat(_this2.current_card_index));
+                current_card.classList.add('transform', '-translate-x-full', 'transition', 'duration-300');
+                setTimeout(function () {
+                  current_card.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300');
+                  current_card.classList.add('hidden');
+                  next_card.classList.remove('hidden');
+                }, 300);
+              }
+            }
+          });
+        }
+      });
+    },
+    submit: function submit() {
+      var _this3 = this;
+
+      document.getElementById('nome').style.display = 'none';
+      document.getElementById('email').style.display = 'none';
+      document.getElementById('bio').style.display = 'none';
+      document.getElementById('numero_celular').style.display = 'none';
+      document.getElementById('data_nascimento').style.display = 'none';
       document.getElementById('password_message').style.display = 'none';
       document.getElementById('confirm_password_message').style.display = 'none';
+      this.form.nome = this.form.nome.value;
+      this.form.email = this.form.email.value;
+      this.form.bio = this.form.bio.value;
+      this.form.atuacao = this.form.atuacao.value;
+      this.form.numero_celular = this.form.numero_celular.value;
+      this.form.data_nascimento = this.form.data_nascimento.value;
+      this.form.password = this.form.password.value;
+      this.form.password_confirmation = this.form.password_confirmation.value;
 
       if (this.submitEvent == 1) {
         this.form.linkId = this.validLink.id;
         this.form.post(this.route('register.with-link'), {
           onFinish: function onFinish() {
-            return _this2.form.reset('password', 'password_confirmation');
+            return _this3.form.reset();
           }
         });
       } else {
         this.form.post(this.route('register.without-link'), {
           onFinish: function onFinish() {
-            return _this2.form.reset('password', 'password_confirmation');
+            return _this3.form.reset();
           }
         });
       }
     }
   },
   mounted: function mounted() {
-    this.hasLink(); // PHONE AREA CODE LISTENER
+    this.hasLink();
+    var register_form = this.form; // NAME LISTENER
 
-    document.getElementById('phone_area_cod').addEventListener("input", function () {
-      if (this.value.length > 3) {
-        document.getElementById('phone_message').style.display = "";
-        document.getElementById('phone_message').style.color = "red";
-        document.getElementById('phone_message').innerHTML = "Precisa ser um DDD válido!";
-      }
-
-      var ddd_list = [11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 24, 27, 28, 31, 32, 33, 34, 35, 37, 38, 41, 42, 43, 44, 45, 46, 47, 48, 49, 51, 53, 54, 55, 61, 62, 63, 64, 65, 66, 67, 68, 69, 71, 73, 74, 75, 77, 79, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92, 93, 94, 95, 96, 97, 98, 99];
-
-      if (!ddd_list.includes(parseInt(this.value))) {
-        document.getElementById('phone_message').style.display = "";
-        document.getElementById('phone_message').style.color = "red";
-        document.getElementById('phone_message').innerHTML = "Precisa ser um DDD válido!";
+    document.getElementById('nome').addEventListener("input", function () {
+      if (this.value.length < 3) {
+        document.getElementById('name_message').style.display = "";
+        document.getElementById('name_message').style.color = "red";
+        document.getElementById('name_message').innerHTML = "O nome precisa ter pelo menos 3 letras...";
+        register_form.nome.isValid = false;
       } else {
-        document.getElementById('phone_message').style.display = "";
-        document.getElementById('phone_message').style.color = "green";
-        document.getElementById('phone_message').innerHTML = "DDD válido!";
+        document.getElementById('name_message').style.display = "";
+        document.getElementById('name_message').style.color = "green";
+        document.getElementById('name_message').innerHTML = "Show!";
+        register_form.nome.isValid = true;
+      }
+    }, false); // EMAIL LISTENER
+
+    document.getElementById('email').addEventListener("input", function () {
+      var input = this.value.toLowerCase();
+      var regex = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+
+      if (!input.match(regex)) {
+        document.getElementById('email_message').style.display = "";
+        document.getElementById('email_message').style.color = "red";
+        document.getElementById('email_message').innerHTML = "O email precisa ser válido!";
+        register_form.email.isValid = false;
+      } else {
+        document.getElementById('email_message').style.display = "";
+        document.getElementById('email_message').style.color = "green";
+        document.getElementById('email_message').innerHTML = "Boa :)";
+        register_form.email.isValid = true;
+      }
+    }, false); // BIO LISTENER
+
+    document.getElementById('bio').addEventListener("input", function () {
+      var counter = this.value.length;
+      document.getElementById('bio_counter').textContent = counter;
+
+      if (counter >= 0 && counter < 100) {
+        document.getElementById('bio_counter').style.display = "";
+        document.getElementById('bio_counter').style.color = "green";
+        register_form.bio.isValid = true;
+      } else {
+        document.getElementById('bio_counter').style.display = "";
+        document.getElementById('bio_counter').style.color = "red";
+        register_form.bio.isValid = false;
       }
     }, false); // PHONE LISTENER
 
-    document.getElementById('phone_number').addEventListener("input", function () {
-      if (this.value.length > 9) {
-        // this.value = this.value.slice(0, 9)
-        document.getElementById('phone_message').style.display = "";
-        document.getElementById('phone_message').style.color = "red";
-        document.getElementById('phone_message').innerHTML = "Número inválido! Precisa ter menos que 9 dígitos";
-      } else {
+    document.getElementById('numero_celular').addEventListener("input", function () {
+      document.getElementById('phone_mask').textContent = "+55 (".concat(this.value.slice(0, 2), ") ").concat(this.value.slice(2, 7), "-").concat(this.value.slice(7, 11));
+
+      if (this.value.length == 11) {
+        register_form.numero_celular.isValid = true;
         document.getElementById('phone_message').style.display = "";
         document.getElementById('phone_message').style.color = "green";
         document.getElementById('phone_message').innerHTML = "Número válido!";
-      }
-    }, false); // BIRTHDAY DAY LISTENER
-
-    document.getElementById('birthday_day').addEventListener("input", function () {
-      if (this.value.length > 2) {
-        // this.value = this.value.slice(0, 9)
-        document.getElementById('birthday_day_message').style.display = "";
-        document.getElementById('birthday_day_message').style.color = "red";
-        document.getElementById('birthday_day_message').innerHTML = "Precisa estar entre 01 e 31!";
-      }
-
-      if (this.value === '' || this.value > 31 || parseInt(this.value.split(0)[1]) < 1 || this.value.endsWith(0) && this.value.split(0)[0] === '') {
-        document.getElementById('birthday_day_message').style.display = "";
-        document.getElementById('birthday_day_message').style.color = "red";
-        document.getElementById('birthday_day_message').innerHTML = "Precisa estar entre 01 e 31!";
       } else {
-        document.getElementById('birthday_day_message').style.display = "";
-        document.getElementById('birthday_day_message').style.color = "green";
-        document.getElementById('birthday_day_message').innerHTML = "Dia válido!";
+        register_form.numero_celular.isValid = false;
+        document.getElementById('phone_message').style.display = "";
+        document.getElementById('phone_message').style.color = "red";
+        document.getElementById('phone_message').innerHTML = "Número inválido! Precisa ter 11 dígitos";
       }
-    }, false); // BIRTHDAY MONTH LISTENER
+    }, false); // BIRTHDATE LISTENER
 
-    document.getElementById('birthday_month').addEventListener("input", function () {
-      if (this.value.length > 2) {
-        document.getElementById('birthday_month_message').style.display = "";
-        document.getElementById('birthday_month_message').style.color = "red";
-        document.getElementById('birthday_month_message').innerHTML = "Precisa estar entre 01 e 12!";
-      }
+    document.getElementById('data_nascimento').addEventListener("input", function () {
+      var min_date = new Date('1980-01-01');
+      var max_date = new Date('2010-01-01');
+      var input = new Date(this.value);
 
-      if (this.value === '' || this.value > 12 || parseInt(this.value.split(0)[1]) < 1 || this.value.endsWith(0) && this.value.split(0)[0] === '') {
-        document.getElementById('birthday_month_message').style.display = "";
-        document.getElementById('birthday_month_message').style.color = "red";
-        document.getElementById('birthday_month_message').innerHTML = "Precisa estar entre 01 e 12!";
+      if (input.getTime() > min_date.getTime() && input.getTime() < max_date.getTime()) {
+        register_form.data_nascimento.isValid = true;
+        document.getElementById('birthdate_message').style.display = "";
+        document.getElementById('birthdate_message').style.color = "green";
+        var lived_years = parseInt(new Date().toLocaleString('pt-br').split('/')[2]) - parseInt(input.toLocaleDateString('pt-br').split('/')[2]);
+        document.getElementById('birthdate_message').innerHTML = "".concat(lived_years, " esse ano, hein... rs");
       } else {
-        document.getElementById('birthday_month_message').style.display = "";
-        document.getElementById('birthday_month_message').style.color = "green";
-        document.getElementById('birthday_month_message').innerHTML = "Mês válido!";
-      }
-    }, false); // BIRTHDAY YEAR LISTENER
-
-    document.getElementById('birthday_year').addEventListener("input", function () {
-      if (this.value.length > 4) {
-        document.getElementById('birthday_year_message').style.display = "";
-        document.getElementById('birthday_year_message').style.color = "red";
-        document.getElementById('birthday_year_message').innerHTML = "Precisa estar entre 1920 e 2010!";
-      }
-
-      if (this.value > 2010 || this.value < 1920) {
-        document.getElementById('birthday_year_message').style.display = "";
-        document.getElementById('birthday_year_message').style.color = "red";
-        document.getElementById('birthday_year_message').innerHTML = "Precisa estar entre 1920 e 2010!";
-      } else {
-        document.getElementById('birthday_year_message').style.display = "";
-        document.getElementById('birthday_year_message').style.color = "green";
-        document.getElementById('birthday_year_message').innerHTML = "Ano válido!";
+        register_form.data_nascimento.isValid = false;
+        document.getElementById('birthdate_message').style.display = "";
+        document.getElementById('birthdate_message').style.color = "red";
+        document.getElementById('birthdate_message').innerHTML = "Data do nascimento precisa estar entre 1970 e 2010!";
       }
     }, false); // PASSWORD LISTENER
 
     document.getElementById('password').addEventListener("input", function () {
       if (this.value.length < 8) {
+        register_form.password.isValid = false;
         document.getElementById('password_message').style.display = "";
         document.getElementById('password_message').style.color = "red";
         document.getElementById('password_message').innerHTML = "Essa senha é muito curta!";
       } else {
+        register_form.password.isValid = true;
         document.getElementById('password_message').style.display = "";
         document.getElementById('password_message').style.color = "green";
         document.getElementById('password_message').innerHTML = "Agora sim!";
@@ -22766,10 +22866,12 @@ __webpack_require__.r(__webpack_exports__);
 
     document.getElementById('password_confirmation').addEventListener("input", function () {
       if (this.value != document.getElementById('password').value) {
+        register_form.password_confirmation.isValid = false;
         document.getElementById('confirm_password_message').style.display = "";
         document.getElementById('confirm_password_message').style.color = "red";
         document.getElementById('confirm_password_message').innerHTML = "As senhas não são iguais...";
       } else {
+        register_form.password_confirmation.isValid = true;
         document.getElementById('confirm_password_message').style.display = "";
         document.getElementById('confirm_password_message').style.color = "green";
         document.getElementById('confirm_password_message').innerHTML = "Boa... agora são!";
@@ -26457,14 +26559,9 @@ __webpack_require__.r(__webpack_exports__);
     JetAuthenticationCardLogo: _Jetstream_AuthenticationCardLogo_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     JetButton: _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
   },
-  data: function data() {
-    return {};
-  },
-  methods: {},
-  computed: {},
   props: {
-    auth: Object,
-    queueStatus: Number,
+    user: Object,
+    usersOnQueue: Number,
     queuePosition: Number
   }
 }));
@@ -29399,13 +29496,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
 
 var _hoisted_1 = {
-  "class": "min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100"
+  "class": "min-h-screen flex flex-col justify-center items-center pt-6 bg-gray-100"
 };
 var _hoisted_2 = {
   "class": "w-full sm:max-w-sm mt-6"
 };
 var _hoisted_3 = {
-  "class": "mx-2 px-6 py-4 bg-white shadow-lg overflow-hidden rounded-lg"
+  "class": "mx-4 px-6 py-4 bg-white shadow-md overflow-hidden rounded-2xl"
 };
 function render(_ctx, _cache) {
   return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "logo")]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.renderSlot)(_ctx.$slots, "default")])])]);
@@ -34532,16 +34629,20 @@ var _hoisted_7 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNod
 var _hoisted_8 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Entrar ");
 
 var _hoisted_9 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
-  "class": "my-6"
+  "class": "my-4"
 }, null, -1
 /* HOISTED */
 );
 
 var _hoisted_10 = {
-  "class": "flex items-center justify-center my-3"
+  "class": "w-full flex items-center justify-center mb-2"
 };
 
-var _hoisted_11 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Puts, esqueci minha senha... ");
+var _hoisted_11 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "w-full font-semibold text-gray-500 text-center"
+}, "Puts, esqueci minha senha...", -1
+/* HOISTED */
+);
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_Head = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("Head");
@@ -34617,7 +34718,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       /* PROPS */
       , ["checked"]), _hoisted_5])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_6, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_Link, {
         href: _ctx.route('register'),
-        "class": "bg-gray-50 rounded-lg shadow-md p-2 text-sm text-gray-600 hover:bg-gray-100"
+        "class": "bg-gray-50 rounded-lg shadow-md p-2 font-semibold text-sm text-gray-500 hover:bg-gray-200 transition"
       }, {
         "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
           return [_hoisted_7];
@@ -34644,7 +34745,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       , ["class", "disabled"])]), _hoisted_9, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_10, [_ctx.canResetPassword ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_Link, {
         key: 0,
         href: _ctx.route('password.request'),
-        "class": "bg-gray-50 rounded-lg shadow-md p-2 text-gray-600 hover:bg-gray-100"
+        "class": "w-full bg-gray-100 rounded-2xl shadow-md p-2 hover:bg-gray-200 transition"
       }, {
         "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
           return [_hoisted_11];
@@ -34728,29 +34829,66 @@ var _hoisted_11 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 
 var _hoisted_12 = {
   key: 1,
-  "class": "mt-2"
+  "class": "mt-1 mb-4 p-2 rounded-2xl shadow-md bg-gray-100"
 };
 var _hoisted_13 = {
-  "class": "text-base text-center"
+  "class": "text-base font-semibold text-gray-500 text-center"
+};
+var _hoisted_14 = {
+  "class": "block m-auto"
+};
+var _hoisted_15 = {
+  "class": "w-full my-3 h-2 bg-gray-200 rounded-full"
+};
+var _hoisted_16 = {
+  id: "card_0"
 };
 
-var _hoisted_14 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
-  "class": "my-5"
+var _hoisted_17 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "my-2 text-sm font-semibold",
+  id: "name_message",
+  style: {
+    "color": "red",
+    "display": "none"
+  }
 }, null, -1
 /* HOISTED */
 );
 
-var _hoisted_15 = {
-  "class": "mt-4"
-};
-var _hoisted_16 = {
-  "class": "mt-4"
-};
-var _hoisted_17 = {
-  "class": "mt-4"
+var _hoisted_18 = {
+  id: "card_1",
+  "class": "hidden"
 };
 
-var _hoisted_18 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+var _hoisted_19 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "my-2 text-sm font-semibold",
+  id: "email_message",
+  style: {
+    "color": "red",
+    "display": "none"
+  }
+}, null, -1
+/* HOISTED */
+);
+
+var _hoisted_20 = {
+  id: "card_2",
+  "class": "hidden"
+};
+
+var _hoisted_21 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "w-full mt-1 text-gray-500 text-right text-xs font-semibold",
+  id: "bio_counter"
+}, "*Máximo: 100 caracteres", -1
+/* HOISTED */
+);
+
+var _hoisted_22 = {
+  id: "card_3",
+  "class": "hidden"
+};
+
+var _hoisted_23 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "w-full"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
   "class": "shadow-md rounded-2xl mt-2 mb-3 p-2 bg-gray-100 dark:bg-gray-700 w-full"
@@ -34766,11 +34904,10 @@ var _hoisted_18 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_19 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("select", {
-  name: "role",
-  id: "role",
-  "class": "w-full border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm",
-  required: ""
+var _hoisted_24 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("select", {
+  name: "atuacao",
+  id: "atuacao",
+  "class": "w-full border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm"
 }, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("option", {
   value: "Executivo",
   selected: ""
@@ -34794,11 +34931,12 @@ var _hoisted_19 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_20 = {
-  "class": "mt-4"
+var _hoisted_25 = {
+  id: "card_4",
+  "class": "hidden"
 };
 
-var _hoisted_21 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_26 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "my-2 text-sm font-semibold",
   id: "phone_message",
   style: {
@@ -34809,68 +34947,45 @@ var _hoisted_21 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_22 = {
-  "class": "flex inline-block"
+var _hoisted_27 = {
+  "class": "mt-1 flex inline-block"
 };
 
-var _hoisted_23 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_28 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "p-3"
 }, "+55", -1
 /* HOISTED */
 );
 
-var _hoisted_24 = {
-  "class": "mt-4"
-};
-var _hoisted_25 = {
-  "class": "grid grid-cols-3"
-};
-var _hoisted_26 = {
-  "class": "mr-2"
-};
-
-var _hoisted_27 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "mt-2 text-sm font-semibold",
-  id: "birthday_day_message",
-  style: {
-    "color": "red",
-    "display": "none"
-  }
-}, null, -1
-/* HOISTED */
-);
-
-var _hoisted_28 = {
-  "class": "mr-2"
-};
-
 var _hoisted_29 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "mt-2 text-sm font-semibold",
-  id: "birthday_month_message",
-  style: {
-    "color": "red",
-    "display": "none"
-  }
+  "class": "w-full mt-1 text-gray-500 text-right text-xs font-semibold",
+  id: "phone_mask"
 }, null, -1
 /* HOISTED */
 );
 
-var _hoisted_30 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "mt-2 text-sm font-semibold",
-  id: "birthday_year_message",
-  style: {
-    "color": "red",
-    "display": "none"
-  }
-}, null, -1
-/* HOISTED */
-);
-
-var _hoisted_31 = {
-  "class": "mt-4"
+var _hoisted_30 = {
+  id: "card_5",
+  "class": "hidden"
 };
 
-var _hoisted_32 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_31 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "my-2 text-sm font-semibold",
+  id: "birthdate_message",
+  style: {
+    "color": "red",
+    "display": "none"
+  }
+}, null, -1
+/* HOISTED */
+);
+
+var _hoisted_32 = {
+  id: "card_6",
+  "class": "hidden"
+};
+
+var _hoisted_33 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "my-2 text-sm font-semibold",
   id: "password_message",
   style: {
@@ -34881,11 +34996,11 @@ var _hoisted_32 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_33 = {
+var _hoisted_34 = {
   "class": "mt-4"
 };
 
-var _hoisted_34 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+var _hoisted_35 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
   "class": "my-2 text-sm font-semibold",
   id: "confirm_password_message",
   style: {
@@ -34896,13 +35011,43 @@ var _hoisted_34 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_35 = {
-  "class": "flex items-center justify-end mt-4"
+var _hoisted_36 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "w-full text-center font-semibold text-gray-500 text-base"
+}, "Voltar", -1
+/* HOISTED */
+);
+
+var _hoisted_37 = [_hoisted_36];
+
+var _hoisted_38 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "w-full text-center font-semibold text-white text-base"
+}, "Próximo", -1
+/* HOISTED */
+);
+
+var _hoisted_39 = [_hoisted_38];
+
+var _hoisted_40 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "font-semibold text-sm"
+}, "Cadastrar", -1
+/* HOISTED */
+);
+
+var _hoisted_41 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
+  "class": "mt-6"
+}, null, -1
+/* HOISTED */
+);
+
+var _hoisted_42 = {
+  "class": "w-full flex items-center mt-3"
 };
 
-var _hoisted_36 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Já tem uma conta? ");
-
-var _hoisted_37 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Cadastrar ");
+var _hoisted_43 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "w-full text-center text-gray-500 font-semibold text-base"
+}, "Já tem uma conta?", -1
+/* HOISTED */
+);
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_Head = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("Head");
@@ -34915,9 +35060,9 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
   var _component_jet_input = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-input");
 
-  var _component_Link = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("Link");
-
   var _component_jet_button = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-button");
+
+  var _component_Link = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("Link");
 
   var _component_jet_authentication_card = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-authentication-card");
 
@@ -34925,13 +35070,15 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     title: "Cadastrar"
   }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_authentication_card, null, {
     logo: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_authentication_card_logo)];
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_authentication_card_logo, {
+        "class": "mt-8"
+      })];
     }),
     "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
       return [_hoisted_1, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_validation_errors, {
         "class": "mb-4"
       }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
-        onSubmit: _cache[10] || (_cache[10] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function () {
+        onSubmit: _cache[9] || (_cache[9] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function () {
           return _ctx.submit && _ctx.submit.apply(_ctx, arguments);
         }, ["prevent"])),
         id: "registerForm",
@@ -34950,196 +35097,174 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       /* TEXT */
       )]), _hoisted_11])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.undefinedLinkMessage != '' ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_12, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_13, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.undefinedLinkMessage), 1
       /* TEXT */
-      ), _hoisted_14])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" NAME FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
-        "for": "name",
-        value: "Nome"
-      }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
-        id: "name",
+      )])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_14, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_15, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+        "class": "h-full text-center text-xs text-white bg-purple-500 rounded-full",
+        style: (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeStyle)({
+          'width': _ctx.current_card_index / 6 * 100 + '%'
+        })
+      }, null, 4
+      /* STYLE */
+      )])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" NAME FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_16, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
+        "for": "nome",
+        value: "Nome",
+        "class": "font-semibold"
+      }), _hoisted_17, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
+        id: "nome",
         type: "text",
         "class": "mt-1 block w-full",
-        modelValue: _ctx.form.nome,
+        modelValue: _ctx.form.nome.value,
         "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
-          return _ctx.form.nome = $event;
+          return _ctx.form.nome.value = $event;
         }),
-        required: "",
         autofocus: "",
-        autocomplete: "name",
+        autocomplete: "nome",
         placeholder: "Não precisa ser o nome completo..."
       }, null, 8
       /* PROPS */
-      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" EMAIL FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_15, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
+      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" EMAIL FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_18, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
         "for": "email",
-        value: "Email"
-      }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
+        value: "Email",
+        "class": "font-semibold"
+      }), _hoisted_19, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
         id: "email",
         type: "email",
         "class": "mt-1 block w-full",
-        modelValue: _ctx.form.email,
+        modelValue: _ctx.form.email.value,
         "onUpdate:modelValue": _cache[1] || (_cache[1] = function ($event) {
-          return _ctx.form.email = $event;
+          return _ctx.form.email.value = $event;
         }),
-        required: "",
         autocomplete: "email",
         placeholder: "Insira um email válido"
       }, null, 8
       /* PROPS */
-      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" BIO FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_16, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
+      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" BIO FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_20, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
         "for": "bio",
-        value: "Biografia"
+        value: "Biografia (Opcional)",
+        "class": "font-semibold"
       }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
         id: "bio",
         type: "text",
         "class": "mt-1 block w-full",
-        modelValue: _ctx.form.bio,
+        modelValue: _ctx.form.bio.value,
         "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
-          return _ctx.form.bio = $event;
+          return _ctx.form.bio.value = $event;
         }),
-        required: "",
         autocomplete: "bio",
         placeholder: "Pode ser qualquer coisa!"
       }, null, 8
       /* PROPS */
-      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" ROLE FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_17, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
-        "for": "role",
-        value: "Com qual papel você mais se identifica?"
-      }), _hoisted_18, _hoisted_19]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PHONE FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_20, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
-        "for": "phone",
-        value: "Seu celular - Apenas os números"
-      }), _hoisted_21, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_22, [_hoisted_23, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PHONE AREA CODE "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
-        id: "phone_area_cod",
+      , ["modelValue"]), _hoisted_21]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" ROLE FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_22, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
+        "for": "atuacao",
+        value: "Com qual papel você mais se identifica?",
+        "class": "font-semibold"
+      }), _hoisted_23, _hoisted_24]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PHONE FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_25, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
+        "for": "numero_celular",
+        value: "Seu celular - Apenas os números",
+        "class": "font-semibold"
+      }), _hoisted_26, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_27, [_hoisted_28, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
         type: "number",
-        "class": "mt-1 ml-2 w-4/12",
-        min: "11",
-        maxlength: "2",
-        modelValue: _ctx.form.cod_area,
+        name: "numero_celular",
+        max: "99999999999",
+        id: "numero_celular",
+        placeholder: "Somente os números",
+        "class": "w-full",
+        modelValue: _ctx.form.numero_celular.value,
         "onUpdate:modelValue": _cache[3] || (_cache[3] = function ($event) {
-          return _ctx.form.cod_area = $event;
-        }),
-        placeholder: "DDD",
-        required: ""
+          return _ctx.form.numero_celular.value = $event;
+        })
       }, null, 8
       /* PROPS */
-      , ["modelValue"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PHONE NUMBER "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
-        id: "phone_number",
-        type: "number",
-        "class": "mt-1 ml-2 block w-full",
-        min: "0",
-        maxlength: "9",
-        modelValue: _ctx.form.numero_celular,
+      , ["modelValue"])]), _hoisted_29]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" BIRTHDAY FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_30, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
+        "for": "data_nascimento",
+        value: "Data do seu nascimento",
+        "class": "font-semibolf"
+      }), _hoisted_31, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
+        type: "date",
+        name: "data_nascimento",
+        id: "data_nascimento",
+        min: "1980-01-01",
+        max: "2010-01-01",
+        "class": "w-full mt-1",
+        modelValue: _ctx.form.data_nascimento.value,
         "onUpdate:modelValue": _cache[4] || (_cache[4] = function ($event) {
-          return _ctx.form.numero_celular = $event;
-        }),
-        placeholder: "Número",
-        required: ""
+          return _ctx.form.data_nascimento.value = $event;
+        })
       }, null, 8
       /* PROPS */
-      , ["modelValue"])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" BIRTHDAY FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_24, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
-        "for": "birthday",
-        value: "Data do seu nascimento"
-      }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_25, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" BIRTHDAY DAY "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_26, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
-        id: "birthday_day",
-        type: "number",
-        min: "1",
-        max: "31",
-        maxlength: "2",
-        "class": "mt-1 block w-full",
-        modelValue: _ctx.form.dia_nascimento,
-        "onUpdate:modelValue": _cache[5] || (_cache[5] = function ($event) {
-          return _ctx.form.dia_nascimento = $event;
-        }),
-        placeholder: "Dia",
-        required: ""
-      }, null, 8
-      /* PROPS */
-      , ["modelValue"]), _hoisted_27]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" BIRTHDAY MONTH "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_28, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
-        id: "birthday_month",
-        type: "number",
-        min: "1",
-        max: "12",
-        maxlength: "2",
-        "class": "mt-1 block w-full",
-        modelValue: _ctx.form.mes_nascimento,
-        "onUpdate:modelValue": _cache[6] || (_cache[6] = function ($event) {
-          return _ctx.form.mes_nascimento = $event;
-        }),
-        placeholder: "Mês",
-        required: ""
-      }, null, 8
-      /* PROPS */
-      , ["modelValue"]), _hoisted_29]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" BIRTHDAY YEAR "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
-        id: "birthday_year",
-        type: "number",
-        min: "1920",
-        max: "2010",
-        maxlength: "4",
-        "class": "mt-1 block w-full",
-        modelValue: _ctx.form.ano_nascimento,
-        "onUpdate:modelValue": _cache[7] || (_cache[7] = function ($event) {
-          return _ctx.form.ano_nascimento = $event;
-        }),
-        placeholder: "Ano",
-        required: ""
-      }, null, 8
-      /* PROPS */
-      , ["modelValue"]), _hoisted_30])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PASSWORD FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_31, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
+      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" PASSWORD FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_32, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
         "for": "password",
         value: "Senha"
-      }), _hoisted_32, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
+      }), _hoisted_33, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
         id: "password",
         type: "password",
         "class": "mt-1 block w-full",
-        modelValue: _ctx.form.password,
-        "onUpdate:modelValue": _cache[8] || (_cache[8] = function ($event) {
-          return _ctx.form.password = $event;
+        modelValue: _ctx.form.password.value,
+        "onUpdate:modelValue": _cache[5] || (_cache[5] = function ($event) {
+          return _ctx.form.password.value = $event;
         }),
-        required: "",
         autocomplete: "new-password"
       }, null, 8
       /* PROPS */
-      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" CONFIRM PASSWORD FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_33, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
+      , ["modelValue"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" CONFIRM PASSWORD FIELD "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_34, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_label, {
         "for": "password_confirmation",
         value: "Confirme a Senha"
-      }), _hoisted_34, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
+      }), _hoisted_35, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input, {
         id: "password_confirmation",
         type: "password",
         "class": "mt-1 block w-full",
-        modelValue: _ctx.form.password_confirmation,
-        "onUpdate:modelValue": _cache[9] || (_cache[9] = function ($event) {
-          return _ctx.form.password_confirmation = $event;
+        modelValue: _ctx.form.password_confirmation.value,
+        "onUpdate:modelValue": _cache[6] || (_cache[6] = function ($event) {
+          return _ctx.form.password_confirmation.value = $event;
         }),
-        required: "",
         autocomplete: "new-password"
       }, null, 8
       /* PROPS */
-      , ["modelValue"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div class=\"mt-4 bg-gray-100 rounded shadow-md p-3\" v-if=\"$page.props.jetstream.hasTermsAndPrivacyPolicyFeature\">\r\n                <jet-label for=\"terms\">\r\n                    <div class=\"flex items-center\">\r\n                        <jet-checkbox name=\"terms\" class=\"bg-transparent\" id=\"terms\" v-model:checked=\"form.terms\" />\r\n\r\n                        <div class=\"ml-2\">\r\n                            Eu concordo com os <a target=\"_blank\" :href=\"route('terms.show')\" class=\"underline text-sm text-gray-600 hover:text-gray-900\">Termos de Serviço</a> e com a <a target=\"_blank\" :href=\"route('policy.show')\" class=\"underline text-sm text-gray-600 hover:text-gray-900\">Política de Privacidade</a>\r\n                        </div>\r\n                    </div>\r\n                </jet-label>\r\n            </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_35, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_Link, {
-        href: _ctx.route('login'),
-        "class": "bg-gray-50 rounded-lg shadow-md p-2 text-sm text-gray-600 hover:bg-gray-100"
-      }, {
-        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-          return [_hoisted_36];
+      , ["modelValue"])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div class=\"mt-4 bg-gray-100 rounded shadow-md p-3\" v-if=\"$page.props.jetstream.hasTermsAndPrivacyPolicyFeature\">\r\n                <jet-label for=\"terms\">\r\n                    <div class=\"flex items-center\">\r\n                        <jet-checkbox name=\"terms\" class=\"bg-transparent\" id=\"terms\" v-model:checked=\"form.terms\" />\r\n\r\n                        <div class=\"ml-2\">\r\n                            Eu concordo com os <a target=\"_blank\" :href=\"route('terms.show')\" class=\"underline text-sm text-gray-600 hover:text-gray-900\">Termos de Serviço</a> e com a <a target=\"_blank\" :href=\"route('policy.show')\" class=\"underline text-sm text-gray-600 hover:text-gray-900\">Política de Privacidade</a>\r\n                        </div>\r\n                    </div>\r\n                </jet-label>\r\n            </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+        "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["w-full flex items-center mt-4", _ctx.current_card_index > 0 ? 'justify-between' : 'justify-end'])
+      }, [_ctx.show_previous_card_button ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+        key: 0,
+        onClick: _cache[7] || (_cache[7] = function ($event) {
+          return _ctx.previousCard();
         }),
-        _: 1
-        /* STABLE */
-
-      }, 8
-      /* PROPS */
-      , ["href"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_button, {
-        "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["ml-4 shadow-md", {
+        "class": "hover:cursor-pointer hover:bg-gray-200 transition rounded-xl shadow-md p-2 px-3 bg-gray-100"
+      }, _hoisted_37)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.show_next_card_button ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+        key: 1,
+        onClick: _cache[8] || (_cache[8] = function ($event) {
+          return _ctx.nextCard();
+        }),
+        "class": "hover:cursor-pointer hover:bg-indigo-600 transition rounded-xl shadow-md p-2 px-3 bg-indigo-500"
+      }, _hoisted_39)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div v-if=\"show_revision\" @click=\"show_revision()\" class=\"hover:cursor-pointer hover:bg-indigo-600 transition rounded-xl shadow-md p-2 px-3 bg-indigo-500\">\r\n                    <p class=\"w-full text-center font-semibold text-white text-base\">Próximo</p>\r\n                </div> "), _ctx.show_submit_button ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_button, {
+        key: 2,
+        "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["ml-4 rounded-xl shadow-md", {
           'opacity-25': _ctx.form.processing
         }]),
         disabled: _ctx.form.processing
       }, {
         "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-          return [_hoisted_37];
+          return [_hoisted_40];
         }),
         _: 1
         /* STABLE */
 
       }, 8
       /* PROPS */
-      , ["class", "disabled"])])], 32
+      , ["class", "disabled"])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)], 2
+      /* CLASS */
+      )], 32
       /* HYDRATE_EVENTS */
-      )];
+      ), _hoisted_41, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_42, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_Link, {
+        href: _ctx.route('login'),
+        "class": "w-full rounded-2xl p-2 hover:bg-gray-200 transition"
+      }, {
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [_hoisted_43];
+        }),
+        _: 1
+        /* STABLE */
+
+      }, 8
+      /* PROPS */
+      , ["href"])])];
     }),
     _: 1
     /* STABLE */
@@ -44076,9 +44201,9 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_authentication_card_logo)];
     }),
     "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_2, "Ficamos muito felizes por ter se cadastrado, " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.auth.user.name) + "!", 1
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_2, "Ficamos muito felizes por ter se cadastrado, " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.user.name) + "!", 1
       /* TEXT */
-      ), _hoisted_3, _hoisted_4, _hoisted_5, _hoisted_6, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_7, [_hoisted_8, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.queueStatus), 1
+      ), _hoisted_3, _hoisted_4, _hoisted_5, _hoisted_6, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_7, [_hoisted_8, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.usersOnQueue), 1
       /* TEXT */
       )]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_9, [_hoisted_10, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("strong", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.queuePosition), 1
       /* TEXT */

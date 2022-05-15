@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Fortify\Rules\Password;
@@ -16,27 +17,23 @@ class RegisterQueueController extends Controller
     // store the user that registered without an invite-link
     public function store(Request $request){
         Validator::make($request->all(), [
-            'nome' => ['required', 'string', 'max:255'],
+            'nome' => ['required', 'string', 'min:3', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'bio' => ['required', 'string', 'max:255'],
-            'atuacao' => ['required', 'string', 'max: 11'],
-            'cod_area' => ['required', 'numeric', 'min:11'],
-            'numero_celular' => ['required', 'numeric', 'max:999999999'],
-            'dia_nascimento' => ['required', 'numeric', 'min:1', 'max:31'],
-            'mes_nascimento' => ['required', 'numeric', 'min:1', 'max:12'],
-            'ano_nascimento' => ['required', 'numeric', 'min:1920', 'max:2010'],
+            'atuacao' => ['required', 'string'],
+            'numero_celular' => ['required', 'numeric', 'max:99999999999'],
+            'data_nascimento' => ['required', 'date'],
             'password' => ['required', 'string', new Password, 'confirmed'],
             'password_confirmation' => ['required', 'string', 'min:8']
             // 'terms' => Jetstream::hasTermsAndPrivacyPolicyFeature() ? ['required', 'accepted'] : '',
         ])->validate();
 
         $user = new User();
-        $user->name = $request->input('nome');
+        $user->name = Str::title($request->input('nome'));
         $user->email = $request->input('email');
         $user->bio = $request->input('bio');
         $user->role = $request->input('atuacao');
-        $user->phone = $request->input('cod_area') . $request->input('numero_celular');
-        $user->birthday = $request->input('ano_nascimento') . "-" . $request->input('mes_nascimento') . "-" .$request->input('dia_nascimento');
+        $user->phone = $request->input('numero_celular');
+        $user->birthday = $request->input('data_nascimento');
         $user->forceFill([
             'password' => Hash::make($request->input('password')),
         ])->save();
@@ -48,6 +45,28 @@ class RegisterQueueController extends Controller
     }
 
     public function getRegisterQueuePage(){
-        return Inertia::render('RegisterQueue');
+        $user = User::select(
+            'id',
+            'name'
+        )->where(
+            'isAllowedToLogin', 0
+        )->orderByDesc(
+            'created_at'
+        )->first();
+
+        $usersOnQueue = User::select('id')->where('isAllowedToLogin', 0)->get();
+        $queuePosition = 0;
+        
+        for($i = 0; $i < $usersOnQueue->count(); $i++){
+            if($usersOnQueue[$i]->id == $user->id){
+                $queuePosition = $i + 1;
+            }
+        }
+
+        return Inertia::render('RegisterQueue', [
+            'user' => $user,
+            'usersOnQueue' => $usersOnQueue->count(),
+            'queuePosition' => $queuePosition
+        ]);
     }
 }
