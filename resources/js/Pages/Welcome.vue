@@ -5,15 +5,19 @@
         <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
             <div class="flex mx-auto pt-8 sm:justify-start sm:pt-0">
                 <div class="w-full pt-4">
-                    <jet-application-logo class="block h-30 w-auto mx-auto" />
-                    <div class="text-center my-3 font-semibold text-2xl" style="color: #FF7247">Suitless</div>
-                    <h1 class="text-center text-gray-300 font-semibold text-sm mr-1">(BETA)</h1>
+                    <jet-application-logo class="block opacity-0 h-30 w-auto mx-auto" id="logo" />
+                    <p class="opacity-0 text-center my-3 font-semibold text-2xl" style="color: #FF7247" id="logo_name">
+                        Suitless
+                    </p>
+                    <h1 class="w-full opacity-0 text-center text-gray-300 font-semibold text-sm mr-1" id="platform_version">(BETA)</h1>
+                    <h1 class="opacity-0 text-center my-3 text-base text-gray-600" id="subtitle">Somente 3 coisas.</h1>
                 </div>
             </div>
-            <h1 class="text-center my-3 text-base text-gray-600">Somente 3 coisas.</h1>
-            <div class="mt-3 mx-4 bg-white overflow-hidden shadow-md rounded-2xl">
-                <div class="grid grid-cols-1">
-                    <div class="p-6">
+            <div class="w-full mt-3 overflow-hidden">
+                <div class="mx-4">
+
+                    <!-- Networking Card -->
+                    <div class="opacity-0 p-4 mb-4 bg-white shadow-md rounded-2xl" id="networking_card">
                         <div class="flex items-center">
                             <div class="w-full text-lg leading-7 font-semibold">
                                 <p class="text-center text-gray-900">Networking</p>
@@ -30,7 +34,8 @@
                         </div>
                     </div>
 
-                    <div class="p-6 border-t border-gray-200">
+                    <!-- Discussion Card -->
+                    <div class="opacity-0 p-4 mb-4 bg-white shadow-md rounded-2xl" id="discussion_card">
                         <div class="flex items-center">
                             <div class="w-full text-lg leading-7 font-semibold">
                                 <p class="text-center text-gray-900">Discussão de ideias</p>
@@ -48,7 +53,8 @@
                         </div>
                     </div>
 
-                    <div class="p-6 border-t border-gray-200">
+                    <!-- Hands on Card -->
+                    <div class="opacity-0 p-4 mb-4 bg-white shadow-md rounded-2xl" id="hands_on_card">
                         <div class="flex items-center">
                             <div class="w-full text-lg leading-7 font-semibold">
                                 <p class="text-center text-gray-900">Mão na massa</p>
@@ -76,20 +82,19 @@
                 </div>
             </div>
 
-            <div v-if="canLogin" class="w-full text-center mx-auto mt-6 mb-12">
-                <div class="grid grid-cols-1">
-                    <Link v-if="$page.props.user" :href="route('home')" class="w-8/12 mx-auto bg-white rounded-lg shadow-md p-2 text-xl text-center text-gray-700 hover:bg-gray-100">
+            <div v-if="canLogin" class="opacity-0 w-full text-center mb-12" id="access_buttons">
+                <div class="mx-3 grid grid-cols-1">
+                    <Link v-if="$page.props.user" :href="route('home')" class="w-full bg-suitless-orange rounded-lg shadow-md p-2 text-xl text-center text-gray-700 hover:bg-gray-100">
                         Acessar
                     </Link>
 
                     <template v-else>
-                        <div class="grid grid-cols-2">
-                            <Link :href="route('login')" class="w-8/12 mx-auto bg-white rounded-lg shadow-md p-2 text-xl text-center text-gray-700 hover:bg-gray-100">
-                                Entrar
+                        <div class="w-full flex items-center justify-between">
+                            <Link v-if="canRegister" :href="route('register')" class="w-8/12 mr-1 bg-gray-200 rounded-2xl p-2 hover:shadow-md transition">
+                                <p class="text-lg font-semibold text-center text-gray-600">Criar conta</p>
                             </Link>
-
-                            <Link v-if="canRegister" :href="route('register')" class="w-8/12 mx-auto bg-white rounded-lg shadow-md p-2 text-xl text-center text-gray-700 hover:bg-gray-100">
-                                Criar conta
+                            <Link :href="route('login')" class="w-8/12 ml-1 bg-suitless-orange rounded-2xl p-2 hover:shadow-md transition">
+                                <p class="text-lg font-semibold text-center text-white">Entrar</p>
                             </Link>
                         </div>
                     </template>
@@ -100,6 +105,10 @@
 </template>
 
 <style scoped>
+    .bg-suitless-orange {
+        background-color: #FF7247
+    }
+    
     .bg-gray-100 {
         background-color: #f7fafc;
         background-color: rgba(247, 250, 252, var(--tw-bg-opacity));
@@ -178,8 +187,51 @@
         props: {
             canLogin: Boolean,
             canRegister: Boolean,
-            laravelVersion: String,
-            phpVersion: String,
+        },
+
+        beforeUnmount(){
+            document.getElementById('logo').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('logo_name').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('platform_version').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('subtitle').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('networking_card').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('discussion_card').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('hands_on_card').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('access_buttons').classList.remove('transform', 'opacity-100', 'duration-1000')
+        },
+
+        mounted(){
+            setTimeout(() => {
+                document.getElementById('logo').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 500)
+
+            setTimeout(() => {
+                document.getElementById('logo_name').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 1500)
+
+            setTimeout(() => {
+                document.getElementById('platform_version').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 2500)
+
+            setTimeout(() => {
+                document.getElementById('subtitle').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 3500)
+
+            setTimeout(() => {
+                document.getElementById('networking_card').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 4500)
+
+            setTimeout(() => {
+                document.getElementById('discussion_card').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 5500)
+            
+            setTimeout(() => {
+                document.getElementById('hands_on_card').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 6500)
+
+            setTimeout(() => {{
+                document.getElementById('access_buttons').classList.add('transform', 'opacity-100', 'duration-1000')
+            }}, 7500)
         }
     })
 </script>

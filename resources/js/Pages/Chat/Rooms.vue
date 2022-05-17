@@ -52,9 +52,9 @@
                                                                     <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                         {{ room.title }}
                                                                     </span>
-                                                                    <span v-if="room.last_message" 
-                                                                        :class="room.notification_counter ? 'font-bold text-indigo-500' : 'text-gray-500'" class="text-sm ml-2">
-                                                                        {{ room.last_message.user_from_name }}: {{ room.last_message.content }}
+                                                                    <span v-if="room.last_message" :class="room.notification_counter ? 'font-bold text-indigo-500' : 'text-gray-500'" class="text-sm ml-2">
+                                                                        {{ room.last_message.type == 1 || room.last_message.type == 2 || room.last_message.type == 3 ? null : room.last_message.user_from_name }} 
+                                                                        {{ room.last_message.content }}
                                                                     </span>
                                                                     <span v-else class="text-sm text-gray-500 ml-2">
                                                                         Novo canal

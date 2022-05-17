@@ -221,7 +221,6 @@
 
         props: {
             roomFound: Object,
-            roomParticipants: Object,
         },
 
         computed: {
@@ -232,6 +231,7 @@
 
         data(){
             return {
+                roomParticipants: this.roomFound.allowed_users,
                 users_in_this_channel: [],
 
                 updateRoomForm: this.$inertia.form({

@@ -1194,6 +1194,10 @@ select {
 	margin-top: 0.75rem;
 	margin-bottom: 0.75rem;
 }
+.mx-4 {
+	margin-left: 1rem;
+	margin-right: 1rem;
+}
 .mx-3 {
 	margin-left: 0.75rem;
 	margin-right: 0.75rem;
@@ -1205,10 +1209,6 @@ select {
 .my-5 {
 	margin-top: 1.25rem;
 	margin-bottom: 1.25rem;
-}
-.mx-4 {
-	margin-left: 1rem;
-	margin-right: 1rem;
 }
 .my-6 {
 	margin-top: 1.5rem;
@@ -1340,6 +1340,9 @@ select {
 }
 .mt-14 {
 	margin-top: 3.5rem;
+}
+.mt-16 {
+	margin-top: 4rem;
 }
 .block {
 	display: block;
@@ -1475,11 +1478,14 @@ select {
 	width: -moz-max-content;
 	width: max-content;
 }
+.w-9 {
+	width: 2.25rem;
+}
 .w-4\/12 {
 	width: 33.333333%;
 }
-.w-9 {
-	width: 2.25rem;
+.w-3\/12 {
+	width: 25%;
 }
 .min-w-0 {
 	min-width: 0px;
@@ -2327,6 +2333,9 @@ select {
 }
 .duration-500 {
 	transition-duration: 500ms;
+}
+.duration-100 {
+	transition-duration: 100ms;
 }
 .ease-in-out {
 	transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);

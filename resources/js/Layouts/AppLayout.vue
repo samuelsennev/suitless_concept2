@@ -181,7 +181,7 @@
             </header>
 
             <!-- Page Content -->
-            <main class="scroll-smooth">
+            <main class="opacity-0 scroll-smooth" id="page_body">
                 <slot></slot>
             </main>
 
@@ -263,5 +263,11 @@
                 return store.state.user;
             }
         },
+
+        mounted(){
+            setTimeout(() => {
+                document.getElementById('page_body').classList.add('transform', 'opacity-100', 'duration-500')
+            }, 100)
+        }
     })
 </script>

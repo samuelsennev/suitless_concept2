@@ -51,9 +51,9 @@
                                         </div>
                                     </div>
                                     <div v-else>
-                                        <div class="mb-4 mx-auto mt-2">
-                                            <p class="text-base text-gray-500 text-center">
-                                                Você ainda não tem novos convites de parceria
+                                        <div class="mb-4 mx-auto">
+                                            <p class="w-full text-center text-gray-400 text-lg">
+                                                Você ainda não tem novos convites de parceria :(
                                             </p>
                                         </div>
                                     </div>

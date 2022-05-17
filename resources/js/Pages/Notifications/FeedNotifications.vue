@@ -6,9 +6,9 @@
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mt-12 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col">
-                                <div class="mx-2 grid grid-cols-1 mt-12">
+                                <div class="mx-2 grid grid-cols-1 mt-20">
                                     <div v-if="notifications.data.length > 0" id="notification_list">
-                                        <div class="w-full flex items-center mt-8">
+                                        <div class="w-full flex items-center">
                                             <p class="font-semibold text-md text-gray-500 mb-2">Suas Notificações</p>
                                         </div>
                                         <div class="w-full" v-for="notification in notifications.data" :key="notification.id">

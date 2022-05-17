@@ -14,12 +14,12 @@
 
         <form @submit.prevent="submit">
             <div>
-                <jet-label for="email" value="Email" />
+                <jet-label for="email" value="Email" class="font-semibold" />
                 <jet-input id="email" type="email" class="mt-1 block w-full" v-model="form.email" required autofocus />
             </div>
 
             <div class="mt-4">
-                <jet-label for="password" value="Senha" />
+                <jet-label for="password" value="Senha" class="font-semibold" />
                 <jet-input id="password" type="password" class="mt-1 block w-full" v-model="form.password" required autocomplete="current-password" />
             </div>
 
@@ -31,7 +31,7 @@
             </div>
 
             <div class="flex items-center justify-end mt-4">
-                <Link :href="route('register')" class="bg-gray-50 rounded-lg shadow-md p-2 font-semibold text-sm text-gray-500 hover:bg-gray-200 transition">
+                <Link :href="route('register')" class="bg-gray-50 rounded-lg shadow-md p-2 px-3 font-semibold text-sm text-gray-500 hover:bg-gray-200 transition">
                     Criar conta
                 </Link>
 
@@ -40,10 +40,10 @@
                 </jet-button>
             </div>
 
-            <hr class="my-4">
+            <hr class="mt-4 mb-3">
 
-            <div class="w-full flex items-center justify-center mb-2">
-                <Link v-if="canResetPassword" :href="route('password.request')" class="w-full bg-gray-100 rounded-2xl shadow-md p-2 hover:bg-gray-200 transition">
+            <div class="w-full flex items-center justify-center">
+                <Link v-if="canResetPassword" :href="route('password.request')" class="w-full rounded-2xl p-2 hover:bg-gray-200 transition">
                     <p class="w-full font-semibold text-gray-500 text-center">Puts, esqueci minha senha...</p>
                 </Link>
             </div>
@@ -92,14 +92,12 @@
 
         methods: {
             submit() {
-                this.form
-                    .transform(data => ({
-                        ... data,
-                        remember: this.form.remember ? 'on' : ''
-                    }))
-                    .post(this.route('login'), {
-                        onFinish: () => this.form.reset('password'),
-                    })
+                this.form.transform(data => ({
+                    ... data,
+                    remember: this.form.remember ? 'on' : ''
+                })).post(this.route('login'), {
+                    onFinish: () => this.form.reset('password'),
+                })
             }
         }
     })

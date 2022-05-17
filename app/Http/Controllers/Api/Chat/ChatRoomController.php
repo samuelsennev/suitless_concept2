@@ -2,12 +2,17 @@
 
 namespace App\Http\Controllers\Api\Chat;
 
+use App\Events\Chat\SendMessage;
+use App\Events\Notification\SendNotifications;
 use App\Http\Controllers\Controller;
 use App\Models\Chat\ChatRoom;
 use App\Models\Chat\ChatRoomAllowedUser;
+use App\Models\Message;
+use App\Models\Notification\ChatNotification;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -107,10 +112,28 @@ class ChatRoomController extends Controller
         
         if($room){
             if($room->allowedUsers){
-                ChatRoomAllowedUser::where('room_key', $roomKey)->delete();
+                $message = Auth::user()->name . " apagou o canal " . $room->title;
+
+                foreach($room->allowedUsers as $user){
+                    if(!$user->id == Auth::user()->id){
+                        $notification = new ChatNotification();
+                        $notification->user_from = Auth::user()->id;
+                        $notification->user_to = $user->id;
+                        $notification->room_key = $room->key;
+                        $notification->content = 'chat deleted';
+                        $notification->save();
+            
+                        $message = explode(' ', Auth::user()->name)[0] . " apagou o canal " . $room->title;
+                        $user_to = User::find($notification->user_to);
+                        $notification_type = 2;
+            
+                        Event::dispatch(new SendNotifications($message, null, $room->key, Auth::user(), $user_to, $notification_type));
+                    }
+                }
             }
 
-            $room->delete();
+            $room->destroyed = 1;
+            $room->save();
 
             return response()->json([
                 'success' => 'room deleted.'
@@ -132,6 +155,28 @@ class ChatRoomController extends Controller
             $allow_room_participant->user_allowed = $user->id;
             $allow_room_participant->save();
 
+            // $message = new Message();
+            // $message->user_from = Auth::user()->id;
+            // $message->room_key = $room->key;
+            // $message->content = "$user->name foi adicionado(a)";
+            // $message->type = 2; // 1: user left - 2: user removed - 3: user added -> this column is nullable
+            // $message->save();
+
+
+            // foreach($room->allowed_users as $user){
+            //     $notification = new ChatNotification();
+            //     $notification->user_from = Auth::user()->id;
+            //     $notification->user_to = $user->id;
+            //     $notification->room_key = $room->key;
+            //     $notification->content = $message->content;
+            //     $notification->save();
+            // }            
+            
+            // broadcast(new SendMessage($message, $room));
+            
+            // $notification_message = explode(' ', Auth::user()->name)[0] . " adicionou você ao canal " . $room->title;
+            // Event::dispatch(new SendNotifications($notification_message, null, null, Auth::user(), $user, 2));
+            
             $allowed_users_updated = $room->allowed_users;
 
             return response()->json([
@@ -145,31 +190,59 @@ class ChatRoomController extends Controller
         ], Response::HTTP_OK);
     }
 
-    public function removeParticipant($roomKey, $userId){
+    public function removeParticipant($roomKey, $userId, $messageContent = null){
         $room = ChatRoom::where('key', $roomKey)->where('user_host', Auth::user()->id)->first();
-        $user = User::where('id', $userId)->first();
+        $user = User::select('id', 'name')->where('id', $userId)->first();
 
         if($room && $user){
-            $participant_allowed = ChatRoomAllowedUser::where(
-                function($query) use ($roomKey, $userId){
-                    $query->where([
-                        'room_key' => $roomKey,
-                        'user_allowed' => $userId,
-                    ]);
-                }
-            )->first();
+            if($user->canJoinRoom($room->key)){
+                ChatRoomAllowedUser::where(
+                    'room_key', $room->key
+                )->where(
+                    'user_allowed', $user->id
+                )->delete();
 
-            if($participant_allowed){
-                $participant_allowed->delete();
+                $message = new Message();
+                $message->user_from = Auth::user()->id;
+                $message->room_key = $room->key;
+
+                if($messageContent){
+                    $message->content = $messageContent;
+                    $message->type = 1;
+                } else {
+                    $message->content = "$user->name foi removido(a)";
+                    $message->type = 2; // 1: user left - 2: user removed - 3: user added -> this column is nullable
+                }
+                
+                $message->save();
+
+                broadcast(new SendMessage($message, $room));
+
+                return response()->json([
+                    'status' => 'updated',
+                ], Response::HTTP_OK);
             }
 
             return response()->json([
-                'status' => 'updated',
+                'error' => 'Esse participante não pertence ao canal'
             ], Response::HTTP_OK);
         }
 
         return response()->json([
             'error' => 'Canal de chat e/ou usuário não existe(em)'
         ], Response::HTTP_OK);
+    }
+
+    // public function removeChatRoomCard($roomKey){
+    //     $room = ChatRoom::where('key', $roomKey)->first();
+    // }
+
+    public function leaveRoomForever($roomKey){
+        $room = ChatRoom::where('key', $roomKey)->first();
+        $me = User::find(Auth::user()->id)->first();
+
+        if($room && $me->canJoinRoom($room->key)){
+            $this->removeParticipant($roomKey, $me->id, 'leaved');
+        }
     }
 }

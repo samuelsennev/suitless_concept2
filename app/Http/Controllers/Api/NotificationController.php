@@ -188,10 +188,6 @@ class NotificationController extends Controller
         $notification = new IdeaNotification();
         $notification->idea_id = $request->idea_id;
         $notification->user_from = $request->user_from;
-
-        /* 
-        Type 1: like
-        **/
         $notification->type = "1";
         $notification->user_to = $request->user_to;
         $notification->readed = 0;
@@ -200,7 +196,6 @@ class NotificationController extends Controller
         $user_to = User::find($request->user_to);
         $message = explode(" ", Auth::user()->name)[0] . " gostaria de participar da sua ideia";
 
-        // $type refers to the type of the notification
         $notification_type = 1;
         Event::dispatch(new SendNotifications($message, null, null, Auth::user(), $user_to, $notification_type));
 

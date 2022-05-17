@@ -20,6 +20,7 @@ class ChatRoom extends Model
         'user_host',
         'title',
         'description',
+        'destroyed',
         'profile_photo_path',
         'updated_at',
     ];
@@ -78,6 +79,7 @@ class ChatRoom extends Model
     public function last_message(){
         $last_message = Message::select(
             'messages.content',
+            'messages.type',
             'users.name as user_from_name'
         )->join(
             'users', 'messages.user_from', '=', 'users.id'

@@ -32,7 +32,7 @@
     <div id="resultsFound">
         <div v-if="Object.entries(searchResults).length === 0">
             <div v-if="lastSearch" class="mb-3 mx-2">
-                <p class="w-full text-gray-600 text-base">Última pesquisa: "{{ lastSearch }}"</p>
+                <p class="w-full text-gray-600 text-base">Última pesquisa: "{{ lastSearch.content }}"</p>
             </div>
             <suitless-message-card :message="'Pesquise por áreas de atuação, nome de alguém, ideias, qualquer coisa! :)'"></suitless-message-card>
         </div>
@@ -226,7 +226,7 @@
 
             // If the search component is in chatRoomInfo
             isRoomParticipant(participantId){
-                if(Object.values(this.roomParticipantsLoaded).find((user) => user.id == participantId)){
+                if(this.roomParticipantsLoaded && Object.values(this.roomParticipantsLoaded).find((user) => user.id == participantId)){
                     return true
                 }
 
