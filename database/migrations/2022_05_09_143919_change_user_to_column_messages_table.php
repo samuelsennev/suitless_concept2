@@ -14,9 +14,11 @@ return new class extends Migration
     public function up()
     {
         Schema::table('messages', function (Blueprint $table) {
-            $table->dropForeign('user_to');
+            $table->dropForeign('messages_user_to_foreign');
             $table->renameColumn('user_to', 'room_key');
-            $table->foreign('room_key')->references('key')->on('chat_rooms')->onDelete('cascade');
+
+            // $table->foreignId('user_id')->constrained('users');
+
         });
     }
 
@@ -27,9 +29,9 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('column_messages', function (Blueprint $table) {
-            $table->dropForeign('room_key');
-            $table->renameColumn('room_key', 'user_to');
+        Schema::table('messages', function (Blueprint $table) {
+            $table->dropForeign('messages_room_id_foreign');
+            $table->renameColumn('room_id', 'user_to');
             $table->foreign('user_to')->references('id')->on('users')->onDelete('cascade');
         });
     }

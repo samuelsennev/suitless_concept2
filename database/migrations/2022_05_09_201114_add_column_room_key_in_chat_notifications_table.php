@@ -15,7 +15,6 @@ return new class extends Migration
     {
         Schema::table('chat_notifications', function (Blueprint $table) {
             $table->unsignedBigInteger('room_key')->after('user_to');
-            $table->foreign('room_key')->references('key')->on('chat_room')->onDelete('cascade');
         });
     }
 

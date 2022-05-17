@@ -84,32 +84,11 @@ class ChatRoomController extends Controller
         return response()->json([
             'errors' => 'Esse canal não existe ou você não tem permissão para alterá-lo!'
         ], Response::HTTP_OK);
-
-        // $room = new ChatRoom();
-        // $room->key = time();
-        // $room->user_host = Auth::user()->id;
-        // $room->title = $request->room_title;
-        // $room->description = $request->room_description;
-        // $room->save();
-
-        // if(count($request->room_participants) > 0){
-        //     foreach($request->room_participants as $room_participant){
-        //         $allow_room_participan = new ChatRoomAllowedUser();
-        //         $allow_room_participan->room_key = $room->key;
-        //         $allow_room_participan->user_allowed = $room_participant;
-        //         $allow_room_participan->save();
-        //     }
-        // }
-
-        // return response()->json([
-        //     'status' => 'stored',
-        //     'chatRoomKey' => $room->key,
-        // ], Response::HTTP_OK);
     }
 
     public function destroyChatRoom($roomKey){
         $room = ChatRoom::where('key', $roomKey)->where('user_host', Auth::user()->id)->first();
-        
+
         if($room){
             if($room->allowedUsers){
                 $message = Auth::user()->name . " apagou o canal " . $room->title;
@@ -122,11 +101,11 @@ class ChatRoomController extends Controller
                         $notification->room_key = $room->key;
                         $notification->content = 'chat deleted';
                         $notification->save();
-            
+
                         $message = explode(' ', Auth::user()->name)[0] . " apagou o canal " . $room->title;
                         $user_to = User::find($notification->user_to);
                         $notification_type = 2;
-            
+
                         Event::dispatch(new SendNotifications($message, null, $room->key, Auth::user(), $user_to, $notification_type));
                     }
                 }
@@ -162,7 +141,6 @@ class ChatRoomController extends Controller
             // $message->type = 2; // 1: user left - 2: user removed - 3: user added -> this column is nullable
             // $message->save();
 
-
             // foreach($room->allowed_users as $user){
             //     $notification = new ChatNotification();
             //     $notification->user_from = Auth::user()->id;
@@ -170,13 +148,13 @@ class ChatRoomController extends Controller
             //     $notification->room_key = $room->key;
             //     $notification->content = $message->content;
             //     $notification->save();
-            // }            
-            
+            // }
+
             // broadcast(new SendMessage($message, $room));
-            
+
             // $notification_message = explode(' ', Auth::user()->name)[0] . " adicionou você ao canal " . $room->title;
             // Event::dispatch(new SendNotifications($notification_message, null, null, Auth::user(), $user, 2));
-            
+
             $allowed_users_updated = $room->allowed_users;
 
             return response()->json([
@@ -213,7 +191,7 @@ class ChatRoomController extends Controller
                     $message->content = "$user->name foi removido(a)";
                     $message->type = 2; // 1: user left - 2: user removed - 3: user added -> this column is nullable
                 }
-                
+
                 $message->save();
 
                 broadcast(new SendMessage($message, $room));

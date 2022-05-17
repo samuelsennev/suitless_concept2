@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('chat_rooms', function (Blueprint $table) {
-            $table->integer('destroyed', false)->after('description');
+            $table->integer('destroyed', false)->after('description')->default(0);
         });
     }
 

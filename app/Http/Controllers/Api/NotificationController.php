@@ -6,7 +6,6 @@ use App\Events\Notification\SendNotifications;
 use Illuminate\Support\Facades\Event;
 use App\Http\Controllers\Controller;
 use App\Models\Chat\ChatRoom;
-use App\Models\Notification;
 use App\Models\Partnership;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -34,18 +33,18 @@ class NotificationController extends Controller
                     $notification->room_key = $request->room_key;
                     $notification->content = $room->title;
                     $notification->save();
-                    
+
                     if(strlen($room->last_message->content) > 30){
-                        $chat_message = str_split($room->last_message->content, 10)[0] . "..."; 
+                        $chat_message = str_split($room->last_message->content, 10)[0] . "...";
                     } else {
                         $chat_message = $room->last_message->content;
                     }
-        
+
                     $message = $notification->content;
                     $user_from = User::find($notification->user_from);
                     $user_to = User::find($notification->user_to);
                     $notification_type = 2;
-        
+
                     Event::dispatch(new SendNotifications($message, $chat_message, $room->key, $user_from, $user_to, $notification_type));
                 }
 
