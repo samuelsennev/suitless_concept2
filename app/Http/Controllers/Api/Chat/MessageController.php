@@ -68,7 +68,7 @@ class MessageController extends Controller
 
         $room = ChatRoom::where('key', $request->room_key)->first();
 
-        if($room){
+        if($room && $room->destroyed == 0){
             $message = new Message();
             $message->user_from = Auth::user()->id;
             $message->room_key = $request->room_key;
@@ -83,7 +83,7 @@ class MessageController extends Controller
         }
 
         return response()->json([
-            'error' => 'Esse canal não existe...'
+            'error' => 'Esse canal não existe ou ele foi excluído...'
         ], Response::HTTP_OK);
     }
 

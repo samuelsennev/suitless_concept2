@@ -7,14 +7,24 @@
                         <!-- Chat box -->
                         <div class="mt-20 pt-1 md:pt-4 lg:pt-4 mx-3 my-3" id="chat_room_message_box">
                             <div class="w-full p-3 bg-white shadow-md rounded-t-2xl border-b border-gray-100 w-full">
-                                <button @click="exitRoom()" class="bg-gray-200 mb-3 p-1 rounded-full flex items-center">
-                                    <div class="flex inline-flex items-center">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                                        </svg>
-                                    </div>
-                                </button>
-                                <p id="isUserActiveOnChatPage"></p>
+                                <div class="flex items-center justify-between">
+                                    <button @click="exitRoom()" class="bg-gray-200 mb-3 p-1 rounded-full flex items-center">
+                                        <div class="flex inline-flex items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                                            </svg>
+                                        </div>
+                                    </button>
+                                    <button v-if="roomFound.destroyed != 0" @click="hideRoomForever()" class="mb-3 flex items-center text-red-500 font-semibold hover:underline">
+                                        <div class="flex inline-flex items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                            <p class="ml-1">Apagar canal</p>
+                                        </div>
+                                    </button>
+                                </div>
+                                <!-- <p id="isUserActiveOnChatPage"></p> -->
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center">
                                         <img :src="this.roomFound.profile_photo_url" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
@@ -69,29 +79,41 @@
                                 </div>
                             </div>
                             <div class="w-full shadow-md border-t border-gray-100 bg-white p-3 rounded-b-2xl">
-                                <div v-if="error.message" class="mb-2 rounded-2xl container flex items-center bg-red-500 text-white text-sm font-bold px-4 py-2 relative" role="alert">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    <p>{{ error.message }}</p>
-                                    <button @click="error.message = null" class="absolute top-0 bottom-0 right-0 px-4 items-center">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
-                                            <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
-                                            </path>
+                                <div v-if="roomFound.destroyed != 1">
+                                    <div v-if="error.message" class="mb-2 rounded-2xl container flex items-center bg-red-500 text-white text-sm font-bold px-4 py-2 relative" role="alert">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                         </svg>
-                                    </button>
-                                </div>
-                                <form v-on:submit.prevent="sendMessage">
-                                    <div class="flex overflow-hidden">
-                                        <input v-model="message" type="text" class="flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-transparent focus:border-transparent focus:ring-0 rounded-md">
-                                        <button type="submit" class="px-6 rounded-md bg-indigo-500 hover:bg-indigo-600 text-white py-2">
-                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        <p>{{ error.message }}</p>
+                                        <button @click="error.message = null" class="absolute top-0 bottom-0 right-0 px-4 items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                                <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                                </path>
                                             </svg>
                                         </button>
                                     </div>
-                                </form>
+                                    <form v-on:submit.prevent="sendMessage">
+                                        <div class="flex overflow-hidden">
+                                            <input v-model="message" type="text" class="flex-1 px-4 ml-0 mr-2 py-2 bg-gray-200 text-sm border-transparent focus:border-transparent focus:ring-0 rounded-md">
+                                            <button type="submit" class="px-6 rounded-md bg-indigo-500 hover:bg-indigo-600 text-white py-2">
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div v-else>
+                                    <div class="w-full flex flex-col">
+                                        <div class="w-auto mx-auto">
+                                            <p class="w-full bg-gray-100 p-2 px-3 rounded-xl text-center text-lg text-red-500 font-semibold">Esse canal foi excluído</p>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+                        </div>
+                        <div v-if="removed_user_message.status" :class="removed_user_message.classValue">
+                            <p class="w-full mt-3 text-center text-gray-400 text-lg transform opacity-100 duration-700">{{ removed_user_message.message }}</p>
                         </div>
                     </div>
                 </div>
@@ -133,6 +155,12 @@
                 error: {
                     message: ""
                 },
+
+                removed_user_message: {
+                    status: false,
+                    classValue: ['mt-20', 'pt-1', 'md:pt-4', 'lg:pt-4', 'mx-3', 'my-3'],
+                    message: ''
+                }
             }
         },
         
@@ -218,12 +246,52 @@
                     'user_from': this.$page.props.user.id,
                     'user_to': this.offline_users,
                     'room_key': this.roomFound.key,
-                    'content': `Você tem uma nova mensagem no canal ${this.roomFound.title}`
+                })
+            },
+
+            hideRoomForever(){
+                axios.post(route('api.hideRoomForever', this.roomFound.key)).then(response => {
+                    if(!response.data.error){
+                        document.getElementById('chat_room_message_box').classList.add('transform', 'opacity-0', 'duration-500')
+
+                        setTimeout(() => {
+                            document.getElementById('chat_room_message_box').classList.remove('transform', 'opacity-0', 'duration-500')
+                            document.getElementById('chat_room_message_box').classList.add('hidden')
+
+                            this.removed_user_message.status = true
+                            this.removed_user_message.message = 'Canal removido!'
+
+                            setTimeout(() => {
+                                return this.exitRoom()
+                            }, 1000)
+                        }, 500)
+                    } else {
+                        document.getElementById('chat_room_message_box').classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
+
+                        setTimeout(() => {
+                            document.getElementById('chat_room_message_box').classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+                            document.getElementById('chat_room_message_box').classList.add('hidden')
+
+                            this.removed_user_message.status = true
+                            this.removed_user_message.message = response.data.error
+
+                            setTimeout(() => {
+                                this.removed_user_message.classValue.push('transform', 'translate-x-full', 'transition', 'duration-300')
+
+                                setTimeout(() => {
+                                    this.removed_user_message.status = false
+                                    this.removed_user_message.message = ''
+                                    this.removed_user_message.classValue.splice(6, 4)
+                                    document.getElementById('chat_room_message_box').classList.remove('hidden', 'transform', 'translate-x-full', 'transition', 'duration-300')
+                                }, 300)
+                            }, 1300)
+                        }, 300)
+                    }
                 })
             },
             
             exitRoom: function(){
-                Inertia.get(route('web.chatRoomsPage'))
+                return Inertia.get(route('web.chatRoomsPage'))
             },
         },
 
@@ -269,7 +337,7 @@
                     this.offline_users.push(user.id)
                 }
             })
-            
+
             .listen('.SendMessage', (e) => {
                 this.messages.push(e.message)
                 
@@ -277,10 +345,35 @@
                     this.scrollToBottom()
                 }, 1)
             })
+
+            .listen('.RemovedUser', (e) => {
+                if(e.user_removed.id == this.$page.props.user.id){
+                    document.getElementById('chat_room_message_box').classList.add('transform', 'opacity-0', 'duration-1000')
+
+                    setTimeout(() => {
+                        document.getElementById('chat_room_message_box').classList.remove('transform', 'opacity-0', 'duration-1000')
+                        document.getElementById('chat_room_message_box').classList.add('hidden')
+
+                        this.removed_user_message.status = true
+                        this.removed_user_message.message = 'O administrador removeu você do canal...'
+
+                        setTimeout(() => {
+                            return this.exitRoom()
+                        }, 1500)
+                    }, 1000)
+                } else {
+                    this.messages.push(e.message)
+
+                    setTimeout(() => {
+                        this.scrollToBottom()
+                    }, 1)
+                }
+            })
         },
 
         beforeUnmount(){
             Echo.leave(`chat.room.${this.roomFound.key}`)
+            Echo.private(`notification.channel.user.${this.$page.props.user.id}`)
         },
     })
 </script>

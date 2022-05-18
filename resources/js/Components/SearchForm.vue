@@ -151,8 +151,8 @@
         props: {
             last_search: { type: String },
             content_type: { type: Number }, // [1] for only users / [2] for only ideas / [3] for both
-            isInChatRoom: { type: Boolean }, // if the search component is in chatRoomInfo
-            roomParticipants: { type: Object } // if the search component is in chatRoomInfo
+            isInChatRoom: { type: Boolean },
+            roomParticipants: { type: Object } // if the search component is in chatRoomInfo, collect room's participants
         },
 
         data() {
@@ -236,6 +236,14 @@
             addUserToChatRoom(roomKey, user){
                 axios.post(route('api.addParticipant', {roomKey: roomKey, userId: user.id})).then(response => {
                     if(response.data.status == 'stored'){
+                        axios.post(route('api.storeChatNotification'), {
+                            'user_from': this.$page.props.user.id,
+                            'user_to': user.id,
+                            'room_key': roomKey,
+                            'isFromAddUserMethod': true,
+                            'content': `${user.name} foi adicionado(a)`
+                        })
+
                         return this.roomParticipantsLoaded = response.data.allowed_users_updated
                     }
                 })

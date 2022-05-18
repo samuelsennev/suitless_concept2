@@ -44,7 +44,8 @@
                                             </p>
                                             <div v-for="room in roomsLoaded.data" :key="room.key" class="mx-2 mb-4">
                                                 <div @click="goToRoomPage(room.key)" class="w-full text-md text-black">
-                                                    <div class="p-3 shadow-md rounded-2xl bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
+                                                    <div :class="room.destroyed == 0 ? 'shadow-md bg-white hover:bg-gray-200' : 'bg-gray-200 hover:bg-gray-300'" 
+                                                    class="p-3 rounded-2xl w-full hover:cursor-pointer hover:bg-gray-200">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">
                                                                 <img :src="room.profile_photo_url" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
@@ -61,9 +62,14 @@
                                                                     </span>
                                                                 </div>
                                                             </div>
-                                                            <div class="justify-end mr-1 relative items-center">
+                                                            <div v-if="room.destroyed != 1" class="justify-end mr-1 relative items-center">
                                                                 <div v-if="room.notification_counter > 0" class="absolute z-10 shadow-lg w-6 h-6 bg-red-500 rounded-full" style="bottom: 18px; left: -3px">
                                                                     <p class="w-full text-center text-white text-base font-semibold">{{ room.notification_counter }}</p>
+                                                                </div>
+                                                            </div>
+                                                            <div v-else class="justify-end mr-1 relative items-center">
+                                                                <div class="flex items-center justify-between">
+                                                                    <p class="w-full text-center text-gray-500 text-sm">(Excluído)</p>
                                                                 </div>
                                                             </div>
                                                         </div>

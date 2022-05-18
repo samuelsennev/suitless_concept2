@@ -9,7 +9,7 @@
                                 <div class="grid grid-cols-1">
                                     <p class="w-full text-center text-gray-500 font-semibold text-xl mt-4" id="main_title">Novo Canal</p>
 
-                                    <form v-on:submit.prevent="storeRoom" v-if="main_chat_room_div" class="w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4" id="new_chat_room">
+                                    <div class="w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4" id="new_chat_room">
                                         <div class="w-full" id="chat_room_title">
                                             <input 
                                                 id="room_title"
@@ -38,12 +38,10 @@
                                             <p class="w-full px-2 text-right text-gray-500 font-bold text-xs" id="description_character_counter">*Máximo: 100 caracteres</p>
                                         </div>
 
-                                        <!-- <hr class="my-4"> -->
-
                                         <p class="mt-4 w-full text-gray-500">Participantes:</p>
                                         <div class="grid grid-cols-1">
                                             <div v-if="newChatRoomForm.room_participants.length > 0">
-                                                <div v-for="user in newChatRoomForm.room_participants" :key="user.id" 
+                                                <div v-for="user in participants()" :key="user.id" 
                                                 class="w-full flex items-center justify-between">
                                                     <div class="w-full mt-2 p-3 bg-gray-100 rounded-2xl flex items-center justify-between">
                                                         <div class="flex items-center">
@@ -66,7 +64,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <button @click="removeUser(user)">
+                                                    <button @click="removeUser(user.id)">
                                                         <svg xmlns="http://www.w3.org/2000/svg" class="mx-2 h-6 w-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                                                         </svg>
@@ -79,18 +77,18 @@
                                         </div>
                                         <div class="mx-2">
                                             <div @click="showUsers()" class="w-full mt-4 p-2 hover:bg-gray-200 hover:cursor-pointer rounded-2xl">
-                                                <p class="w-full text-center">Selecionar</p>
+                                                <p class="w-full text-center font-semibold text-indigo-500">Selecionar Participantes</p>
                                             </div>
                                         </div>
 
                                         <div v-if="show_store_button">
                                             <hr class="my-3">
-                                            <button type="submit" class="w-full p-2 bg-indigo-500 rounded-xl text-white hover:bg-indigo-400">Criar Canal</button>
+                                            <button @click="storeRoom()" class="w-full p-2 bg-indigo-500 rounded-xl text-white hover:bg-indigo-400">Criar Canal</button>
                                         </div>
-                                    </form>
+                                    </div>
 
                                     <!-- Select Chat Room Participants -->
-                                    <div v-if="show_participants_div" class="w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4" id="new_chat_room_participants">
+                                    <div class="hidden w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4" id="new_chat_room_participants">
                                         <div class="w-full flex items-center justify-start mb-4">
                                             <button @click="back()" class="bg-gray-200 p-1 rounded-full">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 text-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -99,8 +97,8 @@
                                             </button>
                                         </div>
 
-                                        <!-- <form class="p-2 text-md" v-on:submit.prevent="searchUser">
-                                            <p v-if="searchUserMessage.error" class="mb-3 my-auto text-center font-semibold rounded-full text-red-600"> {{ searchUserMessage.error }} </p>
+                                        <form class="mb-2 text-md" v-on:submit.prevent="searchUser()">
+                                            <p v-if="searchUserForm.error" class="mb-3 my-auto text-center font-semibold rounded-full text-red-600"> {{ searchUserForm.error }} </p>
                                             <div class="mt-2 w-full inline-flex rounded-full mr-2">
                                                 <div class="bg-gray-200 rounded-l-full">
                                                     <div class="py-2 px-2">
@@ -110,7 +108,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="w-full rounded-r-full bg-gray-200 flex items-center">
-                                                    <input class="w-10/12 border-transparent focus:border-transparent focus:ring-0 rounded-r-full bg-gray-200" type="text" name="search_user" id="search_user" placeholder="Pesquisar conversas" required>
+                                                    <input class="w-10/12 border-transparent focus:border-transparent focus:ring-0 rounded-r-full bg-gray-200" type="text" name="search_user" id="search_user" v-model="searchUserForm.search_content" placeholder="Pesquisar conversas" required>
                                                     <button type="submit" class="w-2/12 h-full rounded-r-full hover:cursor-pointer">
                                                         <svg class="stroke-cyan-500 w-6 h-6 float-right mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -118,36 +116,41 @@
                                                     </button>
                                                 </div>
                                             </div>
-                                        </form> -->
+                                        </form>
 
-                                        <button v-for="user in usersLoaded.data" :key="user.id" @click="addUser(user)" class="w-full text-left">
-                                            <div :class="newChatRoomForm.room_participants.indexOf(user) > - 1 ? 
-                                                'bg-indigo-200 hover:bg-indigo-100' 
-                                                : 'bg-gray-100 hover:bg-gray-200'"
-                                                class="flex items-center p-2 rounded-2xl shadow-xs mb-3 hover:cursor-pointer">
-                                                <div class="w-full flex items-center justify-between">
-                                                    <div class="flex items-center">
-                                                        <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
-                                                        <span v-if="isUserOnline(user)" class="w-4 h-4 rounded-full bg-green-400 absolute z-10 ml-8 mt-9 border-2 border-white"></span>
-                                                        <div class="flex flex-col">
-                                                            <span class="text-base font-semibold ml-2">
-                                                                {{ user.name }}
-                                                            </span> 
-                                                            <span class="text-sm text-gray-500 ml-2">
-                                                                {{ user.bio }}
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                    <div v-if="user.role != null">
+                                        <div v-if="resultsFound.data">
+                                            <button v-for="user in resultsFound.data" :key="user" @click="addUser(user.id)" class="w-full text-left">
+                                                <div :class="newChatRoomForm.room_participants.indexOf(user.id) > - 1 ? 
+                                                    'bg-indigo-200 hover:bg-indigo-100' 
+                                                    : 'bg-gray-100 hover:bg-gray-200'"
+                                                    class="flex items-center p-2 rounded-2xl shadow-xs mb-3 hover:cursor-pointer">
+                                                    <div class="w-full flex items-center justify-between">
                                                         <div class="flex items-center">
-                                                            <span class="bg-white text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
-                                                                {{ user.role }}
-                                                            </span>
+                                                            <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
+                                                            <span v-if="isUserOnline(user)" class="w-4 h-4 rounded-full bg-green-400 absolute z-10 ml-8 mt-9 border-2 border-white"></span>
+                                                            <div class="flex flex-col">
+                                                                <span class="text-base font-semibold ml-2">
+                                                                    {{ user.name }}
+                                                                </span> 
+                                                                <span class="text-sm text-gray-500 ml-2">
+                                                                    {{ user.bio }}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                        <div v-if="user.role != null">
+                                                            <div class="flex items-center">
+                                                                <span class="bg-white text-sm text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
+                                                                    {{ user.role }}
+                                                                </span>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        </button>
+                                            </button>
+                                        </div>
+                                        <div v-else>
+                                            pesquise alguém
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -180,16 +183,8 @@
             JetInputError,
         },
 
-        props: {
-            users: Object
-        },
-
         data() {
             return {
-                usersLoaded: this.users,
-
-                show_participants_div: false,
-                main_chat_room_div: true,
                 show_store_button: false,
 
                 newChatRoomForm: this.$inertia.form({
@@ -199,6 +194,13 @@
                     photo: null,
                     errors: []
                 }),
+
+                searchUserForm: this.$inertia.form({
+                    method: '_POST',
+                    search_content: ''
+                }),
+
+                resultsFound: [],
 
                 photoPreview: null,
             }
@@ -254,28 +256,32 @@
             showUsers(){
                 var new_chat_room_div = document.getElementById('new_chat_room')
                 var main_title = document.getElementById('main_title')
+                var participants_div = document.getElementById('new_chat_room_participants')
 
                 new_chat_room_div.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
 
                 main_title.textContent = 'Escolha quem participará desse canal'
                 setTimeout(() => {
                     new_chat_room_div.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+                    new_chat_room_div.classList.add('hidden')
                     
-                    this.main_chat_room_div = false
-                    this.show_participants_div = true
+                    participants_div.classList.remove('hidden')
                 }, 300)
             },
 
             back(){
+                var new_chat_room_div = document.getElementById('new_chat_room')
                 var main_title = document.getElementById('main_title')
-                var new_chat_room_participants_div = document.getElementById('new_chat_room_participants')
+                var participants_div = document.getElementById('new_chat_room_participants')
 
-                new_chat_room_participants_div.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
+                participants_div.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
 
                 main_title.textContent = 'Novo Canal'
                 setTimeout(() => {
-                    this.main_chat_room_div = true
-                    this.show_participants_div = false
+                    participants_div.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
+                    participants_div.classList.add('hidden')
+                    
+                    new_chat_room_div.classList.remove('hidden')
                 }, 300)
             },
 
@@ -286,8 +292,17 @@
                 return now - last_seen <= (7 * 60) * 1000  ? true : false
             },
 
-            addUser(user){
-                var index = this.newChatRoomForm.room_participants.indexOf(user)
+            searchUser(){
+                axios.post(route('api.search'), {
+                    busca: this.searchUserForm.search_content,
+                    content_type: 1
+                }).then(response => {
+                    this.resultsFound = response.data.results.users
+                })
+            },
+
+            addUser(userId){
+                var index = this.newChatRoomForm.room_participants.indexOf(userId)
                 
                 if(index > - 1){
                     this.newChatRoomForm.room_participants.splice(index, 1)
@@ -295,11 +310,11 @@
                     return
                 }
 
-                return this.newChatRoomForm.room_participants.push(user)
+                return this.newChatRoomForm.room_participants.push(userId)
             },
 
-            removeUser(user){
-                var index = this.newChatRoomForm.room_participants.indexOf(user)
+            removeUser(userId){
+                var index = this.newChatRoomForm.room_participants.indexOf(userId)
                 
                 if(index > - 1){
                     this.newChatRoomForm.room_participants.splice(index, 1)
@@ -310,21 +325,44 @@
                 this.newChatRoomForm.error = 'Esse usuário não está na lista de participantes...'
             },
 
-            storeRoom(){
-                var chat_room_participants = []
+            participants(){
+                var room_participants = []
+                Object.values(this.newChatRoomForm.room_participants).forEach(participant_id => {
+                    room_participants.push(this.resultsFound.data.find(user => user.id == participant_id))
+                })
 
-                Object.values(this.newChatRoomForm.room_participants).forEach(user => {
-                    chat_room_participants.push(user.id)
+                return room_participants
+            },
+
+            storeRoom(){
+                var participants = []
+                participants.push(this.$page.props.user.id)
+
+                Object.values(this.newChatRoomForm.room_participants).forEach(participant_id => {
+                    participants.push(participant_id)
                 })
 
                 axios.post(route('api.storeChatRoom'), {
                     room_title: this.newChatRoomForm.room_title,
                     room_description: this.newChatRoomForm.room_description,
-                    room_participants: chat_room_participants,
+                    room_participants: participants,
                 }).then(response => {
                     if(response.data.errors){
                         return this.newChatRoomForm.errors = response.data.errors
                     }
+
+                    var index = participants.indexOf(this.$page.props.user.id)
+
+                    if(index > - 1){
+                        participants.splice(index, 1)
+                    }
+
+                    axios.post(route('api.storeChatNotification'), {
+                        'user_from': this.$page.props.user.id,
+                        'user_to': participants,
+                        'room_key': response.data.chatRoomKey,
+                        'content': `${this.$page.props.user.name} acabou de adicionar você à um canal`,
+                    })
 
                     return Inertia.get(route('web.chatRoom', response.data.chatRoomKey))
                 })
@@ -333,50 +371,29 @@
 
         mounted(){
             // Form Listener
-            var title_text_counter = document.getElementById('title_character_counter')
-            var description_text_counter = document.getElementById('description_character_counter')
-
-            document.getElementById('new_chat_room').addEventListener('input', (e) => {
+            document.getElementById('room_title').addEventListener('input', (e) => {
                 var title_counter = document.getElementById('room_title').value.length
+                var title_text_counter = document.getElementById('title_character_counter')
+
+                // just to activate the submit button
                 var description_counter = document.getElementById('room_description').value.length
 
-                if(e.target.getAttribute('id') == 'room_title'){
-                    title_text_counter.textContent = `${title_counter}`
+                title_text_counter.textContent = `${title_counter}`
 
-                    if(title_counter > 25){
-                        if(title_text_counter.classList.contains('text-gray-500')){
-                            title_text_counter.classList.replace('text-gray-500', 'text-red-400')
-                        }
-                    } else if(title_counter <= 25 && title_counter > 0) {
-                        if(title_text_counter.classList.contains('text-red-400')){
-                            title_text_counter.classList.replace('text-red-400', 'text-gray-500')
-                        }
-                    } else {
-                        if(title_text_counter.classList.contains('text-red-400')){
-                            title_text_counter.classList.replace('text-red-400', 'text-gray-500')
-                        }
-
-                        title_text_counter.textContent = '*Máximo: 25 caracteres.'
+                if(title_counter > 25){
+                    if(title_text_counter.classList.contains('text-gray-500')){
+                        title_text_counter.classList.replace('text-gray-500', 'text-red-400')
                     }
-                }
-
-                if(e.target.getAttribute('id') == 'room_description'){
-                    description_text_counter.textContent = `${description_counter}`
-
-                    if(description_counter > 25){
-                        if(description_text_counter.classList.contains('text-gray-500')){
-                            description_text_counter.classList.replace('text-gray-500', 'text-red-400')
-                        }
-                    } else if(description_counter <= 25 && description_counter > 0) {
-                        if(description_text_counter.classList.contains('text-red-400')){
-                            description_text_counter.classList.replace('text-red-400', 'text-gray-500')
-                        }
-                    } else {
-                        if(description_text_counter.classList.contains('text-red-400')){
-                            description_text_counter.classList.replace('text-red-400', 'text-gray-500')
-                        }
-                        description_text_counter.textContent = '*Máximo: 100 caracteres.'
+                } else if(title_counter <= 25 && title_counter > 0) {
+                    if(title_text_counter.classList.contains('text-red-400')){
+                        title_text_counter.classList.replace('text-red-400', 'text-gray-500')
                     }
+                } else {
+                    if(title_text_counter.classList.contains('text-red-400')){
+                        title_text_counter.classList.replace('text-red-400', 'text-gray-500')
+                    }
+
+                    title_text_counter.textContent = '*Máximo: 25 caracteres.'
                 }
 
                 if((title_counter > 0 && title_counter <= 25) && (description_counter > 0 && description_counter <= 100)){
@@ -385,6 +402,44 @@
                     this.show_store_button = false
                 }
             })
+
+            document.getElementById('room_description').addEventListener('input', (e) => {
+                var description_counter = document.getElementById('room_description').value.length
+                var description_text_counter = document.getElementById('description_character_counter')
+
+                // just to activate the submit button
+                var title_counter = document.getElementById('room_title').value.length
+
+                description_text_counter.textContent = `${description_counter}`
+
+                if(description_counter > 25){
+                    if(description_text_counter.classList.contains('text-gray-500')){
+                        description_text_counter.classList.replace('text-gray-500', 'text-red-400')
+                    }
+                } else if(description_counter <= 25 && description_counter > 0) {
+                    if(description_text_counter.classList.contains('text-red-400')){
+                        description_text_counter.classList.replace('text-red-400', 'text-gray-500')
+                    }
+                } else {
+                    if(description_text_counter.classList.contains('text-red-400')){
+                        description_text_counter.classList.replace('text-red-400', 'text-gray-500')
+                    }
+                    description_text_counter.textContent = '*Máximo: 100 caracteres.'
+                }
+
+                if((title_counter > 0 && title_counter <= 25) && (description_counter > 0 && description_counter <= 100)){
+                    this.show_store_button = true
+                } else {
+                    this.show_store_button = false
+                }
+            })
+
+            //     if(e.target.getAttribute('id') == 'room_description'){
+            //         
+            //     }
+
+            //     
+            // })
         }
     })
 </script>

@@ -208,12 +208,13 @@ class PageController extends Controller
         $isAllowed = false;
 
         $room = ChatRoom::where('key', $room_key)->first();
-        $host = $room->host;
-        $allowed_users = $room->allowed_users;
 
         if(!$room){
             return redirect()->route('web.chatRoomsPage')->with(['message' => ['error' => 'Opsss... esse canal não existe!']]);
         }
+
+        $host = $room->host;
+        $allowed_users = $room->allowed_users;
 
         if($host->id == Auth::user()->id){
             $isAllowed = true;
@@ -248,20 +249,7 @@ class PageController extends Controller
     }
 
     public function newChatRoom(){
-        $users = User::select(
-            'id',
-            'name',
-            'profile_photo_path',
-            'role',
-            'bio',
-            'last_seen'
-        )->where(
-            'id', '!=', Auth::user()->id
-        )->paginate(5);
-        
-        return Inertia::render('Chat/NewChatRoom', [
-            'users' => $users
-        ]);
+        return Inertia::render('Chat/NewChatRoom');
     }
 
     public function sendInvitePage($userName){

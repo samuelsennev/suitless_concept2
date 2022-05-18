@@ -43,25 +43,21 @@ window.Echo.private(`notification.channel.user.${persisted_state.user.id}`).list
     var notification_content_assigned = document.getElementById('notification_content_assigned')
     var notification_sent_at = document.getElementById('notification_sent_at')
     
-    if(e.chat_room){
-        notification_banner.setAttribute('room-key', e.chat_room)
-    }
-    
     notification_banner.setAttribute('data-type', e.type)
     notification_banner.style.top = '0px'
     notification_user_from_photo.setAttribute('src', e.user_from_profile_photo)
     notification_content.textContent = e.message
+    notification_sent_at.textContent = 'Agora há pouco'
 
-    if(e.data_assigned){
-        notification_content_assigned.classList.remove('hidden')
-        notification_content_assigned.textContent = `${e.user_from_name}: ${e.data_assigned}`
-    } else {
-        if(!notification_content_assigned.classList.contains('hidden')){
-            notification_content_assigned.classList.add('hidden')
+    if(e.chat_room){
+        notification_banner.setAttribute('room-key', e.chat_room)
+        
+        if(e.data_assigned){
+            notification_content_assigned.classList.remove('hidden')
+            notification_content_assigned.textContent = e.data_assigned
         }
     }
 
-    notification_sent_at.textContent = 'Agora há pouco'
 
     switch (e.type){
         case 1:

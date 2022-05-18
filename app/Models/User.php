@@ -121,6 +121,7 @@ class User extends Authenticatable implements MustVerifyEmail
             'chat_rooms.key',
             'chat_rooms.title',
             'chat_rooms.description',
+            'chat_rooms.destroyed', //0: not destroyed - 1: destroyed
             'chat_rooms.profile_photo_path',
             'chat_rooms.created_at'
         )->leftJoin(
@@ -132,7 +133,12 @@ class User extends Authenticatable implements MustVerifyEmail
                 );
             }
         )->where(
-            'chat_room_allowed_users.user_allowed', $this->id
+            function($query){
+                $query->where([
+                    'chat_room_allowed_users.user_allowed' => $this->id,
+                    'chat_room_allowed_users.show_chat_room' => 0
+                ]);
+            }
         )->orWhere(
             'chat_rooms.user_host', $this->id
         )->orderByDesc(

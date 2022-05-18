@@ -45,15 +45,6 @@ class ChatRoom extends Model
     }
 
     public function allowed_users(){
-        $host = User::select(
-            'id',
-            'name',
-            'role',
-            'last_seen'
-        )->where(
-            'id', $this->user_host
-        )->get();
-
         $users_allowed = User::select(
             'users.id',
             'users.name',
@@ -65,9 +56,7 @@ class ChatRoom extends Model
             'chat_room_allowed_users.room_key', $this->key 
         )->get();
 
-        $users = $host->merge($users_allowed);
-
-        return $users;
+        return $users_allowed;
     }
 
     protected function lastMessage(): Attribute {

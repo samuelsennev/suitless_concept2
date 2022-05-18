@@ -17,6 +17,16 @@
                                         </div>
                                     </button>
                                 </div>
+                                <div v-else-if="leaveRoomError" class="w-full mb-3 p-3 bg-red-500 rounded-2xl shadow-md flex items-center justify-between" id="error_message_alert">
+                                    <p class="w-full text-white font-semibold">{{ leaveRoomError }}</p>
+                                    <button @click="closeErrorAlert()">
+                                        <div class="flex items-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+                                            </svg>
+                                        </div>
+                                    </button>
+                                </div>
                                 <div class="p-3 mb-3 bg-white shadow-md rounded-2xl w-full" id="room_info_card">
                                     <div class="w-full flex items-center justify-between" id="interactions">
                                         <button @click="back()" class="bg-gray-200 mb-3 p-2 rounded-full flex items-center">
@@ -27,7 +37,7 @@
                                             </div>
                                         </button>
 
-                                        <div v-if="user.id == roomFound.user_host" class="flex items-center justify-end">
+                                        <div v-if="user.id == roomFound.user_host && roomFound.destroyed != 1" class="flex items-center justify-end">
                                             <button @click="showUpdateForm()" class="bg-gray-200 mb-3 mr-2 p-2 hover:bg-gray-300 rounded-full flex items-center">
                                                 <div class="flex inline-flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -45,18 +55,45 @@
                                                 </div>
                                             </button>
                                         </div>
+                                        <div v-else class="flex items-center justify-end">
+                                            <button 
+                                                @click="showLeaveRoomMessage()" 
+                                                class="bg-red-500 mb-3 p-2 hover:bg-red-600 rounded-full flex items-center">
+                                                <div class="flex inline-flex items-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                                    </svg>
+                                                </div>
+                                            </button>
+                                        </div>
                                     </div>
 
                                     <div v-if="destroy_room_confirmation" class="w-full flex items-center justify-between mb-3" id="destroy_room_message">
                                         <div class="w-full bg-gray-100 rounded-2xl p-2">
-                                            <p class="p-2 mb-1 font-semibold text-gray-600">Todos os participantes serão removidos, assim como todas as mensagens serão excluídas...</p>
+                                            <p class="p-2 mb-1 font-semibold text-gray-600">Ao excluir esse canal, as mensagens e notificações ficarão bloqueadas e serão excluídas assim que todos os participantes apagarem o canal também ou forem excluídos.</p>
                                             <p class="p-2 mb-1 font-semibold text-gray-600">Tem certeza que gostaria de apagar esse canal?</p>
-                                            <div class="w-full flex items-center justify-between">
-                                                <button @click="closeDestroyRoomMessage()" class="w-full rounded-2xl hover:bg-gray-300 p-2 mx-2 flex justify-end">
-                                                    <p class="w-full text-center">Cancelar</p>
+                                            <div class="w-full mb-2 flex items-center justify-between">
+                                                <button @click="closeDestroyRoomMessage()" class="w-full rounded-2xl bg-gray-200 hover:bg-gray-300 text-gray-500 hover:text-black transition p-2 mx-2 flex justify-end">
+                                                    <p class="w-full text-center font-semibold">Cancelar</p>
                                                 </button>
-                                                <button @click="destroyRoom()" class="w-full rounded-2xl text-red-500 hover:bg-red-500 hover:text-white p-2 mx-2 flex justify-end">
-                                                    <p class="w-full text-center">Sim!</p>
+                                                <div class="border-l border-gray-200 mx-auto"></div>
+                                                <button @click="destroyRoom()" class="w-full rounded-2xl bg-red-400 text-white hover:bg-red-500 hover:text-white transition p-2 mx-2 flex justify-end">
+                                                    <p class="w-full text-center font-semibold">Sim!</p>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div v-else-if="leave_room_confirmation" class="w-full flex items-center justify-between mb-3" id="destroy_room_message">
+                                        <div class="w-full bg-gray-100 rounded-2xl p-2">
+                                            <p class="p-2 mb-1 font-semibold text-gray-600">Ao deixar esse canal, você não terá mais acesso à ele. Não poderá mais enviar mensagens e nem receber notificações...</p>
+                                            <p class="p-2 mb-1 font-semibold text-gray-600">Tem certeza que gostaria de sair?</p>
+                                            <div class="w-full mb-2 flex items-center justify-between">
+                                                <button @click="closeLeaveRoomMessage()" class="w-full rounded-2xl bg-gray-200 hover:bg-gray-300 text-gray-500 hover:text-black transition p-2 mx-2 flex justify-end">
+                                                    <p class="w-full text-center font-semibold">Cancelar</p>
+                                                </button>
+                                                <div class="border-l border-gray-200 mx-auto"></div>
+                                                <button @click="leaveRoomForever()" class="w-full rounded-2xl bg-red-400 text-white hover:bg-red-500 hover:text-white transition p-2 mx-2 flex justify-end">
+                                                    <p class="w-full text-center font-semibold">Sim!</p>
                                                 </button>
                                             </div>
                                         </div>
@@ -65,6 +102,7 @@
                                     <div class="w-full mb-1" style="word-wrap: break-word" id="room_main_info">
                                         <img :src="roomFound.profile_photo_url" class="w-20 h-20 rounded-full mx-auto">
                                         <p class="w-full text-center text-lg font-bold mt-2">{{ roomFound.title }}</p>
+                                        <p v-if="roomFound.destroyed != 0" class="text-center font-bold text-red-500 my-2">(Excluído)</p>
                                         <p class="w-full text-center text-gray-500 my-2">{{ roomFound.description }}</p>
                                         <p class="w-full text-center text-gray-500">Criado por: <strong>{{ roomFound.host.name }}</strong></p>
                                     </div>
@@ -164,7 +202,7 @@
                                                         </span>
                                                     </div>
                                                 </div>
-                                                <div v-if="roomFound.host.id == $page.props.user.id" class="flex items-center">
+                                                <div v-if="roomFound.host.id == $page.props.user.id && roomFound.destroyed != 1" class="flex items-center">
                                                     <div v-if="participant.id == roomFound.host.id" class="flex items-center">
                                                         <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
                                                             Admin
@@ -173,6 +211,13 @@
                                                     <button v-else @click="removeParticipant(participant)" class="bg-red-400 hover:bg-red-500 p-2 rounded-2xl shadow-md mx-2">
                                                         <p class="text-white font-bold">Remover</p>
                                                     </button>
+                                                </div>
+                                                <div v-else>
+                                                    <div v-if="participant.id == roomFound.host.id" class="flex items-center">
+                                                        <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
+                                                            Admin
+                                                        </span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -247,6 +292,9 @@
 
                 destroy_room_confirmation: false,
                 deleteRoomError: null,
+
+                leave_room_confirmation: false,
+                leaveRoomError: null
             }
         },
         
@@ -446,7 +494,7 @@
             destroyRoom(){
                 axios.delete(route('api.destroyChatRoom', this.roomFound.key)).then(response => {
                     if(response.data.error){
-                        this.deleteRoomError = response.data.error
+                        return this.deleteRoomError = response.data.error
                     }
 
                     return Inertia.get(route('web.chatRoomsPage'))
@@ -468,15 +516,68 @@
                 }, 300)
             },
 
-            closeErrorAlert(){
+            closeErrorAlert(errorFrom){
+                if(errorFrom == 'destroy'){
+                    var error_message_alert = document.getElementById('error_message_alert')
+                    error_message_alert.classList.add('transform', '-translate-y-full', 'transition', 'duration-300')
+    
+                    setTimeout(() => {
+                        error_message_alert.classList.remove('transform', '-translate-y-full', 'transition', 'duration-300')
+                        this.destroy_room_confirmation = null
+                        
+                        return
+                    }, 300)
+                }
+
                 var error_message_alert = document.getElementById('error_message_alert')
                 error_message_alert.classList.add('transform', '-translate-y-full', 'transition', 'duration-300')
 
                 setTimeout(() => {
                     error_message_alert.classList.remove('transform', '-translate-y-full', 'transition', 'duration-300')
-                    this.destroy_room_confirmation = null
+                    this.leave_room_confirmation = null
+                    
+                    return
                 }, 300)
             },
+
+            // Leave Room Section
+            showLeaveRoomMessage(){
+                var interactions_div = document.getElementById('interactions')
+
+                interactions_div.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
+
+                setTimeout(() => {
+                    interactions_div.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+                    interactions_div.classList.add('hidden')
+
+                    this.leave_room_confirmation = true
+                }, 300)
+            },
+
+            leaveRoomForever(){
+                axios.post(route('api.leaveRoomForever', this.roomFound.key)).then(response => {
+                    if(response.data.error){
+                        return this.leaveRoomError = response.data.error
+                    }
+
+                    return Inertia.get(route('web.chatRoomsPage'))
+                })
+            },
+
+            closeLeaveRoomMessage(){
+                var interactions_div = document.getElementById('interactions')
+                var destroy_room_message = document.getElementById('destroy_room_message')
+
+                destroy_room_message.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
+
+                setTimeout(() => {
+                    destroy_room_message.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
+                    destroy_room_message.classList.add('hidden')
+                    interactions_div.classList.remove('hidden')
+
+                    this.leave_room_confirmation = false
+                }, 300)
+            }
         },
     })
 </script>

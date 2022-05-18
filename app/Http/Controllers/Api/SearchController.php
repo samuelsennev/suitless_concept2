@@ -35,6 +35,7 @@ class SearchController extends Controller
                 'updated_at' => $timestamps
             ]);
 
+            // if the search request was sent only to get one type of data at a time
             if($request->content_type){
                 switch ($request->content_type){
                     // Search only users

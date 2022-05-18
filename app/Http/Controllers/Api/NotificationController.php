@@ -22,27 +22,49 @@ class NotificationController extends Controller
 {
     // CHAT SECTION
     public function storeChatNotific(Request $request){
-        if(count($request->user_to) > 0){
+        if($request->user_to){
             $room = ChatRoom::where('key', $request->room_key)->first();
 
             if($room){
-                foreach($request->user_to as $user_to){
+                $user_from = User::find($request->user_from)->first();
+
+                if(!$request->isFromAddUserMethod){
+                    foreach($request->user_to as $user_to){
+                        $notification = new ChatNotification();
+                        $notification->user_from = $request->user_from;
+                        $notification->user_to = $user_to;
+                        $notification->room_key = $request->room_key;
+                        $notification->content = $room->title;
+                        $notification->save();
+
+                        if($room->last_message != null){
+                            if(strlen($room->last_message->content) > 30){
+                                $chat_message = Auth::user()->name . ": " . str_split($room->last_message->content, 10)[0] . "...";
+                            } else {
+                                $chat_message = Auth::user()->name . ": " . $room->last_message->content;
+                            }
+                        } else {
+                            $chat_message = null;
+                        }
+    
+                        $message = $request->content;
+                        $user_to = User::select('id')->where('id', $request->user_to)->first();
+                        $notification_type = 2;
+                        
+                        Event::dispatch(new SendNotifications($message, $chat_message, $room->key, $user_from, $user_to, $notification_type));
+                    }
+                } else {
                     $notification = new ChatNotification();
                     $notification->user_from = $request->user_from;
-                    $notification->user_to = $user_to;
+                    $notification->user_to = $request->user_to;
                     $notification->room_key = $request->room_key;
                     $notification->content = $room->title;
                     $notification->save();
 
-                    if(strlen($room->last_message->content) > 30){
-                        $chat_message = str_split($room->last_message->content, 10)[0] . "...";
-                    } else {
-                        $chat_message = $room->last_message->content;
-                    }
+                    $chat_message = Auth::user()->name . " adicionou você ao canal";
 
                     $message = $notification->content;
-                    $user_from = User::find($notification->user_from);
-                    $user_to = User::find($notification->user_to);
+                    $user_to = User::select('id')->where('id', $request->user_to)->first();
                     $notification_type = 2;
 
                     Event::dispatch(new SendNotifications($message, $chat_message, $room->key, $user_from, $user_to, $notification_type));
@@ -57,10 +79,14 @@ class NotificationController extends Controller
                 'error' => 'Esse canal não existe...'
             ], Response::HTTP_OK);
         }
+
+        return response()->json([
+            'error' => 'Esse usuário não existe...'
+        ], Response::HTTP_OK);
     }
 
     static public function getChatNotific($userId){
-        $notification = ChatNotification::where('user_to', '=', $userId)->where('content', '=', 'chat')->get();
+        $notification = ChatNotification::where('user_to', '=', $userId)->get();
 
         if(count($notification) > 0) {
             return response()->json([
