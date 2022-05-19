@@ -13,6 +13,12 @@ return new class extends Migration
      */
     public function up()
     {
+        Schema::table('posts', function (Blueprint $table) {
+            $table->dropForeign('posts_forum_id_foreign');
+            $table->dropForeign('posts_idea_id_foreign');
+            $table->dropForeign('posts_user_id_foreign');
+        });
+
         Schema::dropIfExists('posts');
     }
 
