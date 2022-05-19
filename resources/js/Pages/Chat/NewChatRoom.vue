@@ -147,9 +147,12 @@
                                                     </div>
                                                 </div>
                                             </button>
+                                            <div v-if="resultsFound.next_page_url != null">
+                                                <button @click="loadMoreRecords()" class="w-full mt-1 p-2 font-semibold text-gray-500 rounded-2xl hover:bg-gray-200">Carregar mais</button>
+                                            </div>
                                         </div>
                                         <div v-else>
-                                            pesquise alguém
+                                            <p class="w-full text-center font-semibold text-gray-500">{{searchMessage}}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -201,6 +204,7 @@
                 }),
 
                 resultsFound: [],
+                searchMessage: 'Quem você gostaria de adicionar ao canal?',
 
                 photoPreview: null,
             }
@@ -297,7 +301,23 @@
                     busca: this.searchUserForm.search_content,
                     content_type: 1
                 }).then(response => {
-                    this.resultsFound = response.data.results.users
+                    if(response.data.results.users.data.length > 0){
+                        this.searchUserForm.reset()
+                        return this.resultsFound = response.data.results.users
+                    }
+
+                    this.searchMessage = `Não encontramos ninguém com: "${this.searchUserForm.search_content}"`
+                    this.searchUserForm.reset()
+                    return this.searchMessage
+                })
+            },
+
+            loadMoreRecords(){
+                axios.post(this.resultsFound.next_page_url, {'loadMoreUsers': true}).then(response => {
+                    this.resultsFound = {
+                        ...response.data,
+                        data:  [...this.resultsFound.data, ...response.data.data]
+                    }
                 })
             },
 

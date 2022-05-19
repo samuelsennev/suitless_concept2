@@ -23135,6 +23135,24 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_6__);
 /* harmony import */ var _Components_SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @/Components/SuitlessMessageCard.vue */ "./resources/js/Components/SuitlessMessageCard.vue");
 /* harmony import */ var _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @inertiajs/inertia */ "./node_modules/@inertiajs/inertia/dist/index.js");
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
+
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) { arr2[i] = arr[i]; } return arr2; }
+
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); if (enumerableOnly) { symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; }); } keys.push.apply(keys, symbols); } return keys; }
+
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = arguments[i] != null ? arguments[i] : {}; if (i % 2) { ownKeys(Object(source), true).forEach(function (key) { _defineProperty(target, key, source[key]); }); } else if (Object.getOwnPropertyDescriptors) { Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)); } else { ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } } return target; }
+
+function _defineProperty(obj, key, value) { if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+
 
 
 
@@ -23168,6 +23186,7 @@ __webpack_require__.r(__webpack_exports__);
         search_content: ''
       }),
       resultsFound: [],
+      searchMessage: 'Quem você gostaria de adicionar ao canal?',
       photoPreview: null
     };
   },
@@ -23245,7 +23264,28 @@ __webpack_require__.r(__webpack_exports__);
         busca: this.searchUserForm.search_content,
         content_type: 1
       }).then(function (response) {
-        _this.resultsFound = response.data.results.users;
+        if (response.data.results.users.data.length > 0) {
+          _this.searchUserForm.reset();
+
+          return _this.resultsFound = response.data.results.users;
+        }
+
+        _this.searchMessage = "N\xE3o encontramos ningu\xE9m com: \"".concat(_this.searchUserForm.search_content, "\"");
+
+        _this.searchUserForm.reset();
+
+        return _this.searchMessage;
+      });
+    },
+    loadMoreRecords: function loadMoreRecords() {
+      var _this2 = this;
+
+      axios.post(this.resultsFound.next_page_url, {
+        'loadMoreUsers': true
+      }).then(function (response) {
+        _this2.resultsFound = _objectSpread(_objectSpread({}, response.data), {}, {
+          data: [].concat(_toConsumableArray(_this2.resultsFound.data), _toConsumableArray(response.data.data))
+        });
       });
     },
     addUser: function addUser(userId) {
@@ -23269,18 +23309,18 @@ __webpack_require__.r(__webpack_exports__);
       this.newChatRoomForm.error = 'Esse usuário não está na lista de participantes...';
     },
     participants: function participants() {
-      var _this2 = this;
+      var _this3 = this;
 
       var room_participants = [];
       Object.values(this.newChatRoomForm.room_participants).forEach(function (participant_id) {
-        room_participants.push(_this2.resultsFound.data.find(function (user) {
+        room_participants.push(_this3.resultsFound.data.find(function (user) {
           return user.id == participant_id;
         }));
       });
       return room_participants;
     },
     storeRoom: function storeRoom() {
-      var _this3 = this;
+      var _this4 = this;
 
       var participants = [];
       participants.push(this.$page.props.user.id);
@@ -23293,27 +23333,27 @@ __webpack_require__.r(__webpack_exports__);
         room_participants: participants
       }).then(function (response) {
         if (response.data.errors) {
-          return _this3.newChatRoomForm.errors = response.data.errors;
+          return _this4.newChatRoomForm.errors = response.data.errors;
         }
 
-        var index = participants.indexOf(_this3.$page.props.user.id);
+        var index = participants.indexOf(_this4.$page.props.user.id);
 
         if (index > -1) {
           participants.splice(index, 1);
         }
 
         axios.post(route('api.storeChatNotification'), {
-          'user_from': _this3.$page.props.user.id,
+          'user_from': _this4.$page.props.user.id,
           'user_to': participants,
           'room_key': response.data.chatRoomKey,
-          'content': "".concat(_this3.$page.props.user.name, " acabou de adicionar voc\xEA \xE0 um canal")
+          'content': "".concat(_this4.$page.props.user.name, " acabou de adicionar voc\xEA \xE0 um canal")
         });
         return _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__.Inertia.get(route('web.chatRoom', response.data.chatRoomKey));
       });
     }
   },
   mounted: function mounted() {
-    var _this4 = this;
+    var _this5 = this;
 
     // Form Listener
     document.getElementById('room_title').addEventListener('input', function (e) {
@@ -23340,9 +23380,9 @@ __webpack_require__.r(__webpack_exports__);
       }
 
       if (title_counter > 0 && title_counter <= 25 && description_counter > 0 && description_counter <= 100) {
-        _this4.show_store_button = true;
+        _this5.show_store_button = true;
       } else {
-        _this4.show_store_button = false;
+        _this5.show_store_button = false;
       }
     });
     document.getElementById('room_description').addEventListener('input', function (e) {
@@ -23369,9 +23409,9 @@ __webpack_require__.r(__webpack_exports__);
       }
 
       if (title_counter > 0 && title_counter <= 25 && description_counter > 0 && description_counter <= 100) {
-        _this4.show_store_button = true;
+        _this5.show_store_button = true;
       } else {
-        _this4.show_store_button = false;
+        _this5.show_store_button = false;
       }
     }); //     if(e.target.getAttribute('id') == 'room_description'){
     //         
@@ -36179,7 +36219,13 @@ var _hoisted_58 = {
   "class": "bg-white text-sm text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold"
 };
 var _hoisted_59 = {
+  key: 0
+};
+var _hoisted_60 = {
   key: 1
+};
+var _hoisted_61 = {
+  "class": "w-full text-center font-semibold text-gray-500"
 };
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_app_layout = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("app-layout");
@@ -36301,7 +36347,14 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         , _hoisted_48);
       }), 128
       /* KEYED_FRAGMENT */
-      ))])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_59, " pesquise alguém "))])])])])])])])])];
+      )), _ctx.resultsFound.next_page_url != null ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_59, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[8] || (_cache[8] = function ($event) {
+          return _ctx.loadMoreRecords();
+        }),
+        "class": "w-full mt-1 p-2 font-semibold text-gray-500 rounded-2xl hover:bg-gray-200"
+      }, "Carregar mais")])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_60, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_61, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.searchMessage), 1
+      /* TEXT */
+      )]))])])])])])])])])];
     }),
     _: 1
     /* STABLE */
