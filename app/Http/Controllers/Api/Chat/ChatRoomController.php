@@ -32,7 +32,7 @@ class ChatRoomController extends Controller
                 'errors' => $errors
             ], Response::HTTP_OK);
         }
-        
+
         $room = new ChatRoom();
         $room->key = time();
         $room->user_host = Auth::user()->id;
@@ -92,27 +92,6 @@ class ChatRoomController extends Controller
         $room = ChatRoom::where('key', $roomKey)->where('user_host', Auth::user()->id)->first();
 
         if($room && $room->destroyed == 0){
-            // if($room->allowedUsers){
-            //     $message = Auth::user()->name . " apagou o canal " . $room->title;
-
-            //     foreach($room->allowedUsers as $user){
-            //         if(!$user->id == Auth::user()->id){
-            //             $notification = new ChatNotification();
-            //             $notification->user_from = Auth::user()->id;
-            //             $notification->user_to = $user->id;
-            //             $notification->room_key = $room->key;
-            //             $notification->content = 'chat deleted';
-            //             $notification->save();
-
-            //             $message = explode(' ', Auth::user()->name)[0] . " apagou o canal " . $room->title;
-            //             $user_to = User::find($notification->user_to);
-            //             $notification_type = 2;
-
-            //             Event::dispatch(new SendNotifications($message, null, $room->key, Auth::user(), $user_to, $notification_type));
-            //         }
-            //     }
-            // }
-
             $room->destroyed = 1;
             $room->save();
 
@@ -144,7 +123,7 @@ class ChatRoomController extends Controller
             $message->content = "$user->name foi adicionado(a)";
             $message->type = 3; // 3 = user added
             $message->save();
-            
+
             Event::dispatch(new SendMessage($message, $room));
 
             $allowed_users_updated = $room->allowed_users;
@@ -238,7 +217,7 @@ class ChatRoomController extends Controller
         if($room && ($me && $me->canJoinRoom($room->key))){
             ChatRoomAllowedUser::where('room_key', $room->key)->where('user_allowed', $me->id)->delete();
             ChatNotification::where('user_to', $me->id)->delete();
-            
+
             if($room->destroyed != 0){
                 $message = new Message();
                 $message->user_from = Auth::user()->id;

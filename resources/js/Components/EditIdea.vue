@@ -33,7 +33,7 @@
                 <div class="flex items-center space-x-12">
                     <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-4">
                         <div class="w-full flex items-center">
-                            <input type="text" class="w-11/12 font-semibold text-lg p-0 bg-transparent border-transparent 
+                            <input type="text" class="w-11/12 font-semibold text-lg p-0 bg-transparent border-transparent
                             focus:border-transparent focus:ring-0"
                             placeholder="Dê um nome para a sua Ideia" v-model="editIdeaForm.title" :id="`idea_${ideaId}_new_title`">
                             <div v-if="!editIdeaForm.isPrivate">
@@ -47,10 +47,10 @@
                                 </svg>
                             </div>
                         </div>
-                        <textarea 
-                            class="new_idea_description w-full h-auto resize-none font-semibold text-sm outline-none text-gray-600 mt-1 p-0 bg-transparent border-transparent 
-                            focus:border-transparent focus:ring-0 overflow-y-hidden" 
-                            v-model="editIdeaForm.description" 
+                        <textarea
+                            class="new_idea_description w-full h-auto resize-none font-semibold text-sm outline-none text-gray-600 mt-1 p-0 bg-transparent border-transparent
+                            focus:border-transparent focus:ring-0 overflow-y-hidden"
+                            v-model="editIdeaForm.description"
                             :id="`idea_${ideaId}_new_description`"
                             @input="resize($event)"
                             name="new_description">
@@ -61,39 +61,39 @@
                 <div class="w-full flex items-center justify-between px-2 mt-4">
                     <p class="my-auto font-semibold text-gray-600">Pública ou privada?</p>
                     <div class="flex items-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" 
+                        <svg xmlns="http://www.w3.org/2000/svg"
                         :class="
-                            editIdeaForm.isPrivate ? 
-                                'text-gray-500 scale-75 transition duration-300' 
-                            : 
-                                'text-indigo-500'" 
+                            editIdeaForm.isPrivate ?
+                                'text-gray-500 scale-75 transition duration-300'
+                            :
+                                'text-indigo-500'"
                             class="h-6 w-6 text-base mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         <section>
                             <div class="flex items-center bg-indigo-200 w-8 h-3 rounded-full" :id="`idea_${ideaId}_showable_switch`">
-                                <div 
+                                <div
                                 :class="
-                                    editIdeaForm.isPrivate ? 
-                                        'float-right transform translate-x-full transition duration-300' 
-                                    : 
-                                        'float-left transform -translate-x transition duration-300'" 
+                                    editIdeaForm.isPrivate ?
+                                        'float-right transform translate-x-full transition duration-300'
+                                    :
+                                        'float-left transform -translate-x transition duration-300'"
                                 class="w-4 border-2 border-indigo-500 h-4 bg-indigo-500 rounded-full" :data-showable="editIdeaForm.isPrivate" @click="switchShowable()"></div>
                             </div>
                         </section>
-                        <svg xmlns="http://www.w3.org/2000/svg" 
+                        <svg xmlns="http://www.w3.org/2000/svg"
                         :class="
-                            editIdeaForm.isPrivate ? 
-                                'text-indigo-500' 
-                            : 
+                            editIdeaForm.isPrivate ?
+                                'text-indigo-500'
+                            :
                                 'text-gray-500 scale-75 transition duration-300'" class="h-6 w-6 text-base mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
                     </div>
                 </div>
-                
+
                 <jet-input-error :message="errorFormat(editIdeaForm.errors)" class="px-2 mb-2 font-semibold" />
-                
+
                 <!-- Join Requests -->
                 <div class="w-full mt-2 flex inline-flex">
                     <div class="w-full mt-4 mb-2 flex inline-flex">
@@ -147,7 +147,7 @@
                     method: '_PUT',
                     title: this.title,
                     description: this.description,
-                    isPrivate: this.isIdeaPrivate == true ? true : false,
+                    isPrivate: this.isIdeaPrivate == true ? 1 : 0,
                     errors: null
                 }),
 
@@ -165,13 +165,13 @@
                 moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
 
-                var msPerMinute = 60 * 1000 
+                var msPerMinute = 60 * 1000
                 var msPerHour = msPerMinute * 60
                 var msPerDay = msPerHour * 24
                 var msPerMonth = msPerDay * 30
                 var msPerYear = msPerDay * 365
                 var elapsed = current - previous
-                
+
                 if(elapsed < msPerMinute){
                     if(Math.round(elapsed/1000) > 1){
                         return Math.round(elapsed/1000) + ' segundos atrás'
@@ -228,13 +228,13 @@
             },
 
             /**
-             * @param ideaFrom - Idea is coming from what intention's feed? 1 or 3? 
-             * Because it is displaying the same ideas for both Intentions 1 and 3 (looking for projects and looking for projetcs and other users) in the same template, 
+             * @param ideaFrom - Idea is coming from what intention's feed? 1 or 3?
+             * Because it is displaying the same ideas for both Intentions 1 and 3 (looking for projects and looking for projetcs and other users) in the same template,
             the edit action is sending axios request for both ideas
             */
             editIdea(ideaFrom){
                 if(ideaFrom === this.$page.props.user.intention){
-                    if(this.editIdeaForm.title == this.title && this.editIdeaForm.description == this.description){
+                    if(this.editIdeaForm.isPrivate == this.isIdeaPrivate && (this.editIdeaForm.title == this.title && this.editIdeaForm.description == this.description)){
                         return this.closeEditIdea()
                     }
 
@@ -255,9 +255,9 @@
                                 } else if(!document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('bg-green-400')) {
                                     document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.add('bg-green-400')
                                 }
-                                
+
                                 document.getElementById(`edit_idea_${this.ideaId}_alert_message`).textContent = response.data.message
-                                
+
                                 if(document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('hidden')){
                                     document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.remove('hidden')
                                 }
@@ -295,7 +295,7 @@
                                 }
 
                                 document.getElementById(`edit_idea_${this.ideaId}_alert_message`).textContent = response.data.errors
-                                
+
                                 if(document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('hidden')){
                                     document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.remove('hidden')
                                 }
@@ -310,7 +310,7 @@
                         }
 
                         document.getElementById(`edit_idea_${this.ideaId}_alert_message`).textContent = 'Sua ideia está incompleta...'
-                        
+
                         if(document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('hidden')){
                             document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.remove('hidden')
                         }
@@ -320,7 +320,7 @@
                 return
             },
 
-            closeEditIdea(){                
+            closeEditIdea(){
                 document.getElementById(`edit_idea_${this.ideaId}_card`).classList.value += " transform -translate-x-full transition duration-300"
 
                 setTimeout(() => {
@@ -357,7 +357,7 @@
 
             document.getElementById(`edit_idea_${this.ideaId}_form`).addEventListener("input", function() {
                 this.querySelector('button').removeAttribute('disabled')
-                
+
                 if(this.querySelector('input').value == old_title && this.querySelector('textarea').value == old_description){
                     this.querySelector('button').setAttribute('disabled', true)
                 }

@@ -25,7 +25,7 @@
                                 <div class="mx-2">
                                     <div class="w-full hidden" id="addIdeaCard">
                                         <p class="mb-2 font-semibold text-gray-600">Somente 3 coisas.</p>
-                                        
+
                                         <!-- Alert IdeaForm errors -->
                                         <div v-if="storeIdeaForm.errors.length > 0">
                                             <div id="store_idea_error_alert" class="mt-1 mb-3 rounded-2xl shadow-md container bg-red-500 text-white text-sm font-bold p-2 relative" role="alert">
@@ -44,14 +44,14 @@
 
                                         <div class="flex items-center space-x-12">
                                             <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-4">
-                                                <input type="text" class="w-full font-semibold text-base p-0 bg-transparent border-transparent 
+                                                <input type="text" class="w-full font-semibold text-base p-0 bg-transparent border-transparent
                                                 focus:border-transparent focus:ring-0"
                                                 placeholder="Dê um nome para a sua Ideia" v-model="storeIdeaForm.idea_title">
-                                                <textarea 
-                                                    class="idea_description w-full h-auto resize-none font-semibold text-sm outline-none text-gray-600 mt-1 p-0 bg-transparent border-transparent 
-                                                    focus:border-transparent focus:ring-0 overflow-y-hidden" 
+                                                <textarea
+                                                    class="idea_description w-full h-auto resize-none font-semibold text-sm outline-none text-gray-600 mt-1 p-0 bg-transparent border-transparent
+                                                    focus:border-transparent focus:ring-0 overflow-y-hidden"
                                                     placeholder="Como você explicaria essa ideia em poucas palavras?"
-                                                    v-model="storeIdeaForm.idea_description" 
+                                                    v-model="storeIdeaForm.idea_description"
                                                     @input="resize($event)"
                                                     name="new_description"
                                                     id="new_description">
@@ -62,31 +62,31 @@
                                         <div class="w-full flex items-center justify-between px-2 mt-4">
                                             <p class="my-auto font-semibold text-gray-600">Pública ou privada?</p>
                                             <div class="flex items-center">
-                                                <svg xmlns="http://www.w3.org/2000/svg" 
+                                                <svg xmlns="http://www.w3.org/2000/svg"
                                                 :class="
-                                                    storeIdeaForm.isPrivate ? 
-                                                        'text-gray-500 scale-75 transition duration-300' 
-                                                    : 
-                                                        'text-indigo-500'" 
+                                                    storeIdeaForm.isPrivate ?
+                                                        'text-gray-500 scale-75 transition duration-300'
+                                                    :
+                                                        'text-indigo-500'"
                                                     class="h-6 w-6 text-base mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                 </svg>
                                                 <section>
                                                     <div class="flex items-center bg-indigo-200 w-8 h-3 rounded-full" id="idea_showable_switch">
-                                                        <div 
+                                                        <div
                                                         :class="
-                                                            storeIdeaForm.isPrivate ? 
-                                                                'float-right transform translate-x-full transition duration-300' 
-                                                            : 
-                                                                'float-left transform -translate-x transition duration-300'" 
+                                                            storeIdeaForm.isPrivate ?
+                                                                'float-right transform translate-x-full transition duration-300'
+                                                            :
+                                                                'float-left transform -translate-x transition duration-300'"
                                                         class="w-4 border-2 border-indigo-500 h-4 bg-indigo-500 rounded-full" :data-showable="storeIdeaForm.isPrivate" @click="switchShowable()"></div>
                                                     </div>
                                                 </section>
-                                                <svg xmlns="http://www.w3.org/2000/svg" 
+                                                <svg xmlns="http://www.w3.org/2000/svg"
                                                 :class="
-                                                    storeIdeaForm.isPrivate ? 
-                                                        'text-indigo-500' 
-                                                    : 
+                                                    storeIdeaForm.isPrivate ?
+                                                        'text-indigo-500'
+                                                    :
                                                         'text-gray-500 scale-75 transition duration-300'" class="h-6 w-6 text-base mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                                                 </svg>
@@ -108,7 +108,7 @@
 
                                 <div class="mx-2 my-4 p-2 bg-white rounded-2xl shadow-md">
                                     <div class="w-full flex items-center justify-between">
-                                        <button @click="showPublicIdeas()" 
+                                        <button @click="showPublicIdeas()"
                                             class="flex hover:bg-gray-200 rounded-l-2xl border-r p-2 w-full font-semibold" id="show_publics_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -117,8 +117,8 @@
                                                 Públicas
                                             </p>
                                         </button>
-                                        <button @click="showPrivateIdeas()" 
-                                            class="flex hover:bg-gray-200 p-2 w-full font-semibold" 
+                                        <button @click="showPrivateIdeas()"
+                                            class="flex hover:bg-gray-200 p-2 w-full font-semibold"
                                             id="show_privates_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -127,8 +127,8 @@
                                                 Privadas
                                             </p>
                                         </button>
-                                        <button @click="showIdeasImInterested()" 
-                                            class="flex hover:bg-gray-200 rounded-r-2xl border-l p-2 w-full font-semibold" 
+                                        <button @click="showIdeasImInterested()"
+                                            class="flex hover:bg-gray-200 rounded-r-2xl border-l p-2 w-full font-semibold"
                                             id="show_interested_ideas_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -161,7 +161,7 @@
                                             </div>
 
                                             <!-- IDEAS -->
-                                            <idea 
+                                            <idea
                                                 :ideaId="idea.id"
                                                 :title="idea.title"
                                                 :description="idea.description"
@@ -204,7 +204,7 @@
                                             </div>
 
                                             <!-- IDEAS -->
-                                            <idea 
+                                            <idea
                                                 :ideaId="idea.id"
                                                 :title="idea.title"
                                                 :description="idea.description"
@@ -235,7 +235,7 @@
                                         <div v-for="joinRequest in joinRequestsLoaded.data" :key="joinRequest.id" class="mx-2 mb-4">
 
                                             <!-- IDEAS I WANT TO WORK ON -->
-                                            <idea 
+                                            <idea
                                                 :ideaId="joinRequest.idea.id"
                                                 :title="joinRequest.idea.title"
                                                 :description="joinRequest.idea.description"
@@ -300,7 +300,7 @@
             publicIdeas: Object,
             privateIdeas: Object,
             joinRequests: Object,
-        }, 
+        },
 
         data() {
             return {
@@ -357,13 +357,13 @@
                 moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
 
-                var msPerMinute = 60 * 1000 
+                var msPerMinute = 60 * 1000
                 var msPerHour = msPerMinute * 60
                 var msPerDay = msPerHour * 24
                 var msPerMonth = msPerDay * 30
                 var msPerYear = msPerDay * 365
                 var elapsed = current - previous
-                
+
                 if(elapsed < msPerMinute){
                     if(Math.round(elapsed/1000) > 1){
                         return Math.round(elapsed/1000) + ' segundos atrás'
@@ -411,7 +411,7 @@
             // STORE IDEA SECTION
             showAddCard: function(){
                 document.getElementById('addIdea').classList.value += " transform translate-x-full transition duration-300"
-                
+
                 var addIdeaButtonClassValue = document.getElementById('addIdeaButton').classList.value
                 document.getElementById('addIdeaButton').classList.value += " hidden"
                 document.getElementById('storeIdeaButton').classList.value = addIdeaButtonClassValue
@@ -420,7 +420,7 @@
                 document.getElementById('cancelIdeaButton').classList.value = (
                     addIdeaButtonClassValue[0] + " " + addIdeaButtonClassValue[2]
                 ) + " bg-white py-1 px-4 text-gray-500 font-semibold rounded-lg shadow-md hover:bg-gray-300"
-                
+
                 setTimeout(() => {
                     document.getElementById('addIdea').classList.value += " hidden"
                     document.getElementById('addIdeaCard').classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
@@ -430,13 +430,13 @@
             closeAddCard: function() {
                 this.storeIdeaResponse.errors = []
                 document.getElementById('addIdeaCard').classList.value += " transform -translate-x-full transition duration-300"
-                
+
                 var addIdeaButtonClassValue = document.getElementById('storeIdeaButton').classList.value
                 document.getElementById('addIdeaButton').classList.value = addIdeaButtonClassValue
 
                 document.getElementById('storeIdeaButton').classList.value = "hidden"
                 document.getElementById('cancelIdeaButton').classList.value = "hidden"
-                
+
                 setTimeout(() => {
                     document.getElementById('addIdeaCard').classList.value = "hidden"
                     document.getElementById('addIdea').classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
@@ -452,11 +452,11 @@
                     axios.post(route('api.storeIdea'), {
                         title: this.storeIdeaForm.idea_title,
                         description: this.storeIdeaForm.idea_description,
-                        showable: this.storeIdeaForm.isPrivate
+                        showable: this.storeIdeaForm.isPrivate == true ? 1 : 0
                     }).then(response => {
                         if(!response.data.errors){
                             this.closeAddCard()
-                            
+
                             if(this.storeIdeaForm.isPrivate == true){
                                 return Inertia.get(route(route().current(), {'show-private-ideas': true}))
                             }
@@ -473,7 +473,7 @@
 
             closeDestroyAlert(ideaId){
                 document.getElementById(`destroy_idea_${ideaId}_alert`).classList.value += 'transform -translate-y-full transition duration-300'
-                
+
                 setTimeout(() => {
                     document.getElementById(`destroy_idea_${ideaId}_alert`).classList.value = 'hidden mb-2 rounded-2xl container flex items-center text-white text-sm font-bold p-2 relative'
                     document.getElementById(`destroy_idea_${ideaId}_alert_message`).textContent = null
@@ -514,7 +514,7 @@
 
             closeErrorAlert(){
                 document.getElementById('store_idea_error_alert').classList.value += ' transform -translate-y-full transition duration-300'
-                
+
                 setTimeout(() => {
                     document.getElementById('store_idea_error_alert').classList.value = 'hidden my-3 rounded-2xl shadow-lg container flex items-center bg-red-500 text-white text-sm font-bold p-2 relative'
                     this.storeIdeaForm.errors = {}
@@ -627,7 +627,7 @@
                 if(document.getElementById('show_publics_button').children[0].classList.contains('text-indigo-500')){
                     document.getElementById('show_publics_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
                     document.getElementById('show_publics_button').children[0].classList.remove('font-semibold')
-                
+
                 } else if(document.getElementById('show_privates_button').children[0].classList.contains('text-indigo-500')){
                     document.getElementById('show_privates_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
                     document.getElementById('show_privates_button').children[0].classList.remove('font-semibold')
@@ -666,7 +666,7 @@
     .idea_description{
         box-sizing: border-box;
     }
-    
+
     input[type=checkbox], input[type=radio] {
         visibility: hidden;
     }
@@ -691,7 +691,7 @@
         left: -3px;
         background: #ccc;
     }
-    
+
     .checkbox-showable input[type=checkbox]:checked + label {
         left: 14px;
     }
