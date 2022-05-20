@@ -346,11 +346,16 @@
             },
 
             showDestroyIdeaCard(){
-                document.getElementById(`idea_${this.ideaId}_card`).classList.value += ' transform translate-x-full transition duration-300'
+                var idea_card = document.getElementById(`idea_${this.ideaId}_card`)
+                var destroy_idea_card = document.getElementById(`destroy_idea_${this.ideaId}_card`)
+
+                idea_card.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
                 
                 setTimeout(() => {
-                    document.getElementById(`idea_${this.ideaId}_card`).classList.value += ' hidden'
-                    document.getElementById(`destroy_idea_${this.ideaId}_card`).classList.remove('hidden')
+                    idea_card.classList.add('hidden')
+                    idea_card.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
+                    
+                    destroy_idea_card.classList.remove('hidden')
                 }, 300);
             },
 

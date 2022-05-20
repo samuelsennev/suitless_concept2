@@ -8,7 +8,7 @@
                             <div class="flex flex-col mt-12">
 
                                 <!-- New Idea -->
-                                <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700" id="addIdea">
+                                <div class="mx-2 shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700" id="add_idea_message_card">
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center">
                                             <div class="flex flex-col">
@@ -23,7 +23,8 @@
                                     </div>
                                 </div>
                                 <div class="mx-2">
-                                    <div class="w-full hidden" id="addIdeaCard">
+                                    <!-- Add Idea Form -->
+                                    <div class="hidden shadow-md rounded-2xl p-4 bg-white w-full" id="add_idea_form">
                                         <p class="mb-2 font-semibold text-gray-600">Somente 3 coisas.</p>
 
                                         <!-- Alert IdeaForm errors -->
@@ -94,22 +95,23 @@
                                         </div>
                                     </div>
                                     <div class="flex items-center justify-end mt-4">
-                                        <jet-button @click="showAddCard" class="ml-4 shadow-md font-bold" id="addIdeaButton">
+                                        <jet-button @click="showAddCard" class="ml-4 shadow-md font-bold" id="open_add_idea_form_button">
                                             Nossa... e se?
                                         </jet-button>
-                                        <button @click="closeAddCard" class="hidden" id="cancelIdeaButton">
+                                        <button @click="closeAddCard" class="hidden bg-white py-1 px-4 text-gray-500 font-semibold rounded-lg shadow-md hover:bg-gray-300 transition" id="close_add_idea_form_button">
                                             Mais tarde eu faço isso
                                         </button>
-                                        <jet-button @click="storeIdea" class="hidden" id="storeIdeaButton">
+                                        <jet-button @click="storeIdea" class="hidden ml-4 shadow-md font-bold" id="store_idea_button">
                                             É isso!
                                         </jet-button>
                                     </div>
                                 </div>
 
+                                <!-- Navigation Buttons -->
                                 <div class="mx-2 my-4 p-2 bg-white rounded-2xl shadow-md">
                                     <div class="w-full flex items-center justify-between">
-                                        <button @click="showPublicIdeas()"
-                                            class="flex hover:bg-gray-200 rounded-l-2xl border-r p-2 w-full font-semibold" id="show_publics_button">
+                                        <button @click="showIdeas(1)" 
+                                            class="flex hover:bg-gray-200 rounded-l-2xl border-r p-2 w-full font-semibold" id="show_public_ideas_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -117,9 +119,9 @@
                                                 Públicas
                                             </p>
                                         </button>
-                                        <button @click="showPrivateIdeas()"
+                                        <button @click="showIdeas(2)" 
                                             class="flex hover:bg-gray-200 p-2 w-full font-semibold"
-                                            id="show_privates_button">
+                                            id="show_private_ideas_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -127,9 +129,9 @@
                                                 Privadas
                                             </p>
                                         </button>
-                                        <button @click="showIdeasImInterested()"
+                                        <button @click="showIdeas(3)" 
                                             class="flex hover:bg-gray-200 rounded-r-2xl border-l p-2 w-full font-semibold"
-                                            id="show_interested_ideas_button">
+                                            id="show_ideas_Im_interested_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
@@ -145,7 +147,7 @@
                                 <div class="grid grid-cols-1" id="my_public_ideas">
                                     <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Suas Ideias <strong>Públicas</strong></p>
                                     <div v-if="ideasLoaded.data.length > 0">
-                                        <div v-for="idea in ideasLoaded.data" :key="idea.id" class="mx-2 mb-4" id="public_ideas_list">
+                                        <div v-for="idea in ideasLoaded.data" :key="idea.id" class="mx-2 mb-4" :id="`idea_${idea.id}_card_root`">
                                             <!-- Alert "Destroy Idea" -->
                                             <div :id="`destroy_idea_${idea.id}_alert`" class="hidden mb-4 rounded-2xl container flex items-center text-white text-sm font-bold px-4 py-2 relative" role="alert">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -229,7 +231,7 @@
                                 </div>
 
                                 <!-- Ideas Im interested in -->
-                                <div class="grid grid-cols-1 hidden" id="ideas_im_interested">
+                                <div class="grid grid-cols-1 hidden" id="ideas_Im_interested">
                                     <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Ideias que te interessaram ;)</p>
                                     <div v-if="joinRequests.data.length > 0">
                                         <div v-for="joinRequest in joinRequestsLoaded.data" :key="joinRequest.id" class="mx-2 mb-4">
@@ -279,9 +281,8 @@
     import JetDropdown from '@/Jetstream/Dropdown.vue'
     import moment from 'moment'
     import { Inertia } from '@inertiajs/inertia'
-    import Idea from '../../Components/IdeaCard.vue'
-    import SuitlessMessageCard from '../../Components/SuitlessMessageCard.vue'
-    import SuitlessMessageCard1 from '../../Components/SuitlessMessageCard.vue'
+    import Idea from '@/Components/IdeaCard.vue'
+    import SuitlessMessageCard from '@/Components/SuitlessMessageCard.vue'
 
     export default defineComponent({
         components: {
@@ -319,24 +320,6 @@
                 storeIdeaResponse: {
                     errors: []
                 },
-
-                editIdeaResponse: {
-                    message: {
-                        idea_id: null,
-                        content: '',
-                        color: '',
-                    },
-                    errors: []
-                },
-
-                destroyIdeaResponse: {
-                    message: {
-                        idea_id: null,
-                        content: '',
-                        color: '',
-                    },
-                    errors: []
-                }
             }
         },
 
@@ -410,36 +393,53 @@
 
             // STORE IDEA SECTION
             showAddCard: function(){
-                document.getElementById('addIdea').classList.value += " transform translate-x-full transition duration-300"
+                var add_idea_message_card = document.getElementById('add_idea_message_card')
+                var add_idea_form = document.getElementById('add_idea_form')
+                var open_add_idea_form_button = document.getElementById('open_add_idea_form_button')
+                var close_add_idea_form_button = document.getElementById('close_add_idea_form_button')
+                var store_idea_button = document.getElementById('store_idea_button')
 
-                var addIdeaButtonClassValue = document.getElementById('addIdeaButton').classList.value
-                document.getElementById('addIdeaButton').classList.value += " hidden"
-                document.getElementById('storeIdeaButton').classList.value = addIdeaButtonClassValue
-
-                addIdeaButtonClassValue.split('bg-suitless-orange')
-                document.getElementById('cancelIdeaButton').classList.value = (
-                    addIdeaButtonClassValue[0] + " " + addIdeaButtonClassValue[2]
-                ) + " bg-white py-1 px-4 text-gray-500 font-semibold rounded-lg shadow-md hover:bg-gray-300"
+                add_idea_message_card.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
 
                 setTimeout(() => {
-                    document.getElementById('addIdea').classList.value += " hidden"
-                    document.getElementById('addIdeaCard').classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
+                    //hide the message card and remove slide animation
+                    add_idea_message_card.classList.add('hidden')
+                    add_idea_message_card.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+
+                    //show the add_idea_form
+                    add_idea_form.classList.remove('hidden')
+
+                    //replace the card buttons for the form ones
+                    open_add_idea_form_button.classList.add('hidden')
+                    close_add_idea_form_button.classList.remove('hidden')
+                    store_idea_button.classList.remove('hidden')
                 }, 300);
             },
 
             closeAddCard: function() {
+                var add_idea_message_card = document.getElementById('add_idea_message_card')
+                var add_idea_form = document.getElementById('add_idea_form')
+                var open_add_idea_form_button = document.getElementById('open_add_idea_form_button')
+                var close_add_idea_form_button = document.getElementById('close_add_idea_form_button')
+                var store_idea_button = document.getElementById('store_idea_button')
+                
+                //reset the error alert if any
                 this.storeIdeaResponse.errors = []
-                document.getElementById('addIdeaCard').classList.value += " transform -translate-x-full transition duration-300"
 
-                var addIdeaButtonClassValue = document.getElementById('storeIdeaButton').classList.value
-                document.getElementById('addIdeaButton').classList.value = addIdeaButtonClassValue
-
-                document.getElementById('storeIdeaButton').classList.value = "hidden"
-                document.getElementById('cancelIdeaButton').classList.value = "hidden"
+                add_idea_form.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
 
                 setTimeout(() => {
-                    document.getElementById('addIdeaCard').classList.value = "hidden"
-                    document.getElementById('addIdea').classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full"
+                    //hide the add_idea_form and remove slide animations
+                    add_idea_form.classList.add('hidden')
+                    add_idea_form.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
+
+                    //show the message card
+                    add_idea_message_card.classList.remove('hidden')
+
+                    //replace the form buttons for the card one
+                    open_add_idea_form_button.classList.remove('hidden')
+                    close_add_idea_form_button.classList.add('hidden')
+                    store_idea_button.classList.add('hidden')
                 }, 300);
             },
 
@@ -458,10 +458,11 @@
                             this.closeAddCard()
 
                             if(this.storeIdeaForm.isPrivate == true){
-                                return Inertia.get(route(route().current(), {'show-private-ideas': true}))
+                                // return Inertia.get(route(route().current(), {'show-private-ideas': true}))
+                                return this.showPrivateIdeas()
                             }
 
-                            return Inertia.get(route(route().current()))
+                            return
                         } else {
                             this.storeIdeaForm.errors = this.errorFormat(response.data.errors)
                         }
@@ -472,11 +473,14 @@
             },
 
             closeDestroyAlert(ideaId){
-                document.getElementById(`destroy_idea_${ideaId}_alert`).classList.value += 'transform -translate-y-full transition duration-300'
+                var destroy_idea_alert = document.getElementById(`destroy_idea_${ideaId}_alert`)
+                var destroy_idea_alert_message = document.getElementById(`destroy_idea_${ideaId}_alert_message`)
+
+                destroy_idea_alert.classList.add('transform', '-translate-y-full', 'transition', 'duration-300')
 
                 setTimeout(() => {
-                    document.getElementById(`destroy_idea_${ideaId}_alert`).classList.value = 'hidden mb-2 rounded-2xl container flex items-center text-white text-sm font-bold p-2 relative'
-                    document.getElementById(`destroy_idea_${ideaId}_alert_message`).textContent = null
+                    destroy_idea_alert.classList.add('hidden')
+                    destroy_idea_alert_message.textContent = null
                 }, 300);
             },
 
@@ -509,154 +513,139 @@
             },
 
             seeIdea(ideaId){
-                Inertia.get(route('seeIdea', ideaId))
+                return Inertia.get(route('seeIdea', ideaId))
             },
 
             closeErrorAlert(){
-                document.getElementById('store_idea_error_alert').classList.value += ' transform -translate-y-full transition duration-300'
+                var store_idea_error_alert = document.getElementById('store_idea_error_alert') 
+                store_idea_error_alert.classList.add('transform', '-translate-y-full', 'transition', 'duration-300')
 
                 setTimeout(() => {
-                    document.getElementById('store_idea_error_alert').classList.value = 'hidden my-3 rounded-2xl shadow-lg container flex items-center bg-red-500 text-white text-sm font-bold p-2 relative'
+                    store_idea_error_alert.classList.add('hidden')
+                    store_idea_error_alert.classList.remove('transform', '-translate-y-full', 'transition', 'duration-300')
                     this.storeIdeaForm.errors = {}
                 }, 150);
             },
 
-            showPublicIdeas(){
-                // Hide 'my_private_ideas' if its showing
-                if(!document.getElementById('my_private_ideas').classList.contains('hidden')){
-                    document.getElementById('my_private_ideas').classList.value += ' transform translate-x-full transition duration-300'
+            /**
+             * @param idea_type - Which ideas to show? 
+             * idea_type = 1: show my public ideas
+             * idea_type = 2: show my private ideas
+             * idea_type = 3: show ideas I'm interested
+            */
+            showIdeas(idea_type){
+                var my_public_ideas = document.getElementById('my_public_ideas')
+                var my_private_ideas = document.getElementById('my_private_ideas')
+                var ideas_Im_interested = document.getElementById('ideas_Im_interested')
 
-                    setTimeout(() => {
-                        document.getElementById('my_private_ideas').classList.value = 'grid grid-cols-1 hidden'
-                    }, 300)
+                var show_public_ideas_button = document.getElementById('show_public_ideas_button')
+                var show_private_ideas_button = document.getElementById('show_private_ideas_button')
+                var show_ideas_Im_interested_button = document.getElementById('show_ideas_Im_interested_button')
 
-                } else if(!document.getElementById('ideas_im_interested').classList.contains('hidden')){
-                    // Hide 'ideas_im_interested' if its showing
-                    document.getElementById('ideas_im_interested').classList.value += ' transform -translate-x-full transition duration-300'
+                switch (idea_type) {
+                    case 1: {
+                        // hide private ideas if it's showing
+                        if(!my_private_ideas.classList.contains('hidden')){
+                            my_private_ideas.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
+                            show_private_ideas_button.children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                            show_private_ideas_button.children[0].classList.remove('font-bold', 'text-lg')
 
-                    setTimeout(() => {
-                        document.getElementById('ideas_im_interested').classList.value = 'grid grid-cols-1 hidden'
-                    }, 300)
+                            setTimeout(() => {
+                                my_private_ideas.classList.add('hidden')
+                                my_private_ideas.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
+                            }, 300)
+                        } else if(!ideas_Im_interested.classList.contains('hidden')){
+                            ideas_Im_interested.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
+                            show_ideas_Im_interested_button.children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                            show_ideas_Im_interested_button.children[0].classList.remove('font-bold', 'text-lg')
+
+                            setTimeout(() => {
+                                ideas_Im_interested.classList.add('hidden')
+                                ideas_Im_interested.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+                            }, 300)
+                        }
+
+                        // show public ideas
+                        setTimeout(() => {
+                            my_public_ideas.classList.remove('hidden')
+                            show_public_ideas_button.children[0].classList.replace('text-gray-500', 'text-indigo-500')
+                            show_public_ideas_button.children[0].classList.add('font-bold', 'text-lg')
+                        }, 300)
+                        break
+                    }
+
+                    case 2: {
+                        // hide public ideas if it's showing
+                        if(!my_public_ideas.classList.contains('hidden')){
+                            my_public_ideas.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
+                            show_public_ideas_button.children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                            show_public_ideas_button.children[0].classList.remove('font-bold', 'text-lg')
+
+                            setTimeout(() => {
+                                my_public_ideas.classList.add('hidden')
+                                my_public_ideas.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+                            }, 300)
+                        } else if (!ideas_Im_interested.classList.contains('hidden')){
+                            ideas_Im_interested.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
+                            show_ideas_Im_interested_button.children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                            show_ideas_Im_interested_button.children[0].classList.remove('font-bold', 'text-lg')
+
+                            setTimeout(() => {
+                                ideas_Im_interested.classList.add('hidden')
+                                ideas_Im_interested.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
+                            }, 300)
+                        }
+
+                        // show public ideas
+                        setTimeout(() => {
+                            my_private_ideas.classList.remove('hidden')
+                            show_private_ideas_button.children[0].classList.replace('text-gray-500', 'text-indigo-500')
+                            show_private_ideas_button.children[0].classList.add('font-bold', 'text-lg')
+                        }, 300)
+                        break
+                    }
+
+                    case 3: {
+                        // hide public ideas if it's showing
+                        if(!my_public_ideas.classList.contains('hidden')){
+                            my_public_ideas.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
+                            show_public_ideas_button.children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                            show_public_ideas_button.children[0].classList.remove('font-bold', 'text-lg')
+
+                            setTimeout(() => {
+                                my_public_ideas.classList.add('hidden')
+                                my_public_ideas.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
+                            }, 300)
+                        } else if(!my_private_ideas.classList.contains('hidden')){
+                            my_private_ideas.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
+                            show_private_ideas_button.children[0].classList.replace('text-indigo-500', 'text-gray-500')
+                            show_private_ideas_button.children[0].classList.remove('font-bold', 'text-lg')
+
+                            setTimeout(() => {
+                                my_private_ideas.classList.add('hidden')
+                                my_private_ideas.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+                            }, 300)
+                        }
+
+                        // show ideas I'm interested
+                        setTimeout(() => {
+                            ideas_Im_interested.classList.remove('hidden')
+                            show_ideas_Im_interested_button.children[0].classList.replace('text-gray-500', 'text-indigo-500')
+                            show_ideas_Im_interested_button.children[0].classList.add('font-bold', 'text-lg')
+                        }, 300)
+                        break
+                    }
                 }
-
-                // Show 'my_public_ideas' if its hidden
-                if(document.getElementById('my_public_ideas').classList.contains('hidden')){
-                    setTimeout(() => {
-                        document.getElementById('my_public_ideas').classList.remove('hidden')
-                    }, 300)
-                }
-
-                // Change the text color of the active button
-                if(document.getElementById('show_privates_button').children[0].classList.contains('text-indigo-500')){
-                    document.getElementById('show_privates_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
-                    document.getElementById('show_privates_button').children[0].classList.remove('font-semibold')
-
-                } else if(document.getElementById('show_interested_ideas_button').children[0].classList.contains('text-indigo-500')){
-                    document.getElementById('show_interested_ideas_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
-                    document.getElementById('show_interested_ideas_button').children[0].classList.remove('font-semibold')
-                }
-
-                document.getElementById('show_publics_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
-                document.getElementById('show_publics_button').children[0].classList.add('font-semibold', 'text-lg')
             },
-
-            showPrivateIdeas(){
-                // Hide 'my_public_ideas' if its showing
-                if(!document.getElementById('my_public_ideas').classList.contains('hidden')){
-                    document.getElementById('my_public_ideas').classList.value += ' transform -translate-x-full transition duration-300'
-
-                    setTimeout(() => {
-                        document.getElementById('my_public_ideas').classList.value = 'grid grid-cols-1 hidden'
-                    }, 300)
-
-                } else if(!document.getElementById('ideas_im_interested').classList.contains('hidden')){
-                    // Hide 'ideas_im_interested' if its showing
-                    document.getElementById('ideas_im_interested').classList.value += ' transform translate-x-full transition duration-300'
-
-                    setTimeout(() => {
-                        document.getElementById('ideas_im_interested').classList.value = 'grid grid-cols-1 hidden'
-                    }, 300)
-                }
-
-                // Show 'my_private_ideas' if its hidden
-                if(document.getElementById('my_private_ideas').classList.contains('hidden')){
-                    setTimeout(() => {
-                        document.getElementById('my_private_ideas').classList.remove('hidden')
-                    }, 300)
-                }
-
-                // Change the text color of the active button
-                if(document.getElementById('show_publics_button').children[0].classList.contains('text-indigo-500')){
-                    document.getElementById('show_publics_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
-                    document.getElementById('show_publics_button').children[0].classList.remove('font-semibold')
-
-                } else if(document.getElementById('show_interested_ideas_button').children[0].classList.contains('text-indigo-500')){
-                    document.getElementById('show_interested_ideas_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
-                    document.getElementById('show_interested_ideas_button').children[0].classList.remove('font-semibold')
-                }
-
-                document.getElementById('show_privates_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
-                document.getElementById('show_privates_button').children[0].classList.add('font-semibold', 'text-lg')
-            },
-
-            showIdeasImInterested(){
-                // Hide 'my_public_ideas' if its showing
-                if(!document.getElementById('my_public_ideas').classList.contains('hidden')){
-                    document.getElementById('my_public_ideas').classList.value += ' transform translate-x-full transition duration-300'
-
-                    setTimeout(() => {
-                        document.getElementById('my_public_ideas').classList.value = 'grid grid-cols-1 hidden'
-                    }, 300)
-                } else if(!document.getElementById('my_private_ideas').classList.contains('hidden')){
-                    // Hide 'my_private_ideas' if its showing
-                    document.getElementById('my_private_ideas').classList.value += ' transform -translate-x-full transition duration-300'
-
-                    setTimeout(() => {
-                        document.getElementById('my_private_ideas').classList.value = 'grid grid-cols-1 hidden'
-                    }, 300)
-                }
-
-                // Show 'ideas_im_interested' if its hidden
-                if(document.getElementById('ideas_im_interested').classList.contains('hidden')){
-                    setTimeout(() => {
-                        document.getElementById('ideas_im_interested').classList.remove('hidden')
-                    }, 300)
-                }
-
-                // Change the text color of the active button
-                if(document.getElementById('show_publics_button').children[0].classList.contains('text-indigo-500')){
-                    document.getElementById('show_publics_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
-                    document.getElementById('show_publics_button').children[0].classList.remove('font-semibold')
-
-                } else if(document.getElementById('show_privates_button').children[0].classList.contains('text-indigo-500')){
-                    document.getElementById('show_privates_button').children[0].classList.replace('text-indigo-500', 'text-gray-500')
-                    document.getElementById('show_privates_button').children[0].classList.remove('font-semibold')
-                }
-
-                document.getElementById('show_interested_ideas_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
-                document.getElementById('show_interested_ideas_button').children[0].classList.add('font-semibold', 'text-lg')
-            }
         },
 
         mounted(){
             if(window.location.href.includes('show-private-ideas=1')){
-                document.getElementById('show_privates_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
-                document.getElementById('show_privates_button').children[0].classList.add('font-semibold', 'text-lg')
-
-                document.getElementById('my_public_ideas').classList.add('hidden')
-                document.getElementById('my_private_ideas').classList.remove('hidden')
-
+                this.showIdeas(2)
             } else if(window.location.href.includes('show-interested-ideas=1')) {
-                document.getElementById('show_interested_ideas_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
-                document.getElementById('show_interested_ideas_button').children[0].classList.add('font-semibold', 'text-lg')
-
-                document.getElementById('my_public_ideas').classList.add('hidden')
-                document.getElementById('my_private_ideas').classList.add('hidden')
-                document.getElementById('ideas_im_interested').classList.remove('hidden')
-
+                this.showIdeas(3)
             } else {
-                document.getElementById('show_publics_button').children[0].classList.replace('text-gray-500', 'text-indigo-500')
-                document.getElementById('show_publics_button').children[0].classList.add('font-semibold', 'text-lg')
+                this.showIdeas(1)
             }
         }
     })

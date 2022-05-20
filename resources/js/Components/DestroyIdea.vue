@@ -157,34 +157,39 @@
             },
 
             /**
-             * @param ideaForm - Idea is coming from what intention's feed? 1 or 3? 
+             * @param origin - Idea is coming from what intention's feed? 1 or 3? 
              * Because it is displaying the same ideas for both Intentions 1 and 3 (looking for projects and looking for projetcs and other users) in the same template, 
             the edit action is sending axios request for both ideas
             */
-            destroyIdea(ideaForm){            
-                if(ideaForm === this.$page.props.user.intention){
+            destroyIdea(origin){
+                var idea_card_root = document.getElementById(`idea_${this.ideaId}_card_root`)
+                var idea_card = document.getElementById(`idea_${this.ideaId}_card`)
+                var destroy_idea_alert = document.getElementById(`destroy_idea_${this.ideaId}_alert`)
+                var destroy_idea_alert_message = document.getElementById(`destroy_idea_${this.ideaId}_alert_message`)
+
+                if(origin === this.$page.props.user.intention){
                     axios.delete(route('api.destroyIdea', this.ideaId)).then(response => {
                         if(!response.data.errors){
                             this.closeDestroyIdeaCard()
 
                             // Show the success alert
-                            if(document.getElementById(`destroy_idea_${this.ideaId}_alert`).classList.contains('bg-red-500')){
-                                document.getElementById(`destroy_idea_${this.ideaId}_alert`).classList.replace('bg-red-500', 'bg-green-400')
-                            } else if(!document.getElementById(`destroy_idea_${this.ideaId}_alert`).classList.contains('bg-green-400')) {
-                                document.getElementById(`destroy_idea_${this.ideaId}_alert`).classList.add('bg-green-400')
+                            if(destroy_idea_alert.classList.contains('bg-red-500')){
+                                destroy_idea_alert.classList.replace('bg-red-500', 'bg-green-400')
+                            } else if(!destroy_idea_alert.classList.contains('bg-green-400')) {
+                                destroy_idea_alert.classList.add('bg-green-400')
                             }
                             
-                            document.getElementById(`destroy_idea_${this.ideaId}_alert_message`).textContent = response.data.message
+                            destroy_idea_alert_message.textContent = response.data.message
                             
-                            if(document.getElementById(`destroy_idea_${this.ideaId}_alert`).classList.contains('hidden')){
-                                document.getElementById(`destroy_idea_${this.ideaId}_alert`).classList.remove('hidden')
+                            if(destroy_idea_alert.classList.contains('hidden')){
+                                destroy_idea_alert.classList.remove('hidden')
                             }
 
                             setTimeout(() => {
-                                document.getElementById(`idea_${this.ideaId}_card`).classList.value += ' transform opacity-0 duration-1000'
+                                idea_card.classList.add('transform', 'opacity-0', 'duration-1000')
 
                                 setTimeout(() => {
-                                    document.getElementById(`idea_${this.ideaId}_card`).remove()
+                                    idea_card_root.remove()
                                 }, 1001)
                             }, 500)
                         } else {
@@ -200,11 +205,15 @@
             }, 
 
             closeDestroyIdeaCard() {
-                document.getElementById(`destroy_idea_${this.ideaId}_card`).classList.value += " transform -translate-x-full transition duration-300"
+                var idea_card = document.getElementById(`idea_${this.ideaId}_card`)
+                var destroy_idea_card = document.getElementById(`destroy_idea_${this.ideaId}_card`)
+                destroy_idea_card.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
                 
                 setTimeout(() => {
-                    document.getElementById(`destroy_idea_${this.ideaId}_card`).classList.add('hidden')
-                    document.getElementById(`idea_${this.ideaId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                    destroy_idea_card.classList.add('hidden')
+                    destroy_idea_card.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+
+                    idea_card.classList.remove('hidden')
                 }, 300);
             },
 
