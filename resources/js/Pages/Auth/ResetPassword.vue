@@ -9,7 +9,7 @@
         <jet-validation-errors class="mb-4" />
 
         <form @submit.prevent="submit">
-            <input class="hidden" type="text" name="username" id="username" autocomplete="username" :value="this.$page.props.user.name">
+            <!-- <input class="hidden" type="text" name="username" id="username" autocomplete="username" :value="this.$page.props.user.name"> -->
             <div>
                 <jet-label for="email" value="Email" />
                 <jet-input id="email" type="email" class="mt-1 block w-full" v-model="form.email" required autofocus />
