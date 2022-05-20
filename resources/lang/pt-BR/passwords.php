@@ -15,7 +15,7 @@ return [
 
     'password' => 'A senha e a confirmação devem combinar e possuir pelo menos oito caracteres.',
     'reset' => 'Sua senha foi redefinida!',
-    'sent' => 'Enviamos seu link de redefinição de senha por e-mail!',
+    'sent' => 'Enviamos seu link de redefinição de senha por e-mail! Caso não tenha encontrado, verifique se não chegou como SPAM... De último caso, é só enviar outro ;)',
     'throttled' => 'Aguarde antes de tentar novamente.',
     'token' => 'Este token de redefinição de senha é inválido.',
     'user' => "Não encontramos um usuário com esse endereço de e-mail.",
