@@ -246,7 +246,7 @@
     import JetNavLink from '@/Jetstream/NavLink.vue'
     import JetButton from '@/Jetstream/Button.vue'
     import { Inertia } from '@inertiajs/inertia'
-    import Idea from '@/Components/IdeaCard.vue'
+    import Idea from '@/Components/Ideas/IdeaCard.vue'
 
     export default defineComponent({
         components: {

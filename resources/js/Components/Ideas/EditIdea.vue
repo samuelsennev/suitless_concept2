@@ -1,6 +1,12 @@
 <template>
+    <!-- Edited Idea Alert -->
+    <idea-alert :idea_id="ideaId" :alert="edit_alert"></idea-alert>
+    <!-- <div v-if="edit_alert.show">
+    </div> -->
+
     <!-- Edit Idea Card -->
-    <div class="hidden shadow-md rounded-2xl p-4 bg-white w-full mb-4">
+    <div :id="`edit_idea_${ideaId}_card`" class="hidden shadow-md rounded-2xl p-4 bg-white w-full mb-4">
+        <!-- Header -->
         <div class="flex justify-between">
             <p class="text-gray-500 text-lg font-semibold">Editar ideia</p>
             <button @click="closeEditIdea()" class="bg-gray-200 rounded-full p-1 text-gray-500">
@@ -10,8 +16,12 @@
             </button>
         </div>
 
+        <!-- Body -->
         <form v-on:submit.prevent="editIdea(origin)" :id="`edit_idea_${ideaId}_form`">
+            <!-- Idea's Cloned Card -->
             <div class="p-4 w-full">
+
+                <!-- Idea's Cloned Header -->
                 <div class="flex items-center justify-between mb-4">
                     <div class="flex items-center">
                         <img :src="authorProfilePhoto" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
@@ -29,7 +39,10 @@
                         </div>
                     </div>
                 </div>
+
                 <p class="font-semibold text-sm text-gray-500 mb-2 ml-2">Clique no texto que deseja editar ;)</p>
+                
+                <!-- Idea's Cloned Body -->
                 <div class="flex items-center space-x-12">
                     <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-4">
                         <div class="w-full flex items-center">
@@ -48,16 +61,19 @@
                             </div>
                         </div>
                         <textarea
-                            class="new_idea_description w-full h-auto resize-none font-semibold text-sm outline-none text-gray-600 mt-1 p-0 bg-transparent border-transparent
+                            class="new_idea_description w-full resize-none font-semibold text-sm outline-none text-gray-600 mt-1 p-0 bg-transparent border-transparent
                             focus:border-transparent focus:ring-0 overflow-y-hidden"
                             v-model="editIdeaForm.description"
-                            :id="`idea_${ideaId}_new_description`"
                             @input="resize($event)"
+                            :id="`idea_${ideaId}_new_description`"
+                            maxlength="200"
                             name="new_description">
                         </textarea>
+                        <p class="description_counter w-full text-right font-semibold text-gray-500 text-sm">{{ editIdeaForm.description.length }}/200</p>
                     </div>
                 </div>
 
+                <!-- Idea's Shoable Switcher -->
                 <div class="w-full flex items-center justify-between px-2 mt-4">
                     <p class="my-auto font-semibold text-gray-600">Pública ou privada?</p>
                     <div class="flex items-center">
@@ -94,7 +110,7 @@
 
                 <jet-input-error :message="errorFormat(editIdeaForm.errors)" class="px-2 mb-2 font-semibold" />
 
-                <!-- Join Requests -->
+                <!-- Idea's Join Requests Cloned Section -->
                 <div class="w-full mt-2 flex inline-flex">
                     <div class="w-full mt-4 mb-2 flex inline-flex">
                         <div class="flex inline-flex items-center mx-2">
@@ -120,11 +136,13 @@
     import JetInputError from '@/Jetstream/InputError.vue'
     import JetButton from '@/Jetstream/Button.vue'
     import { Inertia } from '@inertiajs/inertia'
+    import IdeaAlert from '@/Components/Alerts/IdeaAlert.vue'
 
     export default defineComponent({
         components: {
             JetInputError,
-            JetButton
+            JetButton,
+            IdeaAlert
         },
 
         props: {
@@ -151,9 +169,10 @@
                     errors: null
                 }),
 
-                editIdeaActionResponse: {
-                    message: '',
-                    color: ''
+                edit_alert: {
+                    message: null,
+                    type: null,
+                    show: false
                 },
             }
         },
@@ -228,12 +247,13 @@
             },
 
             /**
-             * @param ideaFrom - Idea is coming from what intention's feed? 1 or 3?
-             * Because it is displaying the same ideas for both Intentions 1 and 3 (looking for projects and looking for projetcs and other users) in the same template,
-            the edit action is sending axios request for both ideas
+             * @param origin - Idea is coming from what intention's feed? 1 or 3?
+             * Because it is displaying the same ideas for both Intentions 1 and 3 (looking for projects and projetcs + other users) 
+             * in the same template, the edit action is sending requests for both
             */
-            editIdea(ideaFrom){
-                if(ideaFrom === this.$page.props.user.intention){
+            editIdea(origin){
+                if(origin === this.$page.props.user.intention){
+                    // Close EditCard if nothing changed
                     if(this.editIdeaForm.isPrivate == this.isIdeaPrivate && (this.editIdeaForm.title == this.title && this.editIdeaForm.description == this.description)){
                         return this.closeEditIdea()
                     }
@@ -246,74 +266,39 @@
                         }).then(response => {
                             if(!response.data.errors){
                                 // Change the title and the description from the original idea to the new ones
-                                document.getElementById(`idea_${this.ideaId}_title`).textContent = this.editIdeaForm.title
-                                document.getElementById(`idea_${this.ideaId}_description`).textContent = this.editIdeaForm.description
+                                document.getElementById(`idea_${this.ideaId}_title_tag`).textContent = this.editIdeaForm.title
+                                document.getElementById(`idea_${this.ideaId}_description_tag`).textContent = this.editIdeaForm.description
 
-                                // Show the success alert
-                                if(document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('bg-red-500')){
-                                    document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.replace('bg-red-500', 'bg-green-400')
-                                } else if(!document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('bg-green-400')) {
-                                    document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.add('bg-green-400')
-                                }
-
-                                document.getElementById(`edit_idea_${this.ideaId}_alert_message`).textContent = response.data.message
-
-                                if(document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('hidden')){
-                                    document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.remove('hidden')
-                                }
-
-                                this.editIdeaForm.errors = null
-                                this.closeEditIdea()
-
+                                // If idea's showable status changed
                                 if(this.editIdeaForm.isPrivate != this.isIdeaPrivate){
+                                    var idea_card = document.getElementById(`idea_${this.ideaId}_card`) 
+                                    idea_card.classList.add('transform', 'opacity-0', 'duration-500')
+
+                                    // Show the success alert
+                                    this.edit_alert.message = response.data.message
+                                    this.edit_alert.type = 'success'
+                                    this.edit_alert.show = true
+
+                                    this.editIdeaForm.errors = null
+                                    this.closeEditIdea()
+
                                     setTimeout(() => {
-                                        document.getElementById(`idea_${this.ideaId}_card`).classList.value += ' transform opacity-0 duration-1000'
-
-                                        setTimeout(() => {
-                                            if(route().current() == 'my-ideas'){
-                                                if(this.editIdeaForm.isPrivate){
-                                                    return Inertia.get(route( route().current(), {'show-private-ideas': true} ))
-                                                }
-
-                                                this.editIdeaForm.reset()
-                                                return Inertia.get(route( route().current() ))
-                                            } else {
-                                                if(this.editIdeaForm.isPrivate){
-                                                    document.getElementById(`idea_${this.ideaId}_card`).remove()
-                                                }
-                                            }
-                                        }, 1050)
-                                    }, 700)
+                                        idea_card.classList.add('hidden')
+                                        idea_card.classList.remove('transform', 'opacity-0', 'duration-500')
+                                    }, 500)
                                 }
-
                             } else {
                                 // Show the error alert
-                                if(document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('bg-green-400')){
-                                    document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.replace('bg-green-400', 'bg-red-500')
-                                } else if(!document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('bg-red-500')) {
-                                    document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.add('bg-red-500')
-                                }
-
-                                document.getElementById(`edit_idea_${this.ideaId}_alert_message`).textContent = response.data.errors
-
-                                if(document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('hidden')){
-                                    document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.remove('hidden')
-                                }
+                                this.edit_alert.message = this.errorFormat(response.data.errors)
+                                this.edit_alert.type = 'error'
+                                this.edit_alert.show = true
                             }
                         })
                     } else {
                         // Show the error alert
-                        if(document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('bg-green-400')){
-                            document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.replace('bg-green-400', 'bg-red-500')
-                        } else if(!document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('bg-red-500')) {
-                            document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.add('bg-red-500')
-                        }
-
-                        document.getElementById(`edit_idea_${this.ideaId}_alert_message`).textContent = 'Sua ideia está incompleta...'
-
-                        if(document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.contains('hidden')){
-                            document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.remove('hidden')
-                        }
+                        this.edit_alert.message = 'Sua ideia está incompleta...'
+                        this.edit_alert.type = 'error'
+                        this.edit_alert.show = true
                     }
                 }
 
@@ -321,11 +306,16 @@
             },
 
             closeEditIdea(){
-                document.getElementById(`edit_idea_${this.ideaId}_card`).classList.value += " transform -translate-x-full transition duration-300"
+                var idea_card = document.getElementById(`idea_${this.ideaId}_card`)
+                var edit_idea_card = document.getElementById(`edit_idea_${this.ideaId}_card`)
+
+                edit_idea_card.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
 
                 setTimeout(() => {
-                    document.getElementById(`edit_idea_${this.ideaId}_card`).classList.value += " hidden"
-                    document.getElementById(`idea_${this.ideaId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
+                    edit_idea_card.classList.add('hidden')
+                    edit_idea_card.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+
+                    idea_card.classList.remove('hidden')
                 }, 300);
             },
 
@@ -354,8 +344,20 @@
                 }
             })
 
-
             document.getElementById(`edit_idea_${this.ideaId}_form`).addEventListener("input", function() {
+                var counter = this.querySelector('textarea').value.length
+                
+                var description_counter = this.getElementsByClassName('description_counter')[0]
+                description_counter.textContent = counter + '/200'
+
+                if(counter > 200){
+                    description_counter.classList.replace('text-gray-500', 'text-red-500')
+                } else {
+                    if(description_counter.classList.contains('text-red-500')){
+                        description_counter.classList.replace('text-red-500', 'text-gray-500')
+                    }
+                }
+
                 this.querySelector('button').removeAttribute('disabled')
 
                 if(this.querySelector('input').value == old_title && this.querySelector('textarea').value == old_description){
@@ -367,7 +369,8 @@
 </script>
 
 <style>
-    .new_idea_description{
-        box-sizing: border-box;
-    }
+.new_idea_description {
+    box-sizing: border-box;
+    min-height: 6em;
+}
 </style>

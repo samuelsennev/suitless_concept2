@@ -1,20 +1,37 @@
 <template>
+    <!-- Destroy Idea Card -->
+    <destroy-idea
+        :ideaId="ideaId"
+        :title="title"
+        :description="description"
+        :joinRequestsCounter="joinRequestsCounter"
+        :authorName="authorName"
+        :authorProfilePhoto="authorProfilePhoto"
+        :authorLastSeen="authorLastSeen"
+        :createdAt="createdAt"
+        :updatedAt="updatedAt"
+        :origin="origin"
+        :isIdeaPrivate="isIdeaPrivate"
+    ></destroy-idea>
+
+    <!-- Edit Idea Card -->
+    <edit-idea 
+        :ideaId="ideaId"
+        :title="title"
+        :description="description"
+        :joinRequestsCounter="joinRequestsCounter"
+        :authorName="authorName"
+        :authorProfilePhoto="authorProfilePhoto"
+        :authorLastSeen="authorLastSeen"
+        :createdAt="createdAt"
+        :updatedAt="updatedAt"
+        :origin="origin"
+        :isIdeaPrivate="isIdeaPrivate"
+    ></edit-idea>
+
     <!-- Idea Card -->
     <div :id="`idea_${ideaId}_card`" class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
-        <!-- Alert "Edit Idea" -->
-        <div :id="`edit_idea_${ideaId}_alert`" class="hidden mb-2 rounded-2xl container flex items-center text-white text-sm font-bold p-2 relative" role="alert">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <p :id="`edit_idea_${ideaId}_alert_message`"></p>
-            <button @click="closeEditAlert()" class="absolute top-0 bottom-0 right-0 px-4 items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
-                    <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
-                    </path>
-                </svg>
-            </button>
-        </div>
-
+        <!-- Idea Header -->
         <div class="w-full flex items-center justify-between mb-4">
             <div class="flex items-center">
                 <img :src="authorProfilePhoto" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
@@ -78,7 +95,7 @@
         <div class="flex items-center justify-between space-x-12">
             <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-2">
                 <div class="flex inline-flex items-center">
-                    <p class="font-bold text-lg ml-2" v-if="title" :id="`idea_${ideaId}_title`">{{ title }}</p>
+                    <p class="font-bold text-lg ml-2" :id="`idea_${ideaId}_title_tag`">{{ title }}</p>
                     <div v-if="!isIdeaPrivate">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -90,11 +107,11 @@
                         </svg>
                     </div>
                 </div>
-                <p class="text-sm ml-2" style="word-wrap: break-word;" v-if="description" :id="`idea_${ideaId}_description`">{{ description }}</p>
+                <p class="text-sm ml-2" style="word-wrap: break-word;" :id="`idea_${ideaId}_description_tag`">{{ description }}</p>
             </div>
         </div>
 
-        <!-- Join Requests -->
+        <!-- Join Requests Section -->
         <div v-if="join_request_counter != null" class="w-full mt-4 flex inline-flex">
             <div class="flex inline-flex items-center mx-2">
                 <span class="flex items-center text-sm text-gray-600">Pessoas interessadas:</span>
@@ -193,36 +210,6 @@
             <p class="text-gray-500 font-semibold text-md mt-3">Nenhum mostrou interesse ainda...</p>
         </div>
     </div>
-
-    <!-- Edit Idea Card -->
-    <edit-idea :id="`edit_idea_${ideaId}_card`"
-        :ideaId="ideaId"
-        :title="title"
-        :description="description"
-        :joinRequestsCounter="joinRequestsCounter"
-        :authorName="authorName"
-        :authorProfilePhoto="authorProfilePhoto"
-        :authorLastSeen="authorLastSeen"
-        :createdAt="createdAt"
-        :updatedAt="updatedAt"
-        :origin="origin"
-        :isIdeaPrivate="isIdeaPrivate"
-    ></edit-idea>
-
-    <!-- Destroy Idea Card -->
-    <destroy-idea
-        :ideaId="ideaId"
-        :title="title"
-        :description="description"
-        :joinRequestsCounter="joinRequestsCounter"
-        :authorName="authorName"
-        :authorProfilePhoto="authorProfilePhoto"
-        :authorLastSeen="authorLastSeen"
-        :createdAt="createdAt"
-        :updatedAt="updatedAt"
-        :origin="origin"
-        :isIdeaPrivate="isIdeaPrivate"
-    ></destroy-idea>
 </template>
 
 <script>
@@ -230,16 +217,16 @@
     import moment from 'moment'
     import JetNavLink from '@/Jetstream/NavLink.vue'
     import JetDropdown from '@/Jetstream/Dropdown.vue'
-    import EditIdea from './EditIdea.vue'
+    import EditIdea from '@/Components/Ideas/EditIdea.vue'
+    import DestroyIdea from '@/Components/Ideas/DestroyIdea.vue'
     import { Inertia } from '@inertiajs/inertia'
-    import DestroyIdea from './DestroyIdea.vue'
 
     export default defineComponent({
         components: {
             JetNavLink,
             JetDropdown,
             EditIdea,
-            DestroyIdea
+            DestroyIdea,
         },
 
         props: {
@@ -263,7 +250,7 @@
         data(){
             return {
                 join_request_counter: this.joinRequestsCounter,
-                usersInterested: this.usersAssigned
+                usersInterested: this.usersAssigned,
             }
         },
 
@@ -328,21 +315,17 @@
             },
 
             showEditIdeaCard(){
-                document.getElementById(`idea_${this.ideaId}_card`).classList.value += ' transform translate-x-full transition duration-300'
-                
-                setTimeout(() => {
-                    document.getElementById(`idea_${this.ideaId}_card`).classList.value += ' hidden'
-                    document.getElementById(`edit_idea_${this.ideaId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
-                }, 300);
-            },
+                var idea_card = document.getElementById(`idea_${this.ideaId}_card`)
+                var edit_idea_card = document.getElementById(`edit_idea_${this.ideaId}_card`)
 
-            closeEditAlert(){
-                document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.value += ' transform -translate-y-full transition duration-300'
+                idea_card.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
                 
                 setTimeout(() => {
-                    document.getElementById(`edit_idea_${this.ideaId}_alert`).classList.value = 'hidden mb-2 rounded-2xl container flex items-center text-white text-sm font-bold p-2 relative'
-                    document.getElementById(`edit_idea_${this.ideaId}_alert_message`).textContent = null
-                }, 150);
+                    idea_card.classList.add('hidden')
+                    idea_card.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
+
+                    edit_idea_card.classList.remove('hidden')
+                }, 300);
             },
 
             showDestroyIdeaCard(){

@@ -1,4 +1,9 @@
 <template>
+    <!-- Destroyed Idea Alert -->
+    <div v-if="destroy_alert.show">
+        <idea-alert :idea_id="ideaId" :message="destroy_alert.message" :type="destroy_alert.type"></idea-alert>
+    </div>
+
     <!-- Destroy Idea Card -->
     <div :id="`destroy_idea_${ideaId}_card`" class="hidden shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
         <div class="flex justify-between">
@@ -10,6 +15,7 @@
             </button>
         </div>
 
+        <!-- Card -->
         <div class="p-4 w-full">
             <!-- Idea Header -->
             <div class="flex items-center justify-between my-4">
@@ -34,12 +40,12 @@
             <div class="flex items-center justify-between space-x-12">
                 <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-2">
                     <div class="flex inline-flex items-center">
-                        <p class="font-bold text-lg ml-2" v-if="title" :id="`idea_${ideaId}_title`">{{ title }}</p>
+                        <p class="font-bold text-lg ml-2">{{ title }}</p>
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
-                    <p class="text-sm ml-2" style="word-wrap: break-word;" v-if="description" :id="`idea_${ideaId}_description`">{{ description }}</p>
+                    <p class="text-sm ml-2" style="word-wrap: break-word;">{{ description }}</p>
                 </div>
             </div>
 
@@ -66,11 +72,13 @@
     import moment from 'moment'
     import JetInputError from '@/Jetstream/InputError.vue'
     import JetButton from '@/Jetstream/Button.vue'
+    import IdeaAlert from '@/Components/Alerts/IdeaAlert.vue'
 
     export default defineComponent({
         components: {
             JetInputError,
-            JetButton
+            JetButton,
+            IdeaAlert
         },
 
         props: {
@@ -93,6 +101,12 @@
                     message: '',
                     color: ''
                 },
+
+                destroy_alert: {
+                    message: null,
+                    type: null,
+                    show: false
+                }
             }
         },
 
@@ -162,10 +176,7 @@
             the edit action is sending axios request for both ideas
             */
             destroyIdea(origin){
-                var idea_card_root = document.getElementById(`idea_${this.ideaId}_card_root`)
                 var idea_card = document.getElementById(`idea_${this.ideaId}_card`)
-                var destroy_idea_alert = document.getElementById(`destroy_idea_${this.ideaId}_alert`)
-                var destroy_idea_alert_message = document.getElementById(`destroy_idea_${this.ideaId}_alert_message`)
 
                 if(origin === this.$page.props.user.intention){
                     axios.delete(route('api.destroyIdea', this.ideaId)).then(response => {
@@ -173,35 +184,26 @@
                             this.closeDestroyIdeaCard()
 
                             // Show the success alert
-                            if(destroy_idea_alert.classList.contains('bg-red-500')){
-                                destroy_idea_alert.classList.replace('bg-red-500', 'bg-green-400')
-                            } else if(!destroy_idea_alert.classList.contains('bg-green-400')) {
-                                destroy_idea_alert.classList.add('bg-green-400')
-                            }
-                            
-                            destroy_idea_alert_message.textContent = response.data.message
-                            
-                            if(destroy_idea_alert.classList.contains('hidden')){
-                                destroy_idea_alert.classList.remove('hidden')
-                            }
+                            this.destroy_alert.message = 'Ideia excluída majestosamente ;)'
+                            this.destroy_alert.type = 'success'
+                            this.destroy_alert.show = true
 
                             setTimeout(() => {
                                 idea_card.classList.add('transform', 'opacity-0', 'duration-1000')
 
                                 setTimeout(() => {
-                                    idea_card_root.remove()
+                                    idea_card.remove()
                                 }, 1001)
                             }, 500)
                         } else {
-                            this.destroyIdeaActionResponse.message = response.data.errors
-                            this.destroyIdeaActionResponse.color = 'bg-red-500'
+                            this.alert.message = response.data.error
+                            this.alert.type = 'error'
+                            this.alert.show = true
 
                             this.closeDestroyIdeaCard(ideaId)
                         }
                     })
                 }
-
-                return
             }, 
 
             closeDestroyIdeaCard() {

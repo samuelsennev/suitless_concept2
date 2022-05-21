@@ -110,7 +110,7 @@
                                 <!-- Navigation Buttons -->
                                 <div class="mx-2 my-4 p-2 bg-white rounded-2xl shadow-md">
                                     <div class="w-full flex items-center justify-between">
-                                        <button @click="showIdeas(1)" 
+                                        <jet-nav-link :href="route(route().current())" 
                                             class="flex hover:bg-gray-200 rounded-l-2xl border-r p-2 w-full font-semibold" id="show_public_ideas_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -118,8 +118,8 @@
                                                 </svg>
                                                 Públicas
                                             </p>
-                                        </button>
-                                        <button @click="showIdeas(2)" 
+                                        </jet-nav-link>
+                                        <jet-nav-link :href="route(route().current(), {'privadas': true})" 
                                             class="flex hover:bg-gray-200 p-2 w-full font-semibold"
                                             id="show_private_ideas_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
@@ -128,8 +128,8 @@
                                                 </svg>
                                                 Privadas
                                             </p>
-                                        </button>
-                                        <button @click="showIdeas(3)" 
+                                        </jet-nav-link>
+                                        <jet-nav-link :href="route(route().current(), {'quero-participar': true})" 
                                             class="flex hover:bg-gray-200 rounded-r-2xl border-l p-2 w-full font-semibold"
                                             id="show_ideas_Im_interested_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
@@ -139,15 +139,15 @@
                                                 </svg>
                                                 Interessante
                                             </p>
-                                        </button>
+                                        </jet-nav-link>
                                     </div>
                                 </div>
 
                                 <!-- My Public Ideas -->
                                 <div class="grid grid-cols-1" id="my_public_ideas">
-                                    <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Suas Ideias <strong>Públicas</strong></p>
-                                    <div v-if="ideasLoaded.data.length > 0">
-                                        <div v-for="idea in ideasLoaded.data" :key="idea.id" class="mx-2 mb-4" :id="`idea_${idea.id}_card_root`">
+                                    <p class="w-full text-center font-semibold text-md text-gray-500 mt-1">Suas Ideias <strong>Públicas</strong></p>
+                                    <div v-if="publicIdeasLoaded.data.length > 0">
+                                        <div v-for="idea in publicIdeasLoaded.data" :key="idea.id" class="mx-2 mt-4">
                                             <!-- Alert "Destroy Idea" -->
                                             <div :id="`destroy_idea_${idea.id}_alert`" class="hidden mb-4 rounded-2xl container flex items-center text-white text-sm font-bold px-4 py-2 relative" role="alert">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -177,34 +177,20 @@
                                                 :origin="$page.props.user.intention"
                                             ></idea>
                                         </div>
-                                        <div v-if="ideasLoaded.next_page_url != null" class="mx-2">
+                                        <div v-if="publicIdeasLoaded.next_page_url != null" class="mx-2">
                                             <button @click="loadMoreRecords(1)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                         </div>
                                     </div>
-                                    <div v-else>
+                                    <div v-else class="mt-4">
                                         <suitless-message-card :message="'Já falei, não perde tempo não...'"></suitless-message-card>
                                     </div>
                                 </div>
 
                                 <!-- My Private Ideas -->
                                 <div class="grid grid-cols-1 hidden" id="my_private_ideas">
-                                    <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Suas Ideias <strong>Privadas</strong></p>
+                                    <p class="w-full text-center font-semibold text-md text-gray-500 mt-1">Suas Ideias <strong>Privadas</strong></p>
                                     <div v-if="privateIdeasLoaded.data.length > 0">
-                                        <div v-for="idea in privateIdeasLoaded.data" :key="idea.id" class="mx-2 mb-4" id="private_ideas_list">
-                                            <!-- Alert "Destroy Idea" -->
-                                            <div :id="`destroy_idea_${idea.id}_alert`" class="hidden mb-4 rounded-2xl container flex items-center text-white text-sm font-bold px-4 py-2 relative" role="alert">
-                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                </svg>
-                                                <p :id="`destroy_idea_${idea.id}_alert_message`"></p>
-                                                <button @click="closeDestroyAlert(idea.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
-                                                        <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                            </div>
-
+                                        <div v-for="idea in privateIdeasLoaded.data" :key="idea.id" class="mx-2 mt-4" id="private_ideas_list">
                                             <!-- IDEAS -->
                                             <idea
                                                 :ideaId="idea.id"
@@ -225,17 +211,16 @@
                                             <button @click="loadMoreRecords(2)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                         </div>
                                     </div>
-                                    <div v-else>
+                                    <div v-else class="mt-4">
                                         <suitless-message-card :message="'Se estiver com receio de mostrar a sua ideia para o público, crie uma que só você terá acesso, mudando a privacidade dela quando quiser ;)'"></suitless-message-card>
                                     </div>
                                 </div>
 
                                 <!-- Ideas Im interested in -->
                                 <div class="grid grid-cols-1 hidden" id="ideas_Im_interested">
-                                    <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Ideias que te interessaram ;)</p>
+                                    <p class="w-full text-center font-semibold text-md text-gray-500 mt-1">Ideias que te interessaram ;)</p>
                                     <div v-if="joinRequests.data.length > 0">
-                                        <div v-for="joinRequest in joinRequestsLoaded.data" :key="joinRequest.id" class="mx-2 mb-4">
-
+                                        <div v-for="joinRequest in joinRequestsLoaded.data" :key="joinRequest.id" class="mx-2 mt-4">
                                             <!-- IDEAS I WANT TO WORK ON -->
                                             <idea
                                                 :ideaId="joinRequest.idea.id"
@@ -255,7 +240,7 @@
                                             <button @click="loadMoreRecords(2)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                         </div>
                                     </div>
-                                    <div v-else class="mx-2">
+                                    <div v-else class="mx-2 mt-4">
                                         <suitless-message-card
                                             :message="'Nada aqui... dê uma olhada nas ideias que estão rolando la na página principal!'">
                                         </suitless-message-card>
@@ -281,7 +266,7 @@
     import JetDropdown from '@/Jetstream/Dropdown.vue'
     import moment from 'moment'
     import { Inertia } from '@inertiajs/inertia'
-    import Idea from '@/Components/IdeaCard.vue'
+    import Idea from '@/Components/Ideas/IdeaCard.vue'
     import SuitlessMessageCard from '@/Components/SuitlessMessageCard.vue'
 
     export default defineComponent({
@@ -305,7 +290,7 @@
 
         data() {
             return {
-                ideasLoaded: this.publicIdeas,
+                publicIdeasLoaded: this.publicIdeas,
                 privateIdeasLoaded: this.privateIdeas,
                 joinRequestsLoaded: this.joinRequests,
 
@@ -458,11 +443,10 @@
                             this.closeAddCard()
 
                             if(this.storeIdeaForm.isPrivate == true){
-                                // return Inertia.get(route(route().current(), {'show-private-ideas': true}))
-                                return this.showPrivateIdeas()
+                                return Inertia.get(route(route().current(), {'privadas': true}))
                             }
 
-                            return
+                            return Inertia.get(route(route().current()))
                         } else {
                             this.storeIdeaForm.errors = this.errorFormat(response.data.errors)
                         }
@@ -489,8 +473,8 @@
                 // dataType = 2: Load more private ideas
                 // dataType = 3: Load more ideas I'm intrested in
                 if(dataType === 1){
-                    axios.get(this.ideasLoaded.next_page_url + `&loadMore=${dataType}`).then(response => {
-                        this.ideasLoaded = {
+                    axios.get(this.publicIdeasLoaded.next_page_url + `&loadMore=${dataType}`).then(response => {
+                        this.publicIdeasLoaded = {
                             ...response.data,
                             data: [...this.ideasLoaded.data, ...response.data.data]
                         }
@@ -640,9 +624,9 @@
         },
 
         mounted(){
-            if(window.location.href.includes('show-private-ideas=1')){
+            if(window.location.href.includes('privadas=1')){
                 this.showIdeas(2)
-            } else if(window.location.href.includes('show-interested-ideas=1')) {
+            } else if(window.location.href.includes('quero-participar=1')) {
                 this.showIdeas(3)
             } else {
                 this.showIdeas(1)
