@@ -47,6 +47,7 @@ class CreateNewUser implements CreatesNewUsers
             'bio' => Str::title($input['bio']),
             'role' => Str::title($input['atuacao']),
             'intention' => 1,
+            'foundUsFrom' => '1',
             'phone' => $input['numero_celular'],
             'birthday' => $input['data_nascimento'],
             'password' => Hash::make($input['password']),

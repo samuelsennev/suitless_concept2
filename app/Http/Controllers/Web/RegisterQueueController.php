@@ -33,6 +33,7 @@ class RegisterQueueController extends Controller
         $user->bio = $request->input('bio');
         $user->role = $request->input('atuacao');
         $user->intention = 1;
+        $user->foundUsFrom = '1';
         $user->phone = $request->input('numero_celular');
         $user->birthday = $request->input('data_nascimento');
         $user->forceFill([
