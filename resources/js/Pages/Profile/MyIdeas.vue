@@ -181,7 +181,7 @@
                                             <button @click="loadMoreRecords(1)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                         </div>
                                     </div>
-                                    <div v-else class="mt-4">
+                                    <div v-else class="mx-2 mt-4">
                                         <suitless-message-card :message="'Já falei, não perde tempo não...'"></suitless-message-card>
                                     </div>
                                 </div>
@@ -211,7 +211,7 @@
                                             <button @click="loadMoreRecords(2)" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
                                         </div>
                                     </div>
-                                    <div v-else class="mt-4">
+                                    <div v-else class="mx-2 mt-4">
                                         <suitless-message-card :message="'Se estiver com receio de mostrar a sua ideia para o público, crie uma que só você terá acesso, mudando a privacidade dela quando quiser ;)'"></suitless-message-card>
                                     </div>
                                 </div>

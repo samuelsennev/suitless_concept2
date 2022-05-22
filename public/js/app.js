@@ -41056,7 +41056,7 @@ var _hoisted_45 = {
 };
 var _hoisted_46 = {
   key: 1,
-  "class": "mt-4"
+  "class": "mx-2 mt-4"
 };
 var _hoisted_47 = {
   "class": "grid grid-cols-1 hidden",
@@ -41078,7 +41078,7 @@ var _hoisted_50 = {
 };
 var _hoisted_51 = {
   key: 1,
-  "class": "mt-4"
+  "class": "mx-2 mt-4"
 };
 var _hoisted_52 = {
   "class": "grid grid-cols-1 hidden",
