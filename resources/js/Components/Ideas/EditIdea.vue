@@ -269,18 +269,18 @@
                                 document.getElementById(`idea_${this.ideaId}_title_tag`).textContent = this.editIdeaForm.title
                                 document.getElementById(`idea_${this.ideaId}_description_tag`).textContent = this.editIdeaForm.description
 
+                                // Show the success alert
+                                this.edit_alert.message = response.data.message
+                                this.edit_alert.type = 'success'
+                                this.edit_alert.show = true
+
+                                this.editIdeaForm.errors = null
+                                this.closeEditIdea()
+
                                 // If idea's showable status changed
                                 if(this.editIdeaForm.isPrivate != this.isIdeaPrivate){
                                     var idea_card = document.getElementById(`idea_${this.ideaId}_card`) 
                                     idea_card.classList.add('transform', 'opacity-0', 'duration-500')
-
-                                    // Show the success alert
-                                    this.edit_alert.message = response.data.message
-                                    this.edit_alert.type = 'success'
-                                    this.edit_alert.show = true
-
-                                    this.editIdeaForm.errors = null
-                                    this.closeEditIdea()
 
                                     setTimeout(() => {
                                         idea_card.classList.add('hidden')
