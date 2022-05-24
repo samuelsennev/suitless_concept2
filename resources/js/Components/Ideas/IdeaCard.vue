@@ -183,7 +183,7 @@
             <p class="text-gray-500 font-semibold text-md text-center my-3">Usuários que gostariam de participar</p>
 
             <jet-nav-link v-for="user in usersInterested" :key="user.id" 
-            :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" class="w-full">
+            :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" class="w-full mb-4">
                 <div class="w-full shadow-md rounded-2xl p-3 bg-white rounded-2xl p-3 w-full hover:cursor-pointer hover:bg-gray-200 focus:bg-gray-200">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center">
