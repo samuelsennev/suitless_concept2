@@ -476,7 +476,7 @@
                     axios.get(this.publicIdeasLoaded.next_page_url + `&loadMore=${dataType}`).then(response => {
                         this.publicIdeasLoaded = {
                             ...response.data,
-                            data: [...this.ideasLoaded.data, ...response.data.data]
+                            data: [...this.publicIdeasLoaded.data, ...response.data.data]
                         }
                     })
                 } else if(dataType === 2) {
