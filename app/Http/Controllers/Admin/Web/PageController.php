@@ -149,6 +149,8 @@ class PageController extends Controller
             'isAllowedToLogin', '=', '1'
         )->where(
             'isAdmin', '=', '0'
+        )->orderByDesc(
+            'email_verified_at'
         )->paginate(5);
 
         if($request->wantsJson()){
