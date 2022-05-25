@@ -229,13 +229,13 @@ class NotificationController extends Controller
         ], Response::HTTP_OK);
     }
 
-    public function destroyJoinRequestNotification($user_from){
+    public function destroyJoinRequestNotification($user_from, $idea_id){
         $notification = IdeaNotification::select(
             'id'
         )->where(
             'user_from', '=', $user_from
         )->where(
-            'type', '=', '1'
+            'idea_id', '=', $idea_id
         )->first();
 
         if($notification){
