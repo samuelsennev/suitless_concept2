@@ -233,7 +233,7 @@ class NotificationController extends Controller
         $notification = IdeaNotification::select(
             'id'
         )->where(
-            'user_from', '=', $user_from
+            'user_from', '=', Auth::user()->id
         )->where(
             'idea_id', '=', $idea_id
         )->first();
