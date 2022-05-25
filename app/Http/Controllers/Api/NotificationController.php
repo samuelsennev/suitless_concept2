@@ -229,7 +229,7 @@ class NotificationController extends Controller
         ], Response::HTTP_OK);
     }
 
-    public function destroyJoinRequestNotification($user_from, $idea_id){
+    public function destroyJoinRequestNotification($idea_id){
         $notification = IdeaNotification::select(
             'id'
         )->where(

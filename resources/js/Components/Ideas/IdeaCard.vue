@@ -373,7 +373,7 @@
 
                         this.join_request_counter -= 1
 
-                        axios.delete(route('api.feed.destroyJoinRequestNotification', this.$page.props.user.id, this.ideaId))
+                        axios.delete(route('api.feed.destroyJoinRequestNotification', this.ideaId))
 
                         if(route().current() == 'seeIdea'){
                             var index = Object.values(this.usersInterested).indexOf(this.$page.props.user)
