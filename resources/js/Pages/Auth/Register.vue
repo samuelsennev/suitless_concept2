@@ -370,14 +370,6 @@
             },
 
             submit() {
-                document.getElementById('nome').style.display = 'none'
-                document.getElementById('email').style.display = 'none'
-                document.getElementById('bio').style.display = 'none'
-                document.getElementById('numero_celular').style.display = 'none'
-                document.getElementById('data_nascimento').style.display = 'none'
-                document.getElementById('password_message').style.display = 'none'
-                document.getElementById('confirm_password_message').style.display = 'none'
-
                 this.form.nome = this.form.nome.value
                 this.form.email = this.form.email.value
                 this.form.bio = this.form.bio.value
