@@ -26,7 +26,7 @@ class CreateNewUser implements CreatesNewUsers
         Validator::make($input, [
             'nome' => ['required', 'string', 'min:3', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            // 'bio' => ['string', 'max:100'],
+            'bio' => ['required', 'string', 'min:1', 'max:100'],
             'atuacao' => ['required', 'string'],
             'numero_celular' => ['required', 'numeric', 'max:99999999999'],
             'data_nascimento' => ['required', 'date'],
