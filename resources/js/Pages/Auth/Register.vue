@@ -13,7 +13,7 @@
         <form v-on:submit.prevent="submit" id="registerForm" class="mb-3">
             <div v-if="validLink != null">
                 <p class="text-base">Você está usando o convite de:</p>
-                <div class="flex bg-gray-100 rounded-lg p-3 mt-2 mb-4 shadow-lg lg:max-w-xl lg:mx-auto">
+                <div class="flex bg-gray-100 rounded-xl p-3 mt-2 mb-4 shadow-md lg:max-w-xl lg:mx-auto">
                     <img :src="validLink.user_from_profile_photo_url" :alt="validLink.user_from" class="h-12 w-12 my-auto rounded-full  object-cover flex-shrink-0">
                     <p class="text-base my-auto ml-3 overflow-hidden" style="word-wrap: break-word">
                         {{ validLink.user_from }}
@@ -23,7 +23,7 @@
                 <span class="block mt-1 text-xs text-gray-400">Status: <strong>{{ validLink.status }}</strong></span>
                 <hr class="my-5">
             </div>
-            <div v-if="undefinedLinkMessage != ''" class="mt-1 mb-4 p-2 rounded-2xl shadow-md bg-gray-100">
+            <div v-if="undefinedLinkMessage != ''" class="mt-1 mb-4 p-2 rounded-xl shadow-md bg-gray-100">
                 <p class="text-base font-semibold text-gray-500 text-center">{{ undefinedLinkMessage }}</p>
             </div>
 
@@ -144,9 +144,6 @@
                 <div v-if="show_next_card_button" @click="nextCard()" class="hover:cursor-pointer hover:bg-indigo-600 transition rounded-xl shadow-md p-2 px-3 bg-indigo-500">
                     <p class="w-full text-center font-semibold text-white text-base">Próximo</p>
                 </div>
-                <!-- <div v-if="show_revision" @click="show_revision()" class="hover:cursor-pointer hover:bg-indigo-600 transition rounded-xl shadow-md p-2 px-3 bg-indigo-500">
-                    <p class="w-full text-center font-semibold text-white text-base">Próximo</p>
-                </div> -->
                 <jet-button v-if="show_submit_button" class="ml-4 rounded-xl shadow-md" :class="{ 'opacity-25': form.processing }" :disabled="form.processing">
                     <p class="font-semibold text-sm">Cadastrar</p>
                 </jet-button>
@@ -296,7 +293,13 @@
                     this.show_next_card_button = true
                     this.show_previous_card_button = false
                 } else {
-                    this.show_previous_card_button = true
+                    // remove submit_button if the current card is the last one
+                    if(this.current_card_index + 1 == 6){
+                        this.show_next_card_button = true
+                        this.show_submit_button = false
+                    }
+
+                    this.show_next_card_button = true
                 }
 
                 var previous_card = document.getElementById(`card_${this.current_card_index}`)
@@ -324,7 +327,9 @@
                                 this.show_previous_card_button = true
                                 this.show_submit_button = true
                             } else {
+                                this.show_next_card_button = true
                                 this.show_previous_card_button = true
+                                this.show_submit_button = false
                             }
                             
                             var next_card = document.getElementById(`card_${this.current_card_index}`)

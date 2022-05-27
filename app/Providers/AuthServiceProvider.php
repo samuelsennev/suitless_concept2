@@ -25,12 +25,5 @@ class AuthServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerPolicies();
-
-        // if(Auth::user() !== null){
-        //     // if(Auth::user()->email_verified_at == null){
-        //     //     return redirect()->route('verification.notice');
-        //     // }
-        //     dd(Auth::user());
-        // }
     }
 }

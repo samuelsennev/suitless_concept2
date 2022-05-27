@@ -382,6 +382,7 @@ class PageController extends Controller
                 //pensar em algo
             ]
         ];
+        
         return Inertia::render('Admin/Dashboard', [
             'data' => $data
         ]);

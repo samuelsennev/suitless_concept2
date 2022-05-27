@@ -51,14 +51,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        
         Schema::defaultStringLength(191);
         
         Inertia::share('auth.user', function(){{
-            // if(Auth::user()->email_verified_at == null){
-            //     $this->redirectVerifyEmail();
-            // } else {
-            // }
             return Auth::user();
         }});
     }

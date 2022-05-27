@@ -22725,7 +22725,13 @@ __webpack_require__.r(__webpack_exports__);
         this.show_next_card_button = true;
         this.show_previous_card_button = false;
       } else {
-        this.show_previous_card_button = true;
+        // remove submit_button if the current card is the last one
+        if (this.current_card_index + 1 == 6) {
+          this.show_next_card_button = true;
+          this.show_submit_button = false;
+        }
+
+        this.show_next_card_button = true;
       }
 
       var previous_card = document.getElementById("card_".concat(this.current_card_index));
@@ -22750,7 +22756,9 @@ __webpack_require__.r(__webpack_exports__);
               _this2.show_previous_card_button = true;
               _this2.show_submit_button = true;
             } else {
+              _this2.show_next_card_button = true;
               _this2.show_previous_card_button = true;
+              _this2.show_submit_button = false;
             }
 
             var next_card = document.getElementById("card_".concat(_this2.current_card_index));
@@ -35135,7 +35143,7 @@ var _hoisted_3 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementV
 );
 
 var _hoisted_4 = {
-  "class": "flex bg-gray-100 rounded-lg p-3 mt-2 mb-4 shadow-lg lg:max-w-xl lg:mx-auto"
+  "class": "flex bg-gray-100 rounded-xl p-3 mt-2 mb-4 shadow-md lg:max-w-xl lg:mx-auto"
 };
 var _hoisted_5 = ["src", "alt"];
 var _hoisted_6 = {
@@ -35164,7 +35172,7 @@ var _hoisted_11 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 
 var _hoisted_12 = {
   key: 1,
-  "class": "mt-1 mb-4 p-2 rounded-2xl shadow-md bg-gray-100"
+  "class": "mt-1 mb-4 p-2 rounded-xl shadow-md bg-gray-100"
 };
 var _hoisted_13 = {
   "class": "text-base font-semibold text-gray-500 text-center"
@@ -35568,7 +35576,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           return _ctx.nextCard();
         }),
         "class": "hover:cursor-pointer hover:bg-indigo-600 transition rounded-xl shadow-md p-2 px-3 bg-indigo-500"
-      }, _hoisted_39)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div v-if=\"show_revision\" @click=\"show_revision()\" class=\"hover:cursor-pointer hover:bg-indigo-600 transition rounded-xl shadow-md p-2 px-3 bg-indigo-500\">\r\n                    <p class=\"w-full text-center font-semibold text-white text-base\">Próximo</p>\r\n                </div> "), _ctx.show_submit_button ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_button, {
+      }, _hoisted_39)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), _ctx.show_submit_button ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_button, {
         key: 2,
         "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["ml-4 rounded-xl shadow-md", {
           'opacity-25': _ctx.form.processing
