@@ -49,7 +49,7 @@
                             <div class="messages shadow-md w-full flex flex-col bg-white overflow-y-auto p-3 overflow-y-auto overflow-hidden">
                                 <div v-for="message in messages" :key="message.id" class="message" 
                                 :class="message.type == 1 || message.type == 2 || message.type == 3 ? 'w-auto mx-auto' : ''">
-                                    <div v-if="message.type == 1 || message.type == 2">
+                                    <div v-if="message.type == 1 || message.type == 2 || message.type == 3">
                                         <p class="bg-gray-100 rounded-xl mx-auto p-2 text-center font-semibold text-gray-500 my-2" style="word-wrap: break-word">{{ message.content }}</p>
                                     </div>
                                     <div v-else-if="message.user_from == $page.props.user.id" class="w-full block text-right">

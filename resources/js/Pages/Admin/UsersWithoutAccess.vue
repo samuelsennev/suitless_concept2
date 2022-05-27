@@ -106,7 +106,7 @@
                                             </div>
                                             <div class="mt-4">
                                                 <form v-on:submit.prevent="giveAccess(user.id)" class="w-full">
-                                                    <button type="submit" class="w-full p-2 text-center bg-gray-200 text-gray-500 rounded-2xl shadow-md">Liberar acesso</button>
+                                                    <button type="submit" class="w-full p-2 text-center font-semibold text-gray-500 rounded-2xl hover:bg-gray-200">Liberar acesso</button>
                                                 </form>
                                             </div>
                                         </div>
@@ -169,10 +169,6 @@
                                 this.usersLoaded.data.shift(user)
                             }
                         })
-
-                        if(this.userCounter <= 5){
-                            document.getElementById("loadMoreButton").remove();
-                        }
                     }
                 })
             },

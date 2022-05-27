@@ -24,8 +24,8 @@ window.Echo = new Echo({
     broadcaster: 'pusher',
     key: process.env.MIX_PUSHER_APP_KEY,
     cluster: process.env.MIX_PUSHER_APP_CLUSTER,
-    forceTLS: false, // For development
-    // forceTLS: true, // For production
+    // forceTLS: false, // For development
+    forceTLS: true, // For production
     wsHost: window.location.hostname,
     wsPort: 6001,
     auth: {
@@ -57,7 +57,6 @@ window.Echo.private(`notification.channel.user.${persisted_state.user.id}`).list
             notification_content_assigned.textContent = e.data_assigned
         }
     }
-
 
     switch (e.type){
         case 1:

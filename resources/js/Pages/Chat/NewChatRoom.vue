@@ -382,6 +382,7 @@
                         'user_to': participants,
                         'room_key': response.data.chatRoomKey,
                         'content': `${this.$page.props.user.name} acabou de adicionar você à um canal`,
+                        'storeChatRoomMethod': true
                     })
 
                     return Inertia.get(route('web.chatRoom', response.data.chatRoomKey))

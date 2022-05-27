@@ -36,6 +36,7 @@ Route::post('/check/link', [LinkController::class, 'isLinkValid'])->name('api.li
 Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function (){
     Route::get('/administradores', [AdminController::class, 'getAdmins'])->name('admin.get');
     Route::delete('/remover-administrador/{admin}', [AdminController::class, 'removeAdmin'])->name('admin.remove');
+    Route::post('/conceder-acesso/usuario/{user}', [AdminController::class, 'accetpQueuedUser'])->name('admin.notify-accepted-user');
 });
 
 // OTHER ROUTES

@@ -15,7 +15,9 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Notification\IdeaNotification;
 use App\Models\Notification\ChatNotification;
 use App\Models\Notification\PartnershipNotification;
-
+use App\Notifications\AlguemDemonstrouInteresseNaSuaIdeia;
+use App\Notifications\NovaConversa;
+use App\Notifications\NovaMensagem;
 use Symfony\Component\HttpFoundation\Response;
 
 class NotificationController extends Controller
@@ -46,12 +48,38 @@ class NotificationController extends Controller
                         } else {
                             $chat_message = null;
                         }
+
+                        $user_to = User::where('id', $request->user_to)->first();
+                        $now = time();
+                        $user_to_last_seen = strtotime($user_to->last_seen);
+
+                        if($now - $user_to_last_seen <= (7 * 60) * 1000){
+                            // user online
+                            $message = $request->content;
+                            $notification_type = 2;
+                            
+                            Event::dispatch(new SendNotifications($message, $chat_message, $room->key, $user_from, $user_to, $notification_type));
+                        } else {
+                            if(!$request->storeChatRoomMethod){
+                                $newMessageData = [
+                                    'body' => explode(" ", Auth::user()->name)[0] . ' enviou uma mensagem no canal "' . $room->title . '"!',
+                                    'actionText' => 'Ver mensagem',
+                                    'url' => route('web.chatRoom', $notification->room_key),
+                                    'lastmessage' => 'O que será que ele mandou?'
+                                ];
     
-                        $message = $request->content;
-                        $user_to = User::select('id')->where('id', $request->user_to)->first();
-                        $notification_type = 2;
-                        
-                        Event::dispatch(new SendNotifications($message, $chat_message, $room->key, $user_from, $user_to, $notification_type));
+                                $user_to->notify(new NovaMensagem($newMessageData));
+                            } else {
+                                $newChatRoomData = [
+                                    'body' => explode(" ", Auth::user()->name)[0] . ' enviou uma mensagem no canal "' . $room->title . '"!',
+                                    'actionText' => 'Ver',
+                                    'url' => route('web.chatRoom', $notification->room_key),
+                                    'lastmessage' => 'Opa... tem coisa aí! Será que você vai fazer parte da próxima grande mudança?'
+                                ];
+        
+                                $user_to->notify(new NovaConversa($newChatRoomData));
+                            }
+                        }
                     }
                 } else {
                     $notification = new ChatNotification();
@@ -61,13 +89,28 @@ class NotificationController extends Controller
                     $notification->content = $room->title;
                     $notification->save();
 
-                    $chat_message = Auth::user()->name . " adicionou você ao canal";
-
-                    $message = $notification->content;
+                    $chat_message = explode(" ", Auth::user()->name)[0] . ' enviou uma mensagem no canal "' . $room->title . '"!';
+                    
                     $user_to = User::select('id')->where('id', $request->user_to)->first();
-                    $notification_type = 2;
+                    $now = time();
+                    $user_to_last_seen = strtotime($user_to->last_seen);
 
-                    Event::dispatch(new SendNotifications($message, $chat_message, $room->key, $user_from, $user_to, $notification_type));
+                    if($now - $user_to_last_seen <= (7 * 60) * 1000){
+                        // user online
+                        $message = $notification->content;
+                        $notification_type = 2;
+
+                        Event::dispatch(new SendNotifications($message, $chat_message, $room->key, $user_from, $user_to, $notification_type));
+                    } else {
+                        $newChatRoomData = [
+                            'body' => $chat_message,
+                            'actionText' => 'Ver',
+                            'url' => route('web.chatRoom', $notification->room_key),
+                            'lastmessage' => 'Opa... tem coisa aí! Será que você vai fazer parte da próxima grande mudança?'
+                        ];
+
+                        $user_to->notify(new NovaConversa($newChatRoomData));
+                    }
                 }
 
                 return response()->json([
@@ -221,8 +264,24 @@ class NotificationController extends Controller
         $user_to = User::find($request->user_to);
         $message = explode(" ", Auth::user()->name)[0] . " gostaria de participar da sua ideia";
 
-        $notification_type = 1;
-        Event::dispatch(new SendNotifications($message, null, null, Auth::user(), $user_to, $notification_type));
+        $now = time();
+        $user_to = User::where('id', $request->user_to)->first();
+        $user_to_last_seen = strtotime($user_to->last_seen);
+
+        if($now - $user_to_last_seen <= (7 * 60) * 1000){
+            //user online
+            $notification_type = 1;
+            Event::dispatch(new SendNotifications($message, null, null, Auth::user(), $user_to, $notification_type));
+        } else {
+            $interestData = [
+                'body' => 'Me parece que a sua ideia chamou atenção de alguém, hein?!',
+                'actionText' => 'Ver',
+                'url' => route('seeIdea', $notification->idea_id),
+                'lastmessage' => 'Crie um canal de conversa com essa pessoa e veja se é quem vai te ajudar a melhorar esse mundão hehe, fui...'
+            ];
+
+            $user_to->notify(new AlguemDemonstrouInteresseNaSuaIdeia($interestData));
+        }
 
         return response()->json([
             'message' => 'Notification Sent',

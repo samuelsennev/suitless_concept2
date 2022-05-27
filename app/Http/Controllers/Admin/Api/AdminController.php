@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\AcessoLiberado;
+use App\Notifications\AllowedToAccess;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Symfony\Component\HttpFoundation\Response;
@@ -63,6 +65,15 @@ class AdminController extends Controller
         if($user){
             $user->isAllowedToLogin = 1;
             $user->save();
+            
+            $accessData = [
+                'body' => "Chegou a sua vez, " . explode(" ", $user->name)[0] . "!",
+                'actionText' => 'O seu acesso foi liberado',
+                'url' => url('/'),
+                'lastmessage' => 'Agora você pode mostrar as suas ideias para o mundo... ou quem sabe participar de uma ;)'
+            ];
+            
+            $user->notify(new AcessoLiberado($accessData));
 
             return redirect()->back();
         }

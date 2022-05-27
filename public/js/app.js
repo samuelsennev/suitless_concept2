@@ -22343,10 +22343,6 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
               _this.usersLoaded.data.shift(user);
             }
           });
-
-          if (_this.userCounter <= 5) {
-            document.getElementById("loadMoreButton").remove();
-          }
         }
       });
     },
@@ -23364,7 +23360,8 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           'user_from': _this4.$page.props.user.id,
           'user_to': participants,
           'room_key': response.data.chatRoomKey,
-          'content': "".concat(_this4.$page.props.user.name, " acabou de adicionar voc\xEA \xE0 um canal")
+          'content': "".concat(_this4.$page.props.user.name, " acabou de adicionar voc\xEA \xE0 um canal"),
+          'storeChatRoomMethod': true
         });
         return _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_8__.Inertia.get(route('web.chatRoom', response.data.chatRoomKey));
       });
@@ -34263,7 +34260,7 @@ var _hoisted_45 = ["onSubmit"];
 
 var _hoisted_46 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
   type: "submit",
-  "class": "w-full p-2 text-center bg-gray-200 text-gray-500 rounded-2xl shadow-md"
+  "class": "w-full p-2 text-center font-semibold text-gray-500 rounded-2xl hover:bg-gray-200"
 }, "Liberar acesso", -1
 /* HOISTED */
 );
@@ -36717,7 +36714,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
           key: message.id,
           "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["message", message.type == 1 || message.type == 2 || message.type == 3 ? 'w-auto mx-auto' : ''])
-        }, [message.type == 1 || message.type == 2 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_22, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_23, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(message.content), 1
+        }, [message.type == 1 || message.type == 2 || message.type == 3 ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_22, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_23, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(message.content), 1
         /* TEXT */
         )])) : message.user_from == _ctx.$page.props.user.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_24, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_25, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_26, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(message.content), 1
         /* TEXT */
@@ -46425,9 +46422,9 @@ window.Echo = new laravel_echo__WEBPACK_IMPORTED_MODULE_0__["default"]({
   broadcaster: 'pusher',
   key: "myappkey",
   cluster: "mt1",
-  forceTLS: false,
-  // For development
-  // forceTLS: true, // For production
+  // forceTLS: false, // For development
+  forceTLS: true,
+  // For production
   wsHost: window.location.hostname,
   wsPort: 6001,
   auth: {}
