@@ -19978,19 +19978,19 @@ __webpack_require__.r(__webpack_exports__);
             if (!response.data.errors) {
               // Change the title and the description from the original idea to the new ones
               document.getElementById("idea_".concat(_this.ideaId, "_title_tag")).textContent = _this.editIdeaForm.title;
-              document.getElementById("idea_".concat(_this.ideaId, "_description_tag")).textContent = _this.editIdeaForm.description; // If idea's showable status changed
+              document.getElementById("idea_".concat(_this.ideaId, "_description_tag")).textContent = _this.editIdeaForm.description; // Show the success alert
+
+              _this.edit_alert.message = response.data.message;
+              _this.edit_alert.type = 'success';
+              _this.edit_alert.show = true;
+              _this.editIdeaForm.errors = null;
+
+              _this.closeEditIdea(); // If idea's showable status changed
+
 
               if (_this.editIdeaForm.isPrivate != _this.isIdeaPrivate) {
                 var idea_card = document.getElementById("idea_".concat(_this.ideaId, "_card"));
-                idea_card.classList.add('transform', 'opacity-0', 'duration-500'); // Show the success alert
-
-                _this.edit_alert.message = response.data.message;
-                _this.edit_alert.type = 'success';
-                _this.edit_alert.show = true;
-                _this.editIdeaForm.errors = null;
-
-                _this.closeEditIdea();
-
+                idea_card.classList.add('transform', 'opacity-0', 'duration-500');
                 setTimeout(function () {
                   idea_card.classList.add('hidden');
                   idea_card.classList.remove('transform', 'opacity-0', 'duration-500');
@@ -20258,7 +20258,7 @@ __webpack_require__.r(__webpack_exports__);
           join_button_svg.children[0].children[0].attributes.getNamedItem('d').value = "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z";
           join_button_svg.children[1].textContent = "Quero participar";
           _this.join_request_counter -= 1;
-          axios["delete"](route('api.feed.destroyJoinRequestNotification', _this.$page.props.user.id));
+          axios["delete"](route('api.feed.destroyJoinRequestNotification', _this.ideaId));
 
           if (route().current() == 'seeIdea') {
             var index = Object.values(_this.usersInterested).indexOf(_this.$page.props.user);
@@ -25435,7 +25435,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
       if (dataType === 1) {
         axios.get(this.publicIdeasLoaded.next_page_url + "&loadMore=".concat(dataType)).then(function (response) {
           _this2.publicIdeasLoaded = _objectSpread(_objectSpread({}, response.data), {}, {
-            data: [].concat(_toConsumableArray(_this2.ideasLoaded.data), _toConsumableArray(response.data.data))
+            data: [].concat(_toConsumableArray(_this2.publicIdeasLoaded.data), _toConsumableArray(response.data.data))
           });
         });
       } else if (dataType === 2) {
@@ -28680,7 +28680,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_jet_nav_link, {
       key: user.id,
       href: _ctx.route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id),
-      "class": "w-full"
+      "class": "w-full mb-4"
     }, {
       "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
         return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_67, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_68, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_69, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
