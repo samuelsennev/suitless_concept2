@@ -38,20 +38,20 @@
             <div id="card_0">
                 <jet-label for="nome" value="Nome" class="font-semibold"/>
                 <p class="my-2 text-sm font-semibold" id="name_message" style="color: red; display: none"></p>
-                <jet-input id="nome" type="text" class="mt-1 block w-full" v-model="form.nome.value" autofocus autocomplete="nome" placeholder="Não precisa ser o nome completo..."/>
+                <jet-input id="nome" type="text" class="mt-1 block w-full" v-model="form.nome" autofocus autocomplete="nome" placeholder="Não precisa ser o nome completo..."/>
             </div>
 
             <!-- EMAIL FIELD -->
             <div id="card_1" class="hidden">
                 <jet-label for="email" value="Email" class="font-semibold"/>
                 <p class="my-2 text-sm font-semibold" id="email_message" style="color: red; display: none"></p>
-                <jet-input id="email" type="email" class="mt-1 block w-full" v-model="form.email.value" autocomplete="email" placeholder="Insira um email válido" />
+                <jet-input id="email" type="email" class="mt-1 block w-full" v-model="form.email" autocomplete="email" placeholder="Insira um email válido" />
             </div>
 
             <!-- BIO FIELD -->
             <div id="card_2" class="hidden">
-                <jet-label for="bio" value="Biografia (Opcional)" class="font-semibold"/>
-                <jet-input id="bio" type="text" class="mt-1 block w-full" v-model="form.bio.value" autocomplete="bio" placeholder="Pode ser qualquer coisa!" />
+                <jet-label for="bio" value="Biografia" class="font-semibold"/>
+                <jet-input id="bio" type="text" class="mt-1 block w-full" v-model="form.bio" autocomplete="bio" placeholder="Pode ser qualquer coisa!" />
                 <p class="w-full mt-1 text-gray-500 text-right text-xs font-semibold" id="bio_counter">*Máximo: 100 caracteres</p>
             </div>
             
@@ -71,8 +71,8 @@
                         </div>
                     </div>
                 </div>
-                <select name="atuacao" id="atuacao" class="w-full border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm">
-                    <option value="Executivo" selected>Executivo</option>
+                <select name="atuacao" id="atuacao" v-model="form.atuacao" class="w-full border-gray-300 focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 rounded-md shadow-sm">
+                    <option value="Executivo">Executivo</option>
                     <option value="Programação">Programação</option>
                     <option value="Design">Design</option>
                     <option value="Produto">Produto</option>
@@ -98,7 +98,7 @@
                         id="numero_celular" 
                         placeholder="Somente os números"
                         class="w-full"
-                        v-model="form.numero_celular.value"
+                        v-model="form.numero_celular"
                     />
                 </div>
                 <p class="w-full mt-1 text-gray-500 text-right text-xs font-semibold" id="phone_mask"></p>
@@ -108,20 +108,20 @@
             <div id="card_5" class="hidden">
                 <jet-label for="data_nascimento" value="Data do seu nascimento" class="font-semibolf" />
                 <p class="my-2 text-sm font-semibold" id="birthdate_message" style="color: red; display: none"></p>
-                <jet-input type="date" name="data_nascimento" id="data_nascimento" min="1980-01-01" max="2010-01-01" class="w-full mt-1" v-model="form.data_nascimento.value"/>
+                <jet-input type="date" name="data_nascimento" id="data_nascimento" min="1980-01-01" max="2010-01-01" class="w-full mt-1" v-model="form.data_nascimento"/>
             </div>
             
             <!-- PASSWORD FIELD -->
             <div id="card_6" class="hidden">
                 <jet-label for="password" value="Senha" />
                 <p class="my-2 text-sm font-semibold" id="password_message" style="color: red; display: none"></p>
-                <jet-input id="password" type="password" class="mt-1 block w-full" v-model="form.password.value" autocomplete="new-password" />
+                <jet-input id="password" type="password" class="mt-1 block w-full" v-model="form.password" autocomplete="new-password" />
 
                 <!-- CONFIRM PASSWORD FIELD -->
                 <div class="mt-4">
                     <jet-label for="password_confirmation" value="Confirme a Senha" />
                     <p class="my-2 text-sm font-semibold" id="confirm_password_message" style="color: red; display: none"></p>
-                    <jet-input id="password_confirmation" type="password" class="mt-1 block w-full" v-model="form.password_confirmation.value" autocomplete="new-password" />
+                    <jet-input id="password_confirmation" type="password" class="mt-1 block w-full" v-model="form.password_confirmation" autocomplete="new-password" />
                 </div>
             </div>            
 
@@ -188,48 +188,16 @@
         data() {
             return {
                 form: this.$inertia.form({
-                    nome: {
-                        value: '', 
-                        isValid: false
-                    },
-                    
-                    email: {
-                        value: '', 
-                        isValid: false
-                    },
-
-                    bio: {
-                        value: '', 
-                        isValid: true
-                    },
-
-                    atuacao: {
-                        value: 'Executivo', 
-                        isValid: true
-                    },
-
-                    numero_celular: {
-                        value: '', 
-                        isValid: false
-                    },
-
-                    data_nascimento: {
-                        value: '', 
-                        isValid: false
-                    },
-
-                    password: {
-                        value: '', 
-                        isValid: false
-                    },
-
-                    password_confirmation: {
-                        value: '', 
-                        isValid: false
-                    },
-
+                    nome: '',
+                    email: '',
+                    bio: '',
+                    atuacao: 'Executivo',
+                    numero_celular: '',
+                    data_nascimento: '',
+                    password: '',
+                    password_confirmation: '',
                     // terms: false,
-                    linkId: null
+                    linkId: null,
                 }),
                 
                 show_submit_button: false,
@@ -319,7 +287,7 @@
 
                 current_card.childNodes.forEach(child => {
                     if(child.nodeName == 'INPUT' || child.nodeName == 'SELECT'){
-                        if(this.form[child.getAttribute('id')].isValid){
+                        if(this.form[child.getAttribute('id')].trim().length > 0){
                             this.current_card_index += 1
 
                             if(this.current_card_index == 6){
@@ -346,7 +314,7 @@
                     } else {
                         child.childNodes.forEach(grandchild => {
                             if(grandchild.nodeName == 'INPUT'){
-                                if(this.form[grandchild.getAttribute('id')].isValid){
+                                if(this.form[grandchild.getAttribute('id')].trim().length > 0){
                                     this.current_card_index += 1
                                     
                                     if(this.current_card_index == 6){
@@ -375,23 +343,16 @@
             },
 
             submit() {
-                this.form.nome = this.form.nome.value
-                this.form.email = this.form.email.value
-                this.form.bio = this.form.bio.value
-                this.form.atuacao = this.form.atuacao.value
-                this.form.numero_celular = this.form.numero_celular.value
-                this.form.data_nascimento = this.form.data_nascimento.value
-                this.form.password = this.form.password.value
-                this.form.password_confirmation = this.form.password_confirmation.value
-
                 if(this.submitEvent == 1){
                     this.form.linkId = this.validLink.id
 
                     this.form.post(this.route('register.with-link'), {
+                        preserveState: true,
                         onFinish: () => this.form.reset(),
                     })
                 } else {
                     this.form.post(this.route('register.without-link'), {
+                        preserveState: true,
                         onFinish: () => this.form.reset(),
                     })
                 }
@@ -400,24 +361,18 @@
 
         mounted() {
             this.hasLink()
-            var register_form = this.form
 
             // NAME LISTENER
             document.getElementById('nome').addEventListener("input", function() {
-                if (this.value.length < 3) {
+                if (this.value.trim().length < 3) {
                     document.getElementById('name_message').style.display = ""
                     document.getElementById('name_message').style.color = "red"
                     document.getElementById('name_message').innerHTML = "O nome precisa ter pelo menos 3 letras..."
-
-                    register_form.nome.isValid = false
                 } else {
                     document.getElementById('name_message').style.display = ""
                     document.getElementById('name_message').style.color = "green"
                     document.getElementById('name_message').innerHTML = "Show!"
-    
-                    register_form.nome.isValid = true
                 }
-
             }, false)
 
             // EMAIL LISTENER
@@ -425,35 +380,28 @@
                 var input = this.value.toLowerCase()
                 var regex = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
                 
-                
                 if(!input.match(regex)){
                     document.getElementById('email_message').style.display = ""
                     document.getElementById('email_message').style.color = "red"
                     document.getElementById('email_message').innerHTML = "O email precisa ser válido!"
-
-                    register_form.email.isValid = false
                 } else {
                     document.getElementById('email_message').style.display = ""
                     document.getElementById('email_message').style.color = "green"
                     document.getElementById('email_message').innerHTML = "Boa :)"
-
-                    register_form.email.isValid = true
                 }
             }, false)
 
             // BIO LISTENER
             document.getElementById('bio').addEventListener("input", function() {
-                var counter = this.value.length
+                var counter = this.value.trim().length
                 document.getElementById('bio_counter').textContent = counter
 
                 if (counter >= 0 && counter < 100) {
                     document.getElementById('bio_counter').style.display = ""
                     document.getElementById('bio_counter').style.color = "green"
-                    register_form.bio.isValid = true 
                 } else {
                     document.getElementById('bio_counter').style.display = ""
                     document.getElementById('bio_counter').style.color = "red"
-                    register_form.bio.isValid = false
                 }
             }, false)
             
@@ -461,15 +409,11 @@
             document.getElementById('numero_celular').addEventListener("input", function() {
                 document.getElementById('phone_mask').textContent = `+55 (${this.value.slice(0, 2)}) ${this.value.slice(2, 7)}-${this.value.slice(7, 11)}`
 
-                if (this.value.length == 11) {
-                    register_form.numero_celular.isValid = true
-                    
+                if (this.value.trim().length == 11) {
                     document.getElementById('phone_message').style.display = ""
                     document.getElementById('phone_message').style.color = "green"
                     document.getElementById('phone_message').innerHTML = "Número válido!"
-                } else {
-                    register_form.numero_celular.isValid = false
-                    
+                } else {                    
                     document.getElementById('phone_message').style.display = ""
                     document.getElementById('phone_message').style.color = "red"
                     document.getElementById('phone_message').innerHTML = "Número inválido! Precisa ter 11 dígitos"
@@ -483,8 +427,6 @@
                 var input = new Date(this.value)
 
                 if(input.getTime() > min_date.getTime() && input.getTime() < max_date.getTime()){
-                    register_form.data_nascimento.isValid = true
-
                     document.getElementById('birthdate_message').style.display = ""
                     document.getElementById('birthdate_message').style.color = "green"
 
@@ -492,8 +434,6 @@
 
                     document.getElementById('birthdate_message').innerHTML = `${lived_years} esse ano, hein... rs`
                 } else {
-                    register_form.data_nascimento.isValid = false
-
                     document.getElementById('birthdate_message').style.display = ""
                     document.getElementById('birthdate_message').style.color = "red"
                     document.getElementById('birthdate_message').innerHTML = "Data do nascimento precisa estar entre 1970 e 2010!"
@@ -502,15 +442,11 @@
 
             // PASSWORD LISTENER
             document.getElementById('password').addEventListener("input", function() {
-                if (this.value.length < 8) {
-                    register_form.password.isValid = false
-
+                if (this.value.trim().length < 8) {
                     document.getElementById('password_message').style.display = ""
                     document.getElementById('password_message').style.color = "red"
                     document.getElementById('password_message').innerHTML = "Essa senha é muito curta!"
                 } else {
-                    register_form.password.isValid = true
-
                     document.getElementById('password_message').style.display = ""
                     document.getElementById('password_message').style.color = "green"
                     document.getElementById('password_message').innerHTML = "Agora sim!"
@@ -520,14 +456,10 @@
             // CONFIRM PASSWORD LISTENER
             document.getElementById('password_confirmation').addEventListener("input", function() {
                 if (this.value != document.getElementById('password').value) {
-                    register_form.password_confirmation.isValid = false
-                    
                     document.getElementById('confirm_password_message').style.display = ""
                     document.getElementById('confirm_password_message').style.color = "red"
                     document.getElementById('confirm_password_message').innerHTML = "As senhas não são iguais..."
                 } else {
-                    register_form.password_confirmation.isValid = true
-
                     document.getElementById('confirm_password_message').style.display = ""
                     document.getElementById('confirm_password_message').style.color = "green"
                     document.getElementById('confirm_password_message').innerHTML = "Boa... agora são!"
