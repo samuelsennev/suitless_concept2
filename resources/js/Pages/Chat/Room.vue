@@ -27,7 +27,7 @@
                                 <!-- <p id="isUserActiveOnChatPage"></p> -->
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center">
-                                        <img :src="this.roomFound.profile_photo_url" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
+                                        <img :src="this.roomFound.profile_photo_url" class="h-12 w-12 rounded-xl mx-auto inline-block object-cover flex-shrink-0">
                                         <div class="flex flex-col">
                                             <div class="font-bold text-lg text-black ml-2">
                                                 {{ this.roomFound.title }}

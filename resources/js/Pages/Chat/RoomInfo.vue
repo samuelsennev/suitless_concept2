@@ -100,7 +100,7 @@
                                     </div>
 
                                     <div class="w-full mb-1" style="word-wrap: break-word" id="room_main_info">
-                                        <img :src="roomFound.profile_photo_url" class="w-20 h-20 rounded-full mx-auto">
+                                        <img :src="roomFound.profile_photo_url" class="w-20 h-20 rounded-xl mx-auto">
                                         <p class="w-full text-center text-lg font-bold mt-2">{{ roomFound.title }}</p>
                                         <p v-if="roomFound.destroyed != 0" class="text-center font-bold text-red-500 my-2">(Excluído)</p>
                                         <p class="w-full text-center text-gray-500 my-2">{{ roomFound.description }}</p>

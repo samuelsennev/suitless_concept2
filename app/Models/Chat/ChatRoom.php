@@ -99,7 +99,11 @@ class ChatRoom extends Model
 
     protected function defaultProfilePhotoUrl()
     {
-        return asset('storage/profile-photos/default_no_gender.jpg');
+        if(! $this->ptofile_photo_path) {
+            return asset('images/default_chat_room_image.jpg');
+        }
+
+        return asset("storage/profile_photos/$this->profile_photo_path");
     }
 
     public function host(){

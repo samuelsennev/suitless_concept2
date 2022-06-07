@@ -24,7 +24,7 @@ class ChatRoomController extends Controller
             'room_title' => ['required', 'string', 'min:5', 'max:25'],
             'room_description' => ['required', 'string', 'max:100'],
             'room_participants' => ['array', 'min:0'],
-            'profile_photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
+            'room_photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
         ])->errors();
 
         if(count($errors) > 0){
@@ -38,10 +38,16 @@ class ChatRoomController extends Controller
         $room->user_host = Auth::user()->id;
         $room->title = $request->room_title;
         $room->description = $request->room_description;
+
+        if($request->file('room_photo')){
+            $room_photo_path = $request->file('room_photo')->store('chat-room-photo', 'public');
+            $room->profile_photo_path = $room_photo_path;
+        }
+
         $room->destroyed = 0;
         $room->save();
 
-        if(count($request->room_participants) > 0){
+        if($request->room_participants && count($request->room_participants) > 0){
             foreach($request->room_participants as $room_participant){
                 $allow_room_participant = new ChatRoomAllowedUser();
                 $allow_room_participant->room_key = $room->key;
@@ -50,17 +56,19 @@ class ChatRoomController extends Controller
             }
         }
 
-        return response()->json([
-            'status' => 'stored',
-            'chatRoomKey' => $room->key,
-        ], Response::HTTP_OK);
+        // return response()->json([
+        //     'status' => 'stored',
+        //     'chatRoomKey' => $room->key,
+        // ], Response::HTTP_OK);
+
+        return redirect()->route('web.chatRoomsPage')->with(['message' => ['success' => 'Canal criado!']]);
     }
 
     public function updateChatRoom($roomKey, Request $request){
         $errors = Validator::make($request->all(), [
             'title' => ['required', 'string', 'min:5', 'max:25'],
             'description' => ['required', 'string', 'max:100'],
-            'profile_photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
+            // 'photo' => ['nullable', 'mimes:jpg,jpeg,png', 'max:1024'],
         ])->errors();
 
         if(count($errors) > 0){

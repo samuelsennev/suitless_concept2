@@ -48,7 +48,7 @@
                                                     class="p-3 rounded-2xl w-full hover:cursor-pointer hover:bg-gray-200">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">
-                                                                <img :src="room.profile_photo_url" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+                                                                <img :src="room.profile_photo_url" class="h-12 w-12 rounded-xl mx-auto inline-block object-cover  flex-shrink-0">
                                                                 <div class="flex flex-col">
                                                                     <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                         {{ room.title }}

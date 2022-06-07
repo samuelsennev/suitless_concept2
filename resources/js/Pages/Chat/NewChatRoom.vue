@@ -8,8 +8,40 @@
                             <div class="flex flex-col mt-12">
                                 <div class="grid grid-cols-1">
                                     <p class="w-full text-center text-gray-500 font-semibold text-xl mt-4" id="main_title">Novo Canal</p>
+                                    <form @submit.prevent="storeRoom()" class="w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4" id="new_chat_room">
+                                        <div class="w-full">
+                                            <!-- Profile Photo -->
+                                            <div class="w-full col-span-6 sm:col-span-4 mx-auto mb-3">
+                                                <!-- Profile Photo File Input -->
+                                                <input type="file" class="hidden" ref="photo" @change="updatePhotoPreview">
 
-                                    <div class="w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4" id="new_chat_room">
+                                                <!-- Current Profile Photo -->
+                                                <div class="mt-2" v-show="! photoPreview">
+                                                    <img :src="`/images/default_chat_room_image.jpg`" class="rounded-2xl h-20 w-20 object-cover mx-auto object-cover flex-shrink-0">
+                                                </div>
+
+                                                <!-- New Profile Photo Preview -->
+                                                <div class="mt-2" v-show="photoPreview">
+                                                    <span class="block rounded-2xl w-20 h-20 bg-cover bg-no-repeat bg-center mx-auto"
+                                                        :style="'background-image: url(\'' + photoPreview + '\');'">
+                                                    </span>
+                                                </div>
+
+                                                <div class="flex flex-cols justify-center">
+                                                    <button class="mt-2 mx-2 p-2 hover:shadow-md hover:bg-gray-100 rounded-xl transition" type="button" @click.prevent="selectNewPhoto">
+                                                        Escolher
+                                                    </button>
+
+                                                    <button type="button mx-2" 
+                                                    class="mt-2 px-3 py-2 hover:shadow-md hover:bg-red-500 hover:text-white rounded-xl transition" 
+                                                    @click.prevent="deletePhoto" v-if="$refs.photo?.value">
+                                                        Apagar
+                                                    </button>
+                                                </div>
+
+                                                <jet-input-error :message="newChatRoomForm.errors.photo" class="mt-2" />
+                                            </div>
+                                        </div>
                                         <div class="w-full" id="chat_room_title">
                                             <input 
                                                 id="room_title"
@@ -83,9 +115,9 @@
 
                                         <div v-if="show_store_button">
                                             <hr class="my-3">
-                                            <button @click="storeRoom()" class="w-full p-2 bg-indigo-500 rounded-xl text-white hover:bg-indigo-400">Criar Canal</button>
+                                            <button type="submit" class="w-full p-2 bg-indigo-500 rounded-xl text-white hover:bg-indigo-400">Criar Canal</button>
                                         </div>
-                                    </div>
+                                    </form>
 
                                     <!-- Select Chat Room Participants -->
                                     <div class="hidden w-full bg-white rounded-2xl shadow-md p-4 mt-2 mb-4" id="new_chat_room_participants">
@@ -173,14 +205,16 @@
     import JetFormSection from '@/Jetstream/FormSection.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import moment from 'moment'
+    import JetSecondaryButton from '@/Jetstream/SecondaryButton.vue'
     import SuitlessMessageCard from '@/Components/SuitlessMessageCard.vue'
-    import { Inertia } from '@inertiajs/inertia'
+    import { useForm } from '@inertiajs/inertia-vue3'
 
     export default defineComponent({
         components: {
             AppLayout,
             JetNavLink,
             JetApplicationLogo,
+            JetSecondaryButton,
             SuitlessMessageCard,
             JetFormSection,
             JetInputError,
@@ -190,11 +224,11 @@
             return {
                 show_store_button: false,
 
-                newChatRoomForm: this.$inertia.form({
+                newChatRoomForm: useForm({
                     room_title: '',
                     room_description: '',
                     room_participants: [],
-                    photo: null,
+                    room_photo: this.$refs.photo?.files[0],
                     errors: []
                 }),
 
@@ -211,39 +245,42 @@
         },
         
         methods: {
-            // selectNewPhoto() {
-            //     this.$refs.photo.click();
-            // },
+            selectNewPhoto() {
+                this.$refs.photo.click();
+            },
 
-            // updatePhotoPreview() {
-            //     const photo = this.$refs.photo.files[0];
+            updatePhotoPreview() {
+                const photo = this.$refs.photo.files[0];
 
-            //     if (! photo) return;
+                if (! photo) return;
 
-            //     const reader = new FileReader();
+                const reader = new FileReader();
 
-            //     reader.onload = (e) => {
-            //         this.photoPreview = e.target.result;
-            //     };
+                reader.onload = (e) => {
+                    this.photoPreview = e.target.result;
+                };
 
-            //     reader.readAsDataURL(photo);
-            // },
+                reader.readAsDataURL(photo);
+            },
 
-            // deletePhoto() {
-            //     this.$inertia.delete(route('current-user-photo.destroy'), {
-            //         preserveScroll: true,
-            //         onSuccess: () => {
-            //             this.photoPreview = null;
-            //             this.clearPhotoFileInput();
-            //         },
-            //     });
-            // },
+            deletePhoto() {
+                this.photoPreview = null
+                this.clearPhotoFileInput()
 
-            // clearPhotoFileInput() {
-            //     if (this.$refs.photo?.value) {
-            //         this.$refs.photo.value = null;
-            //     }
-            // },
+                this.$inertia.delete(route('current-user-photo.destroy'), {
+                    preserveScroll: true,
+                    onSuccess: () => {
+                        this.photoPreview = null;
+                        this.clearPhotoFileInput();
+                    },
+                });
+            },
+
+            clearPhotoFileInput() {
+                if (this.$refs.photo?.value) {
+                    this.$refs.photo.value = null;
+                }
+            },
 
             formatDate: function(value) {
                 moment.locale('pt-br');
@@ -346,15 +383,22 @@
             },
 
             participants(){
-                var room_participants = []
-                Object.values(this.newChatRoomForm.room_participants).forEach(participant_id => {
-                    room_participants.push(this.resultsFound.data.find(user => user.id == participant_id))
-                })
+                if(this.resultsFound.length > 0){
+                    var chat_room_participants = []
+                    Object.values(this.newChatRoomForm.room_participants).forEach(participant_id => {
+                        chat_room_participants.push(this.resultsFound.data.find(user => user.id == participant_id))
+                    })
+    
+                    return chat_room_participants
+                }
 
-                return room_participants
+                return
             },
 
             storeRoom(){
+                const photo = this.$refs.photo.files[0]
+                this.newChatRoomForm.room_photo = photo
+
                 var participants = []
                 participants.push(this.$page.props.user.id)
 
@@ -362,31 +406,38 @@
                     participants.push(participant_id)
                 })
 
-                axios.post(route('api.storeChatRoom'), {
-                    room_title: this.newChatRoomForm.room_title,
-                    room_description: this.newChatRoomForm.room_description,
-                    room_participants: participants,
-                }).then(response => {
-                    if(response.data.errors){
-                        return this.newChatRoomForm.errors = response.data.errors
-                    }
+                this.newChatRoomForm.room_participants = participants
 
-                    var index = participants.indexOf(this.$page.props.user.id)
-
-                    if(index > - 1){
-                        participants.splice(index, 1)
-                    }
-
-                    axios.post(route('api.storeChatNotification'), {
-                        'user_from': this.$page.props.user.id,
-                        'user_to': participants,
-                        'room_key': response.data.chatRoomKey,
-                        'content': `${this.$page.props.user.name} acabou de adicionar você à um canal`,
-                        'storeChatRoomMethod': true
-                    })
-
-                    return Inertia.get(route('web.chatRoom', response.data.chatRoomKey))
+                this.newChatRoomForm.post(route('api.storeChatRoom'), {
+                    onFinish: () => {
+                        this.show_store_button = false;
+                        this.clearPhotoFileInput();
+                        this.newChatRoomForm.reset();
+                    },
                 })
+
+                // .then(response => {
+                //     if(response.data.errors){
+                //         this.show_store_button = true
+                //         return this.newChatRoomForm.errors = response.data.errors
+                //     }
+
+                //     var index = participants.indexOf(this.$page.props.user.id)
+
+                //     if(index > - 1){
+                //         participants.splice(index, 1)
+                //     }
+
+                //     axios.post(route('api.storeChatNotification'), {
+                //         'user_from': this.$page.props.user.id,
+                //         'user_to': participants,
+                //         'room_key': response.data.chatRoomKey,
+                //         'content': `${this.$page.props.user.name} acabou de adicionar você à um canal`,
+                //         'storeChatRoomMethod': true
+                //     })
+
+                //     return Inertia.get(route('web.chatRoom', response.data.chatRoomKey))
+                // })
             }
         },
 

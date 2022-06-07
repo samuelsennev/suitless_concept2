@@ -33,6 +33,29 @@ class LinkController extends Controller
             for($i = 0; $i < $request->input('qtd_links'); $i++){
                 $link = new FriendLink();
                 $link->user_from = $user->id;
+                // $code = time();
+                $code = 'lifetime';
+                $link->url = config('app.url') . '/register/with-link/' . $code;
+                $link->status = 'Novo';
+                $link->save();
+
+                array_push($links, $link);
+            }
+
+            return response()->json([
+                'links' => $links
+            ], Response::HTTP_OK);
+        }
+
+        // How many links the user can generate
+        $numberOfLinksAvailable = 3 - (count($user->friendsLinks) + $request->input('qtd_links'));
+    
+        if($user && ($numberOfLinksAvailable <= 3 && $numberOfLinksAvailable >= 0)){
+            $links = array();
+
+            for($i = 0; $i < $request->input('qtd_links'); $i++){
+                $link = new FriendLink();
+                $link->user_from = $user->id;
                 $code = time();
                 $link->url = config('app.url') . '/register/with-link/' . $code;
                 $link->status = 'Novo';
@@ -44,34 +67,12 @@ class LinkController extends Controller
             return response()->json([
                 'links' => $links
             ], Response::HTTP_OK);
-        } else {
-            // How many links the user can generate
-            $numberOfLinksAvailable = 3 - (count($user->friendsLinks) + $request->input('qtd_links'));
-    
-            if($user && ($numberOfLinksAvailable <= 3 && $numberOfLinksAvailable >= 0)){
-                $links = array();
-    
-                for($i = 0; $i < $request->input('qtd_links'); $i++){
-                    $link = new FriendLink();
-                    $link->user_from = $user->id;
-                    $code = time();
-                    $link->url = config('app.url') . '/register/with-link/' . $code;
-                    $link->status = 'Novo';
-                    $link->save();
-    
-                    array_push($links, $link);
-                }
-    
-                return response()->json([
-                    'links' => $links
-                ], Response::HTTP_OK);
-    
-            } else {
-                return response()->json([
-                    'error' => explode(" ", $user->name)[0] . ', você ultrapassou a quantidade máxima de links...'
-                ], Response::HTTP_OK);
-            }
+
         }
+
+        return response()->json([
+            'error' => explode(" ", $user->name)[0] . ', você ultrapassou a quantidade máxima de links...'
+        ], Response::HTTP_OK);
     }
 
     public function isLinkvalid(Request $request){
@@ -98,7 +99,6 @@ class LinkController extends Controller
                     'error' => 'Olá, visitante! Esse link foi corrompido pelo remetente. Portanto, já o destruímos.'
                 ], Response::HTTP_OK);
             }
-
         }
     }
 
