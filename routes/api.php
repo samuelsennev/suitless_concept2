@@ -134,6 +134,7 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::post('/solicitacao/participar/ideia', [NotificationController::class, 'storeJoinRequestNotification'])->name('api.feed.storeJoinRequestNotification');
             Route::delete('/solicitação/participar/{idea_id}/destroy', [NotificationController::class, 'destroyJoinRequestNotification'])->name('api.feed.destroyJoinRequestNotification');
             
+            Route::post('/sugestao/ideia/{idea_id}', [NotificationController::class, 'storeSuggestedIdea'])->name('api.storeSuggestedIdeaNotific');
         });
     });
 

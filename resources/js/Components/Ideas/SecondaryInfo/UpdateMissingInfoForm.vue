@@ -14,7 +14,7 @@
             ></auto-resize-textarea>
         </div>
         <div v-else class="mt-2 overflow-y-auto scroll-smooth" style="word-wrap: break-all; max-height: 155px">
-            <button type="button" class="w-full mb-2 p-1 rounded-xl focus:none transition" id="skill_list"
+            <button type="button" class="w-full mb-2 p-1 rounded-xl transition" id="skill_list"
             :class="skill.selected == true ? 'bg-indigo-500 hover:bg-indigo-400 transition text-white shadow-md' : 'bg-gray-100 hover:bg-gray-200 transition text-gray-500'"
             v-for="skill in editInfoForm.value" :key="skill" @click="addOrRemoveSkill(skill)">
                 <p class="w-full font-semibold text-center">{{ skill.name }}</p>
@@ -143,6 +143,7 @@ export default defineComponent({
                 :
                     console.log(this.$page.props.ideaFound[response.data.data.field], response.data.data.new_value)
 
+                axios.post(route('api.storeSuggestedIdeaNotific', this.$page.props.ideaFound.id))
                 return
             })
         },

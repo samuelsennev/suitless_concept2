@@ -225,7 +225,7 @@
                         </button>
                     </div>
                     <p class="text-gray-500 mb-1">Composta por pessoas dos setores:</p>
-                    <div v-if="$page.props.ideaFound.dream_team != null">
+                    <div v-if="$page.props.ideaFound.dream_team != null" class="mt-2 overflow-y-auto scroll-smooth" style="word-wrap: break-all; max-height: 155px">
                         <div class="mb-2 bg-gray-100 p-1 rounded-xl mr-1 overflow-y-auto scroll-smooth" 
                         v-for="skill in $page.props.ideaFound.dream_team.split(', ')" :key="skill"
                         style="word-wrap: break-all; max-height: 220px">

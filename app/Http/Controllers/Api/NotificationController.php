@@ -6,6 +6,7 @@ use App\Events\Notification\SendNotifications;
 use Illuminate\Support\Facades\Event;
 use App\Http\Controllers\Controller;
 use App\Models\Chat\ChatRoom;
+use App\Models\Idea;
 use App\Models\Partnership;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -16,6 +17,7 @@ use App\Models\Notification\IdeaNotification;
 use App\Models\Notification\ChatNotification;
 use App\Models\Notification\PartnershipNotification;
 use App\Notifications\AlguemDemonstrouInteresseNaSuaIdeia;
+use App\Notifications\PrecisamDeVocê;
 use App\Notifications\NovaConversa;
 use App\Notifications\NovaMensagem;
 use Symfony\Component\HttpFoundation\Response;
@@ -228,6 +230,49 @@ class NotificationController extends Controller
         return response()->json([
             'feed_notifications' => $feed_notifications
         ], Response::HTTP_OK);
+    }
+
+    public function storeSuggestedIdea($idea_id){
+        $idea = Idea::where('id', $idea_id)->first();
+
+        if($idea){
+            $users_to = User::whereIn('role', explode(', ', $idea->dream_team))->where('id', '!=', $idea->user_id)->get();
+            $user_from = User::where('id', $idea->user_id)->first();
+
+            foreach($users_to as $user_to){
+                $notification = new IdeaNotification();
+                $notification->idea_id = $idea->id;
+                $notification->user_from = $idea->user_id;
+                $notification->type = "1";
+                $notification->user_to = $user_to->id;
+                $notification->readed = 0;
+                $notification->save();
+
+                $message = "{$user_from->name} acabou de postar uma nova ideia e precisa de você nela!";
+
+                $user_to_last_seen = strtotime($user_to->last_seen);
+                
+                $now = time();
+                if($now - $user_to_last_seen <= (7 * 60) * 1000){
+                    //user online
+                    $notification_type = 1;
+                    Event::dispatch(new SendNotifications($message, null, null, $user_from, $user_to, $notification_type));
+                } else {
+                    $interestData = [
+                        'body' => $message,
+                        'actionText' => 'Ver ideia',
+                        'url' => route('seeIdea', $notification->idea_id),
+                        'lastmessage' => 'Correee ;)'
+                    ];
+
+                    $user_to->notify(new PrecisamDeVocê($interestData));
+                }
+            }
+
+            return response()->json([
+                'message' => 'Notification Sent',
+            ], Response::HTTP_OK);
+        }
     }
 
     public function readNotification(IdeaNotification $notification){

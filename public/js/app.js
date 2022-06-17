@@ -20848,6 +20848,7 @@ function _typeof(obj) { "@babel/helpers - typeof"; if (typeof Symbol === "functi
 
 
         _this3.$page.props.ideaFound[response.data.data.field] != 'dream_team' ? _this3.$page.props.ideaFound[response.data.data.field] = response.data.data.new_value : console.log(_this3.$page.props.ideaFound[response.data.data.field], response.data.data.new_value);
+        axios.post(route('api.storeSuggestedIdeaNotific', _this3.$page.props.ideaFound.id));
         return;
       });
     }
@@ -30170,7 +30171,12 @@ var _hoisted_77 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 );
 
 var _hoisted_78 = {
-  key: 0
+  key: 0,
+  "class": "mt-2 overflow-y-auto scroll-smooth",
+  style: {
+    "word-wrap": "break-all",
+    "max-height": "155px"
+  }
 };
 var _hoisted_79 = {
   "class": "w-full font-semibold text-center text-gray-500"
@@ -30857,7 +30863,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
   , ["modelValue", "placeholder", "name", "id"])])) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_4, [((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.editInfoForm.value, function (skill) {
     return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("button", {
       type: "button",
-      "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["w-full mb-2 p-1 rounded-xl focus:none transition", skill.selected == true ? 'bg-indigo-500 hover:bg-indigo-400 transition text-white shadow-md' : 'bg-gray-100 hover:bg-gray-200 transition text-gray-500']),
+      "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["w-full mb-2 p-1 rounded-xl transition", skill.selected == true ? 'bg-indigo-500 hover:bg-indigo-400 transition text-white shadow-md' : 'bg-gray-100 hover:bg-gray-200 transition text-gray-500']),
       id: "skill_list",
       key: skill,
       onClick: function onClick($event) {
