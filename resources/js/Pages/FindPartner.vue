@@ -61,7 +61,7 @@
                                         <div id="users">
                                             <div v-if="usersFound.data.length > 0">
                                                 <div v-for="user in usersFound.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
-                                                    <jet-nav-link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
+                                                    <Link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
                                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
@@ -84,7 +84,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </jet-nav-link>
+                                                    </Link>
                                                 </div>
                                                 <div v-if="usersFound.next_page_url != null" class="mx-2">
                                                     <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
@@ -109,7 +109,7 @@
                                         <div id="experiences" style="display: none;">
                                             <div v-if="experiencesFound.data.length > 0">
                                                 <div v-for="user in experiencesFound.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
-                                                    <jet-nav-link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
+                                                    <Link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
                                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
@@ -137,7 +137,7 @@
                                                                 </span>
                                                             </div>
                                                         </div>
-                                                    </jet-nav-link>
+                                                    </Link>
                                                 </div>
                                                 <div v-if="experiencesFound.next_page_url != null" class="mx-2">
                                                     <button @click="loadMoreUsers" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
@@ -162,7 +162,7 @@
                                         <div id="occupation_areas" style="display: none;">
                                             <div v-if="occupation_areasFound.data.length > 0">
                                                 <div v-for="user in occupation_areasFound.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
-                                                    <jet-nav-link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
+                                                    <Link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
                                                         <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
@@ -190,7 +190,7 @@
                                                                 </span>
                                                             </div>
                                                         </div>
-                                                    </jet-nav-link>
+                                                    </Link>
                                                 </div>
                                                 <div v-if="occupation_areasFound.next_page_url != null" class="mx-2">
                                                     <button @click="loadMoreAreas" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
@@ -226,7 +226,7 @@
                                                                 <hr class="my-2">
                                                                 <p class="text-sm mt-3 text-gray-400">Mostre a Suitless para as pessoas :)</p>
                                                                 <p class="text-sm mt-3 text-gray-400">Encontrar alguém para o seu projeto ficará mais fácil e você não se frustrará com os resultados, além de estar ajudando outras pessoas que estão no mesmo barco.</p>
-                                                                <p class="text-sm mt-3 text-gray-400">É só gerar um convite dentro das <jet-nav-link :href="route('profile.show')" style="color: #FF7247">configurações do seu perfil</jet-nav-link> e convidar alguém...</p>
+                                                                <p class="text-sm mt-3 text-gray-400">É só gerar um convite dentro das <Link :href="route('profile.show')" style="color: #FF7247">configurações do seu perfil</Link> e convidar alguém...</p>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -248,14 +248,14 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import JetInputError from '@/Jetstream/InputError.vue'
 
     export default defineComponent({
         components: {
             AppLayout,
             JetApplicationLogo,
-            JetNavLink,
+            Link,
             JetInputError,
         },
 

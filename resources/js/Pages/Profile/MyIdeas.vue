@@ -110,7 +110,7 @@
                                 <!-- Navigation Buttons -->
                                 <div class="mx-2 my-4 p-2 bg-white rounded-2xl shadow-md">
                                     <div class="w-full flex items-center justify-between">
-                                        <jet-nav-link :href="route(route().current())" 
+                                        <Link :href="route(route().current())" 
                                             class="flex hover:bg-gray-200 rounded-l-2xl border-r p-2 w-full font-semibold" id="show_public_ideas_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -118,8 +118,8 @@
                                                 </svg>
                                                 Públicas
                                             </p>
-                                        </jet-nav-link>
-                                        <jet-nav-link :href="route(route().current(), {'privadas': true})" 
+                                        </Link>
+                                        <Link :href="route(route().current(), {'privadas': true})" 
                                             class="flex hover:bg-gray-200 p-2 w-full font-semibold"
                                             id="show_private_ideas_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
@@ -128,8 +128,8 @@
                                                 </svg>
                                                 Privadas
                                             </p>
-                                        </jet-nav-link>
-                                        <jet-nav-link :href="route(route().current(), {'quero-participar': true})" 
+                                        </Link>
+                                        <Link :href="route(route().current(), {'quero-participar': true})" 
                                             class="flex hover:bg-gray-200 rounded-r-2xl border-l p-2 w-full font-semibold"
                                             id="show_ideas_Im_interested_button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
@@ -139,7 +139,7 @@
                                                 </svg>
                                                 Interessante
                                             </p>
-                                        </jet-nav-link>
+                                        </Link>
                                     </div>
                                 </div>
 
@@ -261,7 +261,7 @@
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetInputError from '@/Jetstream/InputError.vue'
     import JetButton from '@/Jetstream/Button.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import JetSecondaryButton from '@/Jetstream/SecondaryButton.vue'
     import JetDropdown from '@/Jetstream/Dropdown.vue'
     import moment from 'moment'
@@ -275,7 +275,7 @@
             JetApplicationLogo,
             JetInputError,
             JetButton,
-            JetNavLink,
+            Link,
             JetDropdown,
             JetSecondaryButton,
             Idea,

@@ -183,6 +183,10 @@ class PageController extends Controller
 
             $url = url()->previous();
             $route = app('router')->getRoutes($url)->match(app('request')->create($url))->getName();
+
+            if($route == 'seeIdea'){
+                $route = 'home';
+            }
     
             return Inertia::render('SeeIdea', [
                 'ideaFound' => $idea,

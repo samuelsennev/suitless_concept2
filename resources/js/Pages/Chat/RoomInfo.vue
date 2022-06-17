@@ -192,11 +192,11 @@
                                                     <img :src="participant.profile_photo_url" :alt="participant.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                     <span v-if="isUserOnline(participant.last_seen)" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                                     <div class="flex flex-col">
-                                                        <jet-nav-link 
+                                                        <Link 
                                                         :href="route('get-userPage', participant.name.replaceAll(' ', '_') + '_' + participant.id)" 
                                                         class="font-bold text-base text-black dark:text-white ml-2 hover:underline">
                                                             {{ participant.name }}
-                                                        </jet-nav-link>
+                                                        </Link>
                                                         <span class="text-sm text-gray-500 dark:text-white ml-2">
                                                             {{ participant.role }}
                                                         </span>
@@ -248,7 +248,7 @@
 <script>
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import axios from 'axios'
     import moment from 'moment';
@@ -259,7 +259,7 @@
     export default defineComponent({
         components: {
             AppLayout,
-            JetNavLink,
+            Link,
             JetApplicationLogo,
             SearchForm
         },

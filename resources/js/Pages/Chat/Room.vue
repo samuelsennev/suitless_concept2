@@ -63,11 +63,11 @@
                                         <div class="bg-gray-100 text-left rounded-2xl p-2 px-3 inline-block p-2 rounded-md overflow-hidden" style="max-width: 75%; word-wrap: break-word">
                                             <div class="flex items-center" style="word-wrap: break-word">
                                                 <img :src="message.user_from_data.profile_photo_url" :alt="message.user_from_data.name" class="h-10 w-10 rounded-full mr-2 inline-block object-cover flex-shrink-0">
-                                                <jet-nav-link 
+                                                <Link 
                                                 :href="route('get-userPage', message.user_from_data.name.replaceAll(' ', '_') + '_' + message.user_from_data.id)" 
                                                 class="font-bold text-base text-black dark:text-white mr-2 hover:underline" style="word-wrap: break-word">
                                                     {{ message.user_from_data.name.split(' ')[0] }} 
-                                                </jet-nav-link>
+                                                </Link>
                                                 <span class="text-sm text-gray-500 dark:text-white" style="word-wrap: break-word">
                                                     ({{ message.user_from_data.role }})
                                                 </span>
@@ -125,7 +125,7 @@
 <script>
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import axios from 'axios'
     import moment from 'moment';
@@ -135,7 +135,7 @@
     export default defineComponent({
         components: {
             AppLayout,
-            JetNavLink,
+            Link,
             JetApplicationLogo,
         },
 

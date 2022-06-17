@@ -40,7 +40,7 @@
                                                         </button>
                                                     </div>
 
-                                                    <!-- Idea -->
+                                                    <!-- Idea Card -->
                                                     <idea
                                                         :authorId="ideaFound.author.id"
                                                         :authorName="ideaFound.author.name"
@@ -54,8 +54,8 @@
                                                         :joinRequests="ideaFound.join_requests"
                                                         :joinRequestsCounter="ideaFound.join_requests.length"
                                                         :origin="$page.props.user.intention"
-                                                        :usersAssigned="usersAssigned">
-                                                    </idea>
+                                                        :usersAssigned="usersAssigned"
+                                                    ></idea>
 
                                                     <!-- DELETED ALERT CARD -->
                                                     <div class="hidden" id="deleted_idea_alert">
@@ -77,7 +77,7 @@
                                                         
                                                         <div class="w-full">
                                                             <p class="text-base px-2">
-                                                                Ops, esse post não está mais disponível... <jet-nav-link @click="goToHome()" class="text-base hover:text-gray-300">Volte ao feed</jet-nav-link> !
+                                                                Ops, esse post não está mais disponível... <Link @click="goToHome()" class="text-base hover:text-gray-300">Volte ao feed</Link> !
                                                             </p>
                                                         </div>
                                                     </div>
@@ -99,7 +99,7 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import JetDropdown from '@/Jetstream/Dropdown.vue'
     import moment from 'moment';
     import { Inertia } from '@inertiajs/inertia'
@@ -110,7 +110,7 @@
         components: {
             AppLayout,
             JetApplicationLogo,
-            JetNavLink,
+            Link,
             JetDropdown,
             Idea,
             SuitlessMessageCard,

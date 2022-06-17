@@ -30,9 +30,9 @@
                                                 <div class="flex items-center">
                                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                     <div class="flex flex-col">
-                                                        <jet-nav-link  :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" class="font-bold text-md text-black dark:text-white ml-2">
+                                                        <Link  :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" class="font-bold text-md text-black dark:text-white ml-2">
                                                             {{ user.name }}
-                                                        </jet-nav-link>
+                                                        </Link>
                                                         <span class="text-sm text-gray-500 dark:text-white ml-2">
                                                             {{ user.bio }}
                                                         </span>
@@ -125,7 +125,7 @@
 <script>
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3';
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import moment from 'moment';
     import { Inertia } from '@inertiajs/inertia';
@@ -133,7 +133,7 @@
     export default defineComponent({
         components: {
             AppLayout,
-            JetNavLink,
+            Link,
             JetApplicationLogo,
         },
 

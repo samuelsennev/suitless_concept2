@@ -97,9 +97,9 @@
                                                     <div class="p-3 bg-gray-200 rounded-2xl w-full">
                                                         <p>
                                                             Você pode postar a sua ideia tanto pelo do campo ali em cima, quanto pela página: 
-                                                            <jet-nav-link :href="route('my-ideas')" class="text-base font-semibold underline">
+                                                            <Link :href="route('my-ideas')" class="text-base font-semibold underline">
                                                                 Minhas Ideias.
-                                                            </jet-nav-link>
+                                                            </Link>
                                                         </p>
                                                     </div>
                                                 </div>
@@ -200,7 +200,7 @@
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetButton from '@/Jetstream/Button.vue'
     import JetInputError from '@/Jetstream/InputError.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import JetDropdown from '@/Jetstream/Dropdown.vue'
     import JetSecondaryButton from '@/Jetstream/SecondaryButton.vue'
     import { Inertia } from '@inertiajs/inertia'
@@ -215,7 +215,7 @@
             JetApplicationLogo,
             JetButton,
             JetInputError,
-            JetNavLink,
+            Link,
             JetDropdown,
             JetSecondaryButton,
             NewIdeaForm,

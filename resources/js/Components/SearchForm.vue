@@ -54,11 +54,11 @@
                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                     <span v-if="isUserOnline(user.last_seen)" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                     <div class="flex flex-col">
-                                        <jet-nav-link 
+                                        <Link 
                                         :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" 
                                         class="font-bold text-base text-black dark:text-white ml-2 hover:underline">
                                             {{ user.name }}
-                                        </jet-nav-link>
+                                        </Link>
                                         <span class="text-sm text-gray-500 dark:text-white ml-2">
                                             {{ user.role }}
                                         </span>
@@ -138,14 +138,14 @@
     import UserCard from '@/Components/UserCard.vue'
     import Idea from '@/Components/Ideas/IdeaCard.vue'
     import SuitlessMessageCard from './SuitlessMessageCard.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
 
     export default defineComponent({
         components: { 
             UserCard,
             Idea,
             SuitlessMessageCard,
-            JetNavLink
+            Link
         },
 
         props: {

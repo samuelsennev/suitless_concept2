@@ -47,9 +47,9 @@
                     <div class="flex items-center">
                         <img :src="$page.props.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                         <div class="flex flex-col">
-                            <jet-nav-link class="font-bold text-md text-black dark:text-white ml-2">
+                            <Link class="font-bold text-md text-black dark:text-white ml-2">
                                 {{ $page.props.user.name }}
-                            </jet-nav-link>
+                            </Link>
                             <span class="text-sm text-gray-500 dark:text-white ml-2">
                                 Nova Ideia
                             </span>
@@ -128,7 +128,7 @@
 <script>
     import { defineComponent } from 'vue'
     import JetButton from '@/Jetstream/Button.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import Idea from './IdeaCard.vue'
 
     export default defineComponent({
@@ -138,7 +138,7 @@
 
         components: {
             JetButton,
-            JetNavLink,
+            Link,
             Idea
         },
 

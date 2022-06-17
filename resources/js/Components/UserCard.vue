@@ -6,9 +6,9 @@
                 <img :src="userProfilePhoto" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                 <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-10 ml-8 mt-9 border-2 border-white"></span>
                 <div class="flex flex-col">
-                    <jet-nav-link :href="route('get-userPage', userName.replaceAll(' ', '_') + '_' + userId)" class="font-bold text-md text-black dark:text-white ml-2">
+                    <Link :href="route('get-userPage', userName.replaceAll(' ', '_') + '_' + userId)" class="font-bold text-md text-black dark:text-white ml-2">
                         {{ userName }}
-                    </jet-nav-link> 
+                    </Link> 
                     <span class="text-sm text-gray-500 dark:text-white ml-2">
                         {{ userBio }}
                     </span>
@@ -116,12 +116,12 @@
 
 <script>
     import { defineComponent } from 'vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3';
     import moment from 'moment'
 
     export default defineComponent({
         components: {
-            JetNavLink,
+            Link,
         },
 
         props: {

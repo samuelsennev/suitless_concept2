@@ -36,7 +36,7 @@
                                                         </p>
                                                         <hr class="my-2">
                                                         <span class="my-3">
-                                                            Caso queira nos contar como está sendo a sua experiência aqui na Suitless, <jet-nav-link class="font-semibold underline" :href="route('get-feedbackPage')">clique aqui!</jet-nav-link>
+                                                            Caso queira nos contar como está sendo a sua experiência aqui na Suitless, <Link class="font-semibold underline" :href="route('get-feedbackPage')">clique aqui!</Link>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -82,7 +82,7 @@
 <script>
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetActionMessage from '@/Jetstream/ActionMessage.vue'
     import JetButton from '@/Jetstream/Button.vue'
@@ -91,7 +91,7 @@
     export default defineComponent({
         components: {
             AppLayout,
-            JetNavLink,
+            Link,
             JetApplicationLogo,
             JetActionMessage,
             JetButton,

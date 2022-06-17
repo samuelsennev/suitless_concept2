@@ -41,7 +41,7 @@
                                             </p>
                                             <div v-if="partnersFound.length > 0">
                                                 <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 mb-4">
-                                                    <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_') + '_' + partner.id)" class="w-full" target="_blank">
+                                                    <Link :href="route('get-userPage', partner.name.replaceAll(' ', '_') + '_' + partner.id)" class="w-full" target="_blank">
                                                         <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
@@ -67,7 +67,7 @@
                                                                 Parceiros desde: {{ formatDate(partner.partners_since) }}
                                                             </p>
                                                         </div>
-                                                    </jet-nav-link> 
+                                                    </Link> 
                                                 </div>
                                                 <hr class="mx-2 my-3 border">
                                             </div>
@@ -103,7 +103,7 @@
                                             Seus Parceiros
                                         </p>
                                         <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-2 mb-2">
-                                            <jet-nav-link :href="route('get-userPage', partner.name.replaceAll(' ', '_') + '_' + partner.id)" class="w-full" target="_blank">
+                                            <Link :href="route('get-userPage', partner.name.replaceAll(' ', '_') + '_' + partner.id)" class="w-full" target="_blank">
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
                                                         <div class="flex items-center">
@@ -129,7 +129,7 @@
                                                         Parceiros desde: {{ formatDate(partner.partners_since) }}
                                                     </p>
                                                 </div>
-                                            </jet-nav-link> 
+                                            </Link> 
                                         </div>
                                         <div v-if="partnersLoaded.next_page_url != null" class="mx-2">
                                             <button @click="loadMorePartners" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
@@ -174,7 +174,7 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import JetInputError from '@/Jetstream/InputError.vue'
     import moment from 'moment';
 
@@ -182,7 +182,7 @@
         components: {
             AppLayout,
             JetApplicationLogo,
-            JetNavLink,
+            Link,
             JetInputError,
         },
 

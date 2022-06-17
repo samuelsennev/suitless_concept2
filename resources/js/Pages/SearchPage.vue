@@ -10,9 +10,9 @@
                                 class="w-full bg-white p-4 rounded-2xl shadow-md mt-4">
                                     <p class="text-gray-500">Adicione no seu perfil as suas experiências e certificados!</p>
                                     <p class="text-gray-500 my-2">Assim, outras pessoas poderão te econtrar com mais facilidade ;)</p>
-                                    <jet-nav-link :href="route('my-profile')" class="w-full items-center">
+                                    <Link :href="route('my-profile')" class="w-full items-center">
                                         <div class="w-full bg-gray-100 text-center rounded-2xl shadow-md p-2 hover:bg-gray-300 font-semibold">Adicionar</div>
-                                    </jet-nav-link> 
+                                    </Link> 
                                 </div>
                                 <!-- Search Form -->
                                 <search-form :last_search="last_search" :content_type="3"></search-form>
@@ -28,14 +28,14 @@
 <script>
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import SuitlessMessageCard from '@/Components/SuitlessMessageCard.vue'
     import SearchForm from '@/Components/SearchForm.vue'
 
     export default defineComponent({
         components: {
             AppLayout,
-            JetNavLink,
+            Link,
             SuitlessMessageCard,
             SearchForm,
         },

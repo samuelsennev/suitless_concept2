@@ -13,7 +13,7 @@
                                             Convites recebidos
                                         </p>
                                         <div v-for="user_from in loaded_received_invites.data" :key="user_from.id" class="mx-2 mb-4">
-                                            <jet-nav-link :href="route('get-userPage', user_from.name.replaceAll(' ', '_') + '_' + user_from.id)" target="_blank" class="w-full">
+                                            <Link :href="route('get-userPage', user_from.name.replaceAll(' ', '_') + '_' + user_from.id)" target="_blank" class="w-full">
                                                 <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
                                                         <div class="flex items-center">
@@ -44,7 +44,7 @@
                                                         {{ formatDate(new Date().getTime(), new Date(user_from.sent_at).getTime()) }}
                                                     </p>
                                                 </div>
-                                            </jet-nav-link>
+                                            </Link>
                                         </div>
                                         <div v-if="loaded_received_invites.next_page_url != null" class="mx-2">
                                             <button @click="loadMoreReceivedInvites" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
@@ -70,7 +70,7 @@
 <script>
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetInputError from '@/Jetstream/InputError.vue'
     import moment from 'moment';
@@ -79,7 +79,7 @@
     export default defineComponent({
         components: {
             AppLayout,
-            JetNavLink,
+            Link,
             JetApplicationLogo,
             JetInputError
         },

@@ -12,7 +12,7 @@
                                             <p class="font-semibold text-md text-gray-500 mb-2">Suas Notificações</p>
                                         </div>
                                         <div class="w-full" v-for="notification in notifications.data" :key="notification.id">
-                                            <jet-nav-link class="w-full border-none" @click="seeNotification(notification)" id="notification">
+                                            <Link class="w-full border-none" @click="seeNotification(notification)" id="notification">
                                                 <div v-if="notification.readed == 0" class="w-full bg-indigo-300 bg-opacity-25 hover:bg-gray-200 mb-2 p-3 h-full rounded-2xl shadow-md inline-flex items-center">
                                                     <div class="flex items-center justify-between">
                                                         <div class="flex items-center">
@@ -49,7 +49,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </jet-nav-link>
+                                            </Link>
                                         </div>
                                     </div>
                                     <div v-else>
@@ -70,7 +70,6 @@
     import AppLayout from '@/Layouts/AppLayout.vue'
     import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
     import JetInputError from '@/Jetstream/InputError.vue'
-    import JetNavLink from '@/Jetstream/NavLink.vue'
     import JetButton from '@/Jetstream/Button.vue'
     import { Link } from '@inertiajs/inertia-vue3'
     import moment from 'moment'
@@ -82,7 +81,6 @@
             AppLayout,
             JetApplicationLogo,
             JetInputError,
-            JetNavLink,
             JetButton,
             Link,
         },
