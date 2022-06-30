@@ -39,6 +39,7 @@ class Kernel extends HttpKernel
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\HandleInertiaRequests::class,
             \App\Http\Middleware\UserActivity::class,
+            // \App\Http\Middleware\Chat\RoomAccess::class,
         ],
 
         'api' => [
@@ -68,5 +69,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'admin' => \App\Http\Middleware\AdminAccess::class,
         'isAllowedToLogin' => \App\Http\Middleware\IsAllowedToLogin::class,
+        'chat.room.default.access' => \App\Http\Middleware\Chat\RoomDefaultAccess::class,
+        'chat.room.admin.access' => \App\Http\Middleware\Chat\RoomAdminAccess::class,
     ];
 }

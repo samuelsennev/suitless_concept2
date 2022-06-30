@@ -94,7 +94,7 @@
                 <button v-if="show_next_card_button" @click="nextCard()" type="button" class="w-full rounded-2xl p-2 hover:bg-indigo-200 transition">
                     <p class="text-indigo-600 font-semibold">Próximo</p>
                 </button>
-                <button v-if="show_submit_form_button" type="submit" class="w-full rounded-2xl text-green-400 p-2 hover:bg-green-400 hover:text-white transition"
+                <button v-if="show_submit_form_button" type="submit" id="submit_button" class="w-full rounded-2xl text-green-400 p-2 hover:bg-green-400 hover:text-white transition"
                 :class="{ 'opacity-25': missingInfoForm.processing }" :disabled="missingInfoForm.processing">
                     <p class="font-semibold">Salvar</p>
                 </button>

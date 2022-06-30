@@ -1,6 +1,6 @@
 <template>
     <div class="relative">
-        <div class="h-full" @click="open = ! open">
+        <div @click="open = ! open">
             <slot name="trigger"></slot>
         </div>
 
@@ -66,9 +66,7 @@ export default defineComponent({
 
     computed: {
         widthClass() {
-            return {
-                '48': 'w-48',
-            }[this.width.toString()]
+            return {'48': 'w-48'}[this.width.toString()]
         },
 
         alignmentClasses() {

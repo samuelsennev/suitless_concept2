@@ -5,7 +5,7 @@
         </template>
 
         <template #description>
-            Atualize o perfil da sua conta, e a sua biografia!
+            Atualize o perfil da sua conta e a sua biografia.
         </template>
 
         <template #form>
@@ -287,7 +287,6 @@
         },
 
         mounted() {
-
             // PHONE AREA CODE LISTENER
             document.getElementById('phone_area_cod').addEventListener("input", function() {
                 if (this.value.length > 3) {

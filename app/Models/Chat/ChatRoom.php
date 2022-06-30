@@ -28,6 +28,7 @@ class ChatRoom extends Model
     protected $guarded = [
         'id',
         'key',
+        'user_founder',
         'created_at',
     ];
 
@@ -46,14 +47,18 @@ class ChatRoom extends Model
 
     public function allowed_users(){
         $users_allowed = User::select(
+            'chat_room_allowed_users.room_key',
             'users.id',
             'users.name',
-            'role',
-            'last_seen'
+            'users.role',
+            'users.last_seen',
+            'chat_room_allowed_users.role as room_role',
         )->join(
             'chat_room_allowed_users', 'users.id', 'chat_room_allowed_users.user_allowed'
         )->where(
             'chat_room_allowed_users.room_key', $this->key 
+        )->orderBy(
+            'chat_room_allowed_users.created_at'
         )->get();
 
         return $users_allowed;
@@ -66,16 +71,10 @@ class ChatRoom extends Model
     }
 
     public function last_message(){
-        $last_message = Message::select(
-            'messages.content',
-            'messages.type',
-            'users.name as user_from_name'
-        )->join(
-            'users', 'messages.user_from', '=', 'users.id'
-        )->where(
+        $last_message = Message::where(
             'messages.room_key', $this->key
-        )->orderByDesc(
-            'messages.created_at'
+        )->orderBy(
+            'messages.created_at', 'DESC'
         )->first();
 
         return $last_message;
@@ -97,8 +96,7 @@ class ChatRoom extends Model
         return $notification_counter;
     }
 
-    protected function defaultProfilePhotoUrl()
-    {
+    protected function defaultProfilePhotoUrl(){
         if(! $this->ptofile_photo_path) {
             return asset('images/default_chat_room_image.jpg');
         }
@@ -110,7 +108,11 @@ class ChatRoom extends Model
         return $this->belongsTo(User::class, 'user_host', 'id');
     }
 
+    public function founder(){
+        return $this->belongsTo(User::class, 'user_founder', 'id');
+    }
+
     public function messages(){
-        return $this->hasMany(Message::class, 'room_key', 'key');
+        return $this->hasMany(Message::class, 'room_key', 'key')->orderBy('created_at');
     }
 }

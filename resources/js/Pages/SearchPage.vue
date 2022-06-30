@@ -15,7 +15,7 @@
                                     </Link> 
                                 </div>
                                 <!-- Search Form -->
-                                <search-form :last_search="last_search" :content_type="3"></search-form>
+                                <search-form :last_search="last_search.content" :content_type="3"></search-form>
                             </div>
                         </div>
                     </div>
@@ -41,7 +41,7 @@
         },
 
         props: {
-            last_search: String
+            last_search: Object
         },
     })
 </script>

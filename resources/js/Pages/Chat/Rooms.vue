@@ -8,8 +8,8 @@
                             <div class="flex flex-col mt-12">
                                 <div class="grid grid-cols-1">
                                     <div v-if="$page.props.flash.message">
-                                        <div v-if="$page.props.flash.message.error" class="w-full flex items-center justify-between mt-3 bg-red-500 rounded-2xl shadow-md p-2">
-                                            <p class="ml-2 text-white text-base font-semibold">{{ $page.props.flash.message.error }}</p>
+                                        <div v-if="$page.props.flash.message.errors" class="w-full flex items-center justify-between mt-3 bg-red-500 rounded-2xl shadow-md p-2">
+                                            <p class="ml-2 text-white text-base font-semibold">{{ errorFormat($page.props.flash.message.errors) }}</p>
                                             <button @click="closeFlashMessage()">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white font-bold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -37,24 +37,28 @@
                                         </button>
                                     </div>
 
-                                    <div v-if="roomsLoaded.data.length > 0">
+                                    <div v-if="roomsLoaded.length > 0">
                                         <div id="rooms">
                                             <p class="w-full mx-2 px-2 flex items-center font-semibold text-md text-gray-500 mt-3 mb-2">
                                                 Seus Canais de Conversa
                                             </p>
-                                            <div v-for="room in roomsLoaded.data" :key="room.key" class="mx-2 mb-4">
+                                            <div v-for="room in roomsLoaded" :key="room.key" class="mx-2 mb-4">
                                                 <div @click="goToRoomPage(room.key)" class="w-full text-md text-black">
-                                                    <div :class="room.destroyed == 0 ? 'shadow-md bg-white hover:bg-gray-200' : 'bg-gray-200 hover:bg-gray-300'" 
-                                                    class="p-3 rounded-2xl w-full hover:cursor-pointer hover:bg-gray-200">
+                                                    <div class="shadow-md bg-white hover:bg-gray-200 p-3 rounded-2xl w-full hover:cursor-pointer transition">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">
-                                                                <img :src="room.profile_photo_url" class="h-12 w-12 rounded-xl mx-auto inline-block object-cover  flex-shrink-0">
+                                                                <img :src="room.profile_photo_url" class="h-12 w-12 rounded-xl mx-auto inline-block object-cover flex-shrink-0">
                                                                 <div class="flex flex-col">
                                                                     <span class="font-bold text-md text-black dark:text-white ml-2">
                                                                         {{ room.title }}
                                                                     </span>
                                                                     <span v-if="room.last_message" :class="room.notification_counter ? 'font-bold text-indigo-500' : 'text-gray-500'" class="text-sm ml-2">
-                                                                        {{ room.last_message.type == 1 || room.last_message.type == 2 || room.last_message.type == 3 ? null : room.last_message.user_from_name }} 
+                                                                        {{ 
+                                                                            room.last_message.type == 1 || 
+                                                                            room.last_message.type == 2 || 
+                                                                            room.last_message.type == 3 || 
+                                                                            room.last_message.type == 4 ? null : room.last_message.user_from_data.name + ': '
+                                                                        }}
                                                                         {{ room.last_message.content }}
                                                                     </span>
                                                                     <span v-else class="text-sm text-gray-500 ml-2">
@@ -62,23 +66,18 @@
                                                                     </span>
                                                                 </div>
                                                             </div>
-                                                            <div v-if="room.destroyed != 1" class="justify-end mr-1 relative items-center">
-                                                                <div v-if="room.notification_counter > 0" class="absolute z-10 shadow-lg w-6 h-6 bg-red-500 rounded-full" style="bottom: 18px; left: -3px">
+                                                            <div v-if="room.notification_counter > 0" class="justify-end mr-1 relative items-center">
+                                                                <div class="absolute z-10 shadow-lg w-6 h-6 bg-red-500 rounded-full" style="bottom: 18px; left: -3px">
                                                                     <p class="w-full text-center text-white text-base font-semibold">{{ room.notification_counter }}</p>
-                                                                </div>
-                                                            </div>
-                                                            <div v-else class="justify-end mr-1 relative items-center">
-                                                                <div class="flex items-center justify-between">
-                                                                    <p class="w-full text-center text-gray-500 text-sm">(Excluído)</p>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div v-if="roomsLoaded.next_page_url != null" class="mx-2 mb-4">
+                                            <!-- <div v-if="roomsLoaded.next_page_url != null" class="mx-2 mb-4">
                                                 <button @click="loadMoreRooms()" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
-                                            </div>
+                                            </div> -->
                                         </div>
                                     </div>
                                     <div v-else>
@@ -131,6 +130,15 @@
         },
 
         methods: {
+            errorFormat: function(errors) {
+                let error = ""
+                for (const message in errors) {
+                    error += errors[message];
+                }
+
+                return error
+            },
+
             formatDate: function(value) {
                 moment.locale('pt-br');
                 if(value) {
@@ -161,6 +169,19 @@
                 return Inertia.get(route('web.chatRoom', roomKey))
             },
         },
+
+        mounted(){
+            this.roomsLoaded.sort((a, b) => {
+                if(a.last_message && b.last_message){
+                    let date1 = new Date(a.last_message.created_at)
+                    let date2 = new Date(b.last_message.created_at)
+                    
+                    return date2.getTime() - date1.getTime()
+                }
+
+                return b.created_at - a.created_at 
+            });
+        }
     })
 </script>
 

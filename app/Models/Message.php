@@ -39,8 +39,10 @@ class Message extends Model
             'role',
             'last_seen'
         )->where(
-            'id', $this->user_from
+            'id', '=', $this->user_from
         )->first();
+
+        // dd($this->user_from);
 
         return $user_from;
     }

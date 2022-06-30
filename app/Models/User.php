@@ -70,6 +70,18 @@ class User extends Authenticatable implements MustVerifyEmail
 
     protected $guarded = [
         'id',
+        'password',
+        'isAllowedToLogin',
+        'remember_token',
+        'two_factor_recovery_codes',
+        'two_factor_secret',
+        'pm_last_four',
+        'pm_type',
+        'stripe_id',
+        'trial_ends_at',
+        'current_team_id',
+        'created_at',
+        'updated_at',
         'chat_rooms'
     ];
 
@@ -98,12 +110,9 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function canJoinRoom($room_key){
         $isAllowed = false;
-
         $room = ChatRoom::where('key', $room_key)->first();
 
-        if($room->user_host == Auth::user()->id){
-            $isAllowed = true;
-        } else {
+        if($room){
             $isAllowed = $room->allowed_users->where('id', Auth::user()->id)->first() ? true : false;
         }
 
@@ -116,36 +125,102 @@ class User extends Authenticatable implements MustVerifyEmail
         );
     }
 
-    public function chat_rooms(){
-        $rooms = ChatRoom::select(
-            'chat_rooms.key',
-            'chat_rooms.title',
-            'chat_rooms.description',
-            'chat_rooms.destroyed', //0: not destroyed - 1: destroyed
-            'chat_rooms.profile_photo_path',
-            'chat_rooms.created_at'
-        )->leftJoin(
-            'chat_room_allowed_users', function($join){
-                $join->on(
-                    'chat_room_allowed_users.room_key', 'chat_rooms.key'
-                )->where(
-                    'chat_room_allowed_users.user_allowed', $this->id
-                );
-            }
-        )->where(
-            function($query){
-                $query->where([
-                    'chat_room_allowed_users.user_allowed' => $this->id,
-                    'chat_room_allowed_users.show_chat_room' => 0
-                ]);
-            }
-        )->orWhere(
-            'chat_rooms.user_host', $this->id
-        )->orderByDesc(
-            'chat_rooms.created_at'
-        )->paginate(5);
+    /**
+     * List $this user chat_rooms
+     * 
+     * 1: all $rooms $user->id == 'admin' && $user->id == 'member'
+     * 
+     * 2: only those $user->id == 'admin'
+     * 
+     * 3: only those $user->id == 'member'
+     * @param [type] $type_of_listing -> 1, 2 or 3? 
+     * @return void
+     */
+    public function chat_rooms($type_of_listing = 1){
+        $chat_rooms = null;
 
-        return $rooms;
+        switch ($type_of_listing) {
+            case 1: {
+                $rooms = ChatRoom::select(
+                    'chat_rooms.key',
+                    'chat_rooms.title',
+                    'chat_rooms.description',
+                    'chat_rooms.profile_photo_path',
+                    'chat_rooms.created_at'
+                )->leftJoin(
+                    'chat_room_allowed_users', function($join){
+                        $join->on(
+                            'chat_room_allowed_users.room_key', 'chat_rooms.key'
+                        )->where(
+                            'chat_room_allowed_users.user_allowed', $this->id
+                        );
+                    }
+                )->where(
+                    function($query){
+                        $query->where([
+                            'chat_room_allowed_users.user_allowed' => $this->id,
+                            'chat_room_allowed_users.show_chat_room' => 0
+                        ]);
+                    }
+                )->orWhere(
+                    'chat_rooms.user_host', $this->id
+                )->orderByDesc(
+                    'chat_rooms.created_at'
+                )->get();
+        
+                $chat_rooms = $rooms;
+                break;
+            }
+
+            case 2: {
+                $rooms = ChatRoom::select(
+                    'chat_rooms.key',
+                    'chat_rooms.title',
+                    'chat_rooms.description',
+                    'chat_rooms.profile_photo_path',
+                    'chat_rooms.created_at'
+                )->where(
+                    'chat_rooms.user_host', $this->id
+                )->orderByDesc(
+                    'chat_rooms.created_at'
+                )->get();
+        
+                $chat_rooms = $rooms;
+                break;
+            }
+
+            case 3: {
+                $rooms = ChatRoom::select(
+                    'chat_rooms.key',
+                    'chat_rooms.title',
+                    'chat_rooms.description',
+                    'chat_rooms.profile_photo_path',
+                    'chat_rooms.created_at'
+                )->leftJoin(
+                    'chat_room_allowed_users', function($join){
+                        $join->on(
+                            'chat_room_allowed_users.room_key', 'chat_rooms.key'
+                        )->where(
+                            'chat_room_allowed_users.user_allowed', $this->id
+                        );
+                    }
+                )->where(
+                    function($query){
+                        $query->where([
+                            'chat_room_allowed_users.user_allowed' => $this->id,
+                            'chat_room_allowed_users.show_chat_room' => 0
+                        ]);
+                    }
+                )->orderByDesc(
+                    'chat_rooms.created_at'
+                )->get();
+        
+                $chat_rooms = $rooms;
+                break;
+            }
+        }
+
+        return $chat_rooms;
     }
 
     public function ideas() {

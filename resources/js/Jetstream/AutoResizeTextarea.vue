@@ -42,7 +42,7 @@ export default defineComponent({
     mounted(){
         let tag_id = this.id
         let tag_value = this.modelValue
-        let submit_button = document.getElementById('update_missing_info_submit_button')
+        let submit_button = document.getElementById('submit_button')
 
         this.textarea_counter = document.getElementById(`textarea_${this.id}`).value.length
         let counter = this.textarea_counter
@@ -59,8 +59,6 @@ export default defineComponent({
 
             if(submit_button && this.value != tag_value){
                 submit_button.classList.replace('hidden', 'opacity-100')
-            } else {
-                submit_button.classList.replace('opacity-100', 'hidden')
             }
         }, false)
     }

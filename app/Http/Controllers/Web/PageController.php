@@ -4,14 +4,12 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Models\Chat\ChatRoom;
-use App\Models\Chat\ChatRoomAllowedUser;
 use App\Models\Forum;
 use App\Models\Idea;
 use App\Models\Notification\IdeaNotification;
 use App\Models\Notification\PartnershipNotification;
 use App\Models\JoinRequest;
 use App\Models\Message;
-// use App\Models\Notification\ChatNotification;
 use App\Models\Partnership;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -184,7 +182,7 @@ class PageController extends Controller
             $url = url()->previous();
             $route = app('router')->getRoutes($url)->match(app('request')->create($url))->getName();
 
-            if($route == 'seeIdea'){
+            if($route == 'seeIdea' || $route == 'laravelpwa.'){
                 $route = 'home';
             }
     
@@ -209,45 +207,23 @@ class PageController extends Controller
     }
 
     public function chatRoom($room_key){
-        $isAllowed = false;
-
         $room = ChatRoom::where('key', $room_key)->first();
-
-        if(!$room){
-            return redirect()->route('web.chatRoomsPage')->with(['message' => ['error' => 'Opsss... esse canal não existe!']]);
-        }
-
-        $host = $room->host;
-        $allowed_users = $room->allowed_users;
-
-        if($host->id == Auth::user()->id){
-            $isAllowed = true;
-        } else {
-            $isAllowed = $allowed_users->where('id', Auth::user()->id)->first() ? true : false;
-        }
-
         $room->messages;
 
-        if($isAllowed){
-            return Inertia::render('Chat/Room', [
-                'roomFound' => $room
-            ]);
-        }
-
-        return redirect()->route('web.chatRoomsPage')->with(['message' => ['error' => 'Você não tem permissão para isso...']]);
+        return Inertia::render('Chat/Room', [
+            'roomFound' => $room
+        ]);
     }
 
     public function chatRoomInfo($room_key){
         $room = ChatRoom::where('key', $room_key)->first();
+        $room->founder;
+        $room->host;
+        $room->allowed_users;
 
-        if($room){
-            $room->host;
-            $room->allowed_users;
-    
-            return Inertia::render('Chat/RoomInfo', [
-                'roomFound' => $room,
-            ]);
-        }
+        return Inertia::render('Chat/RoomInfo', [
+            'roomFound' => $room,
+        ]);
 
         return redirect()->route('web.chatRoomsPage')->with(['message' => ['error' => 'Opsss... esse canal não existe!']]);
     }

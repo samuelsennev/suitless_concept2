@@ -17,7 +17,7 @@ class AdminAccess
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::check() AND Auth::user()->isAdmin){
+        if(Auth::check() && Auth::user()->isAdmin){
             return $next($request);
         }
 

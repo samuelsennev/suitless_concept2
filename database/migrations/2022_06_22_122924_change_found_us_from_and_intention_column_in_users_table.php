@@ -13,9 +13,9 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('posts', function (Blueprint $table) {
-            $table->string('title', 30)->after('id');
-            $table->renameColumn('content', 'description');
+        Schema::table('users', function (Blueprint $table) {
+            $table->string('foundUsFrom')->nullable()->change();
+            $table->string('intention')->nullable()->change();
         });
     }
 
@@ -26,9 +26,9 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::table('posts', function (Blueprint $table) {
-            $table->dropColumn('title');
-            $table->renameColumn('description', 'content');
+        Schema::table('users', function (Blueprint $table) {
+            $table->unsignedBigInteger('intention')->after('bio');
+            $table->string('foundUsFrom', 255)->after('intention');
         });
     }
 };

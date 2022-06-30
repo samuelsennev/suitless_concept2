@@ -32,8 +32,8 @@ Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(funct
     Route::prefix('chat')->group(function(){
         Route::get('/novo-canal-de-conversa', [PageController::class, 'newChatRoom'])->name('web.newChatRoom');
         Route::get('/canais', [PageController::class, 'chatRoomsPage'])->name('web.chatRoomsPage');
-        Route::get('/canais/canal/{room_key}', [PageController::class, 'chatRoom'])->name('web.chatRoom');
-        Route::get('/canais/canal/{room_key}/info', [PageController::class, 'chatRoomInfo'])->name('web.chatRoomInfo');
+        Route::middleware('chat.room.default.access')->get('/canal/{room_key}', [PageController::class, 'chatRoom'])->name('web.chatRoom');
+        Route::middleware('chat.room.default.access')->get('/canal/{room_key}/info', [PageController::class, 'chatRoomInfo'])->name('web.chatRoomInfo');
     });
 
     Route::get('/encontrar', [PageController::class, 'findPartner'])->name('find-partners');

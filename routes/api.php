@@ -88,6 +88,8 @@ Route::middleware('auth:sanctum')->group(function(){
         });
     });
     
+    Route::get('/my/chat/rooms/list', [ChatRoomController::class, 'myChatRoomList'])->name('api.getMyChatRoomList');
+
     Route::prefix('chat')->group(function(){
         // CHAT NOTIFICATION
         Route::prefix('notification')->group(function(){
@@ -95,23 +97,25 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::post('/store', [NotificationController::class, 'storeChatNotific'])->name('api.storeChatNotification');
             Route::delete('/destroy/{room_key}', [NotificationController::class, 'destroyChatNotific'])->name('api.destroyChatNotification');
         });
-    
-        // CHAT MESSAGES
-        Route::prefix('messages')->group(function(){
-            Route::get('/{user}', [MessageController::class, 'listMessages'])->name('api.getMessages');
-            Route::post('/store', [MessageController::class, 'store'])->name('api.storeMessage');
-        });
-
+        
         // CHAT ROOM
         Route::prefix('room')->group(function(){
             Route::post('/store', [ChatRoomController::class, 'storeChatRoom'])->name('api.storeChatRoom');
-            Route::put('/update/{roomKey}', [ChatRoomController::class, 'updateChatRoom'])->name('api.updateChatRoom');
-            Route::delete('/delete/{roomKey}', [ChatRoomController::class, 'destroyChatRoom'])->name('api.destroyChatRoom');
+            
+            Route::middleware('chat.room.default.access')->post('/{roomKey}/message/store', [MessageController::class, 'store'])->name('api.storeMessage');
+            
+            Route::middleware('chat.room.admin.access')->group((function(){
+                Route::post('/update/{roomKey}', [ChatRoomController::class, 'updateChatRoom'])->name('api.updateChatRoom');
+                Route::delete('/delete/{roomKey}', [ChatRoomController::class, 'destroyChatRoom'])->name('api.destroyChatRoom');
+    
+                Route::post('/{roomKey}/adicionar/usuario', [ChatRoomController::class, 'addParticipant'])->name('api.chat.room.addParticipant');
+                Route::delete('/{room_key}/remover/usuario/{user_id}', [ChatRoomController::class, 'removeParticipant'])->name('api.removeParticipant');
+            }));
 
-            Route::post('/{roomKey}/adicionar/{userId}', [ChatRoomController::class, 'addParticipant'])->name('api.addParticipant');
-            Route::delete('/{roomKey}/remover/{userId}', [ChatRoomController::class, 'removeParticipant'])->name('api.removeParticipant');
-            Route::post('/{roomKey}/excluir-card', [ChatRoomController::class, 'hideRoomForever'])->name('api.hideRoomForever');
-            Route::post('/{roomKey}/sair-do-canal', [ChatRoomController::class, 'leaveRoomForever'])->name('api.leaveRoomForever');
+            Route::middleware('chat.room.default.access')->group(function () {
+                Route::post('/{roomKey}/sair-do-canal', [ChatRoomController::class, 'leaveRoom'])->name('api.leaveRoom');
+                // Route::post('/{roomKey}/excluir-card', [ChatRoomController::class, 'hideRoomForever'])->name('api.hideRoomForever');
+            });
         });
     });
 

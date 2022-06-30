@@ -19,7 +19,7 @@ class IsAllowedToLogin
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::check() AND Auth::user()->isAllowedToLogin == 1){
+        if(Auth::check() && Auth::user()->isAllowedToLogin == 1){
             if(!Auth::user()->intention){
                 return Inertia::render('Onboarding');
             }

@@ -262,26 +262,48 @@
             </div>
 
             <div class="hidden" id="info_type_6">
+                <div v-if="alert.show" class="rounded-2xl" :class="alert.type == 'success' ? 'bg-green-500' : 'bg-red-500'" role="alert">
+                    <div class="container flex items-center text-white text-sm font-bold px-3 pt-3 relative">
+                        <p class="mx-2 text-base">{{ alert.title }}</p>
+                        <button @click="alert.show = false" class="absolute bottom-0 right-0 px-4 items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="w-full px-2">
+                        <p class="px-3 pt-3 text-white">{{ alert.message }}</p>
+                        <p class="w-full text-center px-3 pb-3 text-white">
+                            <Link :href="route('web.chatRoom', alert.room_key)" class="w-full text-center text-md text-white underline" :target="'_blank'">Ir para a conversa</Link>
+                        </p>
+                    </div>
+                </div>
                 <p class="text-gray-500 text-lg font-semibold">Pessoas com Interesse</p>
-                <div class="mt-2 mb-2 overflow-y-auto scroll-smooth" v-if="$page.props.usersAssigned.length > 0" style="max-height: 220px">
-                    <Link v-for="user in $page.props.usersAssigned" :key="user.id" 
-                    :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" class="w-full mb-4">
-                        <div class="w-full rounded-2xl bg-white rounded-2xl w-full hover:cursor-pointer hover:bg-gray-200 focus:bg-gray-200">
-                            <div class="flex items-center justify-between">
-                                <div class="p-2 flex items-center">
-                                    <img :src="user.profile_photo_url" :alt="user.name" class="h-10 w-10 rounded-full mx-auto inline-block object-cover flex-shrink-0">
-                                    <div class="flex flex-col">
-                                        <span class="font-bold text-md text-black dark:text-white ml-2">
-                                            {{ user.name }}
-                                        </span>
-                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
-                                            {{ user.role }}
-                                        </span>
+                <div v-if="$page.props.usersAssigned.length > 0">
+                    <div class="mt-2 mb-2 overflow-y-auto scroll-smooth" style="max-height: 220px">
+                        <Link v-for="user in $page.props.usersAssigned" :key="user.id" 
+                        :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" class="w-full mb-4">
+                            <div class="w-full rounded-2xl bg-white rounded-2xl w-full hover:cursor-pointer hover:bg-gray-200 focus:bg-gray-200">
+                                <div class="flex items-center justify-between">
+                                    <div class="p-2 flex items-center">
+                                        <img :src="user.profile_photo_url" :alt="user.name" class="h-10 w-10 rounded-full mx-auto inline-block object-cover flex-shrink-0">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                {{ user.name }}
+                                            </span>
+                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                {{ user.role }}
+                                            </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </Link>
+                        </Link>
+                    </div>
+                    <button @click="createAChatRoom()" type="button" class="w-full bg-gray-100 rounded-2xl hover:bg-gray-200 transition p-2">
+                        <p class="w-full text-center font-semibold text-gray-500">Iniciar uma conversa</p>
+                    </button>
                 </div>
                 <div v-else>
                     <p class="text-gray-500 text-md">Ninguém demonstrou interesse ainda...</p>
@@ -322,6 +344,13 @@ export default defineComponent({
                 4: false,
                 5: false,
                 6: false,
+            },
+
+            alert: {
+                type: '',
+                title: '',
+                message: '',
+                show: false,
             }
         }
     },
@@ -333,7 +362,6 @@ export default defineComponent({
             document.getElementById('idea_info').childNodes.forEach(element => {
                 if(element.getAttribute('id') != card){
                     if(element.classList.value != 'hidden'){
-
                         element.classList.add('hidden')
                     }
                 } else {
@@ -407,6 +435,27 @@ export default defineComponent({
 
                 info_content.classList.remove('hidden')
             }, 300)
+        },
+
+        createAChatRoom(){
+            let usersAssigned = this.$page.props.usersAssigned
+            usersAssigned.unshift(this.$page.props.user)
+
+            axios.post(route('api.storeChatRoom'), {
+                room_title: this.$page.props.ideaFound.title,
+                room_description: this.$page.props.ideaFound.description,
+                room_participants: usersAssigned,
+                from: 'see-idea'
+            }).then(response => {
+                console.log(response.data)
+
+                this.alert.type = Object.keys(response.data.status)[0]
+                this.alert.title = response.data.status[this.alert.type].title
+                this.alert.message = response.data.status[this.alert.type].message
+                this.alert.room_key = response.data.room_key
+
+                this.alert.show = true
+            })
         },
     },
 })

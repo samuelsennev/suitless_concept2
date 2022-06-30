@@ -48,8 +48,8 @@
                             </div>
                             <div class="messages shadow-md w-full flex flex-col bg-white overflow-y-auto p-3 overflow-y-auto overflow-hidden">
                                 <div v-for="message in messages" :key="message.id" class="message" 
-                                :class="message.type == 1 || message.type == 2 || message.type == 3 ? 'w-auto mx-auto' : ''">
-                                    <div v-if="message.type == 1 || message.type == 2 || message.type == 3">
+                                :class="message.type == 1 || message.type == 2 || message.type == 3 || message.type == 4 ? 'w-auto mx-auto' : ''">
+                                    <div v-if="message.type == 1 || message.type == 2 || message.type == 3 || message.type == 4">
                                         <p class="bg-gray-100 rounded-xl mx-auto p-2 text-center font-semibold text-gray-500 my-2" style="word-wrap: break-word">{{ message.content }}</p>
                                     </div>
                                     <div v-else-if="message.user_from == $page.props.user.id" class="w-full block text-right">
@@ -59,20 +59,22 @@
                                             <span class="block mt-1 text-xs text-right text-gray-400">{{ formatDate(message.created_at) }}</span>
                                         </div>
                                     </div>
-                                    <div v-else class="w-full mb-3 block">
+                                    <div v-else class="w-full block">
                                         <div class="bg-gray-100 text-left rounded-2xl p-2 px-3 inline-block p-2 rounded-md overflow-hidden" style="max-width: 75%; word-wrap: break-word">
                                             <div class="flex items-center" style="word-wrap: break-word">
                                                 <img :src="message.user_from_data.profile_photo_url" :alt="message.user_from_data.name" class="h-10 w-10 rounded-full mr-2 inline-block object-cover flex-shrink-0">
-                                                <Link 
-                                                :href="route('get-userPage', message.user_from_data.name.replaceAll(' ', '_') + '_' + message.user_from_data.id)" 
-                                                class="font-bold text-base text-black dark:text-white mr-2 hover:underline" style="word-wrap: break-word">
-                                                    {{ message.user_from_data.name.split(' ')[0] }} 
-                                                </Link>
-                                                <span class="text-sm text-gray-500 dark:text-white" style="word-wrap: break-word">
-                                                    ({{ message.user_from_data.role }})
-                                                </span>
+                                                <div class="flex flex-col">
+                                                    <Link 
+                                                    :href="route('get-userPage', message.user_from_data.name.replaceAll(' ', '_') + '_' + message.user_from_data.id)" 
+                                                    class="font-bold text-base text-black dark:text-white mr-2 hover:underline" style="word-wrap: break-word">
+                                                        {{ message.user_from_data.name.split(' ')[0] + ' ' + message.user_from_data.name.split(' ')[1] }} 
+                                                    </Link>
+                                                    <span class="text-sm text-gray-500 dark:text-white" style="word-wrap: break-word">
+                                                        {{ message.user_from_data.role }}
+                                                    </span>
+                                                </div>
                                             </div>
-                                            <p class="w-full py-2" style="word-wrap: break-word">{{ message.content }}</p>
+                                            <p class="w-full pt-2" style="word-wrap: break-word">{{ message.content }}</p>
                                             <span class="block mt-1 text-xs text-right text-gray-400">{{ formatDate(message.created_at) }}</span>
                                         </div>
                                     </div>
@@ -201,9 +203,8 @@
             },
             
             sendMessage: async function() {
-                await axios.post(route('api.storeMessage'), {
+                await axios.post(route('api.storeMessage', this.roomFound.key), {
                     'content': this.message,
-                    'room_key': this.roomFound.key,
                 }).then(response => {
                     if(response.data.error){
                         this.error.message = response.data.error
@@ -297,6 +298,8 @@
 
         mounted() {
             this.scrollToBottom()
+
+            // console.log(this.roomFound.messages[0].user_from_data)
 
             axios.delete(route('api.destroyChatNotification', this.roomFound.key)).then(response => {
                 store.state.user.chat_notifications = response.data.notifications_left

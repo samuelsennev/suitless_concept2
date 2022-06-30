@@ -19,7 +19,7 @@
                         id="search_partner" 
                         placeholder="Sua Pesquisa">
                     <button type="submit" class="w-2/12 h-full rounded-r-full  hover:cursor-pointer">
-                        <svg class="stroke-cyan-500 w-6 h-6 float-right mr-2 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <svg class="stroke-gray-500 w-6 h-6 float-right mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
                     </button>
@@ -32,7 +32,7 @@
     <div id="resultsFound">
         <div v-if="Object.entries(searchResults).length === 0">
             <div v-if="lastSearch" class="mb-3 mx-2">
-                <p class="w-full text-gray-600 text-base">Última pesquisa: "{{ lastSearch.content }}"</p>
+                <p class="w-full text-gray-600 text-base">Última pesquisa: "{{ lastSearch }}"</p>
             </div>
             <suitless-message-card :message="'Pesquise por áreas de atuação, nome de alguém, ideias, qualquer coisa! :)'"></suitless-message-card>
         </div>
@@ -224,7 +224,7 @@
                 return now - last_seen <= (7 * 60) * 1000 ? true : false
             },
 
-            // If the search component is in chatRoomInfo
+            // If the search component is in chatRoomInfo or in newChatRoom
             isRoomParticipant(participantId){
                 if(this.roomParticipantsLoaded && Object.values(this.roomParticipantsLoaded).find((user) => user.id == participantId)){
                     return true
@@ -233,13 +233,17 @@
                 return false
             },
 
+            // If the search component is in chatRoomInfo or in newChatRoom
             addUserToChatRoom(roomKey, user){
-                axios.post(route('api.addParticipant', {roomKey: roomKey, userId: user.id})).then(response => {
-                    if(response.data.status == 'stored'){
+                axios.post(route('api.chat.room.addParticipant', roomKey), {
+                    user_id: user.id,
+                    from: 'search-form',
+                }).then(response => {
+                    if(response.data.status == 'success'){
                         axios.post(route('api.storeChatNotification'), {
                             'user_from': this.$page.props.user.id,
                             'user_to': user.id,
-                            'room_key': roomKey,
+                            'room_key': response.data.room_key,
                             'isFromAddUserMethod': true,
                             'content': `${user.name} foi adicionado(a)`
                         })

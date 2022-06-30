@@ -512,7 +512,7 @@
             },
 
             seeIdea(){
-                return Inertia.get(route('seeIdea', this.ideaId))
+                return Inertia.get(route('seeIdea', this.ideaId), {preserveScroll: true})
             },
         },
 

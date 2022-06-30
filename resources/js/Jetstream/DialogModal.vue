@@ -12,7 +12,7 @@
             </div>
         </div>
 
-        <div class="px-6 py-4 text-right">
+        <div class="px-6 pb-4 text-right">
             <slot name="footer">
             </slot>
         </div>

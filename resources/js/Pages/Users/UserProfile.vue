@@ -9,6 +9,7 @@
                                 <!-- PARTNER FOUND CARD -->
                                 <div id="partnersFound">
                                     <div class="shadow-md rounded-2xl mb-3 p-3 bg-white dark:bg-gray-700 mx-2">
+                                        <!-- User primary info -->
                                         <div class="w-full">
                                             <div class="flex justify-between">
                                                 <div class="w-full flex items-center">
@@ -25,30 +26,140 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <!-- <button class="w-9 h-9 p-2 hover:bg-gray-200 hover:rotate-90 transition rounded-full">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" viewBox="0 0 20 20" fill="currentColor">
-                                                        <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
-                                                    </svg>
-                                                </button> -->
                                             </div>
                                             <div class="w-full my-4 mx-2">
                                                 <p class="text-base text-gray-500 dark:text-white ml-2">
-                                                    "{{ userFound.bio }}" - {{ userFound.name }}
+                                                    {{ userFound.bio }}
                                                 </p>
                                             </div>
                                         </div>
 
-                                        <!-- Partnership request section -->
+                                        <!-- Partnership request button and message button section -->
                                         <div id="partnerstips">
                                             <div class="mt-2 flex items-center justify-between" id="partnership_actions">
-                                                <div class="w-full">
+                                                <div class="w-full flex items-center justify-between space-x-2">
                                                     <button :class="partnershipButton.classList" 
                                                         @click="dispatchPartnershipAction()" id="dispatch_button">
                                                         <p class="w-full text-center font-semibold text-base" id="dispatch_button_text">{{ partnershipButton.textContent }}</p>
                                                     </button>
+
+                                                    <!-- Message Button -->
+                                                    <button @click="showMessageCard()" class="p-2 bg-gray-200 hover:bg-gray-300 transition rounded-2xl flex items-center">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                                        </svg>
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
+
+                                    <!-- Message Card -->
+                                    <div class="hidden transform opacity-0 duration-300 bg-white p-3 rounded-2xl shadow-md mx-2 space-y-2" id="message_card">
+                                        <div class="w-full flex items-center justify-between">
+                                            <p class="font-semibold text-gray-500 text-base">O que gostaria de fazer?</p>
+
+                                            <button @click="hideMessageCard()" class="p-2 bg-gray-200 hover:bg-gray-300 transition rounded-full">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                                </svg>
+                                            </button>
+                                        </div>
+
+                                        <div v-if="alert.show" class="rounded-2xl" :class="alert.type == 'success' ? 'bg-green-500' : 'bg-red-500'" role="alert">
+                                            <div class="container flex items-center text-white text-sm font-bold px-3 pt-3 relative">
+                                                <p class="mx-2 text-base">{{ alert.title }}</p>
+                                                <button @click="alert.show = false" class="absolute bottom-0 right-0 px-4 items-center">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
+                                                        <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
+                                                        </path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                            <div class="w-full px-2">
+                                                <p class="px-3 pt-3 text-white">{{ alert.message }}</p>
+                                                <p class="w-full text-center px-3 pb-3 text-white">
+                                                    <Link :href="route('web.chatRoom', alert.room_key)" class="w-full text-center text-md text-white underline" :target="'_blank'">Ir para a conversa</Link>
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <button @click="newChatRoomWith(userFound.id)" class="w-full p-2 bg-gray-100 hover:bg-gray-200 transition rounded-2xl">
+                                            <p class="font-">Criar uma nova conversa</p>
+                                        </button>
+
+                                        <button @click="showMyChatRoomList(userFound.id)" class="w-full p-2 bg-gray-100 hover:bg-gray-200 transition rounded-2xl">
+                                            Adicionar {{ userFound.name.split(' ')[0] + ' ' + userFound.name.split(' ')[1] }} a uma conversa
+                                        </button>
+
+                                        <jet-dialog-modal :show="myChatRoomsListModal" @close="closeModal">
+                                            <template #title>
+                                                Em qual conversa gostaria de adicionar <strong>{{ userFound.name.split(' ')[0] + ' ' + userFound.name.split(' ')[1] }}</strong>?
+                                            </template>
+
+                                            <template #content>
+                                                <div v-if="myChatRoomsList.length > 0">
+                                                    <div v-for="chat_room in myChatRoomsList" :key="chat_room.key">
+                                                        <div class="w-full text-md text-black mb-2">
+                                                            <div @click="addUserOnChatRoomRequest.chat_room_key = chat_room.key"
+                                                                class="p-3 rounded-2xl w-full hover:cursor-pointer transition"
+                                                                :class="addUserOnChatRoomRequest.chat_room_key == chat_room.key ? 'bg-indigo-100 hover:bg-indigo-200 ' : 'bg-gray-100 hover:bg-gray-200 '">
+                                                                <div class="flex items-center justify-between">
+                                                                    <div class="flex items-center">
+                                                                        <img :src="chat_room.profile_photo_url" class="h-12 w-12 rounded-xl mx-auto inline-block object-cover flex-shrink-0">
+                                                                        <div class="flex flex-col">
+                                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                                {{ chat_room.title }}
+                                                                            </span>
+                                                                            <span v-if="chat_room.last_message" :class="chat_room.notification_counter ? 'font-bold text-indigo-500' : 'text-gray-500'" class="text-sm ml-2">
+                                                                                {{ 
+                                                                                    chat_room.last_message.type == 1 || 
+                                                                                    chat_room.last_message.type == 2 || 
+                                                                                    chat_room.last_message.type == 3 || 
+                                                                                    chat_room.last_message.type == 4 ? null : chat_room.last_message.user_from_data.name + ': '
+                                                                                }}
+                                                                                {{ chat_room.last_message.content }}
+                                                                            </span>
+                                                                            <span v-else class="text-sm text-gray-500 ml-2">
+                                                                                Novo canal
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div v-if="chat_room.notification_counter > 0" class="justify-end mr-1 relative items-center">
+                                                                        <div class="absolute z-10 shadow-lg w-6 h-6 bg-red-500 rounded-full" style="bottom: 18px; left: -3px">
+                                                                            <p class="w-full text-center text-white text-base font-semibold">{{ chat_room.notification_counter }}</p>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div v-else>
+                                                    <div class="w-full text-md text-black mb-2">
+                                                        <div class="p-3 rounded-2xl w-full">
+                                                            <div class="flex items-center justify-between">
+                                                                <div class="flex items-center">
+                                                                    <p>Não encontrei nenhuma conversa em que você pudesse adicionar {{ userFound.name.split(' ')[0] }}</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </template>
+
+                                            <template #footer>
+                                                <div class="w-full flex items-center justify-between space-x-2">
+                                                    <button class="w-full p-2 bg-gray-100 rounded-2xl" @click="closeModal">
+                                                        <p class="font-semibold">Cancelar</p>
+                                                    </button>
+
+                                                    <button v-if="showAddUserSubmitButton" @click="addUserOnChatRoom()" class="w-full p-2 bg-indigo-500 rounded-2xl disabled" :class="{'opacity-25': addUserOnChatRoom.processing}" :disabled="addUserOnChatRoom.processing">
+                                                        <p class="text-white font-semibold">Adicionar</p>
+                                                    </button>
+                                                </div>
+                                            </template>
+                                        </jet-dialog-modal>
                                     </div>
                                     
                                     <!-- Interested Areas -->
@@ -62,8 +173,8 @@
                                             <div v-if="userFound.occupation_areas.length > 0" class="grid grid-cols-3">
                                                 <div 
                                                     v-for="occupation_area in userFound.occupation_areas" :key="occupation_area.id" 
-                                                    class="p-3 my-2 mx-2 shadow-md rounded-2xl bg-white">
-                                                    <p class="text-base dark:text-white text-center font-semibold">{{ occupation_area.area }}</p>
+                                                    class="p-3 my-2 mx-2 shadow-md rounded-2xl bg-white flex items-center">
+                                                    <p class="w-full text-center text-base dark:text-white text-center font-semibold">{{ occupation_area.area }}</p>
                                                 </div>
                                             </div>
                                             <div v-else class="w-full mt-2">
@@ -243,17 +354,19 @@
     import { defineComponent } from 'vue'
     import AppLayout from '@/Layouts/AppLayout.vue'
     import moment from 'moment';
-    import JetNavLink from '@/Jetstream/NavLink.vue'
     import JetButton from '@/Jetstream/Button.vue'
     import { Inertia } from '@inertiajs/inertia'
     import Idea from '@/Components/Ideas/IdeaCard.vue'
+    import JetDialogModal from '@/Jetstream/DialogModal.vue'
+    import { Link } from '@inertiajs/inertia-vue3'
 
     export default defineComponent({
         components: {
             AppLayout,
-            JetNavLink,
             JetButton,
-            Idea
+            Idea,
+            JetDialogModal,
+            Link
         },
 
         data() {
@@ -274,6 +387,27 @@
 
                 userIdeasLoaded: this.userIdeas,
                 userJoinRequestsLoaded: this.userJoinRequests,
+
+                // Section destinated for the "message" button (in this case, for second option of the "dropdown")
+                myChatRoomsListModal: false,
+                myChatRoomsList: [],
+                get_my_chat_rooms_request: false, // to check if the request was already sent when accessing getMyChatRooms()
+
+                addUserOnChatRoomRequest: this.$inertia.form({
+                    _method: '_POST',
+                    room_key: null,
+                    user_id: this.userFound.id,
+                    request_from: 'user-profile'
+                }),
+
+                showAddUserSubmitButton: false,
+
+                alert: {
+                    type: '',
+                    title: '',
+                    message: '',
+                    show: false,
+                }
             }
         },
 
@@ -382,7 +516,7 @@
                 }
 
                 this.partnershipButton.action = 0
-                this.partnershipButton.classList = 'w-full p-2 rounded-2xl inline-block transition bg-indigo-500 hover:bg-indigo-600 text-white'
+                this.partnershipButton.classList = 'w-full p-2 rounded-2xl inline-block transition font-semibold bg-indigo-500 hover:bg-indigo-600 text-white'
                 this.partnershipButton.textContent = 'Enviar convite de parceria'
 
                 return this.partnershipButton.action
@@ -454,6 +588,130 @@
                 }
             },
 
+            showMessageCard(){
+                let card = document.getElementById('message_card')
+
+                card.classList.remove('hidden')
+
+                setTimeout(() => {
+                    card.classList.replace('opacity-0', 'opacity-100')
+                }, 300)
+            },
+
+            hideMessageCard(){
+                let card = document.getElementById('message_card')
+
+                card.classList.replace('opacity-100', 'opacity-0')
+
+                setTimeout(() => {
+                    card.classList.add('hidden')
+                }, 500)
+            },
+
+            newChatRoomWith(){
+                axios.post(route('api.storeChatRoom'), {
+                    room_title: `${this.$page.props.user.name.split(' ')[0]} e ${this.userFound.name.split(' ')[0]}`,
+                    room_description: 'Conversa',
+                    room_participants: [
+                        {id: this.$page.props.user.id, name: this.$page.props.user.name},
+                        {id: this.userFound.id, name: this.userFound.name},
+                    ],
+                    from: 'user-profile'
+                }).then(response => {
+                    this.closeModal()
+                    this.addUserOnChatRoomRequest.reset()
+
+                    this.alert.type = Object.keys(response.data.status)[0]
+                    this.alert.title = response.data.status[this.alert.type].title
+                    this.alert.message = response.data.status[this.alert.type].message
+                    this.alert.room_key = response.data.room_key
+
+                    this.alert.show = true
+                })
+            },
+
+            showMyChatRoomList(){
+                this.myChatRoomsListModal = true
+
+                this.getChatRooms()
+            },
+
+            getChatRooms(){
+                if(this.get_my_chat_rooms_request == false){
+                    axios.get(route('api.getMyChatRoomList')).then(response => {
+                        if(response.data.chat_rooms){
+                            this.myChatRoomsList = response.data.chat_rooms
+    
+                            Object.values(this.myChatRoomsList).filter(chat_room => {
+                                let isAlreadyMember = chat_room.allowed_users.find(user => user.id == this.userFound.id) ? true : false
+                                
+                                if(isAlreadyMember){
+                                    this.removeChatRoomFromList(chat_room)
+                                }
+                            })
+                        }
+
+                        if(this.myChatRoomsList.length > 0){
+                            this.showAddUserSubmitButton = true
+                        }
+                        
+                        this.get_my_chat_rooms_request = true
+                    })
+                }
+
+                return this.myChatRoomsList
+            },
+
+            removeChatRoomFromList(chat_room){
+                let index = Object.values(this.myChatRoomsList).indexOf(chat_room)
+                return this.myChatRoomsList.splice(index, 1)
+            },
+
+            selectChatRoom(chat_room_key){
+                this.addUserOnChatRoomRequest.chat_room_key = chat_room_key
+                // this.showAddUserSubmitButton = true
+            },
+
+            addUserOnChatRoom(){
+                if(this.addUserOnChatRoomRequest.chat_room_key != null){
+                    axios.post(route('api.chat.room.addParticipant', this.addUserOnChatRoomRequest.chat_room_key), {
+                        user_id: this.addUserOnChatRoomRequest.user_id,
+                        from: this.addUserOnChatRoomRequest.request_from
+                    }).then(response => {
+                        this.closeModal()
+
+                        this.alert.type = Object.keys(response.data.status)[0]
+
+                        if(this.alert.type == 'success'){
+                            let chat_room = Object.values(this.myChatRoomsList).find(room => room.key == this.addUserOnChatRoomRequest.chat_room_key)
+                            this.removeChatRoomFromList(chat_room)
+
+                            if(this.myChatRoomsList.length <= 0) this.showAddUserSubmitButton = false
+                        }
+
+                        this.alert.title = response.data.status[this.alert.type].title
+                        this.alert.message = response.data.status[this.alert.type].message
+                        this.alert.room_key = response.data.room_key
+                        this.alert.show = true
+
+                        this.addUserOnChatRoomRequest.reset()
+                    })
+                } else {
+                    this.closeModal()
+
+                    this.alert.type = 'error'
+                    this.alert.title = 'Ei...'
+                    this.alert.message = 'Você precisa escolher uma conversa!'
+                    this.alert.show = true
+
+                    this.addUserOnChatRoomRequest.reset()
+                }
+            },
+
+            closeModal() {
+                this.myChatRoomsListModal = false
+            },
+
             seeIdea(ideaId){
                 Inertia.get(route('seeIdea', ideaId))
             },
@@ -480,6 +738,7 @@
                 return
             },
         },
+
         mounted() {
             axios.post(route('api.getPartnership', this.userFound.id)).then(response => {
                 if(response.data.partnership){

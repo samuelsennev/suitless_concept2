@@ -22,7 +22,7 @@
         </div>
 
         <div class="w-full flex items-center justify-end">
-            <button id="update_missing_info_submit_button" 
+            <button id="submit_button" 
             class="
             mt-2 transform hidden duration-100 rounded-2xl bg-indigo-100 
             hover:bg-indigo-200 transition 

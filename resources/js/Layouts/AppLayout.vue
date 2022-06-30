@@ -11,7 +11,7 @@
                 <div class="mx-3">
                     <div class="max-w-lg mx-auto relative">
                         <div @click="gotToNotificationDestination()"
-                        class="absolute w-full my-2 rounded-2xl shadow-sm absolute z-20 bg-gray-100 hover:cursor-pointer border border-gray-200 p-3" 
+                        class="w-full my-2 rounded-2xl shadow-sm absolute z-20 bg-gray-100 hover:cursor-pointer border border-gray-200 p-3" 
                         style="top: -100px;"
                         id="notification_banner">
                             <div class="flex items-center justify-between">
@@ -101,7 +101,7 @@
                             </div>
 
                             <!-- Notification icons -->
-                            <div class="w-full grid grid-cols-3 flex items-center">
+                            <div class="w-full grid grid-cols-3 flex items-center" id="notification_icons">
                                 <div class="mx-2 flex inline-flex shadow-md rounded-full">
                                     <jet-nav-link :href="route('show-received-invites')" class="w-10 py-2 rounded-full bg-white shadow-lg text-base focus:bg-gray-200 border-none">
                                         <div class="w-full flex inline-flex justify-center">
@@ -155,17 +155,17 @@
                                 </svg>
                             </div>
                         </jet-nav-link>
-                        <jet-nav-link :href="route('searchPage')" :active="route().current('searchPage')" class="w-full text-base focus:bg-gray-200 border-none pt-1">
-                            <div class="w-full items-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                                </svg>
-                            </div>
-                        </jet-nav-link>
                         <jet-nav-link :href="route('my-ideas')" :active="route().current('my-ideas')" class="w-full text-base focus:bg-gray-200 border-none pt-1">
                             <div class="w-full">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                                </svg>
+                            </div>
+                        </jet-nav-link>
+                        <jet-nav-link :href="route('searchPage')" :active="route().current('searchPage')" class="w-full text-base focus:bg-gray-200 border-none pt-1">
+                            <div class="w-full items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
                             </div>
                         </jet-nav-link>
@@ -184,7 +184,6 @@
             <main class="opacity-0 scroll-smooth" id="page_body">
                 <slot></slot>
             </main>
-
         </div>
     </div>
 </template>
@@ -273,7 +272,7 @@
 <style>
 /* width */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 9px;
 }
 
 /* Track */

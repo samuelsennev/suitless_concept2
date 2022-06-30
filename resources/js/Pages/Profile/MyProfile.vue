@@ -23,7 +23,7 @@
                                         </div>
                                         <div class="w-full mt-4 mx-2">
                                             <p class="text-base text-gray-500 dark:text-white ml-2">
-                                                "{{ user.bio }}" - {{ user.name }}
+                                                {{ user.bio }}
                                             </p>
                                         </div>
                                     </div>
@@ -48,6 +48,7 @@
                                                 </div>
                                             </div>
                                         </div>
+
                                         <!-- Add Occupation Area Form -->
                                         <div :class="{'hidden': !addOccupationArea}" class="w-full mt-2 mb-3" id="addOccupationAreaForm">
                                             <div class="bg-white shadow-md flex p-6 px-auto overflow-hidden rounded-2xl">
@@ -67,7 +68,7 @@
                                         </div>
 
                                         <!-- Occupation areas -->
-                                        <div class="grid grid-cols-3">
+                                        <div class="grid grid-cols-3 flex items-stretch">
                                             <div v-for="occupation_area in userOccupationAreas" :key="occupation_area.id" class="mx-2 p-2 my-4 shadow-md rounded-2xl bg-white">
                                                 <div class="w-full flex items-center">
                                                     <p class="w-full text-base text-center font-semibold">{{ occupation_area.area }}</p>

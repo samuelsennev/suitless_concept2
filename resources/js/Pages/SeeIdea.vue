@@ -53,7 +53,7 @@
                                                         :description="ideaFound.description"
                                                         :joinRequests="ideaFound.join_requests"
                                                         :joinRequestsCounter="ideaFound.join_requests.length"
-                                                        :origin="$page.props.user.intention"
+                                                        :origin="parseInt($page.props.user.intention)"
                                                         :usersAssigned="usersAssigned"
                                                     ></idea>
 

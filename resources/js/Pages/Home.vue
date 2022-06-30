@@ -108,14 +108,14 @@
                                     </div>
 
                                     <div v-else-if="$page.props.user.intention == 2">
-                                        <div v-for="user in recordsLoaded.data" :key="user.id" class="mt-4">
+                                        <div v-for="user in recordsLoaded.data" :key="user.name" class="mt-4">
                                             <user-card
                                                 :userId="user.id"
                                                 :userName="user.name"
                                                 :userProfilePhoto="user.profile_photo_url"
                                                 :userBio="user.bio"
                                                 :userRole="user.role"
-                                                :userIntention="user.intention"
+                                                :userIntention="parseInt(user.intention)"
                                                 :lastSeen="user.last_seen"
                                                 :userOccupationAreas="user.occupation_areas"
                                                 :userExperiences="user.experiences"
@@ -140,7 +140,7 @@
                                                     :userProfilePhoto="record.profile_photo_url"
                                                     :userBio="record.bio"
                                                     :userRole="record.role"
-                                                    :userIntention="record.intention"
+                                                    :userIntention="parseInt(record.intention)"
                                                     :lastSeen="record.last_seen"
                                                     :userOccupationAreas="record.occupation_areas"
                                                     :userExperiences="record.experiences"

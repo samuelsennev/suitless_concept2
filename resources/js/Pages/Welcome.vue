@@ -104,6 +104,70 @@
     </div>
 </template>
 
+<script>
+    import { defineComponent } from 'vue'
+    import { Head, Link } from '@inertiajs/inertia-vue3';
+    import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
+
+    export default defineComponent({
+        components: {
+            Head,
+            Link,
+            JetApplicationLogo,
+        },
+
+        props: {
+            canLogin: Boolean,
+            canRegister: Boolean,
+        },
+
+        beforeUnmount(){
+            document.getElementById('logo').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('logo_name').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('platform_version').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('subtitle').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('networking_card').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('discussion_card').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('hands_on_card').classList.remove('transform', 'opacity-100', 'duration-1000')
+            document.getElementById('access_buttons').classList.remove('transform', 'opacity-100', 'duration-1000')
+        },
+
+        mounted(){
+            setTimeout(() => {
+                document.getElementById('logo').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 500)
+
+            setTimeout(() => {
+                document.getElementById('logo_name').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 1500)
+
+            setTimeout(() => {
+                document.getElementById('platform_version').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 2500)
+
+            setTimeout(() => {
+                document.getElementById('subtitle').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 3500)
+
+            setTimeout(() => {
+                document.getElementById('networking_card').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 4500)
+
+            setTimeout(() => {
+                document.getElementById('discussion_card').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 5500)
+            
+            setTimeout(() => {
+                document.getElementById('hands_on_card').classList.add('transform', 'opacity-100', 'duration-1000')
+            }, 6500)
+
+            setTimeout(() => {{
+                document.getElementById('access_buttons').classList.add('transform', 'opacity-100', 'duration-1000')
+            }}, 7500)
+        }
+    })
+</script>
+
 <style scoped>
     .bg-suitless-orange {
         background-color: #FF7247
@@ -172,66 +236,3 @@
     }
 </style>
 
-<script>
-    import { defineComponent } from 'vue'
-    import { Head, Link } from '@inertiajs/inertia-vue3';
-    import JetApplicationLogo from '@/Jetstream/ApplicationLogo.vue'
-
-    export default defineComponent({
-        components: {
-            Head,
-            Link,
-            JetApplicationLogo,
-        },
-
-        props: {
-            canLogin: Boolean,
-            canRegister: Boolean,
-        },
-
-        beforeUnmount(){
-            document.getElementById('logo').classList.remove('transform', 'opacity-100', 'duration-1000')
-            document.getElementById('logo_name').classList.remove('transform', 'opacity-100', 'duration-1000')
-            document.getElementById('platform_version').classList.remove('transform', 'opacity-100', 'duration-1000')
-            document.getElementById('subtitle').classList.remove('transform', 'opacity-100', 'duration-1000')
-            document.getElementById('networking_card').classList.remove('transform', 'opacity-100', 'duration-1000')
-            document.getElementById('discussion_card').classList.remove('transform', 'opacity-100', 'duration-1000')
-            document.getElementById('hands_on_card').classList.remove('transform', 'opacity-100', 'duration-1000')
-            document.getElementById('access_buttons').classList.remove('transform', 'opacity-100', 'duration-1000')
-        },
-
-        mounted(){
-            setTimeout(() => {
-                document.getElementById('logo').classList.add('transform', 'opacity-100', 'duration-1000')
-            }, 500)
-
-            setTimeout(() => {
-                document.getElementById('logo_name').classList.add('transform', 'opacity-100', 'duration-1000')
-            }, 1500)
-
-            setTimeout(() => {
-                document.getElementById('platform_version').classList.add('transform', 'opacity-100', 'duration-1000')
-            }, 2500)
-
-            setTimeout(() => {
-                document.getElementById('subtitle').classList.add('transform', 'opacity-100', 'duration-1000')
-            }, 3500)
-
-            setTimeout(() => {
-                document.getElementById('networking_card').classList.add('transform', 'opacity-100', 'duration-1000')
-            }, 4500)
-
-            setTimeout(() => {
-                document.getElementById('discussion_card').classList.add('transform', 'opacity-100', 'duration-1000')
-            }, 5500)
-            
-            setTimeout(() => {
-                document.getElementById('hands_on_card').classList.add('transform', 'opacity-100', 'duration-1000')
-            }, 6500)
-
-            setTimeout(() => {{
-                document.getElementById('access_buttons').classList.add('transform', 'opacity-100', 'duration-1000')
-            }}, 7500)
-        }
-    })
-</script>

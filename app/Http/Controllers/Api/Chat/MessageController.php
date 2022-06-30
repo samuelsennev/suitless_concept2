@@ -58,7 +58,7 @@ class MessageController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(Request $request, $roomKey)
     {
         if(strip_tags($request->content) == ""){
             return response()->json([
@@ -66,12 +66,12 @@ class MessageController extends Controller
             ], Response::HTTP_OK);
         }
 
-        $room = ChatRoom::where('key', $request->room_key)->first();
+        $room = ChatRoom::where('key', $roomKey)->first();
 
-        if($room && $room->destroyed == 0){
+        if($room){
             $message = new Message();
             $message->user_from = Auth::user()->id;
-            $message->room_key = $request->room_key;
+            $message->room_key = $room->key;
             $message->content = $request->content;
             $message->save();
             

@@ -29,7 +29,7 @@
                     Tem certeza disso? Novamente, você não terá mais nenhuma informação aqui dentro. Se quiser mesmo apagar a sua conta, digite a sua senha abaixo. :(
 
                     <div class="mt-4">
-                        <jet-input type="password" class="mt-1 block w-3/4" placeholder="Password"
+                        <jet-input type="password" class="mt-1 block w-3/4" placeholder="Senha"
                                     ref="password"
                                     v-model="form.password"
                                     @keyup.enter="deleteUser" />
