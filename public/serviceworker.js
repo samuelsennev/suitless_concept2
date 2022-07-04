@@ -1,8 +1,8 @@
 var staticCacheName = "pwa-v" + new Date().getTime();
 var filesToCache = [
     // '/offline',
-    '/css/app.css',
-    '/js/app.js',
+    '/public/css/app.css',
+    '/public/js/app.js',
     '/images/suitless_logo_orange_96x96.png',
     '/images/suitless_logo_orange_490x490.png',
 ];

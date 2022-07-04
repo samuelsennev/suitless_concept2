@@ -37,7 +37,7 @@ return [
             [
                 'name' => 'Shortcut Link 1',
                 'description' => 'Shortcut Link 1 Description',
-                'url' => '/shortcutlink1',
+                'url' => '/',
                 'icons' => [
                     "src" => "/public/images/suitless_logo_orange_96x96.png",
                     "purpose" => "any"
@@ -46,7 +46,7 @@ return [
             [
                 'name' => 'Shortcut Link 2',
                 'description' => 'Shortcut Link 2 Description',
-                'url' => '/shortcutlink2'
+                'url' => '/'
             ]
         ],
         'custom' => []
