@@ -39,7 +39,7 @@ return [
                 'description' => 'Shortcut Link 1 Description',
                 'url' => '/',
                 'icons' => [
-                    "src" => "/public/images/suitless_logo_orange_96x96.png",
+                    "src" => "/images/suitless_logo_orange_96x96.png",
                     "purpose" => "any"
                 ]
             ],
