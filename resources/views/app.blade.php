@@ -16,9 +16,9 @@
         <link rel="stylesheet" href="{{ mix('css/app.css') }}">
 
         <!-- Scripts -->
-        @laravelPWA
         @routes
         <script src="{{ mix('js/app.js') }}" defer></script>
+        @laravelPWA
     </head>
     <body class="font-sans antialiased">
         @inertia
