@@ -14,7 +14,7 @@
             </div>
         </div>
         <div class="flex items-center">
-            <span class="mt-2 p-1 text-base text-gray-500">{{ message }}</span>
+            <span class="mt-4 px-1 text-base text-gray-500">{{ message }}</span>
         </div>
     </div>
 </template>

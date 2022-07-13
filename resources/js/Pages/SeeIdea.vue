@@ -41,21 +41,7 @@
                                                     </div>
 
                                                     <!-- Idea Card -->
-                                                    <idea
-                                                        :authorId="ideaFound.author.id"
-                                                        :authorName="ideaFound.author.name"
-                                                        :authorProfilePhoto="ideaFound.author.profile_photo_url"
-                                                        :createdAt="ideaFound.created_at"
-                                                        :updatedAt="ideaFound.updated_at"
-                                                        :isIdeaPrivate="ideaFound.showable === 0 ? false : true"
-                                                        :ideaId="ideaFound.id"
-                                                        :title="ideaFound.title"
-                                                        :description="ideaFound.description"
-                                                        :joinRequests="ideaFound.join_requests"
-                                                        :joinRequestsCounter="ideaFound.join_requests.length"
-                                                        :origin="parseInt($page.props.user.intention)"
-                                                        :usersAssigned="usersAssigned"
-                                                    ></idea>
+                                                    <idea :idea="ideaFound"></idea>
 
                                                     <!-- DELETED ALERT CARD -->
                                                     <div class="hidden" id="deleted_idea_alert">

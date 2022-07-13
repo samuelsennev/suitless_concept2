@@ -12,8 +12,8 @@
             </div>
         </div>
 
-        <!-- Store Idea Form -->
-        <div class="hidden" id="store_idea_form">
+        <!-- Store Idea Form's Template -->
+        <div class="hidden rounded-2xl shadow-md p-4 bg-white w-full" id="store_idea_form">
             <div class="w-full flex items-center justify-between">
                 <p class="text-gray-500 text-base font-semibold mb-3">Nova Ideia</p>
                 <button @click="closeStoreIdeaForm()" class="bg-gray-200 rounded-full p-1 text-gray-500">
@@ -46,6 +46,7 @@
                 <div class="flex items-center justify-between mb-2">
                     <div class="flex items-center">
                         <img :src="$page.props.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
+                        <span class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                         <div class="flex flex-col">
                             <Link class="font-bold text-md text-black dark:text-white ml-2">
                                 {{ $page.props.user.name }}
@@ -57,6 +58,8 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Form -->
             <div class="w-full flex mt-2">
                 <div class="w-full flex inline-flex">
                     <form v-on:submit.prevent="storeIdea()" class="w-full items-center">
@@ -89,57 +92,21 @@
             </div>
         </div>
     </div>
-
-    <!-- New Idea card -->
-    <div v-if="newIdeas.length > 0" class="mt-4">
-        <div v-for="idea in newIdeas" :key="idea.id">
-            <!-- Alert "Destroy Idea" -->
-            <div :id="`destroy_idea_${idea.id}_alert`" class="hidden mb-4 rounded-2xl container flex items-center text-white text-sm font-bold px-4 py-2 relative" role="alert">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <p :id="`destroy_idea_${idea.id}_alert_message`"></p>
-                <button @click="closeDestroyAlert(idea.id)" class="absolute top-0 bottom-0 right-0 px-4 items-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="h-6 w-6 text-white items-center" viewBox="0 0 1792 1792">
-                        <path d="M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z">
-                        </path>
-                    </svg>
-                </button>
-            </div>
-
-            <idea 
-                :ideaId="idea.id"
-                :title="idea.title"
-                :description="idea.description"
-                :joinRequestsCounter="idea.join_requests.length"
-                :joinRequests="idea.join_requests"
-                :createdAt="idea.created_at"
-                :updatedAt="idea.updated_at"
-                :authorId="idea.author.id"
-                :authorName="idea.author.name"
-                :authorProfilePhoto="idea.author.profile_photo_url"
-                :authorLastSeen="idea.author.last_seen"
-                :origin="1"
-            ></idea>
-        </div>
-    </div>
 </template>
 
 <script>
     import { defineComponent } from 'vue'
     import JetButton from '@/Jetstream/Button.vue'
     import { Link } from '@inertiajs/inertia-vue3'
-    import Idea from './IdeaCard.vue'
+    import IdeaCard from './IdeaCard.vue'
 
     export default defineComponent({
-        props: {
-            ideaForm: { type: Boolean },
-        },
+        emits: ['new-idea-added'],
 
         components: {
             JetButton,
             Link,
-            Idea
+            IdeaCard
         },
 
         data() {
@@ -150,8 +117,6 @@
                     description: '',
                     errors: {}
                 }),
-
-                newIdeas: [],
             }
         },
 
@@ -170,11 +135,13 @@
                 var storeIdeaForm = document.getElementById('store_idea_form')
                 var openFormCard = document.getElementById('openFormCard')
 
-                openFormCard.classList.value += " transform translate-x-full transition duration-300"
+                openFormCard.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
 
                 setTimeout(() => {
-                    openFormCard.classList.value = "hidden"
-                    storeIdeaForm.classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mt-4"
+                    openFormCard.classList.add('hidden')
+                    openFormCard.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
+
+                    storeIdeaForm.classList.remove('hidden')
                 }, 300);
             },
 
@@ -189,15 +156,16 @@
                 var storeIdeaForm = document.getElementById('store_idea_form')
                 var openFormCard = document.getElementById('openFormCard')
 
-                storeIdeaForm.classList.value += " transform -translate-x-full transition duration-300"
+                storeIdeaForm.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
 
                 setTimeout(() => {
-                    openFormCard.classList.value = "rounded-2xl shadow-md p-4 bg-white w-full"
-                    storeIdeaForm.classList.value = "hidden"
+                    storeIdeaForm.classList.add('hidden')
+                    storeIdeaForm.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
+
+                    openFormCard.classList.remove('hidden')
                 }, 300);
             },
 
-            // Intention = 1
             storeIdea(){
                 if(this.newIdeaForm.title.trim() != '' && this.newIdeaForm.description.trim() != ''){
                     axios.post(route('api.storeIdea'), {
@@ -205,16 +173,14 @@
                         description: this.newIdeaForm.description,
                         showable: 0
                     }).then(response => {
-                        if(!response.data.errors){
+                        if(response.data.idea){
                             this.newIdeaForm.reset()
 
-                            this.newIdeas.unshift(response.data.idea)
-
-                            this.newIdeaForm.errors = {}
-                            this.closeStoreIdeaForm()
-                        } else {
-                            this.newIdeaForm.errors = this.errorFormat(response.data.errors)
+                            this.$emit('new-idea-added')
+                            return this.closeStoreIdeaForm()
                         }
+                        
+                        return this.newIdeaForm.errors = this.errorFormat(response.data.errors)
                     })
                 } else {
                     document.getElementById('store_idea_button').classList.add('disabled')

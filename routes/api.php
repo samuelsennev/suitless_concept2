@@ -49,6 +49,8 @@ Route::middleware('auth:sanctum')->group(function(){
     
         // LINK
         Route::post('/{user}/link/criar/', [LinkController::class, 'storeLink'])->name('api.generateLink');
+
+        Route::get('/ideas/{type}', [IdeaController::class, 'getIdeas'])->name('api.getIdeas');
     });
     
     Route::prefix('experience')->group(function(){

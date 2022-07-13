@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Idea;
+use App\Models\JoinRequest;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
@@ -12,6 +13,68 @@ use Illuminate\Support\Facades\Validator;
 
 class IdeaController extends Controller
 {
+    public function getIdeas(Request $request, $type){
+        $response_data = null;
+
+        switch ($type) {
+            case 'all-ideas': {
+                $ideas = Idea::with(
+                    'author', 'join_requests'
+                )->where(
+                    'showable', 0
+                )->latest()->paginate(6);
+                
+                $response_data = $ideas;
+
+                break;
+            }
+
+            case 'my-public-ideas': {
+                $ideas = Idea::with(
+                    'author', 'join_requests'
+                )->where(
+                    'showable', 0
+                )->where(
+                    'user_id', Auth::user()->id
+                )->latest()->paginate(6);
+
+                $response_data = $ideas;
+
+                break;
+            }
+
+            case 'my-private-ideas': {
+                $ideas = Idea::with(
+                    'author', 'join_requests'
+                )->where(
+                    'showable', 1
+                )->where(
+                    'user_id', Auth::user()->id
+                )->latest()->paginate(6);
+                
+                $response_data = $ideas;
+
+                break;
+            }
+
+            case 'ideas-im-interested-in': {
+                $ideas = JoinRequest::with(
+                    'idea', 'idea.author', 'idea.join_requests'
+                )->where(
+                    'user_id', '=', Auth::user()->id
+                )->paginate(6);
+                
+                $response_data = $ideas;
+
+                break;
+            }
+
+            return $response_data;
+        }
+
+        return response()->json($response_data, Response::HTTP_OK);
+    }
+
     public function store(Request $request){
         $errors = Validator::make($request->all(), [
             'title' => 'required|string|min:1|max:40',
@@ -135,8 +198,11 @@ class IdeaController extends Controller
                     $idea->description = $request->description;
                     $idea->showable = $request->isPrivate;
                     $idea->save();
+
+                    $idea->author;
+                    $idea->join_requests;
         
-                    $response = ['message' => 'Ideia atualizada!'];
+                    $response = ['message' => 'Ideia atualizada!', 'idea' => $idea];
                     break;
                 }
         

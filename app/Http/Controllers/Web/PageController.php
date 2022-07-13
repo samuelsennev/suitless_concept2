@@ -35,6 +35,8 @@ class PageController extends Controller
     }
 
     public function home(Request $request){
+        return Inertia::render('Home');
+
         /*
             User intention: What the userLogged is looking for inside Suitless
             intention = 1: Looking for ideas
@@ -42,103 +44,103 @@ class PageController extends Controller
             intention = 3: Looking for both
         */
 
-        $records = null;
+        // $records = null;
 
-        if(Auth::user()->intention){
-            switch (Auth::user()->intention) {
-                // Looking for ideas
-                case 1: {
-                    $ideas = Idea::with(
-                        'author',
-                        'join_requests'
-                    )->orderBy(
-                        'created_at', 'DESC'
-                    )->where(
-                        'showable', 0
-                    )->paginate(6);
+        // if(Auth::user()->intention){
+        //     switch (Auth::user()->intention) {
+        //         // Looking for ideas
+        //         case 1: {
+        //             $ideas = Idea::with(
+        //                 'author',
+        //                 'join_requests'
+        //             )->orderBy(
+        //                 'created_at', 'DESC'
+        //             )->where(
+        //                 'showable', 0
+        //             )->paginate(6);
     
-                    $data = $ideas;
+        //             $data = $ideas;
     
-                    break;
-                }
+        //             break;
+        //         }
     
-                // Looking for people
-                case 2: {
-                    $users = User::with(
-                        'graduations',
-                        'experiences',
-                        'occupationAreas',
-                    )->select(
-                        'id',
-                        'name',
-                        'bio',
-                        'role',
-                        'intention',
-                        'profile_photo_path',
-                        'last_seen'
-                    )->where(
-                        'id', '!=', Auth::user()->id
-                    )->where(
-                        'last_seen', '!=', null
-                    )->orderBy(
-                        'last_seen', 'DESC'
-                    )->paginate(8);                    
+        //         // Looking for people
+        //         case 2: {
+        //             $users = User::with(
+        //                 'graduations',
+        //                 'experiences',
+        //                 'occupationAreas',
+        //             )->select(
+        //                 'id',
+        //                 'name',
+        //                 'bio',
+        //                 'role',
+        //                 'intention',
+        //                 'profile_photo_path',
+        //                 'last_seen'
+        //             )->where(
+        //                 'id', '!=', Auth::user()->id
+        //             )->where(
+        //                 'last_seen', '!=', null
+        //             )->orderBy(
+        //                 'last_seen', 'DESC'
+        //             )->paginate(8);                    
                     
-                    $data = $users;
+        //             $data = $users;
     
-                    break;
-                }
+        //             break;
+        //         }
                 
-                // Looking for both
-                case 3: {
-                    $ideas = Idea::with(
-                        'author',
-                        'join_requests'
-                    )->where(
-                        'showable', 0
-                    )->get();
+        //         // Looking for both
+        //         case 3: {
+        //             $ideas = Idea::with(
+        //                 'author',
+        //                 'join_requests'
+        //             )->where(
+        //                 'showable', 0
+        //             )->get();
     
-                    $users = User::with(
-                        'graduations',
-                        'experiences',
-                        'occupationAreas',
-                    )->select(
-                        'id',
-                        'name',
-                        'bio',
-                        'role',
-                        'intention',
-                        'profile_photo_path',
-                        'last_seen'
-                    )->where(
-                        'id', '!=', Auth::user()->id
-                    )->where(
-                        'last_seen', '!=', null
-                    )->get();
+        //             $users = User::with(
+        //                 'graduations',
+        //                 'experiences',
+        //                 'occupationAreas',
+        //             )->select(
+        //                 'id',
+        //                 'name',
+        //                 'bio',
+        //                 'role',
+        //                 'intention',
+        //                 'profile_photo_path',
+        //                 'last_seen'
+        //             )->where(
+        //                 'id', '!=', Auth::user()->id
+        //             )->where(
+        //                 'last_seen', '!=', null
+        //             )->get();
 
-                    $collection = $users->merge($ideas);
-                    $allData = $collection->all();
+        //             $collection = $users->merge($ideas);
+        //             $allData = $collection->all();
 
-                    usort($allData, function($a, $b) {
-                        return strtotime($b['created_at']) - strtotime($a['last_seen']);
-                    });
+        //             usort($allData, function($a, $b) {
+        //                 return strtotime($b['created_at']) - strtotime($a['last_seen']);
+        //             });
 
-                    $data = collect($allData)->paginate(4);
+        //             $data = collect($allData)->paginate(4);
                     
-                    break;
-                }
-            }
+        //             break;
+        //         }
+        //     }
 
-            $records = $data;
+        //     $records = $data;
 
-            if($request->wantsJson()){
-                return $records;
-            }
-        }
+        //     if($request->wantsJson()){
+        //         return $records;
+        //     }
+        // }
 
-        return Inertia::render('Home', [
-            'records' => $records,
-        ]);
+        // return Inertia::render('Home', [
+        //     'records' => $records,
+        // ]);
     }
 
     public function allPages(){
@@ -497,106 +499,7 @@ class PageController extends Controller
     }
 
     public function myIdeas(Request $request){
-        if(!$request->wantsJson()){
-
-            $myPublicIdeas = Idea::with([
-                'join_requests',
-            ])->select(
-                'id',
-                'user_id',
-                'title',
-                'description',
-                'created_at',
-                'updated_at',
-            )->where(
-                'user_id', Auth::user()->id
-            )->where(
-                'showable', 0
-            )->orderBy(
-                'created_at', 'DESC'
-            )->paginate(3);
-
-            $myPrivateIdeas = Idea::where(
-                'user_id', Auth::user()->id
-            )->where(
-                'showable', 1
-            )->orderBy(
-                'created_at', 'DESC'
-            )->paginate(3);
-
-            //Ideas that I'd like to work on (from other users)
-            $joinRequests = JoinRequest::with(
-                'idea', 'idea.author', 'idea.join_requests'
-            )->where(
-                'user_id', '=', Auth::user()->id
-            )->paginate(3);
-
-            return Inertia::render('Profile/MyIdeas', [
-                'publicIdeas' => $myPublicIdeas,
-                'privateIdeas' => $myPrivateIdeas,
-                'joinRequests' => $joinRequests
-            ]);
-        }
-
-        $records = null;
-
-        switch ($request->input('loadMore')) {
-            case 1: {
-                // Load more public ideas
-                $myPublicIdeas = Idea::with([
-                    'join_requests',
-                ])->select(
-                    'id',
-                    'title',
-                    'description',
-                    'created_at',
-                    'updated_at',
-                )->where(
-                    'user_id', Auth::user()->id
-                )->where(
-                    'showable', 0
-                )->orderBy(
-                    'created_at', 'DESC'
-                )->paginate(3);
-
-                $data = $myPublicIdeas;
-
-                break;
-            }
-
-            case 2: {
-                // Load more private ideas
-                $myPrivateIdeas = Idea::where(
-                    'user_id', Auth::user()->id
-                )->where(
-                    'showable', 1
-                )->orderBy(
-                    'created_at', 'DESC'
-                )->paginate(3);
-
-                $data = $myPrivateIdeas;
-
-                break;
-            }
-
-            case 3: {
-                // Load more Join requests sent from "me"
-                // Ideas I'd like to work on (from other users)
-                $joinRequests = JoinRequest::with(
-                    'idea', 'idea.author', 'idea.join_requests'
-                )->where(
-                    'user_id', '=', Auth::user()->id
-                )->paginate(3);              
-                
-                $data = $joinRequests;
-
-                break;
-            }
-        }
-
-        $records = $data;
-
-        return $records;
+        return Inertia::render('Profile/MyIdeas');
     }
 
     public function getUserPage(Request $request, $userName){
