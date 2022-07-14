@@ -22,14 +22,14 @@
 <script>
 import { defineComponent } from 'vue'
 import AppLayout from '@/Layouts/AppLayout.vue'
-import NewIdeaForm from '@/Components/Ideas/NewIdeaForm.vue'
 import Feed from '@/Components/Lists/Feed.vue'
+import NewIdeaForm from '@/Components/Ideas/StoreIdeasForm/Home/Form.vue'
 
 export default defineComponent({
     components: {
         AppLayout,
-        NewIdeaForm,
-        Feed
+        Feed,
+        NewIdeaForm
     },
 
     data(){

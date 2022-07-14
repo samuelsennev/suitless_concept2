@@ -65,7 +65,7 @@
                     <form v-on:submit.prevent="storeIdea()" class="w-full items-center">
                         <div class="flex items-center space-x-12">
                             <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-4">
-                                <div class="w-full flex items-center">
+                                <div class="w-full mt-1 flex items-center">
                                     <input type="text" class="w-11/12 font-semibold text-lg p-0 bg-transparent border-transparent 
                                     focus:border-transparent focus:ring-0"
                                     placeholder="Dê um nome para a sua Ideia" v-model="newIdeaForm.title">
@@ -73,15 +73,12 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
                                 </div>
-                                <textarea 
-                                    class="idea_description w-full h-auto resize-none font-semibold text-sm outline-none text-gray-600 mt-1 p-0 bg-transparent border-transparent 
-                                    focus:border-transparent focus:ring-0 overflow-y-hidden" 
-                                    placeholder="Como você explicaria essa ideia em poucas palavras?"
-                                    v-model="newIdeaForm.description" 
-                                    @input="resize($event)"
-                                    name="new_description"
-                                    id="new_description">
-                                </textarea>
+                                <auto-resize-textarea
+                                    v-model="newIdeaForm.description"
+                                    :placeholder="'Como você explicaria essa ideia em poucas palavras?'"
+                                    :name="'description'"
+                                    :id="'description'">
+                                </auto-resize-textarea>
                             </div>
                         </div>
                         <jet-button class="mt-1 float-right rounded-xl hover:cursor-pointer flex items-center" id="store_idea_button">
@@ -98,7 +95,7 @@
     import { defineComponent } from 'vue'
     import JetButton from '@/Jetstream/Button.vue'
     import { Link } from '@inertiajs/inertia-vue3'
-    import IdeaCard from './IdeaCard.vue'
+    import AutoResizeTextarea from "@/Jetstream/AutoResizeTextarea.vue"
 
     export default defineComponent({
         emits: ['new-idea-added'],
@@ -106,7 +103,7 @@
         components: {
             JetButton,
             Link,
-            IdeaCard
+            AutoResizeTextarea
         },
 
         data() {
@@ -143,11 +140,6 @@
 
                     storeIdeaForm.classList.remove('hidden')
                 }, 300);
-            },
-
-            resize(e){
-                e.target.style.height = 'auto'
-                e.target.style.height = `${e.target.scrollHeight}px`
             },
 
             closeStoreIdeaForm(){

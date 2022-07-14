@@ -78,6 +78,8 @@
             IdeaAlert
         },
 
+        emits: ['destroyed'],
+
         props: {
             idea: { type: Object }
         },
@@ -174,6 +176,7 @@
 
                             setTimeout(() => {
                                 idea_card.remove()
+                                this.$emit('destroyed')
                             }, 1001)
                         }, 500)
                     } else {

@@ -19,7 +19,8 @@ import { debounce } from 'lodash/function'
 
 export default defineComponent({
     props: {
-        loadMore: Function,
+        content_type: { type: String},
+        loadMore: { type: Function },
     },
 
     data() {
@@ -34,7 +35,7 @@ export default defineComponent({
 
             if(pixels_from_bottom < 1000 && !this.loading){
                 this.loading = true
-                this.loadMore().finally(() => this.loading = false)
+                this.loadMore(this.content_type).finally(() => this.loading = false)
             }
         }, 100));
     },

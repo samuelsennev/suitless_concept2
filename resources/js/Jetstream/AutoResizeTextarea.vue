@@ -1,8 +1,8 @@
 <template>
-    <div class="p-2 mt-2 bg-gray-100 rounded-2xl">
+    <div class="mt-2 bg-gray-100 rounded-2xl">
         <textarea 
             class="w-full h-auto resize-none font-semibold text-sm outline-none 
-            text-gray-600 mt-1 p-0 bg-gray-100 border-transparent 
+            text-gray-600 p-0 bg-gray-100 border-transparent 
             focus:border-transparent focus:ring-0 overflow-y-hidden" 
             :value="modelValue"
             @input="resize($event)"
@@ -26,7 +26,7 @@ export default defineComponent({
 
     data() {
         return {
-            textarea_counter: 0
+            textarea_counter: 0,
         }
     },
 
@@ -41,7 +41,7 @@ export default defineComponent({
 
     mounted(){
         let tag_id = this.id
-        let tag_value = this.modelValue
+        let tag_value = this.model_value
         let submit_button = document.getElementById('submit_button')
 
         this.textarea_counter = document.getElementById(`textarea_${this.id}`).value.length

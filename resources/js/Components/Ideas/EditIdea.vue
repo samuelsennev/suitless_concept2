@@ -128,12 +128,11 @@
 </template>
 
 <script>
-    import { defineComponent, inject } from 'vue'
+    import { defineComponent } from 'vue'
     import moment from 'moment'
     import JetInputError from '@/Jetstream/InputError.vue'
     import JetButton from '@/Jetstream/Button.vue'
     import IdeaAlert from '@/Components/Alerts/IdeaAlert.vue'
-    import { App } from '@inertiajs/inertia-vue3'
 
     export default defineComponent({
         components: {

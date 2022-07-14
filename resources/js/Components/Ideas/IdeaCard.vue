@@ -1,6 +1,6 @@
 <template>
     <edit-idea-card :idea="idea"></edit-idea-card>
-    <destroy-idea-card :idea="idea"></destroy-idea-card>
+    <destroy-idea-card :idea="idea" @destroyed="$emit('idea_destroyed')"></destroy-idea-card>
     
     <!-- Idea Card -->
     <div :id="`idea_${idea.id}_card`" class="shadow-md rounded-2xl p-4 bg-white w-full mb-4">
@@ -87,7 +87,7 @@
 
         <div v-if="route().current() != 'seeIdea'">
             <!-- Join Requests Section -->
-            <div class="w-full mt-4 flex inline-flex">
+            <div class="w-full mt-2 flex inline-flex">
                 <div class="flex inline-flex items-center mx-2">
                     <span class="flex items-center text-sm text-gray-600">Pessoas interessadas:</span>
                     <span class="h-3 w-3 ml-1 flex items-center text-sm text-gray-600">{{ idea.join_requests.length > 0 ? idea.join_requests.length : 0 }}</span>
@@ -134,7 +134,6 @@
         </div>
     </div>
     
-
     <div class="hidden">
         <!-- Research of Idea's scenario -->
         <!-- <info-layout></info-layout> -->
@@ -159,6 +158,8 @@
             DestroyIdeaCard,
             InfoLayout
         },
+
+        emits: ['idea_destroyed'],
 
         props: {
             idea: { type: Object }
