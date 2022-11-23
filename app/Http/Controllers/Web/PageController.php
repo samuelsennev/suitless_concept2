@@ -31,7 +31,7 @@ class PageController extends Controller
     }
 
     public function onboarding(){
-        return Inertia::render('Onboarding');
+        return Inertia::render('Onboarding/Index');
     }
 
     public function home(Request $request){

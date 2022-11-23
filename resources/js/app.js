@@ -4,6 +4,8 @@ import { createApp, h } from 'vue';
 import { createInertiaApp } from '@inertiajs/inertia-vue3';
 import { InertiaProgress } from '@inertiajs/progress';
 
+import * as ScrollMagic from 'scrollmagic'
+
 import store from './store';
 store.dispatch('userStateAction');
 
@@ -15,6 +17,7 @@ createInertiaApp({
     setup({ el, app, props, plugin }) {
         return createApp({ render: () => h(app, props) })
             .use(plugin)
+            .use(ScrollMagic)
             .mixin({ methods: { route } })
             .mount(el);
     },

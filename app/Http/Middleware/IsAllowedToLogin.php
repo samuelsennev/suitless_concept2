@@ -21,7 +21,7 @@ class IsAllowedToLogin
     {
         if(Auth::check() && Auth::user()->isAllowedToLogin == 1){
             if(!Auth::user()->intention){
-                return Inertia::render('Onboarding');
+                return Inertia::render('Onboarding/Index');
             }
 
             return $next($request);

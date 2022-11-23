@@ -111,7 +111,6 @@
             SuitlessMessageCard
         },
 
-
         props: {
             rooms: Object,
             auth: Object,
