@@ -57,8 +57,4 @@ class AppServiceProvider extends ServiceProvider
             return Auth::user();
         }});
     }
-
-    // public function redirectVerifyEmail() {
-    //     return EnsureEmailIsVerified::class;
-    // }
 }

@@ -47529,9 +47529,9 @@ window.Echo = new laravel_echo__WEBPACK_IMPORTED_MODULE_0__["default"]({
   broadcaster: 'pusher',
   key: "myappkey",
   cluster: "mt1",
-  forceTLS: false,
-  // For development
-  // forceTLS: true, // For production
+  // forceTLS: false, // For development
+  forceTLS: true,
+  // For production
   wsHost: window.location.hostname,
   wsPort: 6001,
   auth: {}

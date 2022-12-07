@@ -25,8 +25,8 @@ class IsAllowedToLogin
             }
 
             return $next($request);
-        }       
-        
+        }
+
         $usersWaiting = array();
 
         $usersOnRegisterQueue = User::select(
