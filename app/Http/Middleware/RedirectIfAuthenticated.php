@@ -27,8 +27,6 @@ class RedirectIfAuthenticated
             }
         }
 
-        dd("RedirectIfAuthenticated: " . $guards);
-
         return $next($request);
     }
 }
