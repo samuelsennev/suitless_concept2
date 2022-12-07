@@ -23,10 +23,11 @@ class RedirectIfAuthenticated
 
         foreach ($guards as $guard) {
             if (Auth::guard($guard)->check()) {
-                dd("RedirectIfAuthenticated: " . $guard);
-                // return redirect(RouteServiceProvider::HOME);
+                return redirect(RouteServiceProvider::HOME);
             }
         }
+
+        dd("RedirectIfAuthenticated: " . $guards);
 
         return $next($request);
     }
