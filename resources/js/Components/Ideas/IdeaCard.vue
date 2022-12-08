@@ -1,7 +1,7 @@
 <template>
     <edit-idea-card :idea="idea"></edit-idea-card>
     <destroy-idea-card :idea="idea" @destroyed="$emit('idea_destroyed')"></destroy-idea-card>
-    
+
     <!-- Idea Card -->
     <div :id="`idea_${idea.id}_card`" class="shadow-md rounded-2xl p-4 bg-white w-full mb-4">
         <!-- Idea Header -->
@@ -36,8 +36,8 @@
                         </template>
 
                         <template #content>
-                            <div 
-                                class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100" 
+                            <div
+                                class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100"
                                 style="right: -7px; top: -1px">
                                 <div class="block px-4 py-2 text-xs text-gray-400">
                                     Sua ideia
@@ -64,7 +64,7 @@
                 </div>
             </div>
         </div>
-        
+
         <!-- Idea body -->
         <div class="flex items-center justify-between space-x-12">
             <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-2">
@@ -90,7 +90,7 @@
             <div class="w-full mt-2 flex inline-flex">
                 <div class="flex inline-flex items-center mx-2">
                     <span class="flex items-center text-sm text-gray-600">Pessoas interessadas:</span>
-                    <span class="h-3 w-3 ml-1 flex items-center text-sm text-gray-600">{{ idea.join_requests.length > 0 ? idea.join_requests.length : 0 }}</span>
+                    <span class="h-3 w-3 ml-1 flex items-center text-sm text-gray-600">{{ joinRequestCounter }}</span>
                 </div>
             </div>
 
@@ -100,14 +100,7 @@
                 <div v-if="idea.author.id != $page.props.user.id">
                     <div class="mt-3 grid grid-cols-2 items-center">
                         <div class="mx-1">
-                            <button @click="joinRequest()"
-                                class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl bg-green-400 shadow-md hover:shadow-none hover:bg-green-500 transition duration-300"
-                                :id="`idea_${idea.id}_join_button`">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 items-center" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg>
-                                <span class="ml-2 text-white text-sm lg:text-base font-semibold md:text-base">Quero participar</span>
-                            </button>
+                            <JoinRequestButton :idea="idea" :user="$page.props.user" @clicked="updateJoinRequestCounter($event)"/>
                         </div>
                         <div class="mx-1">
                             <button @click="seeIdea()" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl bg-gray-400 shadow-md hover:shadow-none hover:bg-gray-500 transition duration-300">
@@ -133,7 +126,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="hidden">
         <!-- Research of Idea's scenario -->
         <!-- <info-layout></info-layout> -->
@@ -149,6 +142,7 @@
     import DestroyIdeaCard from '@/Components/Ideas/DestroyIdea.vue'
     import { Inertia } from '@inertiajs/inertia'
     import InfoLayout from '@/Components/Ideas/SecondaryInfo/InfoLayout.vue'
+    import JoinRequestButton from './Buttons/JoinRequestButton.vue';
 
     export default defineComponent({
         components: {
@@ -156,15 +150,18 @@
             JetDropdown,
             EditIdeaCard,
             DestroyIdeaCard,
-            InfoLayout
+            InfoLayout,
+            JoinRequestButton,
         },
-
         emits: ['idea_destroyed'],
-
         props: {
             idea: { type: Object }
         },
-
+        data(){
+            return {
+                joinRequestCounter: this.idea.join_requests.length,
+            }
+        },
         methods: {
             formatDate: function(current, previous){
                 moment.locale('pt-br');
@@ -172,13 +169,13 @@
                 moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
 
-                var msPerMinute = 60 * 1000 
+                var msPerMinute = 60 * 1000
                 var msPerHour = msPerMinute * 60
                 var msPerDay = msPerHour * 24
                 var msPerMonth = msPerDay * 30
                 var msPerYear = msPerDay * 365
                 var elapsed = current - previous
-                
+
                 if(elapsed < msPerMinute){
                     if(Math.round(elapsed/1000) > 1){
                         return Math.round(elapsed/1000) + ' segundos atrás'
@@ -217,20 +214,18 @@
                     }
                 }
             },
-
             isUserOnline(){
                 var now = new Date().getTime()
                 var last_seen = new Date(this.idea.author.last_seen).getTime()
 
                 return now - last_seen <= (7 * 60) * 1000  ? true : false
             },
-
             showEditIdeaCard(){
                 var idea_card = document.getElementById(`idea_${this.idea.id}_card`)
                 var edit_idea_card = document.getElementById(`edit_idea_${this.idea.id}_card`)
 
                 idea_card.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
-                
+
                 setTimeout(() => {
                     idea_card.classList.add('hidden')
                     idea_card.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
@@ -238,91 +233,47 @@
                     edit_idea_card.classList.remove('hidden')
                 }, 300);
             },
-
             showDestroyIdeaCard(){
                 var idea_card = document.getElementById(`idea_${this.idea.id}_card`)
                 var destroy_idea_card = document.getElementById(`destroy_idea_${this.idea.id}_card`)
 
                 idea_card.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
-                
+
                 setTimeout(() => {
                     idea_card.classList.add('hidden')
                     idea_card.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
-                    
+
                     destroy_idea_card.classList.remove('hidden')
                 }, 300);
             },
-
-            // Request the idea's user to join on his/her idea
-            // joinRequest(){
-            //     var join_button_svg = document.getElementById(`idea_${this.ideaId}_join_button`)
-
-            //     axios.post(route('api.feed.joinRequest', this.ideaId)).then(response => {
-            //         if(response.data.joinRequest){
-            //             if(this.authorId != this.$page.props.user.id){
-            //                 axios.post(route('api.feed.storeJoinRequestNotification'), {
-            //                     user_to: this.authorId,
-            //                     user_from: this.$page.props.user.id,
-            //                     idea_id: this.ideaId
-            //                 })
-            //             }
-    
-            //             join_button_svg.classList.value = "w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-red-500"
-            //             join_button_svg.children[0].children[0].attributes.getNamedItem('d').value = "M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
-            //             join_button_svg.children[1].textContent = "Mudei de ideia"
-
-            //             this.join_request_counter += 1
-
-            //             if(route().current() == 'seeIdea'){
-            //                 this.usersInterested.push(this.$page.props.user)
-            //             }
-                        
-            //         } else if(response.data.cancelJoinRequest){
-            //             join_button_svg.classList.value = "w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-green-400"
-            //             join_button_svg.children[0].children[0].attributes.getNamedItem('d').value = "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-            //             join_button_svg.children[1].textContent = "Quero participar"
-
-            //             this.join_request_counter -= 1
-
-            //             axios.delete(route('api.feed.destroyJoinRequestNotification', this.ideaId))
-
-            //             if(route().current() == 'seeIdea'){
-            //                 var index = Object.values(this.usersInterested).indexOf(this.$page.props.user)
-
-            //                 if(index > - 1){
-            //                     this.usersInterested.splice(index, 1)
-            //                 }
-            //             }
-
-            //             if(route().current() == 'my-ideas'){
-            //                 document.getElementById(`idea_${this.ideaId}_card`).classList.value += ' transform opacity-0 duration-500'
-                            
-            //                 setTimeout(() => {
-            //                     document.getElementById(`idea_${this.ideaId}_card`).remove()
-
-            //                     return Inertia.get(route(route().current(), {'show-interested-ideas': true}))
-            //                 }, 500)
-            //             }
-            //         }
-            //     })
-            // },
-
             seeIdea(){
                 return Inertia.get(route('seeIdea', this.idea.id))
+            },
+            updateJoinRequestCounter(event){
+                switch(event){
+                    case 'join':
+                        this.joinRequestCounter += 1
+                        break
+                    case 'leave':
+                        this.joinRequestCounter -= 1
+                        break
+                }
+
+                return this.joinRequestCounter
             },
         },
 
         mounted(){
-            if(this.idea.join_requests){
-                this.idea.join_requests.find(request => {
-                    if(request.user_id === this.$page.props.user.id){
-                        var join_button_svg = document.getElementById(`idea_${this.idea.id}_join_button`)
-                        join_button_svg.classList.value = "w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-red-500 hover:bg-red-600 transition"
-                        join_button_svg.children[0].children[0].attributes.getNamedItem('d').value = "M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
-                        join_button_svg.children[1].textContent = "Mudei de ideia"
-                    }
-                })
-            }
+            // if(this.idea.join_requests){
+            //     this.idea.join_requests.find(request => {
+            //         if(request.user_id === this.$page.props.user.id){
+            //             var join_button_svg = document.getElementById(`idea_${this.idea.id}_join_button`)
+            //             join_button_svg.classList.value = "w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-red-500 hover:bg-red-600 transition"
+            //             join_button_svg.children[0].children[0].attributes.getNamedItem('d').value = "M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+            //             join_button_svg.children[1].textContent = "Mudei de ideia"
+            //         }
+            //     })
+            // }
         }
     })
 </script>

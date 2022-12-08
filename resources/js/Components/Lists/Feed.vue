@@ -1,7 +1,7 @@
 <template>
     <div v-if="feed_content.total > 0">
         <infinite-scroll :content_type="content" :loadMore="loadMoreData">
-            <idea-card v-for="idea in feed_content.data" 
+            <idea-card v-for="idea in feed_content.data"
                 :idea="idea"
                 :key="idea.id"
                 @idea_destroyed="feedContent('reload')">
@@ -12,7 +12,7 @@
     <div v-else-if="loading">
         <loading-card></loading-card>
     </div>
-    
+
     <div v-else>
         <suitless-message-card :message="suitless_message"></suitless-message-card>
     </div>
@@ -88,16 +88,16 @@ export default defineComponent({
         async loadMoreData(){
             if(this.loading) return;
             if(!this.feed_content.next_page_url) return Promise.resolve();
-            
+
             const response = await axios.get(this.feed_content.next_page_url)
-            
+
             this.feed_content = {
                 // replace the feed_content old "paginate body" for the new one
                 ...response.data,
 
                 // "keep the old data, just add the new ones at the end"
                 data: [...this.feed_content.data, ...response.data.data]
-            };         
+            };
         }
     },
 

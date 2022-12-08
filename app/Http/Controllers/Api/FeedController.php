@@ -32,22 +32,19 @@ class FeedController extends Controller
                     'cancelJoinRequest' => 'Pedido cancelado!',
                     'join_request_updated' => $joinRequest,
                 ], Response::HTTP_OK);
-
             }
 
             $joinRequest = new JoinRequest();
             $joinRequest->idea_id = $idea->id;
             $joinRequest->user_id = Auth::user()->id;
-
             $joinRequest->save();
-            
+
             $joinRequest->setAttribute('user', $joinRequest->user);
 
             return response()->json([
                 'joinRequest' => 'Pedido feito!',
                 'join_request_updated' => $joinRequest
             ], Response::HTTP_OK);
-            
         }
 
         return response()->json([

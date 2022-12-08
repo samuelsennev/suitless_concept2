@@ -23,7 +23,7 @@ class IdeaController extends Controller
                 )->where(
                     'showable', 0
                 )->latest()->paginate(6);
-                
+
                 $response_data = $ideas;
 
                 break;
@@ -51,7 +51,7 @@ class IdeaController extends Controller
                 )->where(
                     'user_id', Auth::user()->id
                 )->latest()->paginate(6);
-                
+
                 $response_data = $ideas;
 
                 break;
@@ -63,7 +63,7 @@ class IdeaController extends Controller
                 )->where(
                     'user_id', '=', Auth::user()->id
                 )->paginate(6);
-                
+
                 $response_data = $ideas;
 
                 break;
@@ -86,7 +86,7 @@ class IdeaController extends Controller
             'dream_team' => 'nullable|string|max:200',
             'showable' => 'required|integer|min:0|max:1',
         ])->errors();
-        
+
         if(!count($errors) > 0){
             $idea = new Idea();
             $idea->user_id = Auth::user()->id;
@@ -125,28 +125,28 @@ class IdeaController extends Controller
                     'monetizing' => 'nullable|string|max:200',
                     'dream_team' => 'nullable|string|max:200',
                 ])->validated();
-    
+
                 if($idea){
                     $dream_team = Arr::where($request->dream_team, function ($value) {
                         if($value['selected'] == true){
                             return $value['name'];
                         }
                     });
-    
+
                     $skills = [];
                     foreach($dream_team as $skill){
                         array_push($skills, $skill['name']);
                     }
-    
+
                     $skills = implode(', ', $skills);
-    
+
                     $idea->problem = $request->problem;
                     $idea->solution = $request->solution;
                     $idea->market = $request->market;
                     $idea->monetizing = $request->monetizing;
                     $idea->dream_team = $skills;
                     $idea->save();
-    
+
                     $response = ['success' => 'Informações atualizadas!'];
                     break;
                 }
@@ -162,7 +162,7 @@ class IdeaController extends Controller
                 ])->validate();
 
                 if($idea){
-                    // field_name = 'new_[idea_attribute]' -> example (idea's problem attribute): field_name = 'new_problem' 
+                    // field_name = 'new_[idea_attribute]' -> example (idea's problem attribute): field_name = 'new_problem'
                     $attribute = explode('new_', $request->field_name)[1];
 
                     $value = $request->field_value;
@@ -172,7 +172,7 @@ class IdeaController extends Controller
                         $idea->save();
 
                         $response = [
-                            'success' => 'Salvei ;)', 
+                            'success' => 'Salvei ;)',
                             'data' => ['field' => $attribute, 'new_value' => $value]
                         ];
                     } else {
@@ -192,7 +192,7 @@ class IdeaController extends Controller
                     'description' => 'required|string|min:1|max:200',
                     'isPrivate' => 'nullable|required|boolean',
                 ])->validated();
-        
+
                 if($idea){
                     $idea->title = $request->title;
                     $idea->description = $request->description;
@@ -201,11 +201,11 @@ class IdeaController extends Controller
 
                     $idea->author;
                     $idea->join_requests;
-        
+
                     $response = ['message' => 'Ideia atualizada!', 'idea' => $idea];
                     break;
                 }
-        
+
                 $response = ['errors' => 'Essa ideia não existe...'];
                 break;
             }
