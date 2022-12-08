@@ -262,18 +262,5 @@
                 return this.joinRequestCounter
             },
         },
-
-        mounted(){
-            // if(this.idea.join_requests){
-            //     this.idea.join_requests.find(request => {
-            //         if(request.user_id === this.$page.props.user.id){
-            //             var join_button_svg = document.getElementById(`idea_${this.idea.id}_join_button`)
-            //             join_button_svg.classList.value = "w-full p-2 text-white flex items-center justify-center border-none rounded-2xl shadow-md bg-red-500 hover:bg-red-600 transition"
-            //             join_button_svg.children[0].children[0].attributes.getNamedItem('d').value = "M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
-            //             join_button_svg.children[1].textContent = "Mudei de ideia"
-            //         }
-            //     })
-            // }
-        }
     })
 </script>

@@ -67,6 +67,8 @@ export default defineComponent({
                         this.loading = false;
                         this.loadContent = false;
                         this.$emit('loaded');
+
+                        console.log(this.feed_content)
                     });
 
                     break;
