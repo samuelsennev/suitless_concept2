@@ -15,6 +15,7 @@ class IdeaController extends Controller
 {
     public function getIdeas(Request $request, $type){
         dd('received');
+
         $response_data = null;
 
         switch ($type) {
