@@ -26,8 +26,6 @@ class IdeaController extends Controller
 
                 $response_data = $ideas;
 
-                dd($response_data);
-
                 break;
             }
 
