@@ -6,9 +6,6 @@
                 :key="idea.id"
                 @idea_destroyed="feedContent('reload')">
             </idea-card>
-            <!-- <div v-for="idea in feed_content.data" class="p-4 bg-white shadow-md rounded-2xl mb-4">
-                {{ idea }}
-            </div> -->
         </infinite-scroll>
     </div>
 
