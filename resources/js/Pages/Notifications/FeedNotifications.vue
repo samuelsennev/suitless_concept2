@@ -24,7 +24,7 @@
                                                                         <span class="text-gray-500 w-xs font-medium text-sm" v-if="notification.type == '1'"> gostaria de participar da sua ideia.</span>
                                                                     </p>
                                                                 </div>
-                                                                <span class="text-xs md:text-sm text-indigo-600 dark:text-white ml-2 font-bold">
+                                                                <span class="text-xs md:text-sm text-indigo-600 ml-2 font-bold">
                                                                     {{ formatDate(new Date().getTime(), new Date(notification.created_at).getTime()) }}
                                                                 </span>
                                                             </div>
@@ -42,7 +42,7 @@
                                                                         <span class="text-gray-500 w-xs font-medium text-sm" v-if="notification.type == '1'"> gostaria de participar da sua ideia.</span>
                                                                     </p>
                                                                 </div>
-                                                                <span class="text-xs md:text-sm text-gray-500 dark:text-white ml-2">
+                                                                <span class="text-xs md:text-sm text-gray-500 ml-2">
                                                                     {{ formatDate(new Date().getTime(), new Date(notification.created_at).getTime()) }}
                                                                 </span>
                                                             </div>
@@ -96,13 +96,13 @@
                 moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
 
-                var msPerMinute = 60 * 1000 
+                var msPerMinute = 60 * 1000
                 var msPerHour = msPerMinute * 60
                 var msPerDay = msPerHour * 24
                 var msPerMonth = msPerDay * 30
                 var msPerYear = msPerDay * 365
                 var elapsed = current - previous
-                
+
                 if(elapsed < msPerMinute){
                     if(Math.round(elapsed/1000) > 1){
                         return Math.round(elapsed/1000) + ' segundos atrás'

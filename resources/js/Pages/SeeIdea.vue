@@ -23,8 +23,8 @@
                                             <div class="mb-4 mx-2">
                                                 <div v-if="ideaFound">
                                                     <!-- Alert "Destroy Idea" -->
-                                                    <div v-if="destroyIdeaActionResponse.message && destroyIdeaActionResponse.idea_id == ideaFound.id" 
-                                                        :id="`alert_destroy_idea`" 
+                                                    <div v-if="destroyIdeaActionResponse.message && destroyIdeaActionResponse.idea_id == ideaFound.id"
+                                                        :id="`alert_destroy_idea`"
                                                         :class="'mb-4 rounded-2xl container ' + destroyIdeaActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" role="alert">
                                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -49,18 +49,18 @@
                                                     </div>
                                                 </div>
                                                 <div v-else>
-                                                    <div class="shadow-md rounded-2xl mb-4 p-4 bg-white dark:bg-gray-700">
+                                                    <div class="shadow-md rounded-2xl mb-4 p-4 bg-white">
                                                         <div class="flex items-center justify-between mb-4">
                                                             <div class="flex items-center">
                                                                 <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
                                                                 <div class="flex flex-col">
-                                                                    <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                    <span class="font-bold text-md text-black ml-2">
                                                                         Time Suitless
                                                                     </span>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        
+
                                                         <div class="w-full">
                                                             <p class="text-base px-2">
                                                                 Ops, esse post não está mais disponível... <Link @click="goToHome()" class="text-base hover:text-gray-300">Volte ao feed</Link> !
@@ -137,13 +137,13 @@
                 moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
 
-                var msPerMinute = 60 * 1000 
+                var msPerMinute = 60 * 1000
                 var msPerHour = msPerMinute * 60
                 var msPerDay = msPerHour * 24
                 var msPerMonth = msPerDay * 30
                 var msPerYear = msPerDay * 365
                 var elapsed = current - previous
-                
+
                 if(elapsed < msPerMinute){
                     if(Math.round(elapsed/1000) > 1){
                         return Math.round(elapsed/1000) + ' segundos atrás'

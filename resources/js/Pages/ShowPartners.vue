@@ -1,7 +1,7 @@
 <template>
     <app-layout title="Parcerias">
         <div class="max-w-lg mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
@@ -42,15 +42,15 @@
                                             <div v-if="partnersFound.length > 0">
                                                 <div v-for="partner in partnersFound" :key="partner.id" class="mx-2 mb-4">
                                                     <Link :href="route('get-userPage', partner.name.replaceAll(' ', '_') + '_' + partner.id)" class="w-full" target="_blank">
-                                                        <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 hover:cursor-pointer hover:bg-gray-200">
+                                                        <div class="w-full shadow-md rounded-2xl p-3 bg-white hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
                                                                     <img :src="partner.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                                     <div class="flex flex-col">
-                                                                        <span class="font-bold text-md text-black dark:text-white ml-1">
+                                                                        <span class="font-bold text-md text-black ml-1">
                                                                             {{ partner.name }}
-                                                                        </span> 
-                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        </span>
+                                                                        <span class="text-sm text-gray-500 ml-2">
                                                                             {{ partner.bio }}
                                                                         </span>
                                                                     </div>
@@ -63,26 +63,26 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <p class="text-xs mt-3 text-gray-500 dark:text-white ml-2">
+                                                            <p class="text-xs mt-3 text-gray-500 ml-2">
                                                                 Parceiros desde: {{ formatDate(partner.partners_since) }}
                                                             </p>
                                                         </div>
-                                                    </Link> 
+                                                    </Link>
                                                 </div>
                                                 <hr class="mx-2 my-3 border">
                                             </div>
                                             <div v-else>
                                                 <div class="mx-3 mb-4 hidden" id="notFoundMessage">
                                                     <div class="w-full">
-                                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700">
+                                                        <div class="shadow-md rounded-2xl p-3 bg-white">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
                                                                     <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
                                                                     <div class="flex flex-col">
-                                                                        <p class="font-bold text-md text-black dark:text-white ml-2">
+                                                                        <p class="font-bold text-md text-black ml-2">
                                                                             Time Suitless
                                                                         </p>
-                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        <span class="text-sm text-gray-500 ml-2">
                                                                             Assistente Virtual
                                                                         </span>
                                                                     </div>
@@ -104,15 +104,15 @@
                                         </p>
                                         <div v-for="partner in partnersLoaded.data" :key="partner.id" class="mx-2 mb-2">
                                             <Link :href="route('get-userPage', partner.name.replaceAll(' ', '_') + '_' + partner.id)" class="w-full" target="_blank">
-                                                <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
+                                                <div class="shadow-md rounded-2xl p-3 bg-white w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
                                                         <div class="flex items-center">
                                                             <img :src="partner.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                             <div class="flex flex-col">
-                                                                <span class="font-bold text-md text-black dark:text-white ml-1">
+                                                                <span class="font-bold text-md text-black ml-1">
                                                                     {{ partner.name }}
-                                                                </span> 
-                                                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                </span>
+                                                                <span class="text-sm text-gray-500 ml-2">
                                                                     {{ partner.bio }}
                                                                 </span>
                                                             </div>
@@ -125,11 +125,11 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <p class="text-xs mt-3 text-gray-500 dark:text-white ml-2">
+                                                    <p class="text-xs mt-3 text-gray-500 ml-2">
                                                         Parceiros desde: {{ formatDate(partner.partners_since) }}
                                                     </p>
                                                 </div>
-                                            </Link> 
+                                            </Link>
                                         </div>
                                         <div v-if="partnersLoaded.next_page_url != null" class="mx-2">
                                             <button @click="loadMorePartners" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
@@ -141,15 +141,15 @@
                                         Seus Parceiros
                                     </p>
                                     <div class="mx-2">
-                                        <div class="w-full shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700">
+                                        <div class="w-full shadow-md rounded-2xl p-3 bg-white">
                                             <div class="flex items-center justify-between">
                                                 <div class="flex items-center">
                                                     <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
                                                     <div class="flex flex-col">
-                                                        <p class="font-bold text-md text-black dark:text-white ml-2">
+                                                        <p class="font-bold text-md text-black ml-2">
                                                             Time Suitless
                                                         </p>
-                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span class="text-sm text-gray-500 ml-2">
                                                             Assistente Virtual
                                                         </span>
                                                     </div>

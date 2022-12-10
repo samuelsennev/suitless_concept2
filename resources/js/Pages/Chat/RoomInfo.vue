@@ -42,8 +42,8 @@
                                                     </div>
                                                 </button>
                                             </div>
-                                            <button 
-                                                @click="showLeaveRoomMessage()" 
+                                            <button
+                                                @click="showLeaveRoomMessage()"
                                                 class="bg-red-500 mb-3 p-2 hover:bg-red-600 rounded-full flex items-center transition">
                                                 <div class="flex inline-flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -57,7 +57,7 @@
                                     <div v-if="leave_room_confirmation" class="w-full flex items-center justify-between mb-3" id="destroy_room_message">
                                         <div class="w-full bg-gray-100 rounded-2xl p-2">
                                             <p class="p-2 mb-1 font-semibold text-gray-600">
-                                                Ao deixar esse canal, você não terá mais acesso à ele. 
+                                                Ao deixar esse canal, você não terá mais acesso à ele.
                                                 Não poderá mais enviar mensagens, receber notificações e nem acessar o conteúdo dele...
                                             </p>
                                             <p class="p-2 mb-1 font-semibold text-gray-600">Tem certeza que gostaria de sair?</p>
@@ -78,10 +78,10 @@
                                         <p class="w-full text-center text-lg font-bold mt-2">{{ roomFound.title }}</p>
                                         <p v-if="roomFound.destroyed != 0" class="text-center font-bold text-red-500 my-2">(Excluído)</p>
                                         <p class="w-full text-center text-gray-500 my-2">{{ roomFound.description }}</p>
-                                        <p class="w-full text-center text-gray-500">Criado por: 
-                                            <Link 
-                                                :href="route('get-userPage', roomFound.founder.name.replaceAll(' ', '_') + '_' + roomFound.founder.id)" 
-                                                class="font-bold text-base text-black dark:text-white ml-2 hover:underline transition">
+                                        <p class="w-full text-center text-gray-500">Criado por:
+                                            <Link
+                                                :href="route('get-userPage', roomFound.founder.name.replaceAll(' ', '_') + '_' + roomFound.founder.id)"
+                                                class="font-bold text-base text-black ml-2 hover:underline transition">
                                                     {{ roomFound.founder.name }}
                                             </Link>
                                         </p>
@@ -92,7 +92,7 @@
                                 <!-- ROOM'S UPDATE INFO CARD START -->
                                 <div v-if="show_update_room_form && user.id == roomFound.user_host" class="p-3 mb-3 bg-white shadow-md rounded-2xl w-full" id="update_room_card">
                                     <div class="flex items-center justify-end">
-                                        <button @click="closeUpdateForm()" 
+                                        <button @click="closeUpdateForm()"
                                             class="bg-gray-200 mb-3 p-2 hover:bg-gray-300 rounded-full flex items-center">
                                             <div class="flex inline-flex items-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -142,8 +142,8 @@
                                                         Escolher
                                                     </button>
 
-                                                    <button type="button mx-2" 
-                                                    class="mt-2 px-3 py-2 hover:shadow-md hover:bg-red-500 hover:text-white rounded-xl transition" 
+                                                    <button type="button mx-2"
+                                                    class="mt-2 px-3 py-2 hover:shadow-md hover:bg-red-500 hover:text-white rounded-xl transition"
                                                     @click.prevent="deletePhoto" v-if="$refs.room_photo?.value">
                                                         Apagar
                                                     </button>
@@ -153,25 +153,25 @@
 
                                         <!-- <img :src="roomFound.profile_photo_url" class="w-20 h-20 rounded-2xl mx-auto mb-3"> -->
                                         <div class="w-full" id="chat_room_title">
-                                            <input 
+                                            <input
                                                 id="new_room_title"
                                                 name="new_room_title"
-                                                type="text" 
-                                                placeholder="Título do canal" 
+                                                type="text"
+                                                placeholder="Título do canal"
                                                 v-model="updateRoomForm.room_title"
-                                                class="text-sm font-semibold 
-                                                rounded-2xl h-12 p-2 w-full border-transparent 
+                                                class="text-sm font-semibold
+                                                rounded-2xl h-12 p-2 w-full border-transparent
                                                 focus:border-transparent focus:ring-0 bg-gray-200">
                                             <p class="w-full px-2 text-right mt-1 text-gray-500 font-bold text-xs" id="title_character_counter">*Máximo: 25 caracteres</p>
                                         </div>
                                         <div class="w-full mt-1">
-                                            <textarea 
-                                                class="chat_room_description w-full 
-                                                resize-none font-semibold text-sm 
+                                            <textarea
+                                                class="chat_room_description w-full
+                                                resize-none font-semibold text-sm
                                                 outline-none text-gray-500 mt-1
-                                                bg-gray-200 rounded-2xl border-transparent 
-                                                focus:border-transparent focus:ring-0 
-                                                overflow-y-hidden" 
+                                                bg-gray-200 rounded-2xl border-transparent
+                                                focus:border-transparent focus:ring-0
+                                                overflow-y-hidden"
                                                 id="new_room_description"
                                                 name="new_room_description"
                                                 placeholder="Descrição do Canal"
@@ -205,12 +205,12 @@
                                                     <img :src="allowed_user.profile_photo_url" :alt="allowed_user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                     <span v-if="isUserOnline(allowed_user.last_seen)" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                                     <div class="flex flex-col">
-                                                        <Link 
-                                                        :href="route('get-userPage', allowed_user.name.replaceAll(' ', '_') + '_' + allowed_user.id)" 
-                                                        class="font-bold text-base text-black dark:text-white ml-2 hover:underline">
+                                                        <Link
+                                                        :href="route('get-userPage', allowed_user.name.replaceAll(' ', '_') + '_' + allowed_user.id)"
+                                                        class="font-bold text-base text-black ml-2 hover:underline">
                                                             {{ allowed_user.name }}
                                                         </Link>
-                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span class="text-sm text-gray-500 ml-2">
                                                             {{ allowed_user.role }}
                                                         </span>
                                                     </div>
@@ -311,7 +311,7 @@
                 leaveRoomError: null
             }
         },
-        
+
         methods: {
             formatDate: function(value) {
                 moment.locale('pt-br');
@@ -357,14 +357,14 @@
                         // Form Listener
                         var title_text_counter = document.getElementById('title_character_counter')
                         var description_text_counter = document.getElementById('description_character_counter')
-    
+
                         document.getElementById('update_room_form').addEventListener('input', (e) => {
                             var title_counter = document.getElementById('new_room_title').value.length
                             var description_counter = document.getElementById('new_room_description').value.length
-    
+
                             if(e.target.getAttribute('id') == 'new_room_title'){
                                 title_text_counter.textContent = `${title_counter}`
-    
+
                                 if(title_counter > 25){
                                     if(title_text_counter.classList.contains('text-gray-500')){
                                         title_text_counter.classList.replace('text-gray-500', 'text-red-400')
@@ -377,14 +377,14 @@
                                     if(title_text_counter.classList.contains('text-red-400')){
                                         title_text_counter.classList.replace('text-red-400', 'text-gray-500')
                                     }
-    
+
                                     title_text_counter.textContent = '*Máximo: 25 caracteres.'
                                 }
                             }
-    
+
                             if(e.target.getAttribute('id') == 'new_room_description'){
                                 description_text_counter.textContent = `${description_counter}`
-    
+
                                 if(description_counter > 25){
                                     if(description_text_counter.classList.contains('text-gray-500')){
                                         description_text_counter.classList.replace('text-gray-500', 'text-red-400')
@@ -400,9 +400,9 @@
                                     description_text_counter.textContent = '*Máximo: 100 caracteres.'
                                 }
                             }
-    
+
                             if(
-                                (title_counter > 0 && title_counter <= 25 && document.getElementById('new_room_title').value != this.roomFound.title) 
+                                (title_counter > 0 && title_counter <= 25 && document.getElementById('new_room_title').value != this.roomFound.title)
                                 ||
                                 (description_counter > 0 && description_counter <= 100 && document.getElementById('new_room_description').value != this.roomFound.description)
                             ){
@@ -461,7 +461,7 @@
 
                 update_room_card.classList.add('transform', 'translate-x-full', 'transition', 'duration-300')
 
-                setTimeout(() => {                    
+                setTimeout(() => {
                     update_room_card.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
                     room_main_info_div.classList.remove('hidden')
 
@@ -509,7 +509,7 @@
                 return Inertia.get(route(route().current(), this.roomFound.key))
             },
 
-            removeParticipant(participant){ 
+            removeParticipant(participant){
                 axios.delete(route('api.removeParticipant', {room_key: this.roomFound.key, user_id: participant.id})).then(response => {
                     if(!response.data.errors){
                         var index = this.roomParticipants.indexOf(participant)
@@ -535,11 +535,11 @@
                 if(errorFrom == 'destroy'){
                     var error_message_alert = document.getElementById('error_message_alert')
                     error_message_alert.classList.add('transform', '-translate-y-full', 'transition', 'duration-300')
-    
+
                     setTimeout(() => {
                         error_message_alert.classList.remove('transform', '-translate-y-full', 'transition', 'duration-300')
                         this.destroy_room_confirmation = null
-                        
+
                         return
                     }, 300)
                 }
@@ -550,7 +550,7 @@
                 setTimeout(() => {
                     error_message_alert.classList.remove('transform', '-translate-y-full', 'transition', 'duration-300')
                     this.leave_room_confirmation = null
-                    
+
                     return
                 }, 300)
             },

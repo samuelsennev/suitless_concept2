@@ -25,13 +25,13 @@
                         <img :src="idea.author.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                         <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                         <div class="flex flex-col">
-                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                            <span class="font-bold text-md text-black ml-2">
                                 {{ idea.author.name }}
                             </span>
-                            <span v-if="idea.created_at == idea.updated_at" :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
+                            <span v-if="idea.created_at == idea.updated_at" :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 ml-3">
                                 {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }}
                             </span>
-                            <span v-else :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                            <span v-else :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 ml-2">
                                 {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }} (Editado)
                             </span>
                         </div>
@@ -39,7 +39,7 @@
                 </div>
 
                 <p class="font-semibold text-sm text-gray-500 mb-2 ml-2">Clique no texto que deseja editar ;)</p>
-                
+
                 <!-- Idea's Cloned Body -->
                 <div class="flex items-center space-x-12">
                     <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-4">
@@ -251,9 +251,9 @@
 
                             // If idea's showable status changed
                             if(this.editIdeaForm.isPrivate != this.idea.showable){
-                                var idea_card = document.getElementById(`idea_${this.idea.id}_card`) 
+                                var idea_card = document.getElementById(`idea_${this.idea.id}_card`)
                                 idea_card.classList.add('transform', 'opacity-0', 'duration-500')
-                                
+
                                 return setTimeout(() => {
                                     idea_card.classList.add('hidden')
                                     idea_card.classList.remove('transform', 'opacity-0', 'duration-500')
@@ -270,7 +270,7 @@
 
                                     // if(index > -1){
                                     //     this.public_ideas.data.splice(index, 1)
-                                        
+
                                     //     this.private_ideas.data.unshift(response.data.idea)
                                     //     return setTimeout(() => {this.show_ideas('my-private-ideas')}, 10)
                                     // }
@@ -347,7 +347,7 @@
 
             document.getElementById(`edit_idea_${this.idea.id}_form`).addEventListener("input", function() {
                 var counter = this.querySelector('textarea').value.length
-                
+
                 var description_counter = this.getElementsByClassName('description_counter')[0]
                 description_counter.textContent = counter + '/200'
 

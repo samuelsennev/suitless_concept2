@@ -1,19 +1,19 @@
 <template>
     <app-layout title="Sugestões">
         <div class="max-w-lg mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col mt-12">
                                 <div class="grid grid-cols-1">
                                     <div class="mx-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
-                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-3 bg-white w-full">
                                             <div class="flex items-center justify-between p-3">
                                                 <div class="flex items-center">
                                                     <jet-application-logo class="block h-12 w-auto" />
                                                     <div class="flex flex-col">
-                                                        <p class="font-bold text-md text-black dark:text-white ml-2">
+                                                        <p class="font-bold text-md text-black ml-2">
                                                             Time Suitless
                                                         </p>
                                                     </div>
@@ -48,13 +48,13 @@
                                         <div class="flex items-center">
                                             <div class="ml-4 mb-2 text-lg text-gray-600 leading-7 font-semibold">Qual a sua sugestão/crítica?</div>
                                         </div>
-                                        <div class="shadow-md rounded-2xl p-2 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-2 bg-white w-full">
                                             <div class="text-base mt-3 text-gray-500">
                                                 <form v-on:submit.prevent="sendSuggestion()">
                                                     <div class="w-full px-3">
                                                         <input class="w-full border-none outline-none bg-gray-200 rounded-lg" type="text" max-length="100" name="suggestion" id="suggestion" placeholder="Digite aqui!">
                                                         <jet-input-error :message="errorFormat(suggestionForm.errors.suggestion)" class="mt-2 font-semibold" />
-                                                        
+
                                                         <div class="flex items-center justify-end text-right">
                                                             <jet-action-message :on="suggestionResponse.message" class="mr-3">
                                                                 Você é incrível!

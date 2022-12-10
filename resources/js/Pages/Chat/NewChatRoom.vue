@@ -1,7 +1,7 @@
 <template>
     <app-layout title="Novo Canal">
         <div class="max-w-lg mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:space-y-4">
                         <div class="mx-4 mt-20 md:pt-0 md:pr-0 md:pt-0 md:pl-0">
@@ -32,8 +32,8 @@
                                                         Escolher
                                                     </button>
 
-                                                    <button type="button mx-2" 
-                                                    class="mt-2 px-3 py-2 hover:shadow-md hover:bg-red-500 hover:text-white rounded-xl transition" 
+                                                    <button type="button mx-2"
+                                                    class="mt-2 px-3 py-2 hover:shadow-md hover:bg-red-500 hover:text-white rounded-xl transition"
                                                     @click.prevent="deletePhoto" v-if="$refs.photo?.value">
                                                         Apagar
                                                     </button>
@@ -43,25 +43,25 @@
                                             </div>
                                         </div>
                                         <div class="w-full" id="chat_room_title">
-                                            <input 
+                                            <input
                                                 id="room_title"
                                                 name="room_title"
-                                                type="text" 
-                                                placeholder="Título do canal" 
+                                                type="text"
+                                                placeholder="Título do canal"
                                                 v-model="newChatRoomForm.room_title"
-                                                class="text-sm font-semibold 
-                                                rounded-2xl h-12 p-2 w-full border-transparent 
+                                                class="text-sm font-semibold
+                                                rounded-2xl h-12 p-2 w-full border-transparent
                                                 focus:border-transparent focus:ring-0 bg-gray-200">
                                             <p class="w-full px-2 text-right mt-1 text-gray-500 font-bold text-xs" id="title_character_counter">*Máximo: 25 caracteres</p>
                                         </div>
                                         <div class="w-full mt-1">
-                                            <textarea 
-                                                class="chat_room_description w-full 
-                                                resize-none font-semibold text-sm 
+                                            <textarea
+                                                class="chat_room_description w-full
+                                                resize-none font-semibold text-sm
                                                 outline-none text-gray-500 mt-1
-                                                bg-gray-200 rounded-2xl border-transparent 
-                                                focus:border-transparent focus:ring-0 
-                                                overflow-y-hidden" 
+                                                bg-gray-200 rounded-2xl border-transparent
+                                                focus:border-transparent focus:ring-0
+                                                overflow-y-hidden"
                                                 id="room_description"
                                                 name="room_description"
                                                 placeholder="Descrição do Canal"
@@ -81,7 +81,7 @@
                                                             <div class="flex flex-col">
                                                                 <span class="text-base font-semibold ml-2">
                                                                     {{ user.name }}
-                                                                </span> 
+                                                                </span>
                                                                 <span class="text-sm text-gray-500 ml-2">
                                                                     {{ user.bio }}
                                                                 </span>
@@ -151,8 +151,8 @@
 
                                         <div v-if="resultsFound.data">
                                             <button v-for="user in resultsFound.data" :key="user" @click="addUser(user)" class="w-full text-left">
-                                                <div :class="newChatRoomForm.room_participants.indexOf(user) > - 1 ? 
-                                                    'bg-indigo-200 hover:bg-indigo-100' 
+                                                <div :class="newChatRoomForm.room_participants.indexOf(user) > - 1 ?
+                                                    'bg-indigo-200 hover:bg-indigo-100'
                                                     : 'bg-gray-100 hover:bg-gray-200'"
                                                     class="flex items-center p-2 rounded-2xl shadow-xs mb-3 hover:cursor-pointer">
                                                     <div class="w-full flex items-center justify-between">
@@ -162,7 +162,7 @@
                                                             <div class="flex flex-col">
                                                                 <span class="text-base font-semibold ml-2">
                                                                     {{ user.name }}
-                                                                </span> 
+                                                                </span>
                                                                 <span class="text-sm text-gray-500 ml-2">
                                                                     {{ user.bio }}
                                                                 </span>
@@ -242,7 +242,7 @@
                 photoPreview: null,
             }
         },
-        
+
         methods: {
             selectNewPhoto() {
                 this.$refs.photo.click();
@@ -304,7 +304,7 @@
                 setTimeout(() => {
                     new_chat_room_div.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
                     new_chat_room_div.classList.add('hidden')
-                    
+
                     participants_div.classList.remove('hidden')
                 }, 300)
             },
@@ -320,7 +320,7 @@
                 setTimeout(() => {
                     participants_div.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
                     participants_div.classList.add('hidden')
-                    
+
                     new_chat_room_div.classList.remove('hidden')
 
                     this.get_participants()
@@ -361,7 +361,7 @@
 
             addUser(user){
                 var index = this.newChatRoomForm.room_participants.indexOf(user)
-                
+
                 if(index > - 1) return this.newChatRoomForm.room_participants.splice(index, 1)
 
                 return this.newChatRoomForm.room_participants.push(user)
@@ -369,7 +369,7 @@
 
             removeUser(user){
                 var index = this.newChatRoomForm.room_participants.indexOf(user)
-                
+
                 if(index > - 1) return this.newChatRoomForm.room_participants.splice(index, 1)
 
                 this.newChatRoomForm.errors.push('Esse usuário não está na lista de participantes...')

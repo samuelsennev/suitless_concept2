@@ -10,13 +10,13 @@
                 <img :src="idea.author.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                 <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                 <div class="flex flex-col">
-                    <Link :href="route('get-userPage', idea.author.name.replaceAll(' ', '_') + '_' + idea.author.id)" class="font-bold text-base text-black dark:text-white ml-2">
+                    <Link :href="route('get-userPage', idea.author.name.replaceAll(' ', '_') + '_' + idea.author.id)" class="font-bold text-base text-black ml-2">
                         {{ idea.author.name }}
                     </Link>
-                    <span v-if="idea.created_at == idea.updated_at" :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                    <span v-if="idea.created_at == idea.updated_at" :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 ml-2">
                         {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }}
                     </span>
-                    <span v-else :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                    <span v-else :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 ml-2">
                         {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }} (Editado)
                     </span>
                 </div>

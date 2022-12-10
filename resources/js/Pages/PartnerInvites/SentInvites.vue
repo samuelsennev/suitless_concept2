@@ -1,7 +1,7 @@
 <template>
     <app-layout title="Convites enviados">
         <div class="max-w-lg mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
@@ -49,15 +49,15 @@
                                             <div v-if="sent_invites_found.length > 0">
                                                 <div v-for="user in sent_invites_found" :key="user.id" class="mx-2 mb-4">
                                                     <Link :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" target="_blank" class="w-full">
-                                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
+                                                        <div class="shadow-md rounded-2xl p-3 bg-white w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
                                                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                                     <div class="flex flex-col">
-                                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                        <span class="font-bold text-md text-black ml-2">
                                                                             {{ user.name }}
                                                                         </span>
-                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        <span class="text-sm text-gray-500 ml-2">
                                                                             {{ user.bio }}
                                                                         </span>
                                                                     </div>
@@ -79,7 +79,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <p class="text-xs mt-3 text-gray-500 dark:text-white ml-2">
+                                                            <p class="text-xs mt-3 text-gray-500 ml-2">
                                                                 Data do convite: {{ formatDate(user.received_at) }}
                                                             </p>
                                                         </div>
@@ -90,15 +90,15 @@
                                             <div v-else>
                                                 <div class="mx-2 mb-4 hidden" id="notFoundMessage">
                                                     <div class="w-full">
-                                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700">
+                                                        <div class="shadow-md rounded-2xl p-3 bg-white">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
                                                                     <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
                                                                     <div class="flex flex-col">
-                                                                        <p class="font-bold text-md text-black dark:text-white ml-2">
+                                                                        <p class="font-bold text-md text-black ml-2">
                                                                             Time Suitless
                                                                         </p>
-                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        <span class="text-sm text-gray-500 ml-2">
                                                                             Assistente Virtual
                                                                         </span>
                                                                     </div>
@@ -113,22 +113,22 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        
+
                                         <!-- PARTNERS CARD -->
                                         <p class="w-full px-2 flex items-center font-semibold text-md text-gray-500 mb-1">
                                             Convites enviados
                                         </p>
                                         <div v-for="user in loaded_sent_invites.data" :key="user.id" class="mx-2 mb-4">
                                             <Link :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" target="_blank" class="w-full">
-                                                <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
+                                                <div class="shadow-md rounded-2xl p-3 bg-white w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
                                                         <div class="flex items-center">
                                                             <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                             <div class="flex flex-col">
-                                                                <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                <span class="font-bold text-md text-black ml-2">
                                                                     {{ user.name }}
                                                                 </span>
-                                                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                <span class="text-sm text-gray-500 ml-2">
                                                                     {{ user.bio }}
                                                                 </span>
                                                             </div>
@@ -150,7 +150,7 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <p class="text-xs mt-3 text-gray-500 dark:text-white ml-2">
+                                                    <p class="text-xs mt-3 text-gray-500 ml-2">
                                                         Data do convite: {{ formatDate(user.sent_at) }}
                                                     </p>
                                                 </div>

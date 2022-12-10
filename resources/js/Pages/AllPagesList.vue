@@ -7,16 +7,16 @@
                         <div class="pb-3 mb-6 mt-20 pt-3 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col mt-12">
                                 <div class="grid grid-cols-1 mx-2">
-                                    <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
+                                    <div class="shadow-md rounded-2xl p-4 bg-white w-full mb-4">
                                         <div class="flex items-center justify-between">
                                             <div class="flex items-center">
                                                 <img :src="$page.props.user.profile_photo_url" alt="users" class="h-14 w-14 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                 <span class="w-5 h-5 rounded-full bg-green-400 absolute z-20 ml-9 mt-10 border-2 border-white"></span>
                                                 <div class="flex flex-col">
-                                                    <div class="font-bold text-lg text-black dark:text-white ml-2">
+                                                    <div class="font-bold text-lg text-black ml-2">
                                                         {{ $page.props.user.name }}
                                                     </div>
-                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                    <span class="text-sm text-gray-500 ml-2">
                                                         {{ $page.props.user.bio }}
                                                     </span>
                                                 </div>
@@ -27,14 +27,14 @@
                                         </button>
                                     </div>
 
-                                    <button v-if="$page.props.user.isAdmin" @click="goToPage('admin.index')" class="shadow-md rounded-2xl p-4 bg-white hover:bg-gray-200 dark:bg-gray-700 w-full mb-4 transition">
+                                    <button v-if="$page.props.user.isAdmin" @click="goToPage('admin.index')" class="shadow-md rounded-2xl p-4 bg-white hover:bg-gray-200 w-full mb-4 transition">
                                         <div class="flex items-center justify-between">
                                             <div class="w-full flex items-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
                                                 </svg>
                                                 <div class="w-full flex items-center justify-between">
-                                                    <div class="w-full text-left font-semibold text-lg text-gray-600 dark:text-white ml-2">
+                                                    <div class="w-full text-left font-semibold text-lg text-gray-600 ml-2">
                                                         Admin
                                                     </div>
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-right" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -45,14 +45,14 @@
                                         </div>
                                     </button>
 
-                                    <button @click="goToPage('show-partners')" class="shadow-md rounded-2xl p-4 bg-white hover:bg-gray-200 dark:bg-gray-700 w-full mb-4 transition">
+                                    <button @click="goToPage('show-partners')" class="shadow-md rounded-2xl p-4 bg-white hover:bg-gray-200 w-full mb-4 transition">
                                         <div class="flex items-center justify-between">
                                             <div class="w-full flex items-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                                                 </svg>
                                                 <div class="w-full flex items-center justify-between">
-                                                    <div class="w-full text-left font-semibold text-lg text-gray-600 dark:text-white ml-2">
+                                                    <div class="w-full text-left font-semibold text-lg text-gray-600 ml-2">
                                                         Seus Parceiros
                                                     </div>
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-right" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -63,14 +63,14 @@
                                         </div>
                                     </button>
 
-                                    <button @click="goToPage('get-feedbackPage')" class="shadow-md rounded-2xl p-4 bg-white hover:bg-gray-200 dark:bg-gray-700 w-full mb-4 transition">
+                                    <button @click="goToPage('get-feedbackPage')" class="shadow-md rounded-2xl p-4 bg-white hover:bg-gray-200 w-full mb-4 transition">
                                         <div class="flex items-center justify-between">
                                             <div class="w-full flex items-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                                                 </svg>
                                                 <div class="w-full flex items-center justify-between">
-                                                    <div class="w-full text-left font-semibold text-lg text-gray-600 dark:text-white ml-2">
+                                                    <div class="w-full text-left font-semibold text-lg text-gray-600 ml-2">
                                                         Feedbacks
                                                     </div>
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-right" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -81,14 +81,14 @@
                                         </div>
                                     </button>
 
-                                    <button @click="goToPage('get-suggestionsPage')" class="shadow-md rounded-2xl p-4 bg-white hover:bg-gray-200 dark:bg-gray-700 w-full mb-4 transition">
+                                    <button @click="goToPage('get-suggestionsPage')" class="shadow-md rounded-2xl p-4 bg-white hover:bg-gray-200 w-full mb-4 transition">
                                         <div class="flex items-center justify-between">
                                             <div class="w-full flex items-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
                                                 </svg>
                                                 <div class="w-full flex items-center justify-between">
-                                                    <div class="w-full text-left font-semibold text-lg text-gray-600 dark:text-white ml-2">
+                                                    <div class="w-full text-left font-semibold text-lg text-gray-600 ml-2">
                                                         Sugestões
                                                     </div>
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-right" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -99,7 +99,7 @@
                                         </div>
                                     </button>
 
-                                    <button @click="goToPage('profile.show')" class="shadow-md rounded-2xl p-4 bg-white hover:bg-gray-200 dark:bg-gray-700 w-full mb-4 transition">
+                                    <button @click="goToPage('profile.show')" class="shadow-md rounded-2xl p-4 bg-white hover:bg-gray-200 w-full mb-4 transition">
                                         <div class="flex items-center justify-between">
                                             <div class="w-full flex items-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -107,7 +107,7 @@
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                                 </svg>
                                                 <div class="w-full flex items-center justify-between">
-                                                    <div class="w-full text-left font-semibold text-lg text-gray-600 dark:text-white ml-2">
+                                                    <div class="w-full text-left font-semibold text-lg text-gray-600 ml-2">
                                                         Configurações
                                                     </div>
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-right" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -119,7 +119,7 @@
                                     </button>
 
                                     <form @submit.prevent="logout()" class="rounded-2xl text-base border-none">
-                                        <button type="submit" class="shadow-md rounded-2xl p-4 bg-white hover:bg-red-200 dark:bg-gray-700 w-full mb-4 transition">
+                                        <button type="submit" class="shadow-md rounded-2xl p-4 bg-white hover:bg-red-200 w-full mb-4 transition">
                                             <div class="flex items-center justify-between">
                                                 <div class="w-full flex items-center">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

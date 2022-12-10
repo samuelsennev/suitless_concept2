@@ -1,12 +1,12 @@
 <template>
-    <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700" id="add_idea_message_card">
+    <div class="shadow-md rounded-2xl p-4 bg-white " id="add_idea_message_card">
         <div class="flex items-center justify-between">
             <div class="flex items-center">
                 <div class="flex flex-col">
-                    <span class="font-bold text-md text-black dark:text-white ml-2">
+                    <span class="font-bold text-md text-black ml-2">
                         Ja te disseram que ter ideias é de graça?
                     </span>
-                    <span class="text-sm mt-2 text-gray-500 dark:text-white ml-2">
+                    <span class="text-sm mt-2 text-gray-500 ml-2">
                         Pois é verdade! Não perde tempo não... As melhores ideias sempre começam com um: <strong>"Nossa... e se?"</strong>
                     </span>
                 </div>
@@ -50,23 +50,23 @@
         <div class="w-full flex items-center justify-between px-2 mt-4">
             <p class="my-auto font-semibold text-gray-600">Pública ou privada?</p>
             <div class="flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" 
+                <svg xmlns="http://www.w3.org/2000/svg"
                     :class="newIdeaForm.isPrivate ? 'text-gray-500 scale-75 transition duration-300' : 'text-indigo-500 scale-100 transition duration-300'"
                     class="h-6 w-6 text-base mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <section>
                     <div class="flex items-center bg-indigo-200 w-8 h-3 rounded-full" id="idea_showable_switch">
-                        <div 
+                        <div
                             :class="newIdeaForm.isPrivate ? 'float-right transform translate-x-full transition duration-300' : 'float-left transform -translate-x transition duration-300'"
-                            class="w-4 border-2 border-indigo-500 h-4 bg-indigo-500 rounded-full hover:cursor-pointer" 
-                            :data-showable="newIdeaForm.isPrivate" 
+                            class="w-4 border-2 border-indigo-500 h-4 bg-indigo-500 rounded-full hover:cursor-pointer"
+                            :data-showable="newIdeaForm.isPrivate"
                             @click="switchShowable">
                         </div>
                     </div>
                 </section>
                 <svg xmlns="http://www.w3.org/2000/svg"
-                    :class="newIdeaForm.isPrivate ? 'text-indigo-500 scale-100 transition duration-300' : 'text-gray-500 scale-75 transition duration-300'" 
+                    :class="newIdeaForm.isPrivate ? 'text-indigo-500 scale-100 transition duration-300' : 'text-gray-500 scale-75 transition duration-300'"
                     class="h-6 w-6 text-base mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
@@ -152,7 +152,7 @@
             },
 
             closeErrorAlert: function(){
-                var store_idea_error_alert = document.getElementById('store_idea_error_alert') 
+                var store_idea_error_alert = document.getElementById('store_idea_error_alert')
                 store_idea_error_alert.classList.add('transform', '-translate-y-full', 'transition', 'duration-300')
 
                 setTimeout(() => {
@@ -199,7 +199,7 @@
                             this.newIdeaForm.isPrivate == true ? this.$emit('new-private-idea-added') : this.$emit('new-public-idea-added')
                             return this.closeAddCard()
                         }
-                        
+
                         return this.newIdeaForm.errors = this.errorFormat(response.data.errors)
                     })
                 } else {

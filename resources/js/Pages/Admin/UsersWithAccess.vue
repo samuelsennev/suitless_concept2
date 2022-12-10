@@ -1,7 +1,7 @@
 <template>
     <app-layout title="Admin">
         <div class="max-w-md mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 pt-3 mt-20 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
@@ -25,15 +25,15 @@
                                 <div class="grid grid-cols-1 mb-3">
                                     <!-- USERS CARD -->
                                     <div v-for="user in usersLoaded.data" :key="user.id" class="my-2 mx-2 sm:mx-3 md:mx-3 lg:mx-3">
-                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-4 bg-whitew-full">
                                             <div class="flex items-center justify-between mb-6">
                                                 <div class="flex items-center">
                                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                     <div class="flex flex-col">
-                                                        <Link  :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" class="font-bold text-md text-black dark:text-white ml-2">
+                                                        <Link  :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" class="font-bold text-md text-black ml-2">
                                                             {{ user.name }}
                                                         </Link>
-                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span class="text-sm text-gray-500 ml-2">
                                                             {{ user.bio }}
                                                         </span>
                                                     </div>
@@ -44,7 +44,7 @@
                                                     </span>
                                                 </div>
                                             </div>
-                                            
+
                                             <!-- User Intention -->
                                             <div class="mb-4">
                                                 <p class="px-2 py-1 mb-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
@@ -54,7 +54,7 @@
                                                 <span v-else-if="user.intention == 2" class="bg-gray-100 text-gray-500 p-2 text-base rounded-2xl shadow-md font-bold">Procurando pessoas para o seu projeto</span>
                                                 <span v-else-if="user.intention == 3" class="bg-gray-100 text-gray-500 p-2 text-base rounded-2xl shadow-md font-bold">Procurando ideias de projeto e pessoas</span>
                                             </div>
-                                            
+
                                             <!-- User Email -->
                                             <div class="mb-4">
                                                 <p class="px-2 py-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
@@ -84,7 +84,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            
+
                                             <!-- User Birthdate -->
                                             <div class="mb-4">
                                                 <p class="px-2 py-1 mb-1 flex items-center font-semibold text-sm rounded-md text-gray-500">
@@ -95,9 +95,9 @@
 
                                             <div class="mx-2 mt-6" id="userLinks">
                                                 <div>
-                                                    <span class="text-sm inline-block text-gray-500 dark:text-gray-100">
+                                                    <span class="text-sm inline-block text-gray-500">
                                                         Links gerados:
-                                                        <span class="text-gray-700 dark:text-white font-bold">
+                                                        <span class="text-gray-700 font-bold">
                                                             {{ user.friends_links.length }}
                                                         </span>
                                                         /3

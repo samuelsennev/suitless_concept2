@@ -12,11 +12,11 @@
                     </div>
                 </div>
                 <div class="w-full rounded-r-full bg-gray-200 flex items-center">
-                    <input 
-                        class="w-10/12 border-transparent focus:border-transparent focus:ring-0 bg-gray-200" 
-                        v-model="searchForm.search_content" 
-                        type="text" name="search_partner" 
-                        id="search_partner" 
+                    <input
+                        class="w-10/12 border-transparent focus:border-transparent focus:ring-0 bg-gray-200"
+                        v-model="searchForm.search_content"
+                        type="text" name="search_partner"
+                        id="search_partner"
                         placeholder="Sua Pesquisa">
                     <button type="submit" class="w-2/12 h-full rounded-r-full  hover:cursor-pointer">
                         <svg class="stroke-gray-500 w-6 h-6 float-right mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -40,7 +40,7 @@
             <div v-if="searchUserResponse.message" class="w-full flex items-center justify-between mb-3">
                 <p class="max-w-md flex items-center font-semibold text-md text-gray-500">
                     {{ searchUserResponse.message }}
-                </p> 
+                </p>
                 <button class="p-3 rounded-2xl shadow-md bg-white font-semibold text-base text-red-500" @click="resetSearch()">Limpar pesquisa</button>
             </div>
 
@@ -54,12 +54,12 @@
                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                     <span v-if="isUserOnline(user.last_seen)" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                     <div class="flex flex-col">
-                                        <Link 
-                                        :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" 
-                                        class="font-bold text-base text-black dark:text-white ml-2 hover:underline">
+                                        <Link
+                                        :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)"
+                                        class="font-bold text-base text-black ml-2 hover:underline">
                                             {{ user.name }}
                                         </Link>
-                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                        <span class="text-sm text-gray-500 ml-2">
                                             {{ user.role }}
                                         </span>
                                     </div>
@@ -106,7 +106,7 @@
                 <p class="w-full text-center font-semibold text-md text-gray-500 mt-3 mb-1">Ideias encontradas</p>
                 <div v-if="searchResults.ideas.data.length > 0">
                     <div  v-for="idea in searchResults.ideas.data" :key="idea.id" class="mb-4">
-                        <idea 
+                        <idea
                             :ideaId="idea.id"
                             :title="idea.title"
                             :description="idea.description"
@@ -141,7 +141,7 @@
     import { Link } from '@inertiajs/inertia-vue3'
 
     export default defineComponent({
-        components: { 
+        components: {
             UserCard,
             Idea,
             SuitlessMessageCard,
@@ -203,9 +203,9 @@
                             this.searchUserResponse.message = `Resultados com: "${search_content}"`
 
                             this.lastSearch = search_content
-                            
+
                             this.searchForm.reset()
-                            
+
                             return
                         } else {
                             this.searchUserResponse.message = `Não encontramos nada com: "${this.searchForm.search_content}" :(`

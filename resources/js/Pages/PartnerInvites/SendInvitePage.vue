@@ -1,7 +1,7 @@
 <template>
     <app-layout title="Parcerias">
         <div class="max-w-lg mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
@@ -28,7 +28,7 @@
                                                 <div class="flex items-center">
                                                     <img :src="$page.props.user.profile_photo_url" :alt="$page.props.user.name" class="h-8 w-8 rounded-full inline-block object-cover flex-shrink-0">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-sm text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-sm text-black ml-2">
                                                             {{ $page.props.user.name }}
                                                         </span>
                                                     </div>
@@ -43,7 +43,7 @@
                                                 <div class="flex items-center">
                                                     <img :src="userFound.profile_photo_url" :alt="userFound.name" class="h-8 w-8 rounded-full inline-block object-cover flex-shrink-0">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-sm text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-sm text-black ml-2">
                                                             {{ userFound.name }}
                                                         </span>
                                                     </div>
@@ -64,11 +64,11 @@
                                         <jet-input-error :message="sendInviteForm.error" class="font-semibold" />
                                     </div>
                                     <div class="w-full mb-3 rounded-2xl bg-gray-100 p-2">
-                                        <span 
-                                            contenteditable="true" 
+                                        <span
+                                            contenteditable="true"
                                             class="w-full pl-1 max-w-xs outline-none text-gray-600"
-                                            name="invite_message" 
-                                            id="invite_message" 
+                                            name="invite_message"
+                                            id="invite_message"
                                             style="border: transparent"
                                             value="null">
                                             Olá, {{ userFound.name.split(" ")[0] }}! Gostaria de você no meu projeto.

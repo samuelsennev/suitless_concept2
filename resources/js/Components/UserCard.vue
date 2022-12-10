@@ -1,15 +1,15 @@
 <template>
-    <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
+    <div class="shadow-md rounded-2xl p-4 bg-white w-full mb-4">
         <!-- Card Header -->
         <div class="w-full flex items-center justify-between mb-3">
             <div class="flex items-center">
                 <img :src="userProfilePhoto" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                 <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-10 ml-8 mt-9 border-2 border-white"></span>
                 <div class="flex flex-col">
-                    <Link :href="route('get-userPage', userName.replaceAll(' ', '_') + '_' + userId)" class="font-bold text-md text-black dark:text-white ml-2">
+                    <Link :href="route('get-userPage', userName.replaceAll(' ', '_') + '_' + userId)" class="font-bold text-md text-black ml-2">
                         {{ userName }}
-                    </Link> 
-                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                    </Link>
+                    <span class="text-sm text-gray-500 ml-2">
                         {{ userBio }}
                     </span>
                 </div>
@@ -27,15 +27,15 @@
         <div class="w-full block hidden" :id="`user-${userId}-info`">
             <!-- USER INTENTION -->
             <div v-if="userIntention" class="mb-6">
-                <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2 mb-2">
-                    Procurando: 
+                <p class="break-all text-base text-gray-500 ml-2 mx-2 mb-2">
+                    Procurando:
                 </p>
                 <span v-if="userIntention == 1" class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">Ideias de projeto</span>
                 <span v-else-if="userIntention == 2" class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">Pessoas para o seu projeto</span>
                 <span v-else-if="userIntention == 3" class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">Ideias de projeto e Pessoas</span>
             </div>
             <div v-else class="mb-6">
-                <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2 mb-2">
+                <p class="break-all text-base text-gray-500 ml-2 mx-2 mb-2">
                     Procurando:
                 </p>
                 <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">(Não adicionou)</span>
@@ -45,7 +45,7 @@
 
             <!-- USER OCCUPATION AREAS -->
             <div v-if="userOccupationAreas.length > 0" class="mt-3">
-                <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2 mb-2">
+                <p class="break-all text-base text-gray-500 ml-2 mx-2 mb-2">
                     Áreas de interesse
                 </p>
                 <span v-for="interest in userOccupationAreas" :key="interest.id" class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
@@ -53,7 +53,7 @@
                 </span>
             </div>
             <div v-else class="mt-3">
-                <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2 mb-2">
+                <p class="break-all text-base text-gray-500 ml-2 mx-2 mb-2">
                     Áreas de interesse
                 </p>
                 <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
@@ -65,7 +65,7 @@
 
             <!-- USER EXPERIENCES -->
             <div v-if="userExperiences.length > 0" class="mt-3">
-                <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2 mb-2">
+                <p class="break-all text-base text-gray-500 ml-2 mx-2 mb-2">
                     Experiências
                 </p>
                 <div v-for="experience in userExperiences" :key="experience.id" class="bg-gray-100 p-2 rounded-2xl shadow-md mx-2 mb-3">
@@ -74,7 +74,7 @@
                 </div>
             </div>
             <div v-else class="mt-3">
-                <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2 mb-2">
+                <p class="break-all text-base text-gray-500 ml-2 mx-2 mb-2">
                     Experiências
                 </p>
                 <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
@@ -86,7 +86,7 @@
 
             <!-- USER GRADUATIONS -->
             <div v-if="userGraduations.length > 0" class="mt-3 pb-2">
-                <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2 mb-2">
+                <p class="break-all text-base text-gray-500 ml-2 mx-2 mb-2">
                     Formações/Certificados
                 </p>
                 <div v-for="graduation in userGraduations" :key="graduation.id" class="bg-gray-100 p-2 rounded-2xl shadow-md mx-2">
@@ -95,7 +95,7 @@
                 </div>
             </div>
             <div v-else class="mt-3 pb-2">
-                <p class="break-all text-base text-gray-500 dark:text-white ml-2 mx-2 mb-2">
+                <p class="break-all text-base text-gray-500 ml-2 mx-2 mb-2">
                     Formações/Certificados
                 </p>
                 <span class="bg-gray-100 text-gray-500 p-2 rounded-2xl shadow-md mx-2 font-bold">
@@ -144,13 +144,13 @@
                 moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
 
-                var msPerMinute = 60 * 1000 
+                var msPerMinute = 60 * 1000
                 var msPerHour = msPerMinute * 60
                 var msPerDay = msPerHour * 24
                 var msPerMonth = msPerDay * 30
                 var msPerYear = msPerDay * 365
                 var elapsed = current - previous
-                
+
                 if(elapsed < msPerMinute){
                     if(Math.round(elapsed/1000) > 1){
                         return Math.round(elapsed/1000) + ' segundos atrás'

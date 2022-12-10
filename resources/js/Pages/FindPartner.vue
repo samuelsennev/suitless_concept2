@@ -41,13 +41,13 @@
                                         <div class="mx-2 mb-4 sm:mx-3 md:mx-3 lg:mx-3">
                                             <div class="bg-white rounded-2xl shadow-md grid grid-cols-3">
                                                 <button
-                                                    @click="showUsersDiv()" 
+                                                    @click="showUsersDiv()"
                                                     class="py-3 text-center rounded-l-2xl hover:cursor-pointer hover:bg-gray-100 focus:border-b-2">
                                                     <p>Pessoas <span class="text-sm text-gray-500">({{ usersFound.total }})</span></p>
                                                 </button>
                                                 <button
                                                     @click="showExperiencesDiv()"
-                                                    class="py-3 text-center hover:cursor-pointer hover:bg-gray-100 focus:border-b-2"> 
+                                                    class="py-3 text-center hover:cursor-pointer hover:bg-gray-100 focus:border-b-2">
                                                     <p>Experiências <span class="text-sm text-gray-500">({{ experiencesFound.total }})</span></p>
                                                 </button>
                                                 <button
@@ -62,15 +62,15 @@
                                             <div v-if="usersFound.data.length > 0">
                                                 <div v-for="user in usersFound.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                                     <Link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
-                                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
+                                                        <div class="shadow-md rounded-2xl p-3 bg-white w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
                                                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                                     <div class="flex flex-col">
-                                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                        <span class="font-bold text-md text-black ml-2">
                                                                             {{ user.name }}
                                                                         </span>
-                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        <span class="text-sm text-gray-500 ml-2">
                                                                             {{ user.bio }}
                                                                         </span>
                                                                     </div>
@@ -92,11 +92,11 @@
                                             </div>
                                             <div v-else>
                                                 <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
-                                                    <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                    <div class="shadow-md rounded-2xl p-3 bg-white w-full">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">
                                                                 <div class="flex flex-col">
-                                                                    <p class="text-md text-black dark:text-white ml-2">
+                                                                    <p class="text-md text-black ml-2">
                                                                         Nenhum usuário encontrado :(
                                                                     </p>
                                                                 </div>
@@ -110,15 +110,15 @@
                                             <div v-if="experiencesFound.data.length > 0">
                                                 <div v-for="user in experiencesFound.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                                     <Link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
-                                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
+                                                        <div class="shadow-md rounded-2xl p-3 bg-white w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
                                                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                                     <div class="flex flex-col">
-                                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                        <span class="font-bold text-md text-black ml-2">
                                                                             {{ user.name }}
                                                                         </span>
-                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        <span class="text-sm text-gray-500 ml-2">
                                                                             {{ user.bio }}
                                                                         </span>
                                                                     </div>
@@ -132,7 +132,7 @@
                                                                 </div>
                                                             </div>
                                                             <div class="mt-2 p-2 bg-gray-100 rounded-2xl shadow-md items-center justify-between space-x-12">
-                                                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                <span class="text-sm text-gray-500 ml-2">
                                                                     Esse usuário tem experiência em: <strong>{{ user.experience }}</strong>
                                                                 </span>
                                                             </div>
@@ -145,11 +145,11 @@
                                             </div>
                                             <div v-else>
                                                 <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
-                                                    <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                    <div class="shadow-md rounded-2xl p-3 bg-white w-full">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">
                                                                 <div class="flex flex-col">
-                                                                    <span class="text-md text-black dark:text-white ml-2">
+                                                                    <span class="text-md text-black ml-2">
                                                                         Nenhuma experiência encontrada :(
                                                                     </span>
                                                                 </div>
@@ -163,15 +163,15 @@
                                             <div v-if="occupation_areasFound.data.length > 0">
                                                 <div v-for="user in occupation_areasFound.data" :key="user.id" class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3 mb-4">
                                                     <Link :href="route('get-userPage', user.name.replaceAll(' ', '_'))" target="_blank">
-                                                        <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
+                                                        <div class="shadow-md rounded-2xl p-3 bg-white w-full hover:cursor-pointer hover:bg-gray-200">
                                                             <div class="flex items-center justify-between">
                                                                 <div class="flex items-center">
                                                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                                     <div class="flex flex-col">
-                                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                        <span class="font-bold text-md text-black ml-2">
                                                                             {{ user.name }}
                                                                         </span>
-                                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                        <span class="text-sm text-gray-500 ml-2">
                                                                             {{ user.bio }}
                                                                         </span>
                                                                     </div>
@@ -185,7 +185,7 @@
                                                                 </div>
                                                             </div>
                                                             <div class="mt-2 p-2 bg-gray-100 rounded-2xl shadow-md items-center justify-between space-x-12">
-                                                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                <span class="text-sm text-gray-500 ml-2">
                                                                     Esse usuário tem interesse em: <strong>{{ user.area }}</strong>
                                                                 </span>
                                                             </div>
@@ -198,11 +198,11 @@
                                             </div>
                                             <div v-else>
                                                 <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
-                                                    <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                                    <div class="shadow-md rounded-2xl p-3 bg-white w-full">
                                                         <div class="flex items-center justify-between">
                                                             <div class="flex items-center">
                                                                 <div class="flex flex-col">
-                                                                    <span class="text-md text-black dark:text-white ml-2">
+                                                                    <span class="text-md text-black ml-2">
                                                                         Nenhum interesse encontrado :(
                                                                     </span>
                                                                 </div>
@@ -215,12 +215,12 @@
                                     </div>
                                     <div v-else>
                                         <div class="mx-2 my-2 sm:mx-3 md:mx-3 lg:mx-3">
-                                            <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full">
+                                            <div class="shadow-md rounded-2xl p-3 bg-white w-full">
                                                 <div class="flex items-center justify-between">
                                                     <div class="flex items-center">
                                                         <div class="flex flex-col">
                                                             <div class="ml-2">
-                                                                <p class="text-md text-black dark:text-white">
+                                                                <p class="text-md text-black">
                                                                     Pesquise por qualquer coisa!
                                                                 </p>
                                                                 <hr class="my-2">
@@ -263,7 +263,7 @@
             users: Object,
             experiences: Object,
             occupation_areas: Object
-        }, 
+        },
 
         data() {
             return {
@@ -364,7 +364,7 @@
 
             if(this.occupation_areas != null){
                 this.occupation_areasFound = this.occupation_areas
-            }   
+            }
         }
     })
 </script>

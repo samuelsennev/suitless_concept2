@@ -1,7 +1,7 @@
 <template>
     <app-layout title="Conversas">
         <div class="max-w-lg mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:space-y-4">
                         <div class="mx-2 mt-20 md:pt-0 md:pr-0 md:pt-0 md:pl-0">
@@ -49,14 +49,14 @@
                                                             <div class="flex items-center">
                                                                 <img :src="room.profile_photo_url" class="h-12 w-12 rounded-xl mx-auto inline-block object-cover flex-shrink-0">
                                                                 <div class="flex flex-col">
-                                                                    <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                    <span class="font-bold text-md text-black ml-2">
                                                                         {{ room.title }}
                                                                     </span>
                                                                     <span v-if="room.last_message" :class="room.notification_counter ? 'font-bold text-indigo-500' : 'text-gray-500'" class="text-sm ml-2">
-                                                                        {{ 
-                                                                            room.last_message.type == 1 || 
-                                                                            room.last_message.type == 2 || 
-                                                                            room.last_message.type == 3 || 
+                                                                        {{
+                                                                            room.last_message.type == 1 ||
+                                                                            room.last_message.type == 2 ||
+                                                                            room.last_message.type == 3 ||
                                                                             room.last_message.type == 4 ? null : room.last_message.user_from_data.name + ': '
                                                                         }}
                                                                         {{ room.last_message.content }}
@@ -174,11 +174,11 @@
                 if(a.last_message && b.last_message){
                     let date1 = new Date(a.last_message.created_at)
                     let date2 = new Date(b.last_message.created_at)
-                    
+
                     return date2.getTime() - date1.getTime()
                 }
 
-                return b.created_at - a.created_at 
+                return b.created_at - a.created_at
             });
         }
     })

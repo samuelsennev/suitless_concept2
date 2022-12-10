@@ -4,8 +4,8 @@
         <div class="rounded-2xl shadow-md p-4 bg-white w-full" id="openFormCard">
             <div class="flex items-center justify-between">
                 <p class="font-semibold text-gray-500">Teve uma ideia?</p>
-                <button @click="showStoreIdeaForm()" class="shadow-md inline-flex items-center px-4 py-2 bg-suitless-orange 
-                border border-transparent rounded-xl font-semibold text-xs 
+                <button @click="showStoreIdeaForm()" class="shadow-md inline-flex items-center px-4 py-2 bg-suitless-orange
+                border border-transparent rounded-xl font-semibold text-xs
                 text-white uppercase tracking-widest focus:bg-gray-100 focus:text-gray-600">
                     Tive
                 </button>
@@ -48,10 +48,10 @@
                         <img :src="$page.props.user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                         <span class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                         <div class="flex flex-col">
-                            <Link class="font-bold text-md text-black dark:text-white ml-2">
+                            <Link class="font-bold text-md text-black ml-2">
                                 {{ $page.props.user.name }}
                             </Link>
-                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                            <span class="text-sm text-gray-500 ml-2">
                                 Nova Ideia
                             </span>
                         </div>
@@ -66,7 +66,7 @@
                         <div class="flex items-center space-x-12">
                             <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-4">
                                 <div class="w-full mt-1 flex items-center">
-                                    <input type="text" class="w-11/12 font-semibold text-lg p-0 bg-transparent border-transparent 
+                                    <input type="text" class="w-11/12 font-semibold text-lg p-0 bg-transparent border-transparent
                                     focus:border-transparent focus:ring-0"
                                     placeholder="Dê um nome para a sua Ideia" v-model="newIdeaForm.title">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-500 text-base ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -171,7 +171,7 @@
                             this.$emit('new-idea-added')
                             return this.closeStoreIdeaForm()
                         }
-                        
+
                         return this.newIdeaForm.errors = this.errorFormat(response.data.errors)
                     })
                 } else {
@@ -182,7 +182,7 @@
 
             closeErrorAlert(){
                 document.getElementById('store_idea_error_alert').classList.value += ' transform -translate-y-full transition duration-300'
-                
+
                 setTimeout(() => {
                     document.getElementById('store_idea_error_alert').classList.value = 'hidden my-3 rounded-2xl shadow-lg container flex items-center bg-red-500 text-white text-sm font-bold p-2 relative'
                     this.newIdeaForm.errors = {}

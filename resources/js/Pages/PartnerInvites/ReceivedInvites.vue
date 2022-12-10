@@ -1,7 +1,7 @@
 <template>
     <app-layout title="Convites Recebidos">
         <div class="max-w-lg mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 mt-20 pt-2 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
@@ -14,15 +14,15 @@
                                         </p>
                                         <div v-for="user_from in loaded_received_invites.data" :key="user_from.id" class="mx-2 mb-4">
                                             <Link :href="route('get-userPage', user_from.name.replaceAll(' ', '_') + '_' + user_from.id)" target="_blank" class="w-full">
-                                                <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700 w-full hover:cursor-pointer hover:bg-gray-200">
+                                                <div class="shadow-md rounded-2xl p-3 bg-white w-full hover:cursor-pointer hover:bg-gray-200">
                                                     <div class="flex items-center justify-between">
                                                         <div class="flex items-center">
                                                             <img :src="user_from.profile_photo_url" :alt="user_from.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                             <div class="flex flex-col">
-                                                                <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                <span class="font-bold text-md text-black ml-2">
                                                                     {{ user_from.name }}
                                                                 </span>
-                                                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                <span class="text-sm text-gray-500 ml-2">
                                                                     {{ user_from.bio }}
                                                                 </span>
                                                             </div>
@@ -107,13 +107,13 @@
                 moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
 
-                var msPerMinute = 60 * 1000 
+                var msPerMinute = 60 * 1000
                 var msPerHour = msPerMinute * 60
                 var msPerDay = msPerHour * 24
                 var msPerMonth = msPerDay * 30
                 var msPerYear = msPerDay * 365
                 var elapsed = current - previous
-                
+
                 if(elapsed < msPerMinute){
                     if(Math.round(elapsed/1000) > 1){
                         return Math.round(elapsed/1000) + ' segundos atrás'

@@ -1,7 +1,7 @@
 <template>
     <app-layout title="Admin">
-        <div class="max-w-7xl mx-auto"> 
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+        <div class="max-w-7xl mx-auto">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 pt-3 mt-20 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
@@ -26,21 +26,21 @@
                                 <div class="grid grid-cols-1 mb-3">
                                     <!-- USERS CARD -->
                                     <div v-for="user in usersLoaded.data" :key="user.id" class="my-2 mx-2 sm:mx-3 md:mx-3 lg:mx-3">
-                                        <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                        <div class="shadow-md rounded-2xl p-4 bg-white w-full">
                                             <div class="flex items-center justify-between mb-6">
                                                 <div class="flex items-center">
                                                     <img :src="user.profile_photo_url" :alt="user.name" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-md text-black ml-2">
                                                             {{ user.name }}
                                                         </span>
-                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span class="text-sm text-gray-500 ml-2">
                                                             {{ user.bio }}
                                                         </span>
                                                     </div>
                                                 </div>
                                             </div>
-                                            
+
                                             <div class="mb-4">
                                                 <p class="px-2 flex items-center font-semibold text-sm rounded-md text-gray-500">
                                                     Experiência: {{ user.feedback_experience }}
@@ -66,7 +66,7 @@
                                                     Recomendação (1 - Nunca / 5 - Muito): {{ user.feedback_recomendation }}
                                                 </p>
                                             </div>
-                                            <span class=" text-sm text-gray-500 dark:text-white ml-2">
+                                            <span class=" text-sm text-gray-500 ml-2">
                                                 {{ formatDate(user.feedback_date) }}
                                             </span>
                                         </div>

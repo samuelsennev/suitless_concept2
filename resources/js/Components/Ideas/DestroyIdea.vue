@@ -3,7 +3,7 @@
     <idea-alert :idea_id="idea.id" :alert="destroy_alert"></idea-alert>
 
     <!-- Destroy Idea Card -->
-    <div :id="`destroy_idea_${idea.id}_card`" class="hidden shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4">
+    <div :id="`destroy_idea_${idea.id}_card`" class="hidden shadow-md rounded-2xl p-4 bg-white w-full mb-4">
         <div class="flex justify-between">
             <p class="text-gray-500 text-lg font-semibold">Apagar ideia</p>
             <button @click="closeDestroyIdeaCard()" class="bg-gray-200 rounded-full p-1 text-gray-500">
@@ -21,19 +21,19 @@
                     <img :src="idea.author.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                     <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                     <div class="flex flex-col">
-                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                        <span class="font-bold text-md text-black ml-2">
                             {{ idea.author.name }}
                         </span>
-                        <span v-if="idea.created_at == idea.updated_at" :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-3">
+                        <span v-if="idea.created_at == idea.updated_at" :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 ml-3">
                             {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }}
                         </span>
-                        <span v-else :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                        <span v-else :id="`idea_${idea.id}_date`" class="text-sm text-gray-500 ml-2">
                             {{ formatDate(new Date().getTime(), new Date(idea.created_at).getTime()) }} (Editado)
                         </span>
                     </div>
                 </div>
             </div>
-            
+
             <!-- Idea body -->
             <div class="flex items-center justify-between space-x-12">
                 <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-2">
@@ -55,7 +55,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="flex items-center justify-end mt-4">
             <jet-button @click="destroyIdea()" class="ml-4 shadow-md" onclick="disabled">
                 Apagar
@@ -106,13 +106,13 @@
                 moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
 
-                var msPerMinute = 60 * 1000 
+                var msPerMinute = 60 * 1000
                 var msPerHour = msPerMinute * 60
                 var msPerDay = msPerHour * 24
                 var msPerMonth = msPerDay * 30
                 var msPerYear = msPerDay * 365
                 var elapsed = current - previous
-                
+
                 if(elapsed < msPerMinute){
                     if(Math.round(elapsed/1000) > 1){
                         return Math.round(elapsed/1000) + ' segundos atrás'
@@ -187,13 +187,13 @@
                         this.closeDestroyIdeaCard(idea.id)
                     }
                 })
-            }, 
+            },
 
             closeDestroyIdeaCard() {
                 var idea_card = document.getElementById(`idea_${this.idea.id}_card`)
                 var destroy_idea_card = document.getElementById(`destroy_idea_${this.idea.id}_card`)
                 destroy_idea_card.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
-                
+
                 setTimeout(() => {
                     destroy_idea_card.classList.add('hidden')
                     destroy_idea_card.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')

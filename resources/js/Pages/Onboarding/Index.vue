@@ -62,16 +62,16 @@
                                             <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                             <span class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                             <div class="flex flex-col">
-                                                <p class="font-bold text-base text-black dark:text-white ml-2">
+                                                <p class="font-bold text-base text-black ml-2">
                                                     Fulano
                                                 </p>
-                                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                <span class="text-sm text-gray-500 ml-2">
                                                     Agora há pouco
                                                 </span>
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                     <!-- Idea body -->
                                     <div class="flex items-center justify-between space-x-12">
                                         <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-2">
@@ -89,15 +89,15 @@
                                             <p class="text-sm ml-2" style="word-wrap: break-word;">Um app pra facilitar a vida do universitário, com um marketplace de compra e venda de ingressos, entre outros...</p>
                                         </div>
                                     </div>
-                            
+
                                     <div class="w-full mt-2 flex inline-flex">
                                         <div class="flex inline-flex items-center mx-2">
                                             <span class="flex items-center text-sm text-gray-600">Pessoas interessadas: 5</span>
                                         </div>
                                     </div>
-                        
+
                                     <div class="mt-4 border-b border-gray-200"></div>
-                
+
                                     <div class="mt-3 grid grid-cols-2 items-center">
                                         <div class="mx-1">
                                             <button class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl bg-green-400 shadow-md hover:shadow-none hover:bg-green-500 transition duration-300">
@@ -126,16 +126,16 @@
                                             <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                             <span class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                             <div class="flex flex-col">
-                                                <p class="font-bold text-base text-black dark:text-white ml-2">
+                                                <p class="font-bold text-base text-black ml-2">
                                                     Beltrano
                                                 </p>
-                                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                <span class="text-sm text-gray-500 ml-2">
                                                     Há 30 minutos
                                                 </span>
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                     <!-- Idea body -->
                                     <div class="flex items-center justify-between space-x-12">
                                         <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-2">
@@ -150,15 +150,15 @@
                                             </p>
                                         </div>
                                     </div>
-                            
+
                                     <div class="w-full mt-2 flex inline-flex">
                                         <div class="flex inline-flex items-center mx-2">
                                             <span class="flex items-center text-sm text-gray-600">Pessoas interessadas: 32</span>
                                         </div>
                                     </div>
-                        
+
                                     <div class="mt-4 border-b border-gray-200"></div>
-                
+
                                     <div class="mt-3 grid grid-cols-2 items-center">
                                         <div class="mx-1">
                                             <button class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl bg-green-400 shadow-md hover:shadow-none hover:bg-green-500 transition duration-300">
@@ -187,16 +187,16 @@
                                             <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                             <span class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                             <div class="flex flex-col">
-                                                <p class="font-bold text-base text-black dark:text-white ml-2">
+                                                <p class="font-bold text-base text-black ml-2">
                                                     Ciclano
                                                 </p>
-                                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                <span class="text-sm text-gray-500 ml-2">
                                                     Há 2 dias
                                                 </span>
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                     <!-- Idea body -->
                                     <div class="flex items-center justify-between space-x-12">
                                         <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-2">
@@ -213,15 +213,15 @@
                                             </p>
                                         </div>
                                     </div>
-                            
+
                                     <div class="w-full mt-2 flex inline-flex">
                                         <div class="flex inline-flex items-center mx-2">
                                             <span class="flex items-center text-sm text-gray-600">Pessoas interessadas: 12</span>
                                         </div>
                                     </div>
-                        
+
                                     <div class="mt-4 border-b border-gray-200"></div>
-                
+
                                     <div class="mt-3 grid grid-cols-2 items-center">
                                         <div class="mx-1">
                                             <button class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl bg-green-400 shadow-md hover:shadow-none hover:bg-green-500 transition duration-300">
@@ -250,16 +250,16 @@
                                             <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                             <span class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                             <div class="flex flex-col">
-                                                <p class="font-bold text-base text-black dark:text-white ml-2">
+                                                <p class="font-bold text-base text-black ml-2">
                                                     Deltrano
                                                 </p>
-                                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                <span class="text-sm text-gray-500 ml-2">
                                                     Há 2 dias
                                                 </span>
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                     <!-- Idea body -->
                                     <div class="flex items-center justify-between space-x-12">
                                         <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-2">
@@ -276,15 +276,15 @@
                                             </p>
                                         </div>
                                     </div>
-                            
+
                                     <div class="w-full mt-2 flex inline-flex">
                                         <div class="flex inline-flex items-center mx-2">
                                             <span class="flex items-center text-sm text-gray-600">Pessoas interessadas: 9</span>
                                         </div>
                                     </div>
-                        
+
                                     <div class="mt-4 border-b border-gray-200"></div>
-                
+
                                     <div class="mt-3 grid grid-cols-2 items-center">
                                         <div class="mx-1">
                                             <button class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl bg-green-400 shadow-md hover:shadow-none hover:bg-green-500 transition duration-300">
@@ -313,16 +313,16 @@
                                             <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                             <span class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                             <div class="flex flex-col">
-                                                <p class="font-bold text-base text-black dark:text-white ml-2">
+                                                <p class="font-bold text-base text-black ml-2">
                                                     Geltrano
                                                 </p>
-                                                <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                <span class="text-sm text-gray-500 ml-2">
                                                     Há 3 dias
                                                 </span>
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                     <!-- Idea body -->
                                     <div class="flex items-center justify-between space-x-12">
                                         <div class="w-full bg-gray-100 p-2 rounded-2xl shadow-md mb-2 px-2">
@@ -339,15 +339,15 @@
                                             </p>
                                         </div>
                                     </div>
-                            
+
                                     <div class="w-full mt-2 flex inline-flex">
                                         <div class="flex inline-flex items-center mx-2">
                                             <span class="flex items-center text-sm text-gray-600">Pessoas interessadas: 2</span>
                                         </div>
                                     </div>
-                        
+
                                     <div class="mt-4 border-b border-gray-200"></div>
-                
+
                                     <div class="mt-3 grid grid-cols-2 items-center">
                                         <div class="mx-1">
                                             <button class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl bg-green-400 shadow-md hover:shadow-none hover:bg-green-500 transition duration-300">
@@ -424,18 +424,18 @@
                                     <option value="2">Pessoas para o meu projeto</option>
                                     <option value="3">Os dois</option>
                                 </select>
-    
+
                                 <div class="mt-2">
                                     <jet-input-error class="text-red-400 font-semibold text-sm" :message="errorFormat(storeIntentionForm.user_intention.error)" />
                                 </div>
-    
+
                                 <p class="my-2">Como ficou sabendo da gente?</p>
                                 <input class="w-full border-transparent focus:border-transparent focus:ring-0 rounded-2xl bg-gray-200" type="text" name="found_us_from" id="found_us_from" v-model="storeIntentionForm.found_us_from" placeholder="Sua resposta" required>
-                                
+
                                 <div class="mt-2">
                                     <jet-input-error class="text-red-400 font-semibold text-sm" :message="errorFormat(storeIntentionForm.found_us_from.error)" />
                                 </div>
-    
+
                                 <div class="flex items-center justify-end mt-4">
                                     <jet-button @click="submitForm()" class="shadow-md" :class="{ 'opacity-25': storeIntentionForm.processing }" :disabled="storeIntentionForm.processing">
                                         Enviar
@@ -538,7 +538,7 @@
             ScrollMagicPluginGsap(ScrollMagic, TweenMax);
             ScrollMagicPluginIndicator(ScrollMagic);
             const controller = new ScrollMagic.Controller();
-            
+
             //INTRO
             let scene = new ScrollMagic.Scene({
                 duration: 500,
@@ -547,7 +547,7 @@
             })
             .setPin(intro)
             .addTo(controller);
-            
+
             //INTRO - Text Animation
             const textAnim = TweenMax.fromTo(introText, {opacity: 1}, {opacity: 0, overwrite: false}).duration(3);
             let scene2 = new ScrollMagic.Scene({
@@ -557,7 +557,7 @@
             })
             .setTween(textAnim)
             .addTo(controller);
-            
+
             //WALKTHROUGH
             let scene3 = new ScrollMagic.Scene({
                 duration: 4000,
@@ -566,7 +566,7 @@
             })
             .setPin(walkthrough)
             .addTo(controller);
-            
+
             //WALKTHROUGH - Background Animation
             const walkthroughBackground = TweenMax.to(walkthroughRoot, {backgroundColor: '#FF7247', overwrite: false}).duration(0.5);
             let scene4 = new ScrollMagic.Scene({
@@ -576,7 +576,7 @@
             })
             .setTween(walkthroughBackground)
             .addTo(controller);
-            
+
             //WALKTHROUGH - Text Animation
             const textAnim2 = TweenMax.fromTo(walkthroughText, {color: '#000'}, {color: '#fff', overwrite: false}).duration(3);
             let scene5 = new ScrollMagic.Scene({

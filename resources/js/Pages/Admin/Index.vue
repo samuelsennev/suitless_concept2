@@ -1,7 +1,7 @@
 <template>
     <app-layout title="Admin">
         <div class="max-w-lg mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="mx-2 pb-3 pt-3 mt-20 px-2 md:pt-0 md:pr-0 md:pl-0">
@@ -16,10 +16,10 @@
                                     <div class="w-full">
                                         <!-- ADD ADMIN -->
                                         <div class="mb-4" id="admin">
-                                            <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                            <div class="shadow-md rounded-2xl p-4 bg-white w-full">
                                                 <div class="mb-2">
                                                     <div class="flex flex-col">
-                                                        <div class="font-bold text-md text-black dark:text-white mt-3 ml-2">
+                                                        <div class="font-bold text-md text-black mt-3 ml-2">
                                                             Administradores:
                                                         </div>
                                                         <div v-for="admin in admins" :key="admin.id" class="my-2 mx-2 sm:mx-3 md:mx-3 lg:mx-3">
@@ -28,17 +28,17 @@
                                                                     <div class="flex items-center">
                                                                         <img :alt="admin.name" :src="admin.profile_photo_url" class="mx-auto object-cover rounded-full h-10 w-10 "/>
                                                                         <div class="flex flex-col">
-                                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                            <span class="font-bold text-md text-black ml-2">
                                                                                 {{ admin.name }}
                                                                             </span>
-                                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                                            <span class="text-sm text-gray-500 ml-2">
                                                                                 {{ admin.bio }}
                                                                             </span>
                                                                         </div>
                                                                     </div>
                                                                     <div v-if="admin.id != $page.props.user.id">
                                                                         <div class="flex flex-col">
-                                                                            <form v-on:submit.prevent="removeAdmin(admin.id)" 
+                                                                            <form v-on:submit.prevent="removeAdmin(admin.id)"
                                                                                 class="text-center p-1">
                                                                                 <div class="mx-auto">
                                                                                     <button type="submit" class="text-center p-1 bg-red-500 rounded-lg text-white hover:cursor-pointer hover:bg-red-600">Remover</button>
@@ -52,10 +52,10 @@
                                                     </div>
                                                 </div>
                                                 <div class="flex flex-col mb-2">
-                                                    <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                    <span class="font-bold text-md text-black ml-2">
                                                         Adicionar administrador
                                                     </span>
-                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                    <span class="text-sm text-gray-500 ml-2">
                                                         Esse novo administrador conseguirá ver todas essas informações abaixo
                                                     </span>
                                                 </div>
@@ -96,15 +96,15 @@
                                         </div>
 
                                         <div class="mb-4" id="usersWithAccessCard">
-                                            <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                            <div class="shadow-md rounded-2xl p-4 bg-white w-full">
                                                 <div class="flex items-center justify-between mb-6">
                                                     <div class="flex items-center">
                                                         <img src="../../../../public/images/suitless_graphs_icon.jpeg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block">
                                                         <div class="flex flex-col">
-                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                            <span class="font-bold text-md text-black ml-2">
                                                                 Dashboard
                                                             </span>
-                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span class="text-sm text-gray-500 ml-2">
                                                                 Painel da Suitless
                                                             </span>
                                                         </div>
@@ -114,27 +114,27 @@
                                                 <Link :href="route('admin.dashboard')" class="w-full p-3 shadow-md rounded-2xl bg-gray-100 inline-block">
                                                     <p class="w-full text-center font-semibold text-base">Ver Painel</p>
                                                 </Link>
-                                                
+
                                             </div>
                                         </div>
 
                                         <!-- USERS WITH LOGIN ACCESS CARD -->
                                         <div class="mb-4" id="usersWithAccessCard">
-                                            <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                            <div class="shadow-md rounded-2xl p-4 bg-white w-full">
                                                 <div class="flex items-center justify-between mb-6">
                                                     <div class="flex items-center">
                                                         <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block">
                                                         <div class="flex flex-col">
-                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                            <span class="font-bold text-md text-black ml-2">
                                                                 Usuários
                                                             </span>
-                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span class="text-sm text-gray-500 ml-2">
                                                                 Com acesso ao site
                                                             </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
+
                                                 <div class="flex items-center justify-between mb-4 space-x-12">
                                                     <span class="px-2 py-1 flex items-center font-semibold text-xs rounded-md text-gray-500 bg-gray-200">
                                                         MÍNIMO
@@ -146,9 +146,9 @@
                                                 <div v-if="usersAllowedToLogin.length > 0">
                                                     <div class="block m-auto">
                                                         <div>
-                                                            <span class="text-sm inline-block text-gray-500 dark:text-gray-100">
+                                                            <span class="text-sm inline-block text-gray-500">
                                                                 Total:
-                                                                <span class="text-gray-700 dark:text-white font-bold">
+                                                                <span class="text-gray-700 font-bold">
                                                                     {{ usersAllowedCounter }}
                                                                 </span>
                                                                 /50
@@ -172,9 +172,9 @@
                                                 <div v-else>
                                                     <div class="block m-auto">
                                                         <div>
-                                                            <span class="text-sm inline-block text-gray-500 dark:text-gray-100">
+                                                            <span class="text-sm inline-block text-gray-500">
                                                                 Total:
-                                                                <span class="text-gray-700 dark:text-white font-bold">
+                                                                <span class="text-gray-700 font-bold">
                                                                     0
                                                                 </span>
                                                                 /50
@@ -193,15 +193,15 @@
 
                                         <!-- USERS ON REGISTER QUEUE CARD -->
                                         <div class="mb-4" id="usersWithoutAccessCard">
-                                            <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                            <div class="shadow-md rounded-2xl p-4 bg-white w-full">
                                                 <div class="flex items-center justify-between mb-6">
                                                     <div class="flex items-center">
                                                         <img src="../../../../public/images/default_no_gender.jpg" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block">
                                                         <div class="flex flex-col">
-                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                            <span class="font-bold text-md text-black ml-2">
                                                                 Usuários
                                                             </span>
-                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span class="text-sm text-gray-500 ml-2">
                                                                 Na fila de espera
                                                             </span>
                                                         </div>
@@ -218,9 +218,9 @@
                                                     </div>
                                                     <div class="block m-auto">
                                                         <div>
-                                                            <span class="text-sm inline-block text-gray-500 dark:text-gray-100">
+                                                            <span class="text-sm inline-block text-gray-500">
                                                                 Total:
-                                                                <span class="text-gray-700 dark:text-white font-bold">
+                                                                <span class="text-gray-700 font-bold">
                                                                     {{ usersOnQueueCounter }}
                                                                 </span>
                                                                 /50
@@ -252,9 +252,9 @@
                                                     </div>
                                                     <div class="block m-auto">
                                                         <div>
-                                                            <span class="text-sm inline-block text-gray-500 dark:text-gray-100">
+                                                            <span class="text-sm inline-block text-gray-500">
                                                                 Total:
-                                                                <span class="text-gray-700 dark:text-white font-bold">
+                                                                <span class="text-gray-700 font-bold">
                                                                     0
                                                                 </span>
                                                                 /50
@@ -274,22 +274,22 @@
                                     <div class="w-full">
                                         <!-- GENERAL SEARCHES CARD -->
                                         <div class="mb-4" id="generalizedSearchCard">
-                                            <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
+                                            <div class="shadow-md rounded-2xl p-4 bg-white w-full">
                                                 <div v-if="user_generalized_searches.length > 0">
-                                                    <p class="font-bold text-md p-4 text-black dark:text-white">
+                                                    <p class="font-bold text-md p-4 text-black">
                                                         Pesquisas feitas
-                                                        <span class="text-sm text-gray-500 dark:text-gray-300 dark:text-white ml-2">
+                                                        <span class="text-sm text-gray-500 ml-2">
                                                             ({{ generalized_searches_counter }})
                                                         </span>
                                                     </p>
                                                     <ul>
-                                                        <li 
-                                                            v-for="generalized_search in user_generalized_searches" :key="generalized_search.id" 
-                                                            class="text-gray-600 dark:text-gray-200 justify-between py-3 border-b-2 border-gray-100 dark:border-gray-800">
+                                                        <li
+                                                            v-for="generalized_search in user_generalized_searches" :key="generalized_search.id"
+                                                            class="text-gray-600 justify-between py-3 border-b-2 border-gray-100">
                                                             <div class="w-full">
-                                                                <img 
-                                                                    :src="generalized_search.profile_photo_url" 
-                                                                    :alt="generalized_search.user_name" 
+                                                                <img
+                                                                    :src="generalized_search.profile_photo_url"
+                                                                    :alt="generalized_search.user_name"
                                                                     class="mx-auto h-10 w-10 rounded-full object-cover ring-2 ring-white">
                                                             </div>
                                                             <div class="w-full text-base">
@@ -301,7 +301,7 @@
                                                                 </p>
                                                             </div>
                                                             <div class="w-full mt-2 text-base">
-                                                                <p class="mx-auto text-center text-gray-400 dark:text-gray-300 text-sm">{{ formatDate(generalized_search.created_at) }}</p>
+                                                                <p class="mx-auto text-center text-gray-400 text-sm">{{ formatDate(generalized_search.created_at) }}</p>
                                                             </div>
                                                         </li>
                                                     </ul>
@@ -310,9 +310,9 @@
                                                     </Link>
                                                 </div>
                                                 <div v-else>
-                                                    <p class="font-bold text-md p-4 text-black dark:text-white">
+                                                    <p class="font-bold text-md p-4 text-black">
                                                         Pesquisas feitas
-                                                        <span class="text-sm text-gray-500 dark:text-gray-300 dark:text-white ml-2">
+                                                        <span class="text-sm text-gray-500 ml-2">
                                                             (00)
                                                         </span>
                                                     </p>
@@ -327,15 +327,15 @@
 
                                         <!-- FEEDBACKS CARD -->
                                         <div class="mb-4" id="feedbackCard">
-                                            <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
-                                                <p class="font-bold text-md text-black dark:text-white">
+                                            <div class="shadow-md rounded-2xl p-4 bg-white w-full">
+                                                <p class="font-bold text-md text-black">
                                                     Feedbacks
                                                 </p>
                                                 <div v-if="feedbacks.length > 0">
                                                     <ul>
-                                                        <li 
-                                                            v-for="feedback in feedbacks" :key="feedback.id" 
-                                                            class="text-gray-600 dark:text-gray-200 justify-between py-3 border-b-2 border-gray-100 dark:border-gray-800">
+                                                        <li
+                                                            v-for="feedback in feedbacks" :key="feedback.id"
+                                                            class="text-gray-600 justify-between py-3 border-b-2 border-gray-100">
                                                             <div class="text-sm">
                                                                 <div class="w-full">
                                                                     <Link  href="#" class="block relative">
@@ -347,13 +347,13 @@
                                                                 </div>
                                                                 <div class="w-full p-2 text-base">
                                                                     <p class="mx-auto text-center" style="word-wrap: break-word;">
-                                                                        {{ feedback.experience }} <br> 
+                                                                        {{ feedback.experience }} <br>
                                                                         {{ feedback.about_finder }} <br>
                                                                         ...
                                                                     </p>
                                                                 </div>
                                                                 <div class="w-full mt-2 text-base">
-                                                                    <p class="mx-auto text-center text-gray-400 dark:text-gray-300 text-sm">{{ formatDate(feedback.created_at) }}</p>
+                                                                    <p class="mx-auto text-center text-gray-400 text-sm">{{ formatDate(feedback.created_at) }}</p>
                                                                 </div>
 
                                                                 <div class="w-full">
@@ -421,15 +421,15 @@
 
                                         <!-- SUGGESTIONS CARD -->
                                         <div class="mb-4" id="suggestionCard">
-                                            <div class="shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full">
-                                                <p class="font-bold text-md text-black dark:text-white">
+                                            <div class="shadow-md rounded-2xl p-4 bg-white w-full">
+                                                <p class="font-bold text-md text-black">
                                                     Sugestões
                                                 </p>
                                                 <div v-if="suggestions.length > 0">
                                                     <ul>
-                                                        <li 
-                                                            v-for="suggestion in suggestions" :key="suggestion.id" 
-                                                            class="text-gray-600 dark:text-gray-200 justify-between py-3 border-b-2 border-gray-100 dark:border-gray-800">
+                                                        <li
+                                                            v-for="suggestion in suggestions" :key="suggestion.id"
+                                                            class="text-gray-600 justify-between py-3 border-b-2 border-gray-100">
                                                             <div class="text-sm">
                                                                 <div class="w-full">
                                                                     <Link  href="#" class="block relative">
@@ -445,7 +445,7 @@
                                                                     </p>
                                                                 </div>
                                                                 <div class="w-full mt-2 text-base">
-                                                                    <p class="mx-auto text-center text-gray-400 dark:text-gray-300 text-sm">{{ formatDate(suggestion.created_at) }}</p>
+                                                                    <p class="mx-auto text-center text-gray-400 text-sm">{{ formatDate(suggestion.created_at) }}</p>
                                                                 </div>
                                                             </div>
                                                         </li>

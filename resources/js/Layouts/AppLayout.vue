@@ -11,7 +11,7 @@
                 <div class="mx-3">
                     <div class="max-w-lg mx-auto relative">
                         <div @click="gotToNotificationDestination()"
-                        class="w-full my-2 rounded-2xl shadow-sm absolute z-20 bg-gray-100 hover:cursor-pointer border border-gray-200 p-3" 
+                        class="w-full my-2 rounded-2xl shadow-sm absolute z-20 bg-gray-100 hover:cursor-pointer border border-gray-200 p-3"
                         style="top: -100px;"
                         id="notification_banner">
                             <div class="flex items-center justify-between">
@@ -24,7 +24,7 @@
                                         <div class="w-full ml-1">
                                             <p class="hidden text-gray-500 text-sm mx-1" id="notification_content_assigned"></p>
                                         </div>
-                                        <span class="text-xs md:text-sm text-indigo-600 dark:text-white ml-2 font-bold" id="notification_sent_at"></span>
+                                        <span class="text-xs md:text-sm text-indigo-600 ml-2 font-bold" id="notification_sent_at"></span>
                                     </div>
                                 </div>
                             </div>
@@ -110,8 +110,8 @@
                                             </svg>
                                         </div>
                                     </jet-nav-link>
-                                    <div v-if="user.partnership_notifications > 0" class="fixed z-10 ml-7 shadow-lg w-5 h-5 bg-red-500 rounded-full"> 
-                                        <p class="w-full text-center text-white text-sm font-semibold">{{ user.partnership_notifications }}</p> 
+                                    <div v-if="user.partnership_notifications > 0" class="fixed z-10 ml-7 shadow-lg w-5 h-5 bg-red-500 rounded-full">
+                                        <p class="w-full text-center text-white text-sm font-semibold">{{ user.partnership_notifications }}</p>
                                     </div>
                                 </div>
                                 <div class="mx-2 flex inline-flex shadow-md rounded-full">
@@ -122,8 +122,8 @@
                                             </svg>
                                         </div>
                                     </jet-nav-link>
-                                    <div v-if="user.chat_notifications > 0" class="fixed z-10 ml-7 shadow-xl w-5 h-5 bg-red-500 rounded-full"> 
-                                        <p class="w-full text-center text-white text-sm font-semibold">{{ user.chat_notifications }}</p> 
+                                    <div v-if="user.chat_notifications > 0" class="fixed z-10 ml-7 shadow-xl w-5 h-5 bg-red-500 rounded-full">
+                                        <p class="w-full text-center text-white text-sm font-semibold">{{ user.chat_notifications }}</p>
                                     </div>
                                 </div>
                                 <div class="mx-2 flex inline-flex shadow-md rounded-full">
@@ -134,8 +134,8 @@
                                             </svg>
                                         </div>
                                     </jet-nav-link>
-                                    <div v-if="user.feed_notifications > 0" class="fixed z-10 ml-7 shadow-lg w-5 h-5 bg-red-500 rounded-full"> 
-                                        <p class="w-full text-center text-white text-sm font-semibold">{{ user.feed_notifications }}</p> 
+                                    <div v-if="user.feed_notifications > 0" class="fixed z-10 ml-7 shadow-lg w-5 h-5 bg-red-500 rounded-full">
+                                        <p class="w-full text-center text-white text-sm font-semibold">{{ user.feed_notifications }}</p>
                                     </div>
                                 </div>
                             </div>

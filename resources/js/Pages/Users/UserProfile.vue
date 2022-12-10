@@ -1,14 +1,14 @@
 <template>
     <app-layout :title="userFound.name">
         <div class="max-w-lg mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 pr-2 pl-2 mt-20 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col mt-12">
                                 <!-- PARTNER FOUND CARD -->
                                 <div id="partnersFound">
-                                    <div class="shadow-md rounded-2xl mb-3 p-3 bg-white dark:bg-gray-700 mx-2">
+                                    <div class="shadow-md rounded-2xl mb-3 p-3 bg-white mx-2">
                                         <!-- User primary info -->
                                         <div class="w-full">
                                             <div class="flex justify-between">
@@ -16,11 +16,11 @@
                                                     <img :src="userFound.profile_photo_url" :alt="userFound.name" class="h-20 w-20 rounded-full inline-block object-cover flex-shrink-0">
                                                     <span v-if="isUserOnline()" class="w-5 h-5 rounded-full bg-green-400 absolute z-0 ml-14 mt-14 border-2 border-white"></span>
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-xl text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-xl text-black ml-2">
                                                             {{ userFound.name }}
                                                         </span>
                                                         <div v-if="userFound.role != null">
-                                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span class="text-sm text-gray-500 ml-2">
                                                                 {{ userFound.role }}
                                                             </span>
                                                         </div>
@@ -28,7 +28,7 @@
                                                 </div>
                                             </div>
                                             <div class="w-full my-4 mx-2">
-                                                <p class="text-base text-gray-500 dark:text-white ml-2">
+                                                <p class="text-base text-gray-500 ml-2">
                                                     {{ userFound.bio }}
                                                 </p>
                                             </div>
@@ -38,7 +38,7 @@
                                         <div id="partnerstips">
                                             <div class="mt-2 flex items-center justify-between" id="partnership_actions">
                                                 <div class="w-full flex items-center justify-between space-x-2">
-                                                    <button :class="partnershipButton.classList" 
+                                                    <button :class="partnershipButton.classList"
                                                         @click="dispatchPartnershipAction()" id="dispatch_button">
                                                         <p class="w-full text-center font-semibold text-base" id="dispatch_button_text">{{ partnershipButton.textContent }}</p>
                                                     </button>
@@ -108,14 +108,14 @@
                                                                     <div class="flex items-center">
                                                                         <img :src="chat_room.profile_photo_url" class="h-12 w-12 rounded-xl mx-auto inline-block object-cover flex-shrink-0">
                                                                         <div class="flex flex-col">
-                                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                                            <span class="font-bold text-md text-black ml-2">
                                                                                 {{ chat_room.title }}
                                                                             </span>
                                                                             <span v-if="chat_room.last_message" :class="chat_room.notification_counter ? 'font-bold text-indigo-500' : 'text-gray-500'" class="text-sm ml-2">
-                                                                                {{ 
-                                                                                    chat_room.last_message.type == 1 || 
-                                                                                    chat_room.last_message.type == 2 || 
-                                                                                    chat_room.last_message.type == 3 || 
+                                                                                {{
+                                                                                    chat_room.last_message.type == 1 ||
+                                                                                    chat_room.last_message.type == 2 ||
+                                                                                    chat_room.last_message.type == 3 ||
                                                                                     chat_room.last_message.type == 4 ? null : chat_room.last_message.user_from_data.name + ': '
                                                                                 }}
                                                                                 {{ chat_room.last_message.content }}
@@ -161,7 +161,7 @@
                                             </template>
                                         </jet-dialog-modal>
                                     </div>
-                                    
+
                                     <!-- Interested Areas -->
                                     <div class="w-full mt-3" id="interested_areas">
                                         <div class="flex flex-col">
@@ -171,10 +171,10 @@
                                                 </p>
                                             </div>
                                             <div v-if="userFound.occupation_areas.length > 0" class="grid grid-cols-3">
-                                                <div 
-                                                    v-for="occupation_area in userFound.occupation_areas" :key="occupation_area.id" 
+                                                <div
+                                                    v-for="occupation_area in userFound.occupation_areas" :key="occupation_area.id"
                                                     class="p-3 my-2 mx-2 shadow-md rounded-2xl bg-white flex items-center">
-                                                    <p class="w-full text-center text-base dark:text-white text-center font-semibold">{{ occupation_area.area }}</p>
+                                                    <p class="w-full text-center text-base text-center font-semibold">{{ occupation_area.area }}</p>
                                                 </div>
                                             </div>
                                             <div v-else class="w-full mt-2">
@@ -182,7 +182,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                     <!-- Experiences -->
                                     <div id="experiences">
                                         <div class="w-full mt-3">
@@ -198,26 +198,26 @@
                                                         <img :src="userFound.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                         <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                                         <div class="flex flex-col">
-                                                            <span class="font-bold text-sm text-black dark:text-white ml-2">
+                                                            <span class="font-bold text-sm text-black ml-2">
                                                                 {{ userFound.name }}
                                                             </span>
-                                                            <span v-if="user_experience.created_at == user_experience.updated_at" :id="`experience_${user_experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-if="user_experience.created_at == user_experience.updated_at" :id="`experience_${user_experience.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(user_experience.created_at).getTime()) }}
                                                             </span>
-                                                            <span v-else :id="`experience_${user_experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-else :id="`experience_${user_experience.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(user_experience.created_at).getTime()) }} (Editado)
                                                             </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
+
                                                 <!-- Experience body -->
                                                 <div class="flex items-center justify-between space-x-12">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-lg text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-lg text-black ml-2">
                                                             {{ user_experience.experience }}
                                                         </span>
-                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span class="text-sm text-gray-500 ml-2">
                                                             {{ user_experience.locale }} - {{ user_experience.experience_date }}
                                                         </span>
                                                     </div>
@@ -236,7 +236,7 @@
                                                 Certificados
                                             </p>
                                         </div>
-                                        
+
                                         <div v-if="userFound.graduations.length > 0">
                                             <div v-for="user_graduation in userFound.graduations" :key="user_graduation.id" class="shadow-md rounded-2xl my-2 p-3 bg-white mx-2">
                                                 <!-- Certificate Header -->
@@ -245,26 +245,26 @@
                                                         <img :src="userFound.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                         <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
                                                         <div class="flex flex-col">
-                                                            <span class="font-bold text-sm text-black dark:text-white ml-2">
+                                                            <span class="font-bold text-sm text-black ml-2">
                                                                 {{ userFound.name }}
                                                             </span>
-                                                            <span v-if="user_graduation.created_at == user_graduation.updated_at" :id="`graduation_${user_graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-if="user_graduation.created_at == user_graduation.updated_at" :id="`graduation_${user_graduation.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(user_graduation.created_at).getTime()) }}
                                                             </span>
-                                                            <span v-else :id="`graduation_${user_graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-else :id="`graduation_${user_graduation.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(user_graduation.created_at).getTime()) }} (Editado)
                                                             </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
+
                                                 <!-- Certificates body -->
                                                 <div class="flex items-center justify-between space-x-12">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-lg text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-lg text-black ml-2">
                                                             {{ user_graduation.course }}
                                                         </span>
-                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span class="text-sm text-gray-500 ml-2">
                                                             {{ user_graduation.locale }} - {{ user_graduation.graduation_date }}
                                                         </span>
                                                     </div>
@@ -288,7 +288,7 @@
                                         <!-- Ideas -->
                                         <div v-if="userIdeasLoaded.data.length > 0">
                                             <div v-for="idea in userIdeasLoaded.data" :key="idea.id" class="my-2 mx-2">
-                                                <idea 
+                                                <idea
                                                     :ideaId="idea.id"
                                                     :title="idea.title"
                                                     :description="idea.description"
@@ -318,7 +318,7 @@
                                         <!-- Ideas -->
                                         <div v-if="userJoinRequestsLoaded.data.length > 0">
                                             <div v-for="joinRequest in userJoinRequestsLoaded.data" :key="joinRequest.id" class="my-2 mx-2">
-                                                <idea 
+                                                <idea
                                                     :ideaId="joinRequest.idea.id"
                                                     :title="joinRequest.idea.title"
                                                     :description="joinRequest.idea.description"
@@ -417,20 +417,20 @@
             userJoinRequests: Object,
         },
 
-        methods: { 
+        methods: {
             formatDate: function(current, previous){
                 moment.locale('pt-br');
 
                 moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
 
-                var msPerMinute = 60 * 1000 
+                var msPerMinute = 60 * 1000
                 var msPerHour = msPerMinute * 60
                 var msPerDay = msPerHour * 24
                 var msPerMonth = msPerDay * 30
                 var msPerYear = msPerDay * 365
                 var elapsed = current - previous
-                
+
                 if(elapsed < msPerMinute){
                     if(Math.round(elapsed/1000) > 1){
                         return Math.round(elapsed/1000) + ' segundos atrás'
@@ -567,7 +567,7 @@
 
                             this.partnershipResponseMessage = response.data.error
                         })
-                        
+
                         break
                     }
 
@@ -641,10 +641,10 @@
                     axios.get(route('api.getMyChatRoomList')).then(response => {
                         if(response.data.chat_rooms){
                             this.myChatRoomsList = response.data.chat_rooms
-    
+
                             Object.values(this.myChatRoomsList).filter(chat_room => {
                                 let isAlreadyMember = chat_room.allowed_users.find(user => user.id == this.userFound.id) ? true : false
-                                
+
                                 if(isAlreadyMember){
                                     this.removeChatRoomFromList(chat_room)
                                 }
@@ -654,7 +654,7 @@
                         if(this.myChatRoomsList.length > 0){
                             this.showAddUserSubmitButton = true
                         }
-                        
+
                         this.get_my_chat_rooms_request = true
                     })
                 }

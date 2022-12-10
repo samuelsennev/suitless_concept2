@@ -29,7 +29,7 @@
 
             <div class="block m-auto">
                 <div class="w-full my-3 h-2 bg-gray-200 rounded-full">
-                    <div class="h-full text-center text-xs text-white bg-purple-500 rounded-full" 
+                    <div class="h-full text-center text-xs text-white bg-purple-500 rounded-full"
                         :style="{'width': (current_card_index/6)*100 + '%'}"></div>
                 </div>
             </div>
@@ -54,16 +54,16 @@
                 <jet-input id="bio" type="text" class="mt-1 block w-full" v-model="form.bio" autocomplete="bio" placeholder="Pode ser qualquer coisa!" />
                 <p class="w-full mt-1 text-gray-500 text-right text-xs font-semibold" id="bio_counter">*Máximo: 100 caracteres</p>
             </div>
-            
+
             <!-- ROLE FIELD -->
             <div id="card_3" class="hidden">
                 <jet-label for="atuacao" value="Com qual papel você mais se identifica?" class="font-semibold" />
                 <div class="w-full">
-                    <div class="shadow-md rounded-2xl mt-2 mb-3 p-2 bg-gray-100 dark:bg-gray-700 w-full">
+                    <div class="shadow-md rounded-2xl mt-2 mb-3 p-2 bg-gray-100 w-full">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center">
                                 <div class="flex flex-col">
-                                    <p class="text-sm text-black dark:text-white ml-2">
+                                    <p class="text-sm text-black ml-2">
                                         Nesse campo você dirá com qual setor você mais se identifica dentro da área de startups/projetos. Podendo mudar quando quiser ;)
                                     </p>
                                 </div>
@@ -83,7 +83,7 @@
                     <option value="Empreendedor">Empreendedor</option>
                 </select>
             </div>
-            
+
             <!-- PHONE FIELD -->
             <div id="card_4" class="hidden">
                 <jet-label for="numero_celular" value="Seu celular - Apenas os números" class="font-semibold" />
@@ -91,11 +91,11 @@
                 <div class="mt-1 flex inline-block">
                     <p class="p-3">+55</p>
 
-                    <jet-input 
-                        type="number" 
-                        name="numero_celular" 
+                    <jet-input
+                        type="number"
+                        name="numero_celular"
                         max="99999999999"
-                        id="numero_celular" 
+                        id="numero_celular"
                         placeholder="Somente os números"
                         class="w-full"
                         v-model="form.numero_celular"
@@ -103,14 +103,14 @@
                 </div>
                 <p class="w-full mt-1 text-gray-500 text-right text-xs font-semibold" id="phone_mask"></p>
             </div>
-            
+
             <!-- BIRTHDAY FIELD -->
             <div id="card_5" class="hidden">
                 <jet-label for="data_nascimento" value="Data do seu nascimento" class="font-semibolf" />
                 <p class="my-2 text-sm font-semibold" id="birthdate_message" style="color: red; display: none"></p>
                 <jet-input type="date" name="data_nascimento" id="data_nascimento" min="1980-01-01" max="2010-01-01" class="w-full mt-1" v-model="form.data_nascimento"/>
             </div>
-            
+
             <!-- PASSWORD FIELD -->
             <div id="card_6" class="hidden">
                 <jet-label for="password" value="Senha" />
@@ -123,7 +123,7 @@
                     <p class="my-2 text-sm font-semibold" id="confirm_password_message" style="color: red; display: none"></p>
                     <jet-input id="password_confirmation" type="password" class="mt-1 block w-full" v-model="form.password_confirmation" autocomplete="new-password" />
                 </div>
-            </div>            
+            </div>
 
             <!-- <div class="mt-4 bg-gray-100 rounded shadow-md p-3" v-if="$page.props.jetstream.hasTermsAndPrivacyPolicyFeature">
                 <jet-label for="terms">
@@ -199,7 +199,7 @@
                     // terms: false,
                     linkId: null,
                 }),
-                
+
                 show_submit_button: false,
                 show_next_card_button: true,
                 show_previous_card_button: false,
@@ -227,7 +227,7 @@
                             <p class="text-base text-gray-600">
                                 Caso queira criar uma conta sem o convite, entrando na lista de espera até que chegue a sua vez para consiguir o acesso,
                                 <a href="${route('register')}" style="color: #FF7247">clique aqui</a>!
-                            </p> 
+                            </p>
                             <hr class="my-5">
                             <p class="text-base text-gray-600">Atenciosamente,</p>
                             <p class="text-base text-gray-600">Time Suitless - <a href="https://instagram/suitless.com.br" style="color: #FF7247">@suitless.com.br</a>.</p>
@@ -277,7 +277,7 @@
                 setTimeout(() => {
                     current_card.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300')
                     current_card.classList.add('hidden')
-                    
+
                     previous_card.classList.remove('hidden')
                 }, 300)
             },
@@ -299,15 +299,15 @@
                                 this.show_previous_card_button = true
                                 this.show_submit_button = false
                             }
-                            
+
                             var next_card = document.getElementById(`card_${this.current_card_index}`)
-                
+
                             current_card.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
 
                             setTimeout(() => {
                                 current_card.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
                                 current_card.classList.add('hidden')
-                                
+
                                 next_card.classList.remove('hidden')
                             }, 300)
                         }
@@ -316,7 +316,7 @@
                             if(grandchild.nodeName == 'INPUT'){
                                 if(this.form[grandchild.getAttribute('id')].trim().length > 0){
                                     this.current_card_index += 1
-                                    
+
                                     if(this.current_card_index == 6){
                                         this.show_next_card_button = false
                                         this.show_previous_card_button = true
@@ -324,15 +324,15 @@
                                     } else {
                                         this.show_previous_card_button = true
                                     }
-                                    
+
                                     var next_card = document.getElementById(`card_${this.current_card_index}`)
-                        
+
                                     current_card.classList.add('transform', '-translate-x-full', 'transition', 'duration-300')
 
                                     setTimeout(() => {
                                         current_card.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300')
                                         current_card.classList.add('hidden')
-                                        
+
                                         next_card.classList.remove('hidden')
                                     }, 300)
                                 }
@@ -379,7 +379,7 @@
             document.getElementById('email').addEventListener("input", function() {
                 var input = this.value.toLowerCase()
                 var regex = /^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-                
+
                 if(!input.match(regex)){
                     document.getElementById('email_message').style.display = ""
                     document.getElementById('email_message').style.color = "red"
@@ -404,7 +404,7 @@
                     document.getElementById('bio_counter').style.color = "red"
                 }
             }, false)
-            
+
             // PHONE LISTENER
             document.getElementById('numero_celular').addEventListener("input", function() {
                 document.getElementById('phone_mask').textContent = `+55 (${this.value.slice(0, 2)}) ${this.value.slice(2, 7)}-${this.value.slice(7, 11)}`
@@ -413,7 +413,7 @@
                     document.getElementById('phone_message').style.display = ""
                     document.getElementById('phone_message').style.color = "green"
                     document.getElementById('phone_message').innerHTML = "Número válido!"
-                } else {                    
+                } else {
                     document.getElementById('phone_message').style.display = ""
                     document.getElementById('phone_message').style.color = "red"
                     document.getElementById('phone_message').innerHTML = "Número inválido! Precisa ter 11 dígitos"

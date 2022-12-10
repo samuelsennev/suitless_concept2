@@ -1,28 +1,28 @@
 <template>
     <app-layout title="Meu Perfil">
         <div class="max-w-lg mx-auto">
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 mb-6 pt-3 mt-20 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
                             <div class="flex flex-col mt-12">
-                                <div class="shadow-md rounded-2xl mb-3 p-3 bg-white dark:bg-gray-700 mx-2">
+                                <div class="shadow-md rounded-2xl mb-3 p-3 bg-white mx-2">
                                     <div class="w-full">
                                         <div class="flex items-center">
                                             <img :src="user.profile_photo_url" :alt="user.name" class="h-20 w-20 rounded-full inline-block object-cover flex-shrink-0">
                                             <div class="flex flex-col">
-                                                <span class="font-bold text-xl text-black dark:text-white ml-2">
+                                                <span class="font-bold text-xl text-black ml-2">
                                                     {{ user.name }}
                                                 </span>
                                                 <div v-if="user.role != null">
-                                                    <span class="text-sm text-gray-500 dark:text-white ml-3">
+                                                    <span class="text-sm text-gray-500 ml-3">
                                                         {{ user.role }}
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="w-full mt-4 mx-2">
-                                            <p class="text-base text-gray-500 dark:text-white ml-2">
+                                            <p class="text-base text-gray-500 ml-2">
                                                 {{ user.bio }}
                                             </p>
                                         </div>
@@ -34,11 +34,11 @@
                                     <div class="flex flex-col">
                                         <div class="w-full">
                                             <div class="flex items-center">
-                                                <p class="ml-2 text-base dark:text-white inline-block">
+                                                <p class="ml-2 text-base inline-block">
                                                     Áreas de interesse
                                                 </p>
                                                 <div class="flex flex-col">
-                                                    <div 
+                                                    <div
                                                         @click="addOccupationArea = !addOccupationArea"
                                                         class="inline-flex ml-3 bg-white rounded-full shadow-md hover:bg-gray-600 hover:text-white hover:cursor-pointer">
                                                         <p class="w-full font-bold text-xs p-1 mx-1 text-center" id="addText">
@@ -91,11 +91,11 @@
                                     <div class="flex flex-col">
                                         <div class="w-full">
                                             <div class="flex items-center">
-                                                <p class="ml-2 text-base dark:text-white inline-block">
+                                                <p class="ml-2 text-base inline-block">
                                                     Experiências
                                                 </p>
                                                 <div class="flex flex-col">
-                                                    <div 
+                                                    <div
                                                         @click="addExp = !addExp"
                                                         class="inline-flex ml-3 bg-white rounded-full shadow-md hover:bg-gray-600 hover:text-white hover:cursor-pointer">
                                                         <p class="w-full font-bold text-xs p-1 mx-1 text-center" id="addText">
@@ -141,8 +141,8 @@
                                     <!-- EXPERIENCE SECTION -->
                                     <div v-for="experience in userExperiences" :key="experience.id" class="my-4">
                                         <!-- Alert "Destroy Experience" -->
-                                        <div v-if="destroyExpActionResponse.message && destroyExpActionResponse.experience_id == experience.id" 
-                                            :id="`alert_destroy_exp_${experience.id}`" 
+                                        <div v-if="destroyExpActionResponse.message && destroyExpActionResponse.experience_id == experience.id"
+                                            :id="`alert_destroy_exp_${experience.id}`"
                                             :class="'mb-4 rounded-2xl container ' + destroyExpActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" role="alert">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -157,11 +157,11 @@
                                                 </svg>
                                             </button>
                                         </div>
-                                        <div :id="`experience_${experience.id}_card`" class="shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                        <div :id="`experience_${experience.id}_card`" class="shadow-md rounded-2xl my-4 p-3 bg-white w-full">
                                             <!-- Alert "Edit Experience" -->
-                                            <div v-if="editExpActionResponse.message && editExpActionResponse.experience_id == experience.id" 
-                                                :id="`alert_edit_exp_${experience.id}`" 
-                                                :class="'mb-4 rounded-2xl container ' + editExpActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" 
+                                            <div v-if="editExpActionResponse.message && editExpActionResponse.experience_id == experience.id"
+                                                :id="`alert_edit_exp_${experience.id}`"
+                                                :class="'mb-4 rounded-2xl container ' + editExpActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'"
                                                 role="alert">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -182,13 +182,13 @@
                                                 <div class="flex items-center">
                                                     <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-sm text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-sm text-black ml-2">
                                                             {{ user.name }}
                                                         </span>
-                                                        <span v-if="experience.created_at == experience.updated_at" :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span v-if="experience.created_at == experience.updated_at" :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 ml-2">
                                                             {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }}
                                                         </span>
-                                                        <span v-else :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span v-else :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 ml-2">
                                                             {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }} (Editado)
                                                         </span>
                                                     </div>
@@ -206,8 +206,8 @@
                                                             </template>
 
                                                             <template #content>
-                                                                <div 
-                                                                    class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100" 
+                                                                <div
+                                                                    class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100"
                                                                     style="right: -7px; top: -1px">
                                                                     <div class="block px-4 py-2 text-xs text-gray-400">
                                                                         Sua experiência
@@ -234,14 +234,14 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            
+
                                             <!-- Experience body -->
                                             <div class="flex items-center justify-between space-x-12">
                                                 <div class="flex flex-col">
-                                                    <span class="font-bold text-lg text-black dark:text-white ml-2">
+                                                    <span class="font-bold text-lg text-black ml-2">
                                                         {{ experience.experience }}
                                                     </span>
-                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                    <span class="text-sm text-gray-500 ml-2">
                                                         {{ experience.locale }} - {{ experience.experience_date }}
                                                     </span>
                                                 </div>
@@ -249,7 +249,7 @@
                                         </div>
 
                                         <!-- Edit Exp Card -->
-                                        <div :id="`edit_experience_${experience.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                        <div :id="`edit_experience_${experience.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white w-full">
                                             <div class="flex justify-between">
                                                 <p class="text-gray-500 text-lg font-semibold">Editar Experiência</p>
                                                 <button @click="closeEditExpCard(experience.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
@@ -259,25 +259,25 @@
                                                 </button>
                                             </div>
 
-                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 dark:bg-gray-700 w-full">
+                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 w-full">
                                                 <div class="w-full flex mb-6">
                                                     <div class="flex items-center">
                                                         <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                         <div class="flex flex-col">
-                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                            <span class="font-bold text-md text-black ml-2">
                                                                 {{ user.name }}
                                                             </span>
-                                                            <span v-if="experience.created_at == experience.updated_at" :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-if="experience.created_at == experience.updated_at" :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }}
                                                             </span>
-                                                            <span v-else :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-else :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }} (Editado)
                                                             </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
-                                                <div class="w-full"> 
+
+                                                <div class="w-full">
                                                     <div class="flex flex-col">
                                                         <form v-on:submit.prevent="updateExp(experience.id)">
                                                             <div class="w-full">
@@ -315,7 +315,7 @@
                                         </div>
 
                                         <!-- Destroy Exp Card -->
-                                        <div :id="`destroy_experience_${experience.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                        <div :id="`destroy_experience_${experience.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white w-full">
                                             <div class="flex justify-between">
                                                 <p class="text-gray-500 text-lg font-semibold">Apagar Experiência</p>
                                                 <button @click="closeDestroyExpCard(experience.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
@@ -325,32 +325,32 @@
                                                 </button>
                                             </div>
 
-                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 dark:bg-gray-700 w-full">
+                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 w-full">
                                                 <!-- Experience Header -->
                                                 <div class="flex items-center justify-between mb-6">
                                                     <div class="flex items-center">
                                                         <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                         <div class="flex flex-col">
-                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                            <span class="font-bold text-md text-black ml-2">
                                                                 {{ user.name }}
                                                             </span>
-                                                            <span v-if="experience.created_at == experience.updated_at" :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-if="experience.created_at == experience.updated_at" :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }}
                                                             </span>
-                                                            <span v-else :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-else :id="`experience_${experience.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(experience.created_at).getTime()) }} (Editado)
                                                             </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
+
                                                 <!-- Experience body -->
                                                 <div class="flex items-center justify-between mb-4 space-x-12">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-lg text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-lg text-black ml-2">
                                                             {{ experience.experience }}
                                                         </span>
-                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span class="text-sm text-gray-500 ml-2">
                                                             {{ experience.locale }} - {{ experience.experience_date }}
                                                         </span>
                                                     </div>
@@ -364,7 +364,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                
+
                                 <hr class="border border-gray-100">
 
                                 <!-- GRADUATIONS SECTION -->
@@ -372,11 +372,11 @@
                                     <div class="flex flex-col">
                                         <div class="w-full">
                                             <div class="flex items-center">
-                                                <p class="ml-2 text-base dark:text-white inline-block">
+                                                <p class="ml-2 text-base inline-block">
                                                     Certificados
                                                 </p>
                                                 <div class="flex flex-col">
-                                                    <div 
+                                                    <div
                                                         @click="addGrad = !addGrad"
                                                         class="inline-flex ml-3 bg-white rounded-full shadow-md hover:bg-gray-600 hover:text-white hover:cursor-pointer">
                                                         <p class="w-full font-bold text-xs p-1 mx-1 text-center" id="addText">
@@ -423,8 +423,8 @@
                                     <!-- Graduations -->
                                     <div v-for="graduation in userGraduations" :key="graduation.id" class="my-4">
                                         <!-- Alert "Destroy Graduation" -->
-                                        <div v-if="destroyGradActionResponse.message && destroyGradActionResponse.graduation_id == graduation.id" 
-                                            :id="`alert_destroy_grad_${graduation.id}`" 
+                                        <div v-if="destroyGradActionResponse.message && destroyGradActionResponse.graduation_id == graduation.id"
+                                            :id="`alert_destroy_grad_${graduation.id}`"
                                             :class="'mb-4 rounded-2xl container ' + destroyGradActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" role="alert">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -441,11 +441,11 @@
                                         </div>
 
                                         <!-- Graduation -->
-                                        <div :id="`graduation_${graduation.id}_card`" class="shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                        <div :id="`graduation_${graduation.id}_card`" class="shadow-md rounded-2xl my-4 p-3 bg-white w-full">
                                             <!-- Alert "Edit Graduation" -->
-                                            <div v-if="editGradActionResponse.message && editGradActionResponse.graduation_id == graduation.id" 
-                                                :id="`alert_edit_grad_${graduation.id}`" 
-                                                :class="'mb-4 rounded-2xl container ' + editGradActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'" 
+                                            <div v-if="editGradActionResponse.message && editGradActionResponse.graduation_id == graduation.id"
+                                                :id="`alert_edit_grad_${graduation.id}`"
+                                                :class="'mb-4 rounded-2xl container ' + editGradActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'"
                                                 role="alert">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -466,13 +466,13 @@
                                                 <div class="flex items-center">
                                                     <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-md text-black ml-2">
                                                             {{ user.name }}
                                                         </span>
-                                                        <span v-if="graduation.created_at == graduation.updated_at" :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span v-if="graduation.created_at == graduation.updated_at" :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 ml-2">
                                                             {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }}
                                                         </span>
-                                                        <span v-else :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span v-else :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 ml-2">
                                                             {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }} (Editado)
                                                         </span>
                                                     </div>
@@ -490,8 +490,8 @@
                                                             </template>
 
                                                             <template #content>
-                                                                <div 
-                                                                    class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100" 
+                                                                <div
+                                                                    class="absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100"
                                                                     style="right: -7px; top: -1px">
                                                                     <div class="block px-4 py-2 text-xs text-gray-400">
                                                                         Seu certificado
@@ -518,14 +518,14 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            
+
                                             <!-- Graduation body -->
                                             <div class="flex items-center justify-between space-x-12">
                                                 <div class="flex flex-col">
-                                                    <span class="font-bold text-lg text-black dark:text-white ml-2">
+                                                    <span class="font-bold text-lg text-black ml-2">
                                                         {{ graduation.course }}
                                                     </span>
-                                                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                    <span class="text-sm text-gray-500 ml-2">
                                                         {{ graduation.locale }} - {{ graduation.graduation_date }}
                                                     </span>
                                                 </div>
@@ -533,7 +533,7 @@
                                         </div>
 
                                         <!-- Edit Grad Card -->
-                                        <div :id="`edit_graduation_${graduation.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                        <div :id="`edit_graduation_${graduation.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white w-full">
                                             <div class="flex justify-between">
                                                 <p class="text-gray-500 text-lg font-semibold">Editar Certificado</p>
                                                 <button @click="closeEditGradCard(graduation.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
@@ -544,26 +544,26 @@
                                             </div>
 
                                             <!-- Graduation Header -->
-                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 dark:bg-gray-700 w-full">
+                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 w-full">
                                                 <div class="w-full flex mb-6">
                                                     <div class="flex items-center">
                                                         <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                         <div class="flex flex-col">
-                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                            <span class="font-bold text-md text-black ml-2">
                                                                 {{ user.name }}
                                                             </span>
-                                                            <span v-if="graduation.created_at == graduation.updated_at" :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-if="graduation.created_at == graduation.updated_at" :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }}
                                                             </span>
-                                                            <span v-else :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-else :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }} (Editado)
                                                             </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
+
                                                 <!-- Graduation body -->
-                                                <div class="w-full"> 
+                                                <div class="w-full">
                                                     <div class="flex flex-col">
                                                         <form v-on:submit.prevent="updateGrad(graduation.id)">
                                                             <div class="w-full">
@@ -601,7 +601,7 @@
                                         </div>
 
                                         <!-- Destroy Grad Card -->
-                                        <div :id="`destroy_graduation_${graduation.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white dark:bg-gray-700 w-full">
+                                        <div :id="`destroy_graduation_${graduation.id}_card`" class="hidden shadow-md rounded-2xl my-4 p-3 bg-white w-full">
                                             <div class="flex justify-between">
                                                 <p class="text-gray-500 text-lg font-semibold">Apagar Certificado</p>
                                                 <button @click="closeDestroyGradCard(graduation.id)" class="bg-gray-200 rounded-full p-1 text-gray-500">
@@ -612,31 +612,31 @@
                                             </div>
 
                                             <!-- Graduation Header -->
-                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 dark:bg-gray-700 w-full">
+                                            <div class="shadow-md rounded-2xl my-4 p-3 bg-gray-50 w-full">
                                                 <div class="w-full flex mb-6">
                                                     <div class="flex items-center">
                                                         <img :src="user.profile_photo_url" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
                                                         <div class="flex flex-col">
-                                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                                            <span class="font-bold text-md text-black ml-2">
                                                                 {{ user.name }}
                                                             </span>
-                                                            <span v-if="graduation.created_at == graduation.updated_at" :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-if="graduation.created_at == graduation.updated_at" :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }}
                                                             </span>
-                                                            <span v-else :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 dark:text-white ml-2">
+                                                            <span v-else :id="`graduation_${graduation.id}_date`" class="text-sm text-gray-500 ml-2">
                                                                 {{ formatDate(new Date().getTime(), new Date(graduation.created_at).getTime()) }} (Editado)
                                                             </span>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
+
                                                 <!-- Graduation body -->
                                                 <div class="flex items-center justify-between mb-4 space-x-12">
                                                     <div class="flex flex-col">
-                                                        <span class="font-bold text-base text-black dark:text-white ml-2">
+                                                        <span class="font-bold text-base text-black ml-2">
                                                             {{ graduation.course }}
                                                         </span>
-                                                        <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                                        <span class="text-sm text-gray-500 ml-2">
                                                             {{ graduation.locale }} - {{ graduation.graduation_date }}
                                                         </span>
                                                     </div>
@@ -654,13 +654,13 @@
                                 <!-- IDEAS SECTION -->
                                 <hr class="border border-gray-100">
                                 <div class="w-full ml-4">
-                                    <p class="text-base dark:text-white">
+                                    <p class="text-base">
                                         Ideias
                                     </p>
                                 </div>
                                 <div v-if="userIdeasLoaded.data.length > 0">
                                     <div v-for="idea in userIdeasLoaded.data" :key="idea.id" class="my-2 mx-2">
-                                        <idea 
+                                        <idea
                                             :ideaId="idea.id"
                                             :title="idea.title"
                                             :description="idea.description"
@@ -692,7 +692,7 @@
                                 <!-- Ideas -->
                                 <div v-if="userJoinRequestsLoaded.data.length > 0">
                                     <div v-for="joinRequest in userJoinRequestsLoaded.data" :key="joinRequest.id" class="my-2 mx-2">
-                                        <idea 
+                                        <idea
                                             :ideaId="joinRequest.idea.id"
                                             :title="joinRequest.idea.title"
                                             :description="joinRequest.idea.description"
@@ -833,20 +833,20 @@
             // userProfilePhoto: String,
         },
 
-        methods: { 
+        methods: {
             formatDate: function(current, previous) {
                 moment.locale('pt-br');
 
                 moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
                 moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
 
-                var msPerMinute = 60 * 1000 
+                var msPerMinute = 60 * 1000
                 var msPerHour = msPerMinute * 60
                 var msPerDay = msPerHour * 24
                 var msPerMonth = msPerDay * 30
                 var msPerYear = msPerDay * 365
                 var elapsed = current - previous
-                
+
                 if(elapsed < msPerMinute){
                     if(Math.round(elapsed/1000) > 1){
                         return Math.round(elapsed/1000) + ' segundos atrás'
@@ -897,7 +897,7 @@
 
             storeOccupationArea: function(){
                 this.occupationAreaForm.área = document.getElementById('área').value
-                
+
                 axios.post(route('api.storeOccupation'), {
                     'área': this.occupationAreaForm.área,
                     preserveScroll: true
@@ -954,10 +954,10 @@
             // Methods Related to "EDIT EXPERIENCE"
             editExpCard(experienceId){
                 document.getElementById(`experience_${experienceId}_card`).classList.value += " transform translate-x-full transition duration-300"
-                
+
                 setTimeout(() => {
                     document.getElementById(`experience_${experienceId}_card`).classList.value += " hidden"
-                    document.getElementById(`edit_experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                    document.getElementById(`edit_experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
                 }, 300);
             },
 
@@ -997,16 +997,16 @@
 
             closeEditExpCard(experienceId){
                 document.getElementById(`edit_experience_${experienceId}_card`).classList.value += " transform -translate-x-full transition duration-300"
-                
+
                 setTimeout(() => {
                     document.getElementById(`edit_experience_${experienceId}_card`).classList.value += " hidden"
-                    document.getElementById(`experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                    document.getElementById(`experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
                 }, 300);
             },
 
             closeEditExpAlert(experienceId){
                 document.getElementById(`alert_edit_exp_${experienceId}`).classList.value += " transform -translate-y-full transition duration-300"
-                
+
                 setTimeout(() => {
                     this.editExpActionResponse.experience_id = null
                     this.editExpActionResponse.message = ''
@@ -1017,10 +1017,10 @@
             // Methods Related to "DESTROY EXPERIENCE"
             destroyExpCard(experienceId){
                 document.getElementById(`experience_${experienceId}_card`).classList.value += " transform translate-x-full transition duration-300"
-                
+
                 setTimeout(() => {
                     document.getElementById(`experience_${experienceId}_card`).classList.value += " hidden"
-                    document.getElementById(`destroy_experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                    document.getElementById(`destroy_experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
                 }, 300);
             },
 
@@ -1046,19 +1046,19 @@
 
             closeDestroyExpCard(experienceId, origin = 'profile') {
                 document.getElementById(`destroy_experience_${experienceId}_card`).classList.value += " transform -translate-x-full transition duration-300"
-                
+
                 setTimeout(() => {
                     document.getElementById(`destroy_experience_${experienceId}_card`).classList.value += " hidden"
-                    
+
                     if(origin == 'profile'){
-                        document.getElementById(`experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                        document.getElementById(`experience_${experienceId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
                     }
                 }, 300);
             },
 
             closeDestroyExpAlert(experienceId){
                 document.getElementById(`alert_destroy_exp_${experienceId}`).classList.value += " transform -translate-y-full transition duration-300"
-                
+
                 setTimeout(() => {
                     this.destroyExpActionResponse.experience_id = ''
                     this.destroyExpActionResponse.message = ''
@@ -1095,19 +1095,19 @@
             // Methods Related to "EDIT GRADUATION"
             editGradCard(graduationId){
                 document.getElementById(`graduation_${graduationId}_card`).classList.value += " transform translate-x-full transition duration-300"
-                
+
                 setTimeout(() => {
                     document.getElementById(`graduation_${graduationId}_card`).classList.value += " hidden"
-                    document.getElementById(`edit_graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                    document.getElementById(`edit_graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
                 }, 300);
             },
 
             closeEditGradCard(graduationId){
                 document.getElementById(`edit_graduation_${graduationId}_card`).classList.value += " transform -translate-x-full transition duration-300"
-                
+
                 setTimeout(() => {
                     document.getElementById(`edit_graduation_${graduationId}_card`).classList.value += " hidden"
-                    document.getElementById(`graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                    document.getElementById(`graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
                 }, 300);
             },
 
@@ -1147,7 +1147,7 @@
 
             closeEditAlert(graduationId){
                 document.getElementById(`alert_edit_grad_${graduationId}`).classList.value += " transform -translate-y-full transition duration-300"
-                
+
                 setTimeout(() => {
                     this.editGradActionResponse.grduation_id = null
                     this.editGradActionResponse.message = ''
@@ -1158,10 +1158,10 @@
             // Methods Related to "DESTROY GRADUATION"
             destroyGradCard(graduationId){
                 document.getElementById(`graduation_${graduationId}_card`).classList.value += " transform translate-x-full transition duration-300"
-                
+
                 setTimeout(() => {
                     document.getElementById(`graduation_${graduationId}_card`).classList.value += " hidden"
-                    document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                    document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
                 }, 300);
             },
 
@@ -1187,19 +1187,19 @@
 
             closeDestroyGradCard(graduationId, origin = 'profile') {
                 document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value += " transform -translate-x-full transition duration-300"
-                
+
                 setTimeout(() => {
                     document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value += " hidden"
-                    
+
                     if(origin == 'profile'){
-                        document.getElementById(`graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white dark:bg-gray-700 w-full mb-4"
+                        document.getElementById(`graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
                     }
                 }, 300);
             },
 
             closeDestroyGradAlert(graduationId){
                 document.getElementById(`alert_destroy_grad_${graduationId}`).classList.value += " transform -translate-y-full transition duration-300"
-                
+
                 setTimeout(() => {
                     this.destroyGradActionResponse.graduation_id = null
                     this.destroyGradActionResponse.message = ''
@@ -1215,7 +1215,7 @@
                 Inertia.get(route('seeIost', ideaId))
             }
         },
-        
+
         mounted() {
             axios.get(route('api.getOccupation')).then(response => {
                 this.userOccupationAreas = response.data.userOccupationArea;

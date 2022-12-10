@@ -31,7 +31,7 @@
                                         <div class="flex flex-col">
                                             <div class="font-bold text-lg text-black ml-2">
                                                 {{ this.roomFound.title }}
-                                            </div> 
+                                            </div>
                                             <span class="text-md text-gray-500 ml-2" id="room_whisper">
                                                 <!-- {{ this.roomFound.description }} -->
                                             </span>
@@ -47,13 +47,13 @@
                                 </div>
                             </div>
                             <div class="messages shadow-md w-full flex flex-col bg-white overflow-y-auto p-3 overflow-y-auto overflow-hidden">
-                                <div v-for="message in messages" :key="message.id" class="message" 
+                                <div v-for="message in messages" :key="message.id" class="message"
                                 :class="message.type == 1 || message.type == 2 || message.type == 3 || message.type == 4 ? 'w-auto mx-auto' : ''">
                                     <div v-if="message.type == 1 || message.type == 2 || message.type == 3 || message.type == 4">
                                         <p class="bg-gray-100 rounded-xl mx-auto p-2 text-center font-semibold text-gray-500 my-2" style="word-wrap: break-word">{{ message.content }}</p>
                                     </div>
                                     <div v-else-if="message.user_from == $page.props.user.id" class="w-full block text-right">
-                                        <div class="bg-gray-200 text-right rounded-2xl p-2 px-3 inline-block p-2 rounded-md overflow-hidden" 
+                                        <div class="bg-gray-200 text-right rounded-2xl p-2 px-3 inline-block p-2 rounded-md overflow-hidden"
                                             style="max-width: 75%; word-wrap: break-word">
                                             <p class="w-full py-2" style="word-wrap: break-word">{{ message.content }}</p>
                                             <span class="block mt-1 text-xs text-right text-gray-400">{{ formatDate(message.created_at) }}</span>
@@ -64,12 +64,12 @@
                                             <div class="flex items-center" style="word-wrap: break-word">
                                                 <img :src="message.user_from_data.profile_photo_url" :alt="message.user_from_data.name" class="h-10 w-10 rounded-full mr-2 inline-block object-cover flex-shrink-0">
                                                 <div class="flex flex-col">
-                                                    <Link 
-                                                    :href="route('get-userPage', message.user_from_data.name.replaceAll(' ', '_') + '_' + message.user_from_data.id)" 
-                                                    class="font-bold text-base text-black dark:text-white mr-2 hover:underline" style="word-wrap: break-word">
-                                                        {{ message.user_from_data.name.split(' ')[0] + ' ' + message.user_from_data.name.split(' ')[1] }} 
+                                                    <Link
+                                                    :href="route('get-userPage', message.user_from_data.name.replaceAll(' ', '_') + '_' + message.user_from_data.id)"
+                                                    class="font-bold text-base text-black mr-2 hover:underline" style="word-wrap: break-word">
+                                                        {{ message.user_from_data.name.split(' ')[0] + ' ' + message.user_from_data.name.split(' ')[1] }}
                                                     </Link>
-                                                    <span class="text-sm text-gray-500 dark:text-white" style="word-wrap: break-word">
+                                                    <span class="text-sm text-gray-500" style="word-wrap: break-word">
                                                         {{ message.user_from_data.role }}
                                                     </span>
                                                 </div>
@@ -165,7 +165,7 @@
                 }
             }
         },
-        
+
         methods: {
             formatDate: function(value) {
                 moment.locale('pt-br');
@@ -201,7 +201,7 @@
                     Inertia.get(route('web.chatRoomInfo', this.roomFound.key))
                 }, 300)
             },
-            
+
             sendMessage: async function() {
                 await axios.post(route('api.storeMessage', this.roomFound.key), {
                     'content': this.message,
@@ -290,7 +290,7 @@
                     }
                 })
             },
-            
+
             exitRoom: function(){
                 return Inertia.get(route('web.chatRoomsPage'))
             },
@@ -312,10 +312,10 @@
 
                 this.getOfflineUsers()
             })
-            
+
             .joining((user) => {
                 var index = this.offline_users.indexOf(user.id)
-                
+
                 //if user joining is included in offline_users, remove him(her)
                 if(index > - 1){
                     this.offline_users.splice(index, 1)
@@ -326,7 +326,7 @@
                     this.users_in_this_channel.unshift(user)
                 }
             })
-            
+
             .leaving((user) => {
                 var user_leaving = Object.values(this.users_in_this_channel).find(user_online => user_online.id == user.id)
 
@@ -343,7 +343,7 @@
 
             .listen('.SendMessage', (e) => {
                 this.messages.push(e.message)
-                
+
                 setTimeout(() => {
                     this.scrollToBottom()
                 }, 1)

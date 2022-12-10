@@ -1,7 +1,7 @@
 <template>
     <app-layout title="Admin">
-        <div class="max-w-7xl mx-auto"> 
-            <main class="dark:bg-gray-800 rounded-2xl overflow-hidden relative">
+        <div class="max-w-7xl mx-auto">
+            <main class="rounded-2xl overflow-hidden relative">
                 <div class="flex items-start justify-between">
                     <div class="flex flex-col w-full pl-0 md:p-4 md:space-y-4">
                         <div class="pb-3 pt-3 mt-20 pr-2 pl-2 md:pt-0 md:pr-0 md:pl-0">
@@ -21,7 +21,7 @@
                             <div class="mt-4 flex items-start justify-between">
                                 <div class="flex flex-col w-full md:space-y-4">
                                     <div class="px-4 md:px-6">
-                                        <h1 class="text-xl font-semibold text-gray-800 dark:text-white">
+                                        <h1 class="text-xl font-semibold text-gray-800">
                                             Olá, {{ $page.props.user.name }}
                                         </h1>
                                         <h2 class="text-md mt-2 text-gray-400">
@@ -32,12 +32,12 @@
                                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-4">
                                             <!-- Users -->
                                             <div class="w-full">
-                                                <div class="shadow-md rounded-2xl px-4 py-6 w-full bg-white dark:bg-gray-700 relative">
-                                                    <p class="text-sm w-max text-gray-700 dark:text-white font-semibold border-b border-gray-200">
+                                                <div class="shadow-md rounded-2xl px-4 py-6 w-full bg-white relative">
+                                                    <p class="text-sm w-max text-gray-700 font-semibold border-b border-gray-200">
                                                         Usuários
                                                     </p>
                                                     <div class="flex items-end space-x-2 my-6">
-                                                        <p class="text-5xl text-black dark:text-white font-bold">
+                                                        <p class="text-5xl text-black font-bold">
                                                             {{ $page.props.data.users.total }}
                                                         </p>
                                                         <!-- <span class="text-green-500 text-xl font-bold flex items-center">
@@ -48,7 +48,7 @@
                                                             22%
                                                         </span> -->
                                                     </div>
-                                                    <div class="dark:text-white">
+                                                    <div>
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
                                                             <p>
                                                                 Na fila de espera
@@ -160,12 +160,12 @@
 
                                             <!-- Ideas Created -->
                                             <div class="w-full">
-                                                <div class="shadow-md rounded-2xl px-4 py-6 w-full bg-white dark:bg-gray-700 relative">
-                                                    <p class="text-sm w-max text-gray-700 dark:text-white font-semibold border-b border-gray-200">
+                                                <div class="shadow-md rounded-2xl px-4 py-6 w-full bg-white relative">
+                                                    <p class="text-sm w-max text-gray-700 font-semibold border-b border-gray-200">
                                                         Ideias Criadas
                                                     </p>
                                                     <div class="flex items-end space-x-2 my-6">
-                                                        <p class="text-5xl text-black dark:text-white font-bold">
+                                                        <p class="text-5xl text-black font-bold">
                                                             {{ $page.props.data.ideas.total }}
                                                         </p>
                                                         <!-- <span class="text-green-500 text-xl font-bold flex items-center">
@@ -176,7 +176,7 @@
                                                             22%
                                                         </span> -->
                                                     </div>
-                                                    <div class="dark:text-white">
+                                                    <div>
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
                                                             <p>
                                                                 Públicas
@@ -225,15 +225,15 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            
+
                                             <!-- Partnerships -->
                                             <div class="w-full">
-                                                <div class="shadow-md rounded-2xl px-4 py-6 w-full bg-white dark:bg-gray-700 relative">
-                                                    <p class="text-sm w-max text-gray-700 dark:text-white font-semibold border-b border-gray-200">
+                                                <div class="shadow-md rounded-2xl px-4 py-6 w-full bg-white relative">
+                                                    <p class="text-sm w-max text-gray-700 font-semibold border-b border-gray-200">
                                                         Parcerias Feitas
                                                     </p>
                                                     <div class="flex items-end space-x-2 my-6">
-                                                        <p class="text-5xl text-black dark:text-white font-bold">
+                                                        <p class="text-5xl text-black font-bold">
                                                             {{ $page.props.data.partnerships.total }}
                                                         </p>
                                                         <!-- <span class="text-green-500 text-xl font-bold flex items-center">
@@ -244,7 +244,7 @@
                                                             22%
                                                         </span> -->
                                                     </div>
-                                                    <div class="dark:text-white">
+                                                    <div>
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
                                                             <p>
                                                                 Entre usuários sem ideias
@@ -296,16 +296,16 @@
 
                                             <!-- Most Visited Pages -->
                                             <div class="w-full">
-                                                <div class="shadow-md rounded-2xl px-4 py-6 w-full bg-white dark:bg-gray-700 relative">
-                                                    <p class="text-sm w-max text-gray-700 dark:text-white font-semibold border-b border-gray-200">
+                                                <div class="shadow-md rounded-2xl px-4 py-6 w-full bg-white relative">
+                                                    <p class="text-sm w-max text-gray-700 font-semibold border-b border-gray-200">
                                                         Página mais visitada
                                                     </p>
                                                     <div class="flex items-end space-x-2 my-6">
-                                                        <p class="text-3xl text-black dark:text-white font-bold">
+                                                        <p class="text-3xl text-black font-bold">
                                                             [ PÁGINA MAIS VISITADA ]
                                                         </p>
                                                     </div>
-                                                    <div class="dark:text-white">
+                                                    <div>
                                                         <div class="flex items-center mb-2 pb-2 text-sm space-x-12 md:space-x-24 justify-between border-b border-gray-200">
                                                             <p>
                                                                 [ PÁGINA ]

@@ -1,13 +1,13 @@
 <template>
-    <div class="shadow-md rounded-2xl p-3 bg-white dark:bg-gray-700">
+    <div class="shadow-md rounded-2xl p-3 bg-white">
         <div class="flex items-center justify-between">
             <div class="flex items-center">
                 <jet-application-logo class="h-12 w-12 mx-auto inline-block object-cover flex-shrink-0"/>
                 <div class="flex flex-col">
-                    <p class="font-bold text-md text-black dark:text-white ml-2">
+                    <p class="font-bold text-md text-black ml-2">
                         Time Suitless
                     </p>
-                    <span class="text-sm text-gray-500 dark:text-white ml-2">
+                    <span class="text-sm text-gray-500 ml-2">
                         Assistente Virtual
                     </span>
                 </div>

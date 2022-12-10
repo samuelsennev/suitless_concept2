@@ -52,7 +52,7 @@
                             Problema
                         </p>
                         <!-- Show Edit Info Form -->
-                        <button v-if="$page.props.ideaFound.user_id == $page.props.auth.user.id && $page.props.ideaFound.problem != null" 
+                        <button v-if="$page.props.ideaFound.user_id == $page.props.auth.user.id && $page.props.ideaFound.problem != null"
                         @click="showEditInfoForm(1)" type="button" class="hover:bg-gray-200 transition rounded-full p-2 text-gray-500 flex items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -93,7 +93,7 @@
                             Solução
                         </p>
                         <!-- Show Edit Info Form -->
-                        <button v-if="$page.props.ideaFound.user_id == $page.props.auth.user.id && $page.props.ideaFound.solution != null" 
+                        <button v-if="$page.props.ideaFound.user_id == $page.props.auth.user.id && $page.props.ideaFound.solution != null"
                         @click="showEditInfoForm(2)" type="button" class="hover:bg-gray-200 transition rounded-full p-2 text-gray-500 flex items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -134,7 +134,7 @@
                             Mercado
                         </p>
                         <!-- Show Edit Info Form -->
-                        <button v-if="$page.props.ideaFound.user_id == $page.props.auth.user.id && $page.props.ideaFound.market != null" 
+                        <button v-if="$page.props.ideaFound.user_id == $page.props.auth.user.id && $page.props.ideaFound.market != null"
                         @click="showEditInfoForm(3)" type="button" class="hover:bg-gray-200 transition rounded-full p-2 text-gray-500 flex items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -175,7 +175,7 @@
                             Monetização
                         </p>
                         <!-- Show Edit Info Form -->
-                        <button v-if="$page.props.ideaFound.user_id == $page.props.auth.user.id && $page.props.ideaFound.monetizing != null" 
+                        <button v-if="$page.props.ideaFound.user_id == $page.props.auth.user.id && $page.props.ideaFound.monetizing != null"
                         @click="showEditInfoForm(4)" type="button" class="hover:bg-gray-200 transition rounded-full p-2 text-gray-500 flex items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -215,9 +215,9 @@
                         <p class="text-gray-500 font-semibold text-lg">
                             Equipe ideal
                         </p>
-                        <button v-if="$page.props.ideaFound.user_id == $page.props.auth.user.id" 
+                        <button v-if="$page.props.ideaFound.user_id == $page.props.auth.user.id"
                         @click="showEditInfoForm(5)"
-                        type="button" 
+                        type="button"
                         class="hover:bg-gray-200 transition rounded-full p-2 text-gray-500 flex items-center">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -226,7 +226,7 @@
                     </div>
                     <p class="text-gray-500 mb-1">Composta por pessoas dos setores:</p>
                     <div v-if="$page.props.ideaFound.dream_team != null" class="mt-2 overflow-y-auto scroll-smooth" style="word-wrap: break-all; max-height: 155px">
-                        <div class="mb-2 bg-gray-100 p-1 rounded-xl mr-1 overflow-y-auto scroll-smooth" 
+                        <div class="mb-2 bg-gray-100 p-1 rounded-xl mr-1 overflow-y-auto scroll-smooth"
                         v-for="skill in $page.props.ideaFound.dream_team.split(', ')" :key="skill"
                         style="word-wrap: break-all; max-height: 220px">
                             <p class="w-full font-semibold text-center text-gray-500">{{ skill }}</p>
@@ -282,17 +282,17 @@
                 <p class="text-gray-500 text-lg font-semibold">Pessoas com Interesse</p>
                 <div v-if="$page.props.usersAssigned.length > 0">
                     <div class="mt-2 mb-2 overflow-y-auto scroll-smooth" style="max-height: 220px">
-                        <Link v-for="user in $page.props.usersAssigned" :key="user.id" 
+                        <Link v-for="user in $page.props.usersAssigned" :key="user.id"
                         :href="route('get-userPage', user.name.replaceAll(' ', '_') + '_' + user.id)" class="w-full mb-4">
                             <div class="w-full rounded-2xl bg-white rounded-2xl w-full hover:cursor-pointer hover:bg-gray-200 focus:bg-gray-200">
                                 <div class="flex items-center justify-between">
                                     <div class="p-2 flex items-center">
                                         <img :src="user.profile_photo_url" :alt="user.name" class="h-10 w-10 rounded-full mx-auto inline-block object-cover flex-shrink-0">
                                         <div class="flex flex-col">
-                                            <span class="font-bold text-md text-black dark:text-white ml-2">
+                                            <span class="font-bold text-md text-black ml-2">
                                                 {{ user.name }}
                                             </span>
-                                            <span class="text-sm text-gray-500 dark:text-white ml-2">
+                                            <span class="text-sm text-gray-500 ml-2">
                                                 {{ user.role }}
                                             </span>
                                         </div>
@@ -407,7 +407,7 @@ export default defineComponent({
                 }
             })
 
-            return dream_team_format         
+            return dream_team_format
         },
 
         showEditInfoForm(type){
