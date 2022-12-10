@@ -1,5 +1,5 @@
 <template>
-    <button v-if="!alreadyRequested()" @click="joinRequest()"
+    <button v-if="!requestSent" @click="joinRequest()"
         class="w-full p-2 text-white
         flex items-center justify-center
         border-none rounded-2xl
@@ -39,12 +39,6 @@
         },
         emits: ['clicked'],
         methods: {
-            alreadyRequested(){
-                // return this.idea.join_requests.find(
-                //     requested => requested.user_id == this.$page.props.user.id && requested.idea_id == this.idea.id
-                // ) !== undefined ? this.requestSent = !this.requestSent : this.requestSent
-                return this.requestSent
-            },
             // Request the idea's user to join the idea
             joinRequest(){
                 axios.post(route('api.feed.joinRequest', this.idea.id)).then(response => {
@@ -78,5 +72,15 @@
                 })
             }
         },
+        mounted(){
+            this.idea.join_requests.find(requested => {
+                if(requested.user_id == this.$page.props.user.id && requested.idea_id == this.idea.id){
+                    this.requestSent = true
+                    return this.requestSent
+                }
+
+                return this.requestSent
+            })
+        }
     }
 </script>
