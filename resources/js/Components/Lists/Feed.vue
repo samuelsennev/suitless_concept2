@@ -1,11 +1,14 @@
 <template>
     <div v-if="feed_content.total > 0">
         <infinite-scroll :content_type="content" :loadMore="loadMoreData">
-            <idea-card v-for="idea in feed_content.data"
+            <!-- <idea-card v-for="idea in feed_content.data"
                 :idea="idea"
                 :key="idea.id"
                 @idea_destroyed="feedContent('reload')">
-            </idea-card>
+            </idea-card> -->
+            <div v-for="idea in feed_content.data" class="p-4 bg-white shadow-md rounded-2xl mb-4">
+                {{ idea }}
+            </div>
         </infinite-scroll>
     </div>
 
@@ -67,8 +70,6 @@ export default defineComponent({
                         this.loading = false;
                         this.loadContent = false;
                         this.$emit('loaded');
-
-                        console.log(this.feed_content)
                     });
 
                     break;
