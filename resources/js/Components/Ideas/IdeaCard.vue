@@ -100,7 +100,7 @@
                 <div v-if="idea.author.id != $page.props.user.id">
                     <div class="mt-3 grid grid-cols-2 items-center">
                         <div class="mx-1">
-                            <!-- <JoinRequestButton :idea="idea" :user="$page.props.user" @clicked="updateJoinRequestCounter($event)"/> -->
+                            <JoinRequestButton :idea="idea" :user="$page.props.user" @clicked="updateJoinRequestCounter($event)"/>
                         </div>
                         <div class="mx-1">
                             <button @click="seeIdea()" class="w-full p-2 text-white flex items-center justify-center border-none rounded-2xl bg-gray-400 shadow-md hover:shadow-none hover:bg-gray-500 transition duration-300">
