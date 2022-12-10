@@ -58,11 +58,13 @@ class IdeaController extends Controller
             }
 
             case 'ideas-im-interested-in': {
-                $ideas = JoinRequest::with(
-                    'idea', 'idea.author', 'idea.join_requests'
-                )->where(
-                    'user_id', '=', Auth::user()->id
-                )->paginate(6);
+                $ideas = Idea::with(
+                    'author', 'join_requests'
+                )->whereHas(
+                    'join_requests', function($query){
+                        $query->where('user_id', Auth::user()->id);
+                    }
+                )->latest()->paginate(6);
 
                 $response_data = $ideas;
 
