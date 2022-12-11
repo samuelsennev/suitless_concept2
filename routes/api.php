@@ -46,13 +46,13 @@ Route::middleware('auth:sanctum')->group(function(){
 
         Route::post('/{user}/salvar-intencao', [UserController::class, 'storeIntention'])->name('api.store-intention');
         Route::put('/{user}/editar-intencao', [UserController::class, 'updateIntention'])->name('api.update-intention');
-    
+
         // LINK
         Route::post('/{user}/link/criar/', [LinkController::class, 'storeLink'])->name('api.generateLink');
 
         Route::get('/ideas/{type}', [IdeaController::class, 'getIdeas'])->name('api.getIdeas');
     });
-    
+
     Route::prefix('experience')->group(function(){
         // MANAGE EXPERIENCE
         Route::get('/get', [UserController::class, 'getExp'])->name('api.getExp');
@@ -60,7 +60,7 @@ Route::middleware('auth:sanctum')->group(function(){
         Route::put('/editar/{experience}', [UserController::class, 'updateExp'])->name('api.updateExp');
         Route::delete('/destroy/{experience}', [UserController::class, 'destroyExp'])->name('api.destroyExp');
     });
-    
+
     Route::prefix('graduation')->group(function(){
         // MANAGE GRADUATION
         Route::get('/get', [UserController::class, 'getGrad'])->name('api.getGrad');
@@ -68,20 +68,21 @@ Route::middleware('auth:sanctum')->group(function(){
         Route::put('/editar/{graduation}', [UserController::class, 'updateGrad'])->name('api.updateGrad');
         Route::delete('/destroy/{graduation}', [UserController::class, 'destroyGrad'])->name('api.destroyGrad');
     });
-    
+
     Route::prefix('occupation')->group(function(){
         // MANAGE OCCUPATION AREA
         Route::get('/get', [UserController::class, 'getOccupationArea'])->name('api.getOccupation');
         Route::post('/store', [UserController::class, 'storeOccupationArea'])->name('api.storeOccupation');
+        Route::put('/edit/{occupationArea}', [UserController::class, 'updateOccupationArea'])->name('api.updateOccupation');
         Route::delete('/destroy/{occupationArea}', [UserController::class, 'destroyOccupationArea'])->name('api.destroyOccupation');
     });
-    
+
     Route::prefix('partnership')->group(function (){
         Route::post('/status/{userId}', [PartnershipController::class, 'getPartnership'])->name('api.getPartnership');
         Route::post('/enviar-convite/{userId}', [PartnershipController::class, 'sendInvite'])->name('api.sendInvite');
         Route::put('/aceitar/{userId}', [PartnershipController::class, 'update'])->name('api.updatePartnership');
         Route::delete('/cancelar/{userId}', [PartnershipController::class, 'destroy'])->name('api.destroyPartnership');
-    
+
         // PARTNER REQUEST NOTIFICATION
         Route::prefix('notification')->group(function(){
             Route::get('/{userId}', [NotificationController::class, 'getPartnerNotific'])->name('api.getPartnerNotification');
@@ -89,7 +90,7 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::delete('/destroy/{user_to}', [NotificationController::class, 'destroyPartnerNotific'])->name('api.destroyPartnerNotification');
         });
     });
-    
+
     Route::get('/my/chat/rooms/list', [ChatRoomController::class, 'myChatRoomList'])->name('api.getMyChatRoomList');
 
     Route::prefix('chat')->group(function(){
@@ -99,17 +100,17 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::post('/store', [NotificationController::class, 'storeChatNotific'])->name('api.storeChatNotification');
             Route::delete('/destroy/{room_key}', [NotificationController::class, 'destroyChatNotific'])->name('api.destroyChatNotification');
         });
-        
+
         // CHAT ROOM
         Route::prefix('room')->group(function(){
             Route::post('/store', [ChatRoomController::class, 'storeChatRoom'])->name('api.storeChatRoom');
-            
+
             Route::middleware('chat.room.default.access')->post('/{roomKey}/message/store', [MessageController::class, 'store'])->name('api.storeMessage');
-            
+
             Route::middleware('chat.room.admin.access')->group((function(){
                 Route::post('/update/{roomKey}', [ChatRoomController::class, 'updateChatRoom'])->name('api.updateChatRoom');
                 Route::delete('/delete/{roomKey}', [ChatRoomController::class, 'destroyChatRoom'])->name('api.destroyChatRoom');
-    
+
                 Route::post('/{roomKey}/adicionar/usuario', [ChatRoomController::class, 'addParticipant'])->name('api.chat.room.addParticipant');
                 Route::delete('/{room_key}/remover/usuario/{user_id}', [ChatRoomController::class, 'removeParticipant'])->name('api.removeParticipant');
             }));
@@ -131,15 +132,15 @@ Route::middleware('auth:sanctum')->group(function(){
         });
 
         Route::post('/pesquisar-usuario', [SearchController::class, 'search'])->name('api.searchUserFromFeed');
-        
+
         Route::prefix('notification')->group(function(){
             Route::get('/{userId}', [NotificationController::class, 'getFeedNotification'])->name('api.getFeedNotification');
-            
+
             Route::post('/{notification}/lida', [NotificationController::class, 'readNotification'])->name('api.readNotification');
-            
+
             Route::post('/solicitacao/participar/ideia', [NotificationController::class, 'storeJoinRequestNotification'])->name('api.feed.storeJoinRequestNotification');
             Route::delete('/solicitação/participar/{idea_id}/destroy', [NotificationController::class, 'destroyJoinRequestNotification'])->name('api.feed.destroyJoinRequestNotification');
-            
+
             Route::post('/sugestao/ideia/{idea_id}', [NotificationController::class, 'storeSuggestedIdea'])->name('api.storeSuggestedIdeaNotific');
         });
     });

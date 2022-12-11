@@ -15,8 +15,8 @@
                                                     {{ user.name }}
                                                 </span>
                                                 <div v-if="user.role != null">
-                                                    <span class="text-sm text-gray-500 ml-3">
-                                                        {{ user.role }}
+                                                    <span class="text-sm text-gray-500 ml-2">
+                                                        {{ user.role }}(a)
                                                     </span>
                                                 </div>
                                             </div>
@@ -30,59 +30,7 @@
                                 </div>
 
                                 <!-- OCCUPATION AREAS SECTION -->
-                                <div class="mt-3 mb-2 mx-2 inline-block">
-                                    <div class="flex flex-col">
-                                        <div class="w-full">
-                                            <div class="flex items-center">
-                                                <p class="ml-2 text-base inline-block">
-                                                    Áreas de interesse
-                                                </p>
-                                                <div class="flex flex-col">
-                                                    <div
-                                                        @click="addOccupationArea = !addOccupationArea"
-                                                        class="inline-flex ml-3 bg-white rounded-full shadow-md hover:bg-gray-600 hover:text-white hover:cursor-pointer">
-                                                        <p class="w-full font-bold text-xs p-1 mx-1 text-center" id="addText">
-                                                            +
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Add Occupation Area Form -->
-                                        <div :class="{'hidden': !addOccupationArea}" class="w-full mt-2 mb-3" id="addOccupationAreaForm">
-                                            <div class="bg-white shadow-md flex p-6 px-auto overflow-hidden rounded-2xl">
-                                                <div class="w-full">
-                                                    <form v-on:submit.prevent="storeOccupationArea">
-                                                        <div class="w-full">
-                                                            <label for="área">Qual a área de atuação você tem interesse em atuar?</label>
-                                                            <jet-input-error :message="errorFormat(occupationAreaForm.errors.área)" class="mt-2 font-semibold" />
-                                                        </div>
-                                                        <div class="w-full pt-3 border-b-2">
-                                                            <input class="w-full rounded border-none" type="text" name="área" id="área" placeholder="Ex.: Tecnologia, Marketing, ..." maxlength="255">
-                                                        </div>
-                                                        <button class="w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold" type="submit">Enviar</button>
-                                                    </form>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Occupation areas -->
-                                        <div class="grid grid-cols-3 flex items-stretch">
-                                            <div v-for="occupation_area in userOccupationAreas" :key="occupation_area.id" class="mx-2 p-2 my-4 shadow-md rounded-2xl bg-white">
-                                                <div class="w-full flex items-center">
-                                                    <p class="w-full text-base text-center font-semibold">{{ occupation_area.area }}</p>
-                                                </div>
-                                                <div class="my-1 border-b border-gray-100"></div>
-                                                <div class="w-full flex">
-                                                    <button @click="destroyOccupation(occupation_area.id)" class="w-full text-center font-medium text-red-600 rounded-md hover:bg-red-200 hover:shadow-md">
-                                                        Apagar
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <OccupationArea />
 
                                 <hr class="border border-gray-100">
 
@@ -652,7 +600,7 @@
                                 </div>
 
                                 <!-- IDEAS SECTION -->
-                                <hr class="border border-gray-100">
+                                <!-- <hr class="border border-gray-100">
                                 <div class="w-full ml-4">
                                     <p class="text-base">
                                         Ideias
@@ -680,17 +628,17 @@
                                 </div>
                                 <div v-else class="w-full mt-2">
                                     <p class="w-full text-center text-gray-500">Ainda não adicionou</p>
-                                </div>
+                                </div> -->
 
                                 <!-- Interested Ideas -->
-                                <div class="w-full mt-6">
+                                <!-- <div class="w-full mt-6">
                                     <p class="text-base font-semibold mx-2 text-gray-600">
                                         Ideias que esse usuário tem interesse
                                     </p>
-                                </div>
+                                </div> -->
 
                                 <!-- Ideas -->
-                                <div v-if="userJoinRequestsLoaded.data.length > 0">
+                                <!-- <div v-if="userJoinRequestsLoaded.data.length > 0">
                                     <div v-for="joinRequest in userJoinRequestsLoaded.data" :key="joinRequest.id" class="my-2 mx-2">
                                         <idea
                                             :ideaId="joinRequest.idea.id"
@@ -712,7 +660,7 @@
                                 </div>
                                 <div v-else class="w-full mt-2">
                                     <p class="w-full text-center text-gray-500">Ainda não se interessou por nenhuma</p>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
                     </div>
@@ -732,6 +680,7 @@
     import axios from 'axios';
     import { Inertia } from '@inertiajs/inertia'
     import Idea from '@/Components/Ideas/IdeaCard.vue'
+    import OccupationArea from './Components/OccupationArea/Index.vue';
 
     export default defineComponent({
         components: {
@@ -739,16 +688,13 @@
             JetInputError,
             JetDropdown,
             JetButton,
-            Idea
+            Idea,
+            OccupationArea
         },
-
         data() {
             return {
                 userIdeasLoaded: this.userIdeas,
                 userJoinRequestsLoaded: this.userJoinRequests,
-
-                userOccupationAreas: [],
-                addOccupationArea: false,
 
                 userExperiences: [],
                 addExp: false,
@@ -756,15 +702,7 @@
                 userGraduations: [],
                 addGrad: false,
 
-                occupationResponse: {
-                    message: ""
-                },
-
-                occupationAreaForm: this.$inertia.form({
-                    _method: 'POST',
-                    área: '',
-                    errors: [],
-                }),
+                userOccupationAreas: [],
 
                 // EXPERIENCE SECTION
                 expForm: this.$inertia.form({
@@ -893,38 +831,6 @@
                 }
 
                 return error
-            },
-
-            storeOccupationArea: function(){
-                this.occupationAreaForm.área = document.getElementById('área').value
-
-                axios.post(route('api.storeOccupation'), {
-                    'área': this.occupationAreaForm.área,
-                    preserveScroll: true
-                }).then(response => {
-                    if(response.data.errors){
-                        this.occupationAreaForm.errors = response.data.errors
-                    } else {
-                        document.getElementById('área').value = ''
-                        this.addOccupationArea = !this.addOccupationArea
-                        this.userOccupationAreas.unshift(response.data.occupation)
-                        this.occupationResponse.message = response.data.message
-                    }
-                })
-            },
-
-            destroyOccupation: function(value) {
-                axios.delete(route('api.destroyOccupation', value), {
-                    preserveScroll: true
-                }).then(response => {
-                    // Find the experience and remove from the array
-                    for (var i = 0; i < this.userOccupationAreas.length; i++) {
-                        if (this.userOccupationAreas[i].id === value) {
-                            this.userOccupationAreas.splice(i,1);
-                            break;
-                        }
-                    }
-                })
             },
 
             // EXPERIENCE SECTION
@@ -1217,10 +1123,6 @@
         },
 
         mounted() {
-            axios.get(route('api.getOccupation')).then(response => {
-                this.userOccupationAreas = response.data.userOccupationArea;
-            })
-
             axios.get(route('api.getExp')).then(response => {
                 this.userExperiences = response.data.userExperiences;
             })

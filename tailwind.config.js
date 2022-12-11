@@ -23,6 +23,11 @@ module.exports = {
             fontFamily: {
                 sans: ['Nunito', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                'suitless-orange': '#FF7247',
+                'suitless-orange-light': '#FFA07A',
+                'suitless-orange-dark': '#FF4500',
+            },
         },
     },
 

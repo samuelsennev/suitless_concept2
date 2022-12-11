@@ -368,7 +368,6 @@
             JetDialogModal,
             Link
         },
-
         data() {
             return {
                 partnership: {
@@ -376,32 +375,25 @@
                     status: null,
                     user_to: null,
                 },
-
                 partnershipButton: {
                     action: null,
                     classList: null,
                     textContent: null
                 },
-
                 partnershipResponseMessage: '',
-
                 userIdeasLoaded: this.userIdeas,
                 userJoinRequestsLoaded: this.userJoinRequests,
-
                 // Section destinated for the "message" button (in this case, for second option of the "dropdown")
                 myChatRoomsListModal: false,
                 myChatRoomsList: [],
                 get_my_chat_rooms_request: false, // to check if the request was already sent when accessing getMyChatRooms()
-
                 addUserOnChatRoomRequest: this.$inertia.form({
                     _method: '_POST',
                     room_key: null,
                     user_id: this.userFound.id,
                     request_from: 'user-profile'
                 }),
-
                 showAddUserSubmitButton: false,
-
                 alert: {
                     type: '',
                     title: '',
@@ -410,13 +402,11 @@
                 }
             }
         },
-
         props: {
             userFound: Object,
             userIdeas: Object,
             userJoinRequests: Object,
         },
-
         methods: {
             formatDate: function(current, previous){
                 moment.locale('pt-br');
@@ -469,14 +459,12 @@
                     }
                 }
             },
-
             isUserOnline(){
                 var now = new Date().getTime()
                 var last_seen = new Date(this.userFound.last_seen).getTime()
 
                 return now - last_seen <= (7 * 60) * 1000  ? true : false
             },
-
             errorFormat: function(errors) {
                 let error = ""
                 for (const message in errors) {
@@ -485,7 +473,6 @@
 
                 return error
             },
-
             renderPartnershipButtons(){
                 if(this.partnership.id != null){
                     switch (this.partnership.status) {
@@ -521,7 +508,6 @@
 
                 return this.partnershipButton.action
             },
-
             dispatchPartnershipAction(){
                 switch (this.partnershipButton.action) {
                     case 0: {
@@ -587,7 +573,6 @@
                     }
                 }
             },
-
             showMessageCard(){
                 let card = document.getElementById('message_card')
 
@@ -597,7 +582,6 @@
                     card.classList.replace('opacity-0', 'opacity-100')
                 }, 300)
             },
-
             hideMessageCard(){
                 let card = document.getElementById('message_card')
 
@@ -607,7 +591,6 @@
                     card.classList.add('hidden')
                 }, 500)
             },
-
             newChatRoomWith(){
                 axios.post(route('api.storeChatRoom'), {
                     room_title: `${this.$page.props.user.name.split(' ')[0]} e ${this.userFound.name.split(' ')[0]}`,
@@ -629,13 +612,11 @@
                     this.alert.show = true
                 })
             },
-
             showMyChatRoomList(){
                 this.myChatRoomsListModal = true
 
                 this.getChatRooms()
             },
-
             getChatRooms(){
                 if(this.get_my_chat_rooms_request == false){
                     axios.get(route('api.getMyChatRoomList')).then(response => {
@@ -661,17 +642,14 @@
 
                 return this.myChatRoomsList
             },
-
             removeChatRoomFromList(chat_room){
                 let index = Object.values(this.myChatRoomsList).indexOf(chat_room)
                 return this.myChatRoomsList.splice(index, 1)
             },
-
             selectChatRoom(chat_room_key){
                 this.addUserOnChatRoomRequest.chat_room_key = chat_room_key
                 // this.showAddUserSubmitButton = true
             },
-
             addUserOnChatRoom(){
                 if(this.addUserOnChatRoomRequest.chat_room_key != null){
                     axios.post(route('api.chat.room.addParticipant', this.addUserOnChatRoomRequest.chat_room_key), {
@@ -707,15 +685,12 @@
                     this.addUserOnChatRoomRequest.reset()
                 }
             },
-
             closeModal() {
                 this.myChatRoomsListModal = false
             },
-
             seeIdea(ideaId){
                 Inertia.get(route('seeIdea', ideaId))
             },
-
             loadMoreRecords(dataType){
                 // dataType = 1: Load more user ideas
                 // dataType = 2: Load more user joinRequest's ideas
@@ -738,7 +713,6 @@
                 return
             },
         },
-
         mounted() {
             axios.post(route('api.getPartnership', this.userFound.id)).then(response => {
                 if(response.data.partnership){

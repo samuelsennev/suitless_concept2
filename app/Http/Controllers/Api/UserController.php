@@ -68,7 +68,7 @@ class UserController extends Controller
 
     public function show(User $user){
         return response()->json(['user' => $user], Response::HTTP_OK);
-    }        
+    }
 
     // EXPERIENCE SECTION
     public function getExp() {
@@ -106,7 +106,7 @@ class UserController extends Controller
                     'experience_date' => $experience->experience_date,
                     'created_at' => $experience->created_at,
                     'updated_at' => $experience->updated_at
-                ], 
+                ],
                 'message' => 'Experiência adicionada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
             ], Response::HTTP_OK);
         }
@@ -192,7 +192,7 @@ class UserController extends Controller
                     'graduation_date' => $graduation->graduation_date,
                     'created_at' => $graduation->created_at,
                     'updated_at' => $graduation->updated_at
-                ], 
+                ],
                 'message' => 'Formação adicionada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
             ], Response::HTTP_OK);
         }
@@ -233,11 +233,11 @@ class UserController extends Controller
             return response()->json([
                 'message' => 'Formação excluída com maestria!'
             ], Response::HTTP_OK);
-        } else {
-            return response()->json([
-                'message' => 'Epa epa, essa formação não é sua... não pode não!'
-            ], Response::HTTP_OK);
         }
+
+        return response()->json([
+            'message' => 'Epa epa, essa formação não é sua... não pode não!'
+        ], Response::HTTP_OK);
     }
 
     // OCCUPATION AREA SECTION
@@ -245,13 +245,13 @@ class UserController extends Controller
         $userOccupationArea = Auth::user()->occupationAreas;
 
         return response()->json([
-            'userOccupationArea' => $userOccupationArea
+            'userOccupationAreas' => $userOccupationArea
         ], Response::HTTP_OK);
     }
 
     public function storeOccupationArea(Request $request){
         $errors = Validator::make($request->all(), [
-            'área' => ['required', 'string', 'max:255'],
+            'area' => ['required', 'string', 'max:255'],
         ])->errors();
 
         if(json_decode($errors) != []) {
@@ -261,15 +261,42 @@ class UserController extends Controller
         } else {
             $occupationArea = new UserOccupationArea();
             $occupationArea->user_id = Auth::user()->id;
-            $occupationArea->area = Str::title($request->área);
+            $occupationArea->area = Str::title($request->area);
 
             $occupationArea->save();
             return response()->json([
                 'occupation' => [
                     'id' => $occupationArea->id,
                     'area' => $occupationArea->area,
-                ], 
-                'message' => 'Área de atuação adicionada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
+                ],
+                'message' => 'Adicionada ;)'
+            ], Response::HTTP_OK);
+        }
+    }
+
+    public function updateOccupationArea(Request $request, UserOccupationArea $occupationArea){
+        $errors = Validator::make($request->all(), [
+            'area' => ['required', 'string', 'max:255'],
+        ])->errors();
+
+        if(json_decode($errors) != []) {
+            return response()->json([
+                'errors' => $errors,
+            ], Response::HTTP_OK);
+        } else {
+            if($occupationArea->user_id == Auth::user()->id){
+                $occupationArea->area = $request->area;
+
+                $occupationArea->save();
+                return response()->json([
+                    'area' => $occupationArea->area,
+                    'updated_at' => $occupationArea->updated_at,
+                    'message' => 'Atualizada ;)'
+                ], Response::HTTP_OK);
+            }
+
+            return response()->json([
+                'message' => 'Epa epa, essa área de interesse não é sua... não pode não!'
             ], Response::HTTP_OK);
         }
     }
@@ -281,10 +308,10 @@ class UserController extends Controller
             return response()->json([
                 'message' => 'Área excluída com maestria!'
             ], Response::HTTP_OK);
-        } else {
-            return response()->json([
-                'message' => 'Epa epa, essa área de interesse não é sua... não pode não!'
-            ], Response::HTTP_OK);
         }
+
+        return response()->json([
+            'message' => 'Epa epa, essa área de interesse não é sua... não pode não!'
+        ], Response::HTTP_OK);
     }
 }
