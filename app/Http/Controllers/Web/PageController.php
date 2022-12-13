@@ -58,12 +58,12 @@ class PageController extends Controller
         //             )->where(
         //                 'showable', 0
         //             )->paginate(6);
-    
+
         //             $data = $ideas;
-    
+
         //             break;
         //         }
-    
+
         //         // Looking for people
         //         case 2: {
         //             $users = User::with(
@@ -84,13 +84,13 @@ class PageController extends Controller
         //                 'last_seen', '!=', null
         //             )->orderBy(
         //                 'last_seen', 'DESC'
-        //             )->paginate(8);                    
-                    
+        //             )->paginate(8);
+
         //             $data = $users;
-    
+
         //             break;
         //         }
-                
+
         //         // Looking for both
         //         case 3: {
         //             $ideas = Idea::with(
@@ -99,7 +99,7 @@ class PageController extends Controller
         //             )->where(
         //                 'showable', 0
         //             )->get();
-    
+
         //             $users = User::with(
         //                 'graduations',
         //                 'experiences',
@@ -126,7 +126,7 @@ class PageController extends Controller
         //             });
 
         //             $data = collect($allData)->paginate(4);
-                    
+
         //             break;
         //         }
         //     }
@@ -172,7 +172,7 @@ class PageController extends Controller
         if($idea){
             $idea->author;
             $idea->join_requests;
-            
+
             $usersAssigned = [];
 
             foreach($idea->join_requests as $join_request){
@@ -187,7 +187,7 @@ class PageController extends Controller
             if($route == 'seeIdea' || $route == 'laravelpwa.'){
                 $route = 'home';
             }
-    
+
             return Inertia::render('SeeIdea', [
                 'ideaFound' => $idea,
                 'usersAssigned' => $usersAssigned,
@@ -249,8 +249,8 @@ class PageController extends Controller
             )->where(
                 'id', '=', end($userNameExploded)
             )->first();
-    
-            if($userFound){    
+
+            if($userFound){
                 $partnership = Partnership::where(
                     function ($query) use ($userFound) {
                         $query->where([
@@ -287,9 +287,9 @@ class PageController extends Controller
             ])->validate();
 
             $timestamps = date('Y-m-d H:i:s');
-    
+
             DB::table('generalized_searches')->insert([
-                'user_from' => Auth::id(), 
+                'user_from' => Auth::id(),
                 'content' => $request->input('busca'),
                 'created_at' => $timestamps,
                 'updated_at' => $timestamps
@@ -491,10 +491,17 @@ class PageController extends Controller
             'user_id', '=', Auth::user()->id
         )->paginate(3);
 
+        $userExperiences = Auth::user()->experiences;
+        $userGraduations = Auth::user()->graduations;
+        $userOccupationAreas = Auth::user()->occupationAreas;
+
         return Inertia::render('Profile/MyProfile', [
             'user' => $userLogged,
             'userIdeas' => $userIdeas,
-            'userJoinRequests' => $userJoinRequests
+            'userJoinRequests' => $userJoinRequests,
+            'userExperiences' => $userExperiences,
+            'userGraduations' => $userGraduations,
+            'userOccupationAreas' => $userOccupationAreas,
         ]);
     }
 
@@ -504,7 +511,7 @@ class PageController extends Controller
 
     public function getUserPage(Request $request, $userName){
         $userNameExploded = explode("_", $userName);
-        
+
         if(!$request->wantsJson()){
             $userFound = User::with([
                 'ideas' => function ($query) {
@@ -512,9 +519,9 @@ class PageController extends Controller
                 },
                 'ideas',
                 'ideas.join_requests',
-                'experiences', 
-                'graduations', 
-                'occupationAreas', 
+                'experiences',
+                'graduations',
+                'occupationAreas',
             ])->select(
                 'id',
                 'name',
@@ -604,7 +611,7 @@ class PageController extends Controller
         )->where(
             'user_to', '=', Auth::user()->id
         )->orderBy(
-            'created_at', 'DESC'    
+            'created_at', 'DESC'
         )->paginate(8);
 
         return Inertia::render('Notifications/FeedNotifications', [

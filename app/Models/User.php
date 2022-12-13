@@ -127,13 +127,13 @@ class User extends Authenticatable implements MustVerifyEmail
 
     /**
      * List $this user chat_rooms
-     * 
+     *
      * 1: all $rooms $user->id == 'admin' && $user->id == 'member'
-     * 
+     *
      * 2: only those $user->id == 'admin'
-     * 
+     *
      * 3: only those $user->id == 'member'
-     * @param [type] $type_of_listing -> 1, 2 or 3? 
+     * @param [type] $type_of_listing -> 1, 2 or 3?
      * @return void
      */
     public function chat_rooms($type_of_listing = 1){
@@ -167,7 +167,7 @@ class User extends Authenticatable implements MustVerifyEmail
                 )->orderByDesc(
                     'chat_rooms.created_at'
                 )->get();
-        
+
                 $chat_rooms = $rooms;
                 break;
             }
@@ -184,7 +184,7 @@ class User extends Authenticatable implements MustVerifyEmail
                 )->orderByDesc(
                     'chat_rooms.created_at'
                 )->get();
-        
+
                 $chat_rooms = $rooms;
                 break;
             }
@@ -214,7 +214,7 @@ class User extends Authenticatable implements MustVerifyEmail
                 )->orderByDesc(
                     'chat_rooms.created_at'
                 )->get();
-        
+
                 $chat_rooms = $rooms;
                 break;
             }
@@ -260,15 +260,15 @@ class User extends Authenticatable implements MustVerifyEmail
 
     // Additional Info Section
     public function experiences() {
-        return $this->hasMany(UserExperience::class, 'user_id', 'id');
+        return $this->hasMany(UserExperience::class, 'user_id', 'id')->orderByDesc('created_at');
     }
 
     public function graduations() {
-        return $this->hasMany(UserGraduation::class, 'user_id', 'id');
+        return $this->hasMany(UserGraduation::class, 'user_id', 'id')->orderByDesc('created_at');
     }
 
     public function occupationAreas() {
-        return $this->hasMany(UserOccupationArea::class, 'user_id', 'id');
+        return $this->hasMany(UserOccupationArea::class, 'user_id', 'id')->orderByDesc('created_at');
     }
 
     // Notifications Section

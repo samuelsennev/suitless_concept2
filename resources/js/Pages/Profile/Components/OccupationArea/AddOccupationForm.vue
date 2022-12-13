@@ -5,50 +5,47 @@
                 <p class="ml-2 text-base inline-block">
                     Áreas de interesse
                 </p>
-                <span class="ml-3 text-sm text-gray-500">{{ occupationResponse.message }}</span>
+                <span class="ml-3 flex items-center text-sm text-gray-500">{{ occupationResponse.message }}</span>
             </div>
             <div class="flex flex-col">
-                <button @click="buttonAction" class="
+                <button @click="occupationButtonAction" class="
                 w-full bg-white rounded-2xl shadow-md p-2 px-4
                 text-gray-500 font-bold text-sm text-center
                 hover:bg-gray-300 hover:text-gray-700 transition duration-200">
-                    <p>{{ openFormButtonText }}</p>
+                    <p>{{ openOccupationFormButtonText }}</p>
                 </button>
             </div>
         </div>
     </div>
 
     <!-- Add Occupation Area Form -->
-    <SuitlessFormCard class="hidden mt-2 opacity-0 transition duration-500 ease-in-out" id="addOccupationAreaForm">
-        <form class="w-full" v-on:submit.prevent="storeOccupationArea">
-            <div class="w-full">
-                <label for="area">Quais são as suas áreas de interesse?</label>
-                <jet-input-error :message="errorFormat(occupationAreaForm.errors.area)" class="mt-2 font-semibold" />
-            </div>
-
-            <div class="w-full bg-gray-200 rounded-2xl px-2 mt-2">
-                <input v-model="occupationAreaForm.area"
-                    class="
-                        w-full rounded p-1 border-none bg-transparent
-                        focus:outline-none focus:ring-0 focus:border-none focus:shadow-none
-                        text-gray-500"
-                    type="text"
-                    name="area"
-                    id="area"
-                    placeholder="Ex.: Tecnologia, Marketing, ..."
-                    maxlength="255"
-                    required
-                />
-            </div>
-
-            <div class="w-full mt-3 grid grid-cols-1 md:grid-cols-3 gap-2 hidden" id="areasTyped"></div>
-
-            <jet-button type="submit" class="mt-3 shadow-md rounded-xl float-right">Enviar</jet-button>
-        </form>
-    </SuitlessFormCard>
+    <SuitlessFormCard
+        @stored-occupation="dealWithOccupationEvent($event)"
+        @occupation-form-reseted="dealWithOccupationEvent($event)"
+        :id="'addOccupationArea'"
+        :formId="'addOccupationAreaForm'"
+        :formType="1"
+        :storeRoute="'api.storeOccupation'"
+        :labels="{
+            area: 'Quais são as suas áreas de interesse?'
+        }"
+        :inputs="{
+            area: {
+                type: 'text',
+                name: 'area',
+                id: 'area',
+                placeholder: 'Ex.: Tecnologia, Marketing, ...',
+                maxlength: 255,
+            }
+        }"
+        :formFields="{
+            area: ''
+        }"
+        :resetForm="shouldResetOccupationForm"
+        class="hidden mt-2 opacity-0 transition duration-500 ease-in-out" />
 
     <!-- Modal -->
-    <jet-dialog-modal :show="showConfirmActionModal" @close="hideModal">
+    <jet-dialog-modal :show="showOccupationConfirmActionModal" @close="hideOccupationModal">
         <template #title>
             Tem certeza que deseja fechar?
         </template>
@@ -62,11 +59,11 @@
         </template>
 
         <template #footer>
-            <jet-secondary-button class="mr-2" @click="hideModal">
+            <jet-secondary-button class="mr-2" @click="hideOccupationModal">
                 Cancelar
             </jet-secondary-button>
 
-            <jet-button @click="hideModal(true)">
+            <jet-button @click="hideOccupationModal(true)">
                 Fechar
             </jet-button>
         </template>
@@ -91,106 +88,98 @@
         },
         data() {
             return {
-                buttonAction: this.showForm,
-                openFormButtonText: 'Adicionar',
-                showConfirmActionModal: false,
-                occupationAreaForm: this.$inertia.form({
-                    _method: 'POST',
-                    area: '',
-                    errors: [],
-                }),
+                occupationButtonAction: this.showOccupationFormCard,
+                openOccupationFormButtonText: 'Adicionar',
+                showOccupationConfirmActionModal: false,
+                shouldResetOccupationForm: false,
                 occupationResponse: {
                     message: ""
                 },
             }
         },
-        emits: ['stored'],
+        emits: ['occupation-added'],
         methods: {
-            showForm(){
-                let form = document.getElementById('addOccupationAreaForm')
-                form.classList.remove('hidden')
+            showOccupationFormCard(){
+                let formCard = document.getElementById('addOccupationArea')
+                formCard.classList.remove('hidden')
 
                 setTimeout(() => {
-                    this.openFormButtonText = 'Fechar'
-                    this.buttonAction = this.hideForm
-                    form.classList.replace('opacity-0', 'opacity-100')
+                    this.openOccupationFormButtonText = 'Fechar'
+                    this.occupationButtonAction = this.hideOccupationFormCard
+                    formCard.classList.replace('opacity-0', 'opacity-100')
                 }, 200)
             },
-            hideForm(){
-                let form = document.getElementById('addOccupationAreaForm')
+            hideOccupationFormCard(){
+                let formCard = document.getElementById('addOccupationArea')
 
-                if(this.occupationAreaForm.area.trim().length > 0){
-                    this.showModal()
+                let dirtyForm = this.isOccupationFormDirty()
+                if(dirtyForm){
+                    this.showOccupationModal()
                 } else {
-                    form.classList.replace('opacity-100', 'opacity-0')
+                    formCard.classList.replace('opacity-100', 'opacity-0')
 
-                    this.openFormButtonText = 'Adicionar'
-                    this.buttonAction = this.showForm
+                    this.openOccupationFormButtonText = 'Adicionar'
+                    this.occupationButtonAction = this.showOccupationFormCard
 
                     setTimeout(() => {
-                        form.classList.add('hidden')
+                        formCard.classList.add('hidden')
                     }, 200)
                 }
             },
-            showModal(){
-                return this.showConfirmActionModal = true
-            },
-            hideModal(withForm = false){
-                if(withForm){
-                    this.occupationAreaForm.reset()
-                    console.log(this.occupationAreaForm)
-                    this.hideForm()
-                }
-                return this.showConfirmActionModal = false
-            },
-            storeOccupationArea: function(){
-                this.occupationAreaForm.area = document.getElementById('area').value
+            isOccupationFormDirty(){
+                let form = document.getElementById('addOccupationAreaForm')
 
-                axios.post(route('api.storeOccupation'), {
-                    'area': this.occupationAreaForm.area,
-                    preserveScroll: true
-                }).then(response => {
-                    if(response.data.errors){
-                        this.occupationAreaForm.errors = response.data.errors
-                    } else {
-                        this.occupationAreaForm.reset()
-                        this.hideForm()
-                        this.occupationResponse.message = response.data.message
-                        this.$emit('stored', this.occupationResponse)
+                // get the form's inputs that were filled
+                let inputs = form.querySelectorAll('input')
+                let filledInputs = []
+
+                inputs.forEach(input => {
+                    if(input.value != ''){
+                        filledInputs.push(input)
                     }
                 })
+
+                if(filledInputs.length > 0){
+                    return true
+                } else {
+                    return false
+                }
             },
-            errorFormat: function(errors) {
-                let error = ""
-                for (const message in errors) {
-                    error += errors[message];
+            showOccupationModal(){
+                return this.showOccupationConfirmActionModal = true
+            },
+            hideOccupationModal(withOccupationForm = false){
+                if(withOccupationForm == true){
+                    this.shouldResetOccupationForm = true
                 }
 
-                return error
+                return this.showOccupationConfirmActionModal = false
             },
+            dealWithOccupationEvent(event){
+                switch (event.action) {
+                    case 'reseted-form':
+                        this.shouldResetOccupationForm = false
+
+                        break;
+                    case 'stored':
+                        this.occupationResponse.message = event.data.message
+
+                        setTimeout(() => {
+                            this.occupationResponse.message = ""
+                        }, 3000)
+
+                        this.$emit('occupation-added', {
+                            action: 'show',
+                            data: event.data
+                        })
+
+                        break;
+                }
+
+                setTimeout(() => {
+                    this.hideOccupationFormCard()
+                }, 1)
+            }
         },
-        mounted(){
-            let areaInput = document.getElementById('area')
-            areaInput.addEventListener('input', (e) => {
-                let areasTyped = document.getElementById('areasTyped')
-                areasTyped.classList.remove('hidden')
-                areasTyped.innerHTML = ''
-
-                let areas = e.target.value.split(',')
-
-                // Remove blank spaces before and after the string
-                areas = areas.map((area) => area.trim())
-
-                areas.forEach((area) => {
-                    areasTyped.innerHTML += `
-                        <div class="w-full rounded-2xl bg-gray-200 p-2 px-3">
-                            <div class="w-full flex items-center justify-between">
-                                <p class="w-full text-sm text-gray-500 font-semibold" style="word-wrap: break-word; word-wrap: break-all;">${area}</p>
-                            </div>
-                        </div>
-                    `
-                })
-            })
-        }
     })
 </script>

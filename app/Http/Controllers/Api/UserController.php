@@ -71,14 +71,6 @@ class UserController extends Controller
     }
 
     // EXPERIENCE SECTION
-    public function getExp() {
-        $userExperiences = Auth::user()->experiences;
-
-        return response()->json([
-            'userExperiences' => $userExperiences
-        ], Response::HTTP_OK);
-    }
-
     public function storeExp(Request $request){
         $errors = Validator::make($request->all(), [
             'onde' => ['required', 'string', 'max:50'],
@@ -107,7 +99,7 @@ class UserController extends Controller
                     'created_at' => $experience->created_at,
                     'updated_at' => $experience->updated_at
                 ],
-                'message' => 'Experiência adicionada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
+                'message' => 'Experiência adicionada ;)'
             ], Response::HTTP_OK);
         }
     }
@@ -157,14 +149,6 @@ class UserController extends Controller
     }
 
     // GRADUATION SECTION
-    public function getGrad() {
-        $userGraduations = Auth::user()->graduations;
-
-        return response()->json([
-            'userGraduations' => $userGraduations
-        ], Response::HTTP_OK);
-    }
-
     public function storeGrad(Request $request){
         $errors = Validator::make($request->all(), [
             'instituicao' => ['required', 'string', 'max:50'],
@@ -241,14 +225,6 @@ class UserController extends Controller
     }
 
     // OCCUPATION AREA SECTION
-    public function getOccupationArea(){
-        $userOccupationArea = Auth::user()->occupationAreas;
-
-        return response()->json([
-            'userOccupationAreas' => $userOccupationArea
-        ], Response::HTTP_OK);
-    }
-
     public function storeOccupationArea(Request $request){
         $errors = Validator::make($request->all(), [
             'area' => ['required', 'string', 'max:255'],
@@ -259,17 +235,21 @@ class UserController extends Controller
                 'errors' => $errors,
             ], Response::HTTP_OK);
         } else {
-            $occupationArea = new UserOccupationArea();
-            $occupationArea->user_id = Auth::user()->id;
-            $occupationArea->area = Str::title($request->area);
+            $occupation_area = explode(',', $request->area);
+            $occupations_stored = [];
 
-            $occupationArea->save();
+            foreach($occupation_area as $area){
+                $occupationArea = new UserOccupationArea();
+                $occupationArea->user_id = Auth::user()->id;
+                $occupationArea->area = Str::title($area);
+
+                $occupationArea->save();
+                array_push($occupations_stored, $occupationArea);
+            }
+
             return response()->json([
-                'occupation' => [
-                    'id' => $occupationArea->id,
-                    'area' => $occupationArea->area,
-                ],
-                'message' => 'Adicionada ;)'
+                'occupations' => $occupations_stored,
+                'message' => count($occupations_stored) > 1 ? 'Adicionadas ;)' : 'Adicionada ;)'
             ], Response::HTTP_OK);
         }
     }
@@ -286,11 +266,10 @@ class UserController extends Controller
         } else {
             if($occupationArea->user_id == Auth::user()->id){
                 $occupationArea->area = $request->area;
-
                 $occupationArea->save();
+
                 return response()->json([
-                    'area' => $occupationArea->area,
-                    'updated_at' => $occupationArea->updated_at,
+                    'occupation_area' => $occupationArea,
                     'message' => 'Atualizada ;)'
                 ], Response::HTTP_OK);
             }
@@ -306,7 +285,7 @@ class UserController extends Controller
             $occupationArea->destroy($occupationArea->id);
 
             return response()->json([
-                'message' => 'Área excluída com maestria!'
+                'message' => 'Excluí ;)',
             ], Response::HTTP_OK);
         }
 
