@@ -29,6 +29,8 @@
                                     </div>
                                 </div>
 
+                                <!-- <a href="#" v-scroll-to="'#element'">Scroll to #element</a> -->
+
                                 <!-- OCCUPATION AREAS SECTION -->
                                 <OccupationArea :user-occupation-areas="userOccupationAreas"/>
                                 <hr class="border border-gray-100">
@@ -320,6 +322,10 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                <!-- <div id="element">
+                                    Hi. I'm #element.
+                                </div> -->
 
                                 <!-- IDEAS SECTION -->
                                 <!-- <hr class="border border-gray-100">

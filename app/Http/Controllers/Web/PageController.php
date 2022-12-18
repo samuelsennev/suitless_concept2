@@ -465,7 +465,7 @@ class PageController extends Controller
         ]);
     }
 
-    public function myProfile(Request $request){
+    public function myProfile(){
         $userLogged = User::with([
             'ideas' => function ($query) {
                 $query->orderBy('created_at', 'DESC');

@@ -23,26 +23,14 @@
         @stored-occupation="dealWithOccupationEvent($event)"
         @occupation-form-reseted="dealWithOccupationEvent($event)"
         :id="'addOccupationArea'"
-        :formId="'addOccupationAreaForm'"
-        :formType="1"
-        :storeRoute="'api.storeOccupation'"
-        :labels="{
-            area: 'Quais são as suas áreas de interesse?'
-        }"
-        :inputs="{
-            area: {
-                type: 'text',
-                name: 'area',
-                id: 'area',
-                placeholder: 'Ex.: Tecnologia, Marketing, ...',
-                maxlength: 255,
-            }
-        }"
-        :formFields="{
-            area: ''
-        }"
-        :resetForm="shouldResetOccupationForm"
-        class="hidden mt-2 opacity-0 transition duration-500 ease-in-out" />
+        :form-id="'addOccupationAreaForm'"
+        :form-type="1"
+        :store-route="'api.storeOccupation'"
+        :form-structure="formStructure"
+        :reset-form="shouldResetOccupationForm"
+        class="hidden mt-2 opacity-0 transition duration-500 ease-in-out"
+        ref="addOccupationAreaForm"
+    />
 
     <!-- Modal -->
     <jet-dialog-modal :show="showOccupationConfirmActionModal" @close="hideOccupationModal">
@@ -92,6 +80,23 @@
                 openOccupationFormButtonText: 'Adicionar',
                 showOccupationConfirmActionModal: false,
                 shouldResetOccupationForm: false,
+                formStructure: {
+                    labels: {
+                        area: 'Quais são as suas áreas de interesse?'
+                    },
+                    inputs: {
+                        area: {
+                            type: 'text',
+                            name: 'area',
+                            id: 'area',
+                            placeholder: 'Ex.: Tecnologia, Marketing, ...',
+                            maxlength: 255,
+                        }
+                    },
+                    formFields: {
+                        area: ''
+                    },
+                },
                 occupationResponse: {
                     message: ""
                 },
@@ -100,13 +105,18 @@
         emits: ['occupation-added'],
         methods: {
             showOccupationFormCard(){
-                let formCard = document.getElementById('addOccupationArea')
+                let formCard = this.$refs['addOccupationAreaForm'].$el
                 formCard.classList.remove('hidden')
 
                 setTimeout(() => {
                     this.openOccupationFormButtonText = 'Fechar'
                     this.occupationButtonAction = this.hideOccupationFormCard
+
                     formCard.classList.replace('opacity-0', 'opacity-100')
+                    formCard.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    })
                 }, 200)
             },
             hideOccupationFormCard(){

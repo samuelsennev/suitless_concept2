@@ -106,29 +106,26 @@ class UserController extends Controller
 
     public function updateExp(UserExperience $experience, Request $request){
         $errors = Validator::make($request->all(), [
-            'onde' => ['required', 'string', 'max:50'],
-            'experiencia' => ['required', 'string', 'max:100'],
-            'quando' => ['required', 'string', 'max:30']
+            'locale' => ['required', 'string', 'max:50'],
+            'experience' => ['required', 'string', 'max:100'],
+            'experience_date' => ['required', 'string', 'max:30']
         ])->errors();
 
         if(json_decode($errors) != []) {
             return response()->json([
-                'form' => [$experience->id => [
-                    'errors' => $errors
-                ]]
+                'errors' => $errors
             ], Response::HTTP_OK);
         } else {
             if($experience->user_id == Auth::user()->id){
-                $experience->locale = Str::title($request->onde);
-                $experience->experience = Str::title($request->experiencia);
-                $experience->experience_date = $request->quando;
+                $experience->locale = Str::title($request->locale);
+                $experience->experience = Str::title($request->experience);
+                $experience->experience_date = $request->experience_date;
                 $experience->save();
 
                 return response()->json([
-                    'locale' => $experience->locale,
-                    'experience' => $experience->experience,
-                    'experience_date' => $experience->experience_date,
-                    'message' => 'Experiência atualizada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
+                    'updatedExperience' => $experience,
+                    'type' => 'success',
+                    'message' => 'Experiência atualizada!',
                 ], Response::HTTP_OK);
             }
         }
@@ -139,10 +136,13 @@ class UserController extends Controller
             $experience->destroy($experience->id);
 
             return response()->json([
-                'message' => 'Experiência excluída com maestria!'
+                'deletedExperience' => $experience->id,
+                'type' => 'success',
+                'message' => 'Experiência excluída!'
             ], Response::HTTP_OK);
         } else {
             return response()->json([
+                'type' => 'error',
                 'message' => 'Epa epa, essa experiência não é sua... não pode não!'
             ], Response::HTTP_OK);
         }

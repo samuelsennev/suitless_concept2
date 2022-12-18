@@ -15,7 +15,7 @@
         </div>
         <div class="flex items-center px-1 mt-3">
             <form class="w-full" v-on:submit.prevent="storeData" :id="formId">
-                <div v-for="(value, index) in labels" :key="index" class="mb-2">
+                <div v-for="(value, index) in formStructure.labels" :key="index" class="mb-2">
                     <div class="w-full">
                         <label :for="index">{{ value }}</label>
                         <jet-input-error :message="errorFormat(form.errors[index])" class="mt-2 font-semibold" />
@@ -27,11 +27,11 @@
                                 w-full rounded p-1 border-none bg-transparent
                                 focus:outline-none focus:ring-0 focus:border-none focus:shadow-none
                                 text-gray-500"
-                            :type="inputs[index].type"
-                            :name="inputs[index].name"
-                            :id="inputs[index].id"
-                            :placeholder="inputs[index].placeholder"
-                            :maxlength="inputs[index].maxlength"
+                            :type="formStructure.inputs[index].type"
+                            :name="formStructure.inputs[index].name"
+                            :id="formStructure.inputs[index].id"
+                            :placeholder="formStructure.inputs[index].placeholder"
+                            :maxlength="formStructure.inputs[index].maxlength"
                             required
                         />
                     </div>
@@ -64,6 +64,10 @@
         },
         emits: ['stored'],
         props: {
+            formStructure: {
+                type: Object,
+                required: true,
+            },
             id: {
                 type: String,
                 required: true,
@@ -78,18 +82,6 @@
             },
             storeRoute: {
                 type: String,
-                required: true,
-            },
-            labels: {
-                type: Object,
-                required: true,
-            },
-            inputs: {
-                type: Object,
-                required: true,
-            },
-            formFields: {
-                type: Object,
                 required: true,
             },
             resetForm: {

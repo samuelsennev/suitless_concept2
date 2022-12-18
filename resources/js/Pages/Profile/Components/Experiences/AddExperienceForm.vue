@@ -8,7 +8,7 @@
                 <span class="ml-3 text-sm text-gray-500">{{ experienceResponse.message }}</span>
             </div>
             <div class="flex flex-col">
-                <button @click="expButtonAction" class="
+                <button @click="openExpFormCard" class="
                 w-full bg-white rounded-2xl shadow-md p-2 px-4
                 text-gray-500 font-bold text-sm text-center
                 hover:bg-gray-300 hover:text-gray-700 transition duration-200">
@@ -23,44 +23,14 @@
         @stored-experience="dealWithExpEvent($event)"
         @experience-form-reseted="dealWithExpEvent($event)"
         :id="'addExperience'"
-        :formId="'addExperienceForm'"
-        :formType="2"
-        :storeRoute="'api.storeExp'"
-        :labels="{
-            onde: 'Onde adiquiriu essa experiência?',
-            experiencia: 'Qual foi a experiência adquirida?',
-            quando: 'Quando adiquiriu essa experiência?'
-        }"
-        :inputs="{
-            onde: {
-                type: 'text',
-                name: 'onde',
-                id: 'onde',
-                placeholder: 'Ex.: Empresa X',
-                maxlength: 255,
-            },
-            experiencia: {
-                type: 'text',
-                name: 'experiencia',
-                id: 'experiencia',
-                placeholder: 'Ex.: Experiência em Programação Web',
-                maxlength: 255,
-            },
-            quando: {
-                type: 'text',
-                name: 'quando',
-                id: 'quando',
-                placeholder: 'Ex.: Fev de 2020 - Atualmente',
-                maxlength: 255,
-            }
-        }"
-        :formFields="{
-            onde: '',
-            experiencia: '',
-            quando: ''
-        }"
-        :resetForm="shouldResetExpForm"
-        class="hidden mt-2 opacity-0 transition duration-500 ease-in-out" />
+        :form-id="'addExperienceForm'"
+        :form-type="2"
+        :store-route="'api.storeExp'"
+        :form-structure="formStructure"
+        :reset-form="shouldResetExpForm"
+        class="hidden mt-2 opacity-0 transition duration-500 ease-in-out"
+        ref="addExperienceForm"
+    />
 
     <!-- Modal -->
     <jet-dialog-modal :show="showExpConfirmActionModal" @close="hideExpModal">
@@ -106,10 +76,45 @@
         },
         data() {
             return {
-                expButtonAction: this.showExpFormCard,
+                openExpFormCard: this.showExpFormCard,
                 openExpFormButtonText: 'Adicionar',
                 showExpConfirmActionModal: false,
                 shouldResetExpForm: false,
+                formStructure: {
+                    labels: {
+                        onde: 'Onde adiquiriu essa experiência?',
+                        experiencia: 'Qual foi a experiência adquirida?',
+                        quando: 'Quando adiquiriu essa experiência?'
+                    },
+                    inputs: {
+                        onde: {
+                            type: 'text',
+                            name: 'onde',
+                            id: 'onde',
+                            placeholder: 'Ex.: Empresa X',
+                            maxlength: 255,
+                        },
+                        experiencia: {
+                            type: 'text',
+                            name: 'experiencia',
+                            id: 'experiencia',
+                            placeholder: 'Ex.: Experiência em Programação Web',
+                            maxlength: 255,
+                        },
+                        quando: {
+                            type: 'text',
+                            name: 'quando',
+                            id: 'quando',
+                            placeholder: 'Ex.: Fev de 2020 - Atualmente',
+                            maxlength: 255,
+                        }
+                    },
+                    formFields: {
+                        onde: '',
+                        experiencia: '',
+                        quando: ''
+                    }
+                },
                 experienceResponse: {
                     message: ""
                 },
@@ -118,13 +123,18 @@
         emits: ['experience-added'],
         methods: {
             showExpFormCard(){
-                let expFormCard = document.getElementById('addExperience')
+                let expFormCard = this.$refs['addExperienceForm'].$el
                 expFormCard.classList.remove('hidden')
 
                 setTimeout(() => {
                     this.openExpFormButtonText = 'Fechar'
-                    this.expButtonAction = this.hideExpFormCard
+                    this.openExpFormCard = this.hideExpFormCard
+
                     expFormCard.classList.replace('opacity-0', 'opacity-100')
+                    expFormCard.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    })
                 }, 200)
             },
             hideExpFormCard(){
@@ -137,7 +147,7 @@
                     expFormCard.classList.replace('opacity-100', 'opacity-0')
 
                     this.openExpFormButtonText = 'Adicionar'
-                    this.expButtonAction = this.showExpFormCard
+                    this.openExpFormCard = this.showExpFormCard
 
                     setTimeout(() => {
                         expFormCard.classList.add('hidden')
