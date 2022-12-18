@@ -1,6 +1,6 @@
 <template>
-    <edit-idea-card :idea="idea"></edit-idea-card>
-    <destroy-idea-card :idea="idea" @destroyed="$emit('idea_destroyed')"></destroy-idea-card>
+    <EditIdeaCard :idea="idea"/>
+    <DestroyIdeaCard :idea="idea" @destroyed="$emit('idea_destroyed')"/>
 
     <!-- Idea Card -->
     <div :id="`idea_${idea.id}_card`" class="shadow-md rounded-2xl p-4 bg-white w-full mb-4">

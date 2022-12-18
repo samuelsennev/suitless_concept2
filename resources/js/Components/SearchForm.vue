@@ -136,7 +136,7 @@
 <script>
     import { defineComponent } from 'vue'
     import UserCard from '@/Components/UserCard.vue'
-    import Idea from '@/Components/Ideas/IdeaCard.vue'
+    import Idea from '@/Components/Ideas/Index.vue'
     import SuitlessMessageCard from './SuitlessMessageCard.vue'
     import { Link } from '@inertiajs/inertia-vue3'
 

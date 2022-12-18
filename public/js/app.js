@@ -20090,10 +20090,10 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/IdeaCard.vue?vue&type=script&lang=js":
-/*!********************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/IdeaCard.vue?vue&type=script&lang=js ***!
-  \********************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/Index.vue?vue&type=script&lang=js":
+/*!*****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/Index.vue?vue&type=script&lang=js ***!
+  \*****************************************************************************************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -20939,7 +20939,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @babel/runtime/regenerator */ "./node_modules/@babel/runtime/regenerator/index.js");
 /* harmony import */ var _babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_babel_runtime_regenerator__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
-/* harmony import */ var _Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../Ideas/IdeaCard.vue */ "./resources/js/Components/Ideas/IdeaCard.vue");
+/* harmony import */ var _Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../Ideas/Index.vue */ "./resources/js/Components/Ideas/Index.vue");
 /* harmony import */ var _inertiajs_inertia_vue3__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @inertiajs/inertia-vue3 */ "./node_modules/@inertiajs/inertia-vue3/dist/index.js");
 /* harmony import */ var _Lists_InfiniteScroll_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../Lists/InfiniteScroll.vue */ "./resources/js/Components/Lists/InfiniteScroll.vue");
 /* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
@@ -20979,7 +20979,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_1__.defineComponent)({
   components: {
-    IdeaCard: _Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    IdeaCard: _Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     Link: _inertiajs_inertia_vue3__WEBPACK_IMPORTED_MODULE_3__.Link,
     InfiniteScroll: _Lists_InfiniteScroll_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
     SuitlessMessageCard: _SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
@@ -21199,7 +21199,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
 /* harmony import */ var _Components_UserCard_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Components/UserCard.vue */ "./resources/js/Components/UserCard.vue");
-/* harmony import */ var _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Components/Ideas/IdeaCard.vue */ "./resources/js/Components/Ideas/IdeaCard.vue");
+/* harmony import */ var _Components_Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Components/Ideas/Index.vue */ "./resources/js/Components/Ideas/Index.vue");
 /* harmony import */ var _SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./SuitlessMessageCard.vue */ "./resources/js/Components/SuitlessMessageCard.vue");
 /* harmony import */ var _inertiajs_inertia_vue3__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @inertiajs/inertia-vue3 */ "./node_modules/@inertiajs/inertia-vue3/dist/index.js");
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
@@ -21228,7 +21228,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
   components: {
     UserCard: _Components_UserCard_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    Idea: _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    Idea: _Components_Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     SuitlessMessageCard: _SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
     Link: _inertiajs_inertia_vue3__WEBPACK_IMPORTED_MODULE_4__.Link
   },
@@ -28385,7 +28385,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Jetstream_Dropdown_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @/Jetstream/Dropdown.vue */ "./resources/js/Jetstream/Dropdown.vue");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_8__);
-/* harmony import */ var _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @/Components/Ideas/IdeaCard.vue */ "./resources/js/Components/Ideas/IdeaCard.vue");
+/* harmony import */ var _Components_Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @/Components/Ideas/Index.vue */ "./resources/js/Components/Ideas/Index.vue");
 /* harmony import */ var _Components_SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @/Components/SuitlessMessageCard.vue */ "./resources/js/Components/SuitlessMessageCard.vue");
 /* harmony import */ var _Components_Lists_Feed_vue__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @/Components/Lists/Feed.vue */ "./resources/js/Components/Lists/Feed.vue");
 /* harmony import */ var _Components_Ideas_StoreIdeasForm_MyIdeas_Form_vue__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @/Components/Ideas/StoreIdeasForm/MyIdeas/Form.vue */ "./resources/js/Components/Ideas/StoreIdeasForm/MyIdeas/Form.vue");
@@ -28411,7 +28411,7 @@ __webpack_require__.r(__webpack_exports__);
     Link: _inertiajs_inertia_vue3__WEBPACK_IMPORTED_MODULE_5__.Link,
     JetDropdown: _Jetstream_Dropdown_vue__WEBPACK_IMPORTED_MODULE_7__["default"],
     JetSecondaryButton: _Jetstream_SecondaryButton_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
-    Idea: _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_9__["default"],
+    Idea: _Components_Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_9__["default"],
     SuitlessMessageCard: _Components_SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_10__["default"],
     Feed: _Components_Lists_Feed_vue__WEBPACK_IMPORTED_MODULE_11__["default"],
     NewIdeaForm: _Components_Ideas_StoreIdeasForm_MyIdeas_Form_vue__WEBPACK_IMPORTED_MODULE_12__["default"]
@@ -28614,20 +28614,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
 /* harmony import */ var _Layouts_AppLayout_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Layouts/AppLayout.vue */ "./resources/js/Layouts/AppLayout.vue");
-/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
-/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Jetstream/InputError.vue */ "./resources/js/Jetstream/InputError.vue");
-/* harmony import */ var _Jetstream_Dropdown_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Jetstream/Dropdown.vue */ "./resources/js/Jetstream/Dropdown.vue");
-/* harmony import */ var _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/Jetstream/Button.vue */ "./resources/js/Jetstream/Button.vue");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
-/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_6___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_6__);
-/* harmony import */ var _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @inertiajs/inertia */ "./node_modules/@inertiajs/inertia/dist/index.js");
-/* harmony import */ var _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @/Components/Ideas/IdeaCard.vue */ "./resources/js/Components/Ideas/IdeaCard.vue");
-/* harmony import */ var _Components_OccupationArea_Index_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./Components/OccupationArea/Index.vue */ "./resources/js/Pages/Profile/Components/OccupationArea/Index.vue");
-/* harmony import */ var _Components_Experiences_Index_vue__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./Components/Experiences/Index.vue */ "./resources/js/Pages/Profile/Components/Experiences/Index.vue");
-/* harmony import */ var _Components_Graduations_Index_vue__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./Components/Graduations/Index.vue */ "./resources/js/Pages/Profile/Components/Graduations/Index.vue");
-
-
+/* harmony import */ var _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Jetstream/InputError.vue */ "./resources/js/Jetstream/InputError.vue");
+/* harmony import */ var _Jetstream_Dropdown_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Jetstream/Dropdown.vue */ "./resources/js/Jetstream/Dropdown.vue");
+/* harmony import */ var _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Jetstream/Button.vue */ "./resources/js/Jetstream/Button.vue");
+/* harmony import */ var _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @inertiajs/inertia */ "./node_modules/@inertiajs/inertia/dist/index.js");
+/* harmony import */ var _Components_Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @/Components/Ideas/Index.vue */ "./resources/js/Components/Ideas/Index.vue");
+/* harmony import */ var _Components_OccupationArea_Index_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Components/OccupationArea/Index.vue */ "./resources/js/Pages/Profile/Components/OccupationArea/Index.vue");
+/* harmony import */ var _Components_Experiences_Index_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./Components/Experiences/Index.vue */ "./resources/js/Pages/Profile/Components/Experiences/Index.vue");
+/* harmony import */ var _Components_Graduations_Index_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./Components/Graduations/Index.vue */ "./resources/js/Pages/Profile/Components/Graduations/Index.vue");
 
 
 
@@ -28641,18 +28635,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
   components: {
     AppLayout: _Layouts_AppLayout_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    JetInputError: _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
-    JetDropdown: _Jetstream_Dropdown_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
-    JetButton: _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
-    Idea: _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_8__["default"],
-    OccupationArea: _Components_OccupationArea_Index_vue__WEBPACK_IMPORTED_MODULE_9__["default"],
-    Experiences: _Components_Experiences_Index_vue__WEBPACK_IMPORTED_MODULE_10__["default"],
-    Graduations: _Components_Graduations_Index_vue__WEBPACK_IMPORTED_MODULE_11__["default"]
+    JetInputError: _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    JetDropdown: _Jetstream_Dropdown_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    JetButton: _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+    UserIdeas: _Components_Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
+    OccupationArea: _Components_OccupationArea_Index_vue__WEBPACK_IMPORTED_MODULE_7__["default"],
+    Experiences: _Components_Experiences_Index_vue__WEBPACK_IMPORTED_MODULE_8__["default"],
+    Graduations: _Components_Graduations_Index_vue__WEBPACK_IMPORTED_MODULE_9__["default"]
   },
   data: function data() {
-    return {
-      userIdeasLoaded: this.userIdeas,
-      userJoinRequestsLoaded: this.userJoinRequests
+    return {// userIdeasLoaded: this.userIdeas,
+      // userJoinRequestsLoaded: this.userJoinRequests,
     };
   },
   props: {
@@ -28664,130 +28657,12 @@ __webpack_require__.r(__webpack_exports__);
     userGraduations: Object
   },
   methods: {
-    formatDate: function formatDate(current, previous) {
-      moment__WEBPACK_IMPORTED_MODULE_2___default().locale('pt-br');
-      moment__WEBPACK_IMPORTED_MODULE_2___default()(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
-      moment__WEBPACK_IMPORTED_MODULE_2___default()(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
-      var msPerMinute = 60 * 1000;
-      var msPerHour = msPerMinute * 60;
-      var msPerDay = msPerHour * 24;
-      var msPerMonth = msPerDay * 30;
-      var msPerYear = msPerDay * 365;
-      var elapsed = current - previous;
-
-      if (elapsed < msPerMinute) {
-        if (Math.round(elapsed / 1000) > 1) {
-          return Math.round(elapsed / 1000) + ' segundos atrás';
-        } else {
-          return 'Agora há pouco';
-        }
-      } else if (elapsed < msPerHour) {
-        if (Math.round(elapsed / msPerMinute) > 1) {
-          return Math.round(elapsed / msPerMinute) + ' minutos atrás';
-        } else {
-          return Math.round(elapsed / msPerMinute) + ' minuto atrás';
-        }
-      } else if (elapsed < msPerDay) {
-        if (Math.round(elapsed / msPerHour) > 1) {
-          return Math.round(elapsed / msPerHour) + ' horas atrás';
-        } else {
-          return Math.round(elapsed / msPerHour) + ' hora atrás';
-        }
-      } else if (elapsed < msPerMonth) {
-        if (Math.round(elapsed / msPerDay) > 1) {
-          return Math.round(elapsed / msPerDay) + ' dias atrás';
-        } else {
-          return Math.round(elapsed / msPerDay) + ' dia atrás';
-        }
-      } else if (elapsed < msPerYear) {
-        if (Math.round(elapsed / msPerMonth) > 1) {
-          return Math.round(elapsed / msPerMonth) + ' meses atrás';
-        } else {
-          return Math.round(elapsed / msPerMonth) + ' mês atrás';
-        }
-      } else {
-        if (Math.round(elapsed / msPerYear) > 1) {
-          return Math.round(elapsed / msPerYear) + ' anos atrás';
-        } else {
-          return Math.round(elapsed / msPerYear) + ' ano atrás';
-        }
-      }
-    },
-    errorFormat: function errorFormat(errors) {
-      var error = "";
-
-      for (var message in errors) {
-        error += errors[message];
-      }
-
-      return error;
-    },
-    closeEditAlert: function closeEditAlert(graduationId) {
-      var _this = this;
-
-      document.getElementById("alert_edit_grad_".concat(graduationId)).classList.value += " transform -translate-y-full transition duration-300";
-      setTimeout(function () {
-        _this.editGradActionResponse.grduation_id = null;
-        _this.editGradActionResponse.message = '';
-        _this.editGradActionResponse.color = '';
-      }, 150);
-    },
-    // Methods Related to "DESTROY GRADUATION"
-    destroyGradCard: function destroyGradCard(graduationId) {
-      document.getElementById("graduation_".concat(graduationId, "_card")).classList.value += " transform translate-x-full transition duration-300";
-      setTimeout(function () {
-        document.getElementById("graduation_".concat(graduationId, "_card")).classList.value += " hidden";
-        document.getElementById("destroy_graduation_".concat(graduationId, "_card")).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4";
-      }, 300);
-    },
-    destroyGrad: function destroyGrad(gradId) {
-      var _this2 = this;
-
-      axios__WEBPACK_IMPORTED_MODULE_6___default()["delete"](route('api.destroyGrad', gradId), {
-        preserveScroll: true
-      }).then(function (response) {
-        if (!response.data.errors) {
-          _this2.closeDestroyGradCard(gradId, 'destroyGradMethod');
-
-          _this2.destroyGradActionResponse.graduation_id = gradId;
-          _this2.destroyGradActionResponse.message = response.data.message;
-          _this2.destroyGradActionResponse.color = 'bg-green-400';
-        } else {
-          _this2.destroyGradActionResponse.graduation_id = gradId;
-          _this2.destroyGradActionResponse.message = response.data.errors;
-          _this2.destroyGradActionResponse.color = 'bg-red-400';
-
-          _this2.closeDestroyGradCard(gradId, 'profile');
-        }
-      });
-    },
-    closeDestroyGradCard: function closeDestroyGradCard(graduationId) {
-      var origin = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'profile';
-      document.getElementById("destroy_graduation_".concat(graduationId, "_card")).classList.value += " transform -translate-x-full transition duration-300";
-      setTimeout(function () {
-        document.getElementById("destroy_graduation_".concat(graduationId, "_card")).classList.value += " hidden";
-
-        if (origin == 'profile') {
-          document.getElementById("graduation_".concat(graduationId, "_card")).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4";
-        }
-      }, 300);
-    },
-    closeDestroyGradAlert: function closeDestroyGradAlert(graduationId) {
-      var _this3 = this;
-
-      document.getElementById("alert_destroy_grad_".concat(graduationId)).classList.value += " transform -translate-y-full transition duration-300";
-      setTimeout(function () {
-        _this3.destroyGradActionResponse.graduation_id = null;
-        _this3.destroyGradActionResponse.message = '';
-        _this3.destroyGradActionResponse.color = '';
-      }, 150);
-    },
     goToMyIdeas: function goToMyIdeas() {
-      return _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_7__.Inertia.get(route('my-ideas'));
-    },
-    seeIdea: function seeIdea(ideaId) {
-      _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_7__.Inertia.get(route('seeIost', ideaId));
-    }
+      return _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_5__.Inertia.get(route('my-ideas'));
+    } // seeIdea(ideaId){
+    //     Inertia.get(route('seeIost', ideaId))
+    // }
+
   }
 }));
 
@@ -29578,7 +29453,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_5__);
 /* harmony import */ var _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @inertiajs/inertia */ "./node_modules/@inertiajs/inertia/dist/index.js");
-/* harmony import */ var _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @/Components/Ideas/IdeaCard.vue */ "./resources/js/Components/Ideas/IdeaCard.vue");
+/* harmony import */ var _Components_Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @/Components/Ideas/Index.vue */ "./resources/js/Components/Ideas/Index.vue");
 /* harmony import */ var _Components_SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @/Components/SuitlessMessageCard.vue */ "./resources/js/Components/SuitlessMessageCard.vue");
 
 
@@ -29595,7 +29470,7 @@ __webpack_require__.r(__webpack_exports__);
     JetApplicationLogo: _Jetstream_ApplicationLogo_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     Link: _inertiajs_inertia_vue3__WEBPACK_IMPORTED_MODULE_3__.Link,
     JetDropdown: _Jetstream_Dropdown_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
-    Idea: _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_7__["default"],
+    Idea: _Components_Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_7__["default"],
     SuitlessMessageCard: _Components_SuitlessMessageCard_vue__WEBPACK_IMPORTED_MODULE_8__["default"]
   },
   props: {
@@ -29949,7 +29824,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_2__);
 /* harmony import */ var _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Jetstream/Button.vue */ "./resources/js/Jetstream/Button.vue");
 /* harmony import */ var _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @inertiajs/inertia */ "./node_modules/@inertiajs/inertia/dist/index.js");
-/* harmony import */ var _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/Components/Ideas/IdeaCard.vue */ "./resources/js/Components/Ideas/IdeaCard.vue");
+/* harmony import */ var _Components_Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/Components/Ideas/Index.vue */ "./resources/js/Components/Ideas/Index.vue");
 /* harmony import */ var _Jetstream_DialogModal_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @/Jetstream/DialogModal.vue */ "./resources/js/Jetstream/DialogModal.vue");
 /* harmony import */ var _inertiajs_inertia_vue3__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @inertiajs/inertia-vue3 */ "./node_modules/@inertiajs/inertia-vue3/dist/index.js");
 function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
@@ -29982,7 +29857,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
   components: {
     AppLayout: _Layouts_AppLayout_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     JetButton: _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
-    Idea: _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
+    Idea: _Components_Ideas_Index_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
     JetDialogModal: _Jetstream_DialogModal_vue__WEBPACK_IMPORTED_MODULE_6__["default"],
     Link: _inertiajs_inertia_vue3__WEBPACK_IMPORTED_MODULE_7__.Link
   },
@@ -31071,10 +30946,10 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/IdeaCard.vue?vue&type=template&id=57766525":
-/*!************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/IdeaCard.vue?vue&type=template&id=57766525 ***!
-  \************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/Index.vue?vue&type=template&id=66c86e78":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/Index.vue?vue&type=template&id=66c86e78 ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -31341,9 +31216,9 @@ var _hoisted_52 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 );
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
-  var _component_edit_idea_card = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("edit-idea-card");
+  var _component_EditIdeaCard = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("EditIdeaCard");
 
-  var _component_destroy_idea_card = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("destroy-idea-card");
+  var _component_DestroyIdeaCard = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("DestroyIdeaCard");
 
   var _component_Link = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("Link");
 
@@ -31351,11 +31226,11 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
   var _component_JoinRequestButton = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("JoinRequestButton");
 
-  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_edit_idea_card, {
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_EditIdeaCard, {
     idea: _ctx.idea
   }, null, 8
   /* PROPS */
-  , ["idea"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_destroy_idea_card, {
+  , ["idea"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_DestroyIdeaCard, {
     idea: _ctx.idea,
     onDestroyed: _cache[0] || (_cache[0] = function ($event) {
       return _ctx.$emit('idea_destroyed');
@@ -46750,6 +46625,12 @@ var _hoisted_18 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
+var _hoisted_19 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("hr", {
+  "class": "border border-gray-100"
+}, null, -1
+/* HOISTED */
+);
+
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_OccupationArea = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("OccupationArea");
 
@@ -46775,7 +46656,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
       /* TEXT */
       )])) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true)])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_15, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_16, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.user.bio), 1
       /* TEXT */
-      )])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <a href=\"#\" v-scroll-to=\"'#element'\">Scroll to #element</a> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" OCCUPATION AREAS SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_OccupationArea, {
+      )])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" OCCUPATION AREAS SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_OccupationArea, {
         "user-occupation-areas": _ctx.userOccupationAreas
       }, null, 8
       /* PROPS */
@@ -46787,7 +46668,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         "user-graduations": _ctx.userGraduations
       }, null, 8
       /* PROPS */
-      , ["user-graduations"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div id=\"element\">\n                                    Hi. I'm #element.\n                                </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" IDEAS SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <hr class=\"border border-gray-100\">\n                                <div class=\"w-full ml-4\">\n                                    <p class=\"text-base\">\n                                        Ideias\n                                    </p>\n                                </div>\n                                <div v-if=\"userIdeasLoaded.data.length > 0\">\n                                    <div v-for=\"idea in userIdeasLoaded.data\" :key=\"idea.id\" class=\"my-2 mx-2\">\n                                        <idea\n                                            :ideaId=\"idea.id\"\n                                            :title=\"idea.title\"\n                                            :description=\"idea.description\"\n                                            :joinRequestsCounter=\"idea.join_requests.length\"\n                                            :joinRequests=\"idea.join_requests\"\n                                            :createdAt=\"idea.created_at\"\n                                            :updatedAt=\"idea.updated_at\"\n                                            :authorId=\"$page.props.user.id\"\n                                            :authorName=\"$page.props.user.name\"\n                                            :authorProfilePhoto=\"$page.props.user.profile_photo_url\"\n                                            :authorLastSeen=\"$page.props.user.last_seen\"\n                                        ></idea>\n                                    </div>\n                                    <div v-if=\"userIdeasLoaded.next_page_url != null\" class=\"mx-2\">\n                                        <button @click=\"goToMyIdeas()\" class=\"w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md\">Carregar mais</button>\n                                    </div>\n                                </div>\n                                <div v-else class=\"w-full mt-2\">\n                                    <p class=\"w-full text-center text-gray-500\">Ainda não adicionou</p>\n                                </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Interested Ideas "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div class=\"w-full mt-6\">\n                                    <p class=\"text-base font-semibold mx-2 text-gray-600\">\n                                        Ideias que esse usuário tem interesse\n                                    </p>\n                                </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Ideas "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div v-if=\"userJoinRequestsLoaded.data.length > 0\">\n                                    <div v-for=\"joinRequest in userJoinRequestsLoaded.data\" :key=\"joinRequest.id\" class=\"my-2 mx-2\">\n                                        <idea\n                                            :ideaId=\"joinRequest.idea.id\"\n                                            :title=\"joinRequest.idea.title\"\n                                            :description=\"joinRequest.idea.description\"\n                                            :joinRequestsCounter=\"joinRequest.idea.join_requests.length\"\n                                            :joinRequests=\"joinRequest.idea.join_requests\"\n                                            :createdAt=\"joinRequest.idea.created_at\"\n                                            :updatedAt=\"joinRequest.idea.updated_at\"\n                                            :authorId=\"joinRequest.idea.author.id\"\n                                            :authorName=\"joinRequest.idea.author.name\"\n                                            :authorProfilePhoto=\"joinRequest.idea.author.profile_photo_url\"\n                                            :authorLastSeen=\"joinRequest.idea.author.last_seen\"\n                                        ></idea>\n                                    </div>\n                                    <div v-if=\"userJoinRequestsLoaded.next_page_url != null\" class=\"mx-2\">\n                                        <button @click=\"goToMyIdeas()\" class=\"w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md\">Carregar mais</button>\n                                    </div>\n                                </div>\n                                <div v-else class=\"w-full mt-2\">\n                                    <p class=\"w-full text-center text-gray-500\">Ainda não se interessou por nenhuma</p>\n                                </div> ")])])])])])])];
+      , ["user-graduations"]), _hoisted_19, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" IDEAS SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <UserIdeas :user-ideas=\"userIdeas\"/> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Interested Ideas "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div class=\"w-full mt-6\">\n                                    <p class=\"text-base font-semibold mx-2 text-gray-600\">\n                                        Ideias que esse usuário tem interesse\n                                    </p>\n                                </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Ideas "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div v-if=\"userJoinRequestsLoaded.data.length > 0\">\n                                    <div v-for=\"joinRequest in userJoinRequestsLoaded.data\" :key=\"joinRequest.id\" class=\"my-2 mx-2\">\n                                        <idea\n                                            :ideaId=\"joinRequest.idea.id\"\n                                            :title=\"joinRequest.idea.title\"\n                                            :description=\"joinRequest.idea.description\"\n                                            :joinRequestsCounter=\"joinRequest.idea.join_requests.length\"\n                                            :joinRequests=\"joinRequest.idea.join_requests\"\n                                            :createdAt=\"joinRequest.idea.created_at\"\n                                            :updatedAt=\"joinRequest.idea.updated_at\"\n                                            :authorId=\"joinRequest.idea.author.id\"\n                                            :authorName=\"joinRequest.idea.author.name\"\n                                            :authorProfilePhoto=\"joinRequest.idea.author.profile_photo_url\"\n                                            :authorLastSeen=\"joinRequest.idea.author.last_seen\"\n                                        ></idea>\n                                    </div>\n                                    <div v-if=\"userJoinRequestsLoaded.next_page_url != null\" class=\"mx-2\">\n                                        <button @click=\"goToMyIdeas()\" class=\"w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md\">Carregar mais</button>\n                                    </div>\n                                </div>\n                                <div v-else class=\"w-full mt-2\">\n                                    <p class=\"w-full text-center text-gray-500\">Ainda não se interessou por nenhuma</p>\n                                </div> ")])])])])])])];
     }),
     _: 1
     /* STABLE */
@@ -50727,7 +50608,7 @@ __webpack_require__.r(__webpack_exports__);
 
 var ___CSS_LOADER_EXPORT___ = _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_0___default()(function(i){return i[1]});
 // Module
-___CSS_LOADER_EXPORT___.push([module.id, "\n.idea_description{\r\n        box-sizing: border-box;\n}\ninput[type=checkbox], input[type=radio] {\r\n        visibility: hidden;\n}\n.checkbox-showable {\r\n        width: 30px;\r\n        height: 15px;\r\n        background: #555;\r\n        margin: 20px 10px;\r\n        position: relative;\r\n        border-radius: 25px;\n}\n.checkbox-showable label {\r\n        display: block;\r\n        width: 18px;\r\n        height: 18px;\r\n        border-radius: 50%;\r\n        transition: all .3s ease;\r\n        cursor: pointer;\r\n        position: absolute;\r\n        top: -2px;\r\n        left: -3px;\r\n        background: #ccc;\n}\n.checkbox-showable input[type=checkbox]:checked + label {\r\n        left: 14px;\n}\r\n", ""]);
+___CSS_LOADER_EXPORT___.push([module.id, "\n.idea_description{\n        box-sizing: border-box;\n}\ninput[type=checkbox], input[type=radio] {\n        visibility: hidden;\n}\n.checkbox-showable {\n        width: 30px;\n        height: 15px;\n        background: #555;\n        margin: 20px 10px;\n        position: relative;\n        border-radius: 25px;\n}\n.checkbox-showable label {\n        display: block;\n        width: 18px;\n        height: 18px;\n        border-radius: 50%;\n        transition: all .3s ease;\n        cursor: pointer;\n        position: absolute;\n        top: -2px;\n        left: -3px;\n        background: #ccc;\n}\n.checkbox-showable input[type=checkbox]:checked + label {\n        left: 14px;\n}\n", ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
@@ -122150,10 +122031,10 @@ if (false) {}
 
 /***/ }),
 
-/***/ "./resources/js/Components/Ideas/IdeaCard.vue":
-/*!****************************************************!*\
-  !*** ./resources/js/Components/Ideas/IdeaCard.vue ***!
-  \****************************************************/
+/***/ "./resources/js/Components/Ideas/Index.vue":
+/*!*************************************************!*\
+  !*** ./resources/js/Components/Ideas/Index.vue ***!
+  \*************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -122161,15 +122042,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _IdeaCard_vue_vue_type_template_id_57766525__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./IdeaCard.vue?vue&type=template&id=57766525 */ "./resources/js/Components/Ideas/IdeaCard.vue?vue&type=template&id=57766525");
-/* harmony import */ var _IdeaCard_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./IdeaCard.vue?vue&type=script&lang=js */ "./resources/js/Components/Ideas/IdeaCard.vue?vue&type=script&lang=js");
+/* harmony import */ var _Index_vue_vue_type_template_id_66c86e78__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=66c86e78 */ "./resources/js/Components/Ideas/Index.vue?vue&type=template&id=66c86e78");
+/* harmony import */ var _Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js */ "./resources/js/Components/Ideas/Index.vue?vue&type=script&lang=js");
 /* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
 
 
 
 
 ;
-const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_IdeaCard_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_IdeaCard_vue_vue_type_template_id_57766525__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Components/Ideas/IdeaCard.vue"]])
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_Index_vue_vue_type_template_id_66c86e78__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Components/Ideas/Index.vue"]])
 /* hot reload */
 if (false) {}
 
@@ -125342,18 +125223,18 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/Components/Ideas/IdeaCard.vue?vue&type=script&lang=js":
-/*!****************************************************************************!*\
-  !*** ./resources/js/Components/Ideas/IdeaCard.vue?vue&type=script&lang=js ***!
-  \****************************************************************************/
+/***/ "./resources/js/Components/Ideas/Index.vue?vue&type=script&lang=js":
+/*!*************************************************************************!*\
+  !*** ./resources/js/Components/Ideas/Index.vue?vue&type=script&lang=js ***!
+  \*************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_IdeaCard_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_IdeaCard_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./IdeaCard.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/IdeaCard.vue?vue&type=script&lang=js");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/Index.vue?vue&type=script&lang=js");
  
 
 /***/ }),
@@ -127102,18 +126983,18 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./resources/js/Components/Ideas/IdeaCard.vue?vue&type=template&id=57766525":
-/*!**********************************************************************************!*\
-  !*** ./resources/js/Components/Ideas/IdeaCard.vue?vue&type=template&id=57766525 ***!
-  \**********************************************************************************/
+/***/ "./resources/js/Components/Ideas/Index.vue?vue&type=template&id=66c86e78":
+/*!*******************************************************************************!*\
+  !*** ./resources/js/Components/Ideas/Index.vue?vue&type=template&id=66c86e78 ***!
+  \*******************************************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_IdeaCard_vue_vue_type_template_id_57766525__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_66c86e78__WEBPACK_IMPORTED_MODULE_0__.render)
 /* harmony export */ });
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_IdeaCard_vue_vue_type_template_id_57766525__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./IdeaCard.vue?vue&type=template&id=57766525 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/IdeaCard.vue?vue&type=template&id=57766525");
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_66c86e78__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=template&id=66c86e78 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Components/Ideas/Index.vue?vue&type=template&id=66c86e78");
 
 
 /***/ }),

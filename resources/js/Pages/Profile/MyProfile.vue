@@ -29,8 +29,6 @@
                                     </div>
                                 </div>
 
-                                <!-- <a href="#" v-scroll-to="'#element'">Scroll to #element</a> -->
-
                                 <!-- OCCUPATION AREAS SECTION -->
                                 <OccupationArea :user-occupation-areas="userOccupationAreas"/>
                                 <hr class="border border-gray-100">
@@ -41,41 +39,10 @@
 
                                 <!-- GRADUATIONS SECTION -->
                                 <Graduations :user-graduations="userGraduations"/>
-
-                                <!-- <div id="element">
-                                    Hi. I'm #element.
-                                </div> -->
+                                <hr class="border border-gray-100">
 
                                 <!-- IDEAS SECTION -->
-                                <!-- <hr class="border border-gray-100">
-                                <div class="w-full ml-4">
-                                    <p class="text-base">
-                                        Ideias
-                                    </p>
-                                </div>
-                                <div v-if="userIdeasLoaded.data.length > 0">
-                                    <div v-for="idea in userIdeasLoaded.data" :key="idea.id" class="my-2 mx-2">
-                                        <idea
-                                            :ideaId="idea.id"
-                                            :title="idea.title"
-                                            :description="idea.description"
-                                            :joinRequestsCounter="idea.join_requests.length"
-                                            :joinRequests="idea.join_requests"
-                                            :createdAt="idea.created_at"
-                                            :updatedAt="idea.updated_at"
-                                            :authorId="$page.props.user.id"
-                                            :authorName="$page.props.user.name"
-                                            :authorProfilePhoto="$page.props.user.profile_photo_url"
-                                            :authorLastSeen="$page.props.user.last_seen"
-                                        ></idea>
-                                    </div>
-                                    <div v-if="userIdeasLoaded.next_page_url != null" class="mx-2">
-                                        <button @click="goToMyIdeas()" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
-                                    </div>
-                                </div>
-                                <div v-else class="w-full mt-2">
-                                    <p class="w-full text-center text-gray-500">Ainda não adicionou</p>
-                                </div> -->
+                                <!-- <UserIdeas :user-ideas="userIdeas"/> -->
 
                                 <!-- Interested Ideas -->
                                 <!-- <div class="w-full mt-6">
@@ -118,15 +85,13 @@
 </template>
 
 <script>
-    import { defineComponent } from 'vue'
-    import AppLayout from '@/Layouts/AppLayout.vue'
-    import moment from 'moment';
-    import JetInputError from '@/Jetstream/InputError.vue'
-    import JetDropdown from '@/Jetstream/Dropdown.vue'
-    import JetButton from '@/Jetstream/Button.vue'
-    import axios from 'axios';
-    import { Inertia } from '@inertiajs/inertia'
-    import Idea from '@/Components/Ideas/IdeaCard.vue'
+    import { defineComponent } from 'vue';
+    import AppLayout from '@/Layouts/AppLayout.vue';
+    import JetInputError from '@/Jetstream/InputError.vue';
+    import JetDropdown from '@/Jetstream/Dropdown.vue';
+    import JetButton from '@/Jetstream/Button.vue';
+    import { Inertia } from '@inertiajs/inertia';
+    import UserIdeas from '@/Components/Ideas/Index.vue';
     import OccupationArea from './Components/OccupationArea/Index.vue';
     import Experiences from './Components/Experiences/Index.vue';
     import Graduations from './Components/Graduations/Index.vue';
@@ -137,15 +102,15 @@
             JetInputError,
             JetDropdown,
             JetButton,
-            Idea,
+            UserIdeas,
             OccupationArea,
             Experiences,
-            Graduations
+            Graduations,
         },
         data() {
             return {
-                userIdeasLoaded: this.userIdeas,
-                userJoinRequestsLoaded: this.userJoinRequests,
+                // userIdeasLoaded: this.userIdeas,
+                // userJoinRequestsLoaded: this.userJoinRequests,
             }
         },
         props: {
@@ -157,135 +122,13 @@
             userGraduations: Object,
         },
         methods: {
-            formatDate: function(current, previous) {
-                moment.locale('pt-br');
-
-                moment(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
-                moment(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
-
-                var msPerMinute = 60 * 1000
-                var msPerHour = msPerMinute * 60
-                var msPerDay = msPerHour * 24
-                var msPerMonth = msPerDay * 30
-                var msPerYear = msPerDay * 365
-                var elapsed = current - previous
-
-                if(elapsed < msPerMinute){
-                    if(Math.round(elapsed/1000) > 1){
-                        return Math.round(elapsed/1000) + ' segundos atrás'
-                    } else {
-                        return 'Agora há pouco'
-                    }
-                } else if(elapsed < msPerHour){
-                    if(Math.round(elapsed/msPerMinute) > 1){
-                        return Math.round(elapsed/msPerMinute) + ' minutos atrás'
-                    } else {
-                        return Math.round(elapsed/msPerMinute) + ' minuto atrás'
-                    }
-                } else if(elapsed < msPerDay){
-                    if(Math.round(elapsed/msPerHour) > 1){
-                        return Math.round(elapsed/msPerHour) + ' horas atrás'
-                    } else {
-                        return Math.round(elapsed/msPerHour) + ' hora atrás'
-                    }
-                } else if(elapsed < msPerMonth){
-                    if(Math.round(elapsed/msPerDay) > 1){
-                        return Math.round(elapsed/msPerDay) + ' dias atrás'
-                    } else {
-                        return Math.round(elapsed/msPerDay) + ' dia atrás'
-                    }
-                } else if(elapsed < msPerYear){
-                    if(Math.round(elapsed/msPerMonth) > 1){
-                        return Math.round(elapsed/msPerMonth) + ' meses atrás'
-                    } else {
-                        return Math.round(elapsed/msPerMonth) + ' mês atrás'
-                    }
-                } else {
-                    if(Math.round(elapsed/msPerYear) > 1){
-                        return Math.round(elapsed/msPerYear) + ' anos atrás'
-                    } else {
-                        return Math.round(elapsed/msPerYear) + ' ano atrás'
-                    }
-                }
-            },
-            errorFormat: function(errors) {
-                let error = ""
-                for (const message in errors) {
-                    error += errors[message];
-                }
-
-                return error
-            },
-
-            closeEditAlert(graduationId){
-                document.getElementById(`alert_edit_grad_${graduationId}`).classList.value += " transform -translate-y-full transition duration-300"
-
-                setTimeout(() => {
-                    this.editGradActionResponse.grduation_id = null
-                    this.editGradActionResponse.message = ''
-                    this.editGradActionResponse.color = ''
-                }, 150);
-            },
-
-            // Methods Related to "DESTROY GRADUATION"
-            destroyGradCard(graduationId){
-                document.getElementById(`graduation_${graduationId}_card`).classList.value += " transform translate-x-full transition duration-300"
-
-                setTimeout(() => {
-                    document.getElementById(`graduation_${graduationId}_card`).classList.value += " hidden"
-                    document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
-                }, 300);
-            },
-
-            destroyGrad: function(gradId) {
-                axios.delete(route('api.destroyGrad', gradId), {
-                    preserveScroll: true
-                }).then(response => {
-                    if(!response.data.errors){
-                        this.closeDestroyGradCard(gradId, 'destroyGradMethod')
-
-                        this.destroyGradActionResponse.graduation_id = gradId
-                        this.destroyGradActionResponse.message = response.data.message
-                        this.destroyGradActionResponse.color = 'bg-green-400'
-                    } else {
-                        this.destroyGradActionResponse.graduation_id = gradId
-                        this.destroyGradActionResponse.message = response.data.errors
-                        this.destroyGradActionResponse.color = 'bg-red-400'
-
-                        this.closeDestroyGradCard(gradId, 'profile')
-                    }
-                })
-            },
-
-            closeDestroyGradCard(graduationId, origin = 'profile') {
-                document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value += " transform -translate-x-full transition duration-300"
-
-                setTimeout(() => {
-                    document.getElementById(`destroy_graduation_${graduationId}_card`).classList.value += " hidden"
-
-                    if(origin == 'profile'){
-                        document.getElementById(`graduation_${graduationId}_card`).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4"
-                    }
-                }, 300);
-            },
-
-            closeDestroyGradAlert(graduationId){
-                document.getElementById(`alert_destroy_grad_${graduationId}`).classList.value += " transform -translate-y-full transition duration-300"
-
-                setTimeout(() => {
-                    this.destroyGradActionResponse.graduation_id = null
-                    this.destroyGradActionResponse.message = ''
-                    this.destroyGradActionResponse.color = ''
-                }, 150);
-            },
-
             goToMyIdeas(){
                 return Inertia.get(route('my-ideas'))
             },
 
-            seeIdea(ideaId){
-                Inertia.get(route('seeIost', ideaId))
-            }
+            // seeIdea(ideaId){
+            //     Inertia.get(route('seeIost', ideaId))
+            // }
         },
     })
 </script>

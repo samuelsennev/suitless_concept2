@@ -20,7 +20,7 @@
 
 <script>
 import { defineComponent } from "vue";
-import IdeaCard from "../Ideas/IdeaCard.vue";
+import IdeaCard from "../Ideas/Index.vue";
 import { Link } from '@inertiajs/inertia-vue3'
 import InfiniteScroll from "../Lists/InfiniteScroll.vue";
 import axios from "axios";

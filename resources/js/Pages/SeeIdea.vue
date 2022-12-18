@@ -89,7 +89,7 @@
     import JetDropdown from '@/Jetstream/Dropdown.vue'
     import moment from 'moment';
     import { Inertia } from '@inertiajs/inertia'
-    import Idea from '@/Components/Ideas/IdeaCard.vue'
+    import Idea from '@/Components/Ideas/Index.vue'
     import SuitlessMessageCard from '@/Components/SuitlessMessageCard.vue'
 
     export default defineComponent({

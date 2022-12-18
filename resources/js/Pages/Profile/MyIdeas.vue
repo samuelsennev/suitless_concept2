@@ -16,7 +16,7 @@
                                 <div class="my-4 p-2 bg-white rounded-2xl shadow-md">
                                     <div class="w-full flex items-center justify-between">
                                         <button @click="showIdeas('my-public-ideas')"
-                                            class="flex hover:bg-gray-200 rounded-l-2xl border-r p-2 w-full font-semibold" 
+                                            class="flex hover:bg-gray-200 rounded-l-2xl border-r p-2 w-full font-semibold"
                                             id="show-my-public-ideas-button">
                                             <p class="w-full flex justify-center items-center text-center text-base text-gray-500">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -53,9 +53,9 @@
                                 <div id="ideas">
                                     <div class="grid grid-cols-1" id="my-public-ideas">
                                         <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Suas Ideias <strong>Públicas</strong></p>
-                                        <feed 
-                                            :content="'my-public-ideas'" 
-                                            :load_content="load_public_ideas" 
+                                        <feed
+                                            :content="'my-public-ideas'"
+                                            :load_content="load_public_ideas"
                                             :reload_content="reload_public_ideas"
                                             :suitless_message="'Publique uma ideia! Não precisa ser a nova internet, pode ser algo simples... o importante é compartilharmos novas ideias, afinal, são assim que as brilhantes surgem ;)'"
                                             @loaded="load_public_ideas = false"
@@ -66,9 +66,9 @@
                                     <!-- My Private Ideas -->
                                     <div class="grid grid-cols-1 hidden" id="my-private-ideas">
                                         <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Suas Ideias <strong>Privadas</strong></p>
-                                        <feed 
-                                            :content="'my-private-ideas'" 
-                                            :load_content="load_private_ideas" 
+                                        <feed
+                                            :content="'my-private-ideas'"
+                                            :load_content="load_private_ideas"
                                             :reload_content="reload_private_ideas"
                                             :suitless_message="'Se estiver com receio de mostrar a sua ideia para o público, crie uma que só você terá acesso, mudando a privacidade dela quando quiser ;)'"
                                             @loaded="load_private_ideas = false"
@@ -79,9 +79,9 @@
                                     <!-- Ideas Im interested in -->
                                     <div class="grid grid-cols-1 hidden" id="ideas-im-interested-in">
                                         <p class="w-full text-center font-semibold text-md text-gray-500 mb-3">Ideias que te interessaram ;)</p>
-                                        <feed 
-                                            :content="'ideas-im-interested-in'" 
-                                            :load_content="load_ideas_im_interested" 
+                                        <feed
+                                            :content="'ideas-im-interested-in'"
+                                            :load_content="load_ideas_im_interested"
                                             :reload_content="reload_ideas_im_interested"
                                             :suitless_message="'Nenhuma chamou a sua atenção? Impossível... você já viu todas?'"
                                             @loaded="load_ideas_im_interested = false"
@@ -108,7 +108,7 @@
     import JetSecondaryButton from '@/Jetstream/SecondaryButton.vue'
     import JetDropdown from '@/Jetstream/Dropdown.vue'
     import moment from 'moment'
-    import Idea from '@/Components/Ideas/IdeaCard.vue'
+    import Idea from '@/Components/Ideas/Index.vue'
     import SuitlessMessageCard from '@/Components/SuitlessMessageCard.vue'
     import Feed from '@/Components/Lists/Feed.vue'
     import NewIdeaForm from '@/Components/Ideas/StoreIdeasForm/MyIdeas/Form.vue'
@@ -138,7 +138,7 @@
                 reload_private_ideas: false,
                 reload_ideas_im_interested: false,
 
-                current_idea_visible: 0, 
+                current_idea_visible: 0,
             }
         },
 
@@ -223,7 +223,7 @@
             showIdeas(idea_type){
                 var ideas = document.getElementById('ideas')
                 var old_current_idea_visible = this.current_idea_visible
-                
+
                 for(var i = 0; i < ideas.childNodes.length; i++){
                     if(ideas.childNodes[i].nodeName == 'DIV'){
                         if(ideas.childNodes[i].id == idea_type){
@@ -233,7 +233,7 @@
                                 return
                             }
 
-                            var direction = this.current_idea_visible > old_current_idea_visible ? 'left' : 'right' 
+                            var direction = this.current_idea_visible > old_current_idea_visible ? 'left' : 'right'
                             this.slideAnimation(ideas.childNodes[old_current_idea_visible].id, ideas.childNodes[this.current_idea_visible].id, direction)
                         }
                     }
@@ -242,7 +242,7 @@
 
             slideAnimation(from, to, direction){
                 direction == 'left' ? direction = '-translate-x-full' : direction = 'translate-x-full'
-                
+
                 document.getElementById(from).classList.add('transform', direction, 'transition', 'duration-300')
                 document.getElementById(`show-${from}-button`).firstChild.classList.replace('text-indigo-500', 'text-gray-500')
 
@@ -271,7 +271,7 @@
                 switch(type){
                     case 'my-public-ideas': {
                         this.reload_public_ideas = true;
-                        
+
                         setTimeout(() => {
                             this.showIdeas(type);
                         }, 300);
@@ -281,7 +281,7 @@
 
                     case 'my-private-ideas': {
                         this.reload_private_ideas = true;
-                        
+
                         setTimeout(() => {
                             this.showIdeas(type);
                         }, 300);
@@ -291,7 +291,7 @@
 
                     case 'ideas-im-interested-in': {
                         this.reload_ideas_im_interested = true;
-                        
+
                         setTimeout(() => {
                             this.showIdeas(type);
                         }, 300);

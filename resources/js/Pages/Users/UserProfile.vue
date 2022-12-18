@@ -356,7 +356,7 @@
     import moment from 'moment';
     import JetButton from '@/Jetstream/Button.vue'
     import { Inertia } from '@inertiajs/inertia'
-    import Idea from '@/Components/Ideas/IdeaCard.vue'
+    import Idea from '@/Components/Ideas/Index.vue'
     import JetDialogModal from '@/Jetstream/DialogModal.vue'
     import { Link } from '@inertiajs/inertia-vue3'
 
