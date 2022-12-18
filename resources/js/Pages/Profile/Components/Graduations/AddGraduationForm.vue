@@ -128,7 +128,7 @@
 
                 setTimeout(() => {
                     this.openGradFormButtonText = 'Fechar'
-                    this.openGradFormCard = this.hideExpFormCard
+                    this.openGradFormCard = this.hideGradFormCard
 
                     gradFormCard.classList.replace('opacity-0', 'opacity-100')
                     gradFormCard.scrollIntoView({

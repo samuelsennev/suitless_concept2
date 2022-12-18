@@ -26835,7 +26835,7 @@ __webpack_require__.r(__webpack_exports__);
       gradFormCard.classList.remove('hidden');
       setTimeout(function () {
         _this.openGradFormButtonText = 'Fechar';
-        _this.openGradFormCard = _this.hideExpFormCard;
+        _this.openGradFormCard = _this.hideGradFormCard;
         gradFormCard.classList.replace('opacity-0', 'opacity-100');
         gradFormCard.scrollIntoView({
           behavior: 'smooth',
