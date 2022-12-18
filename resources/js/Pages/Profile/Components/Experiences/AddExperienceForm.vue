@@ -109,7 +109,7 @@
                             maxlength: 255,
                         }
                     },
-                    formFields: {
+                    fields: {
                         onde: '',
                         experiencia: '',
                         quando: ''

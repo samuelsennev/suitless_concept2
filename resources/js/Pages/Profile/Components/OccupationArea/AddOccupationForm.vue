@@ -93,7 +93,7 @@
                             maxlength: 255,
                         }
                     },
-                    formFields: {
+                    fields: {
                         area: ''
                     },
                 },

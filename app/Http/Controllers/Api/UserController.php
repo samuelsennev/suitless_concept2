@@ -201,10 +201,9 @@ class UserController extends Controller
 
                 $graduation->save();
                 return response()->json([
-                    'locale' => $graduation->locale,
-                    'course' => $graduation->course,
-                    'graduation_date' => $graduation->graduation_date,
-                    'message' => 'Formação atualizada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
+                    'updatedGraduation' => $graduation,
+                    'type' => 'success',
+                    'message' => 'Formação atualizada!'
                 ], Response::HTTP_OK);
             }
         }
@@ -215,11 +214,14 @@ class UserController extends Controller
             $graduation->destroy($graduation->id);
 
             return response()->json([
+                'deletedGraduation' => $graduation->id,
+                'type' => 'success',
                 'message' => 'Formação excluída com maestria!'
             ], Response::HTTP_OK);
         }
 
         return response()->json([
+            'type' => 'error',
             'message' => 'Epa epa, essa formação não é sua... não pode não!'
         ], Response::HTTP_OK);
     }

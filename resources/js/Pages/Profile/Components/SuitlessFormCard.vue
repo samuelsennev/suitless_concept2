@@ -93,7 +93,7 @@
             return {
                 form: this.$inertia.form({
                     _method: 'POST',
-                    ...this.formFields,
+                    ...this.formStructure.fields,
                     errors: [],
                 }),
             }
@@ -148,6 +148,26 @@
                             this.cleanFormCard()
 
                             this.$emit('stored-experience', {
+                                action: 'stored',
+                                data: response.data
+                            })
+                        })
+                        break;
+                    case 3:
+                        axios.post(route(this.storeRoute), {
+                            'formacao': this.form.formacao,
+                            'instituicao': this.form.instituicao,
+                            'data_da_formacao': this.form.data_da_formacao,
+                            preserveScroll: true
+                        }).then(response => {
+                            if(response.data.errors){
+                                return this.form.errors = response.data.errors
+                            }
+
+                            this.form.reset()
+                            this.cleanFormCard()
+
+                            this.$emit('stored-graduation', {
                                 action: 'stored',
                                 data: response.data
                             })

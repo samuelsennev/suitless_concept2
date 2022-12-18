@@ -26056,7 +26056,7 @@ __webpack_require__.r(__webpack_exports__);
             maxlength: 255
           }
         },
-        formFields: {
+        fields: {
           onde: '',
           experiencia: '',
           quando: ''
@@ -26580,7 +26580,7 @@ __webpack_require__.r(__webpack_exports__);
         preserveScroll: true
       }).then(function (response) {
         if (response.data.errors) {
-          _this2.editExpForm.errors = response.data.errors;
+          _this2.deletedExpResponse = response.data;
         } else {
           _this2.deletedExpResponse = response.data;
 
@@ -26737,48 +26737,771 @@ __webpack_require__.r(__webpack_exports__);
   },
   data: function data() {
     return {
-      userExperiencesLoaded: this.userExperiences,
-      editExpForm: this.$inertia.form({
-        _method: 'PUT',
-        onde: '',
-        experiencia: '',
-        quando: '',
-        errors: []
-      }),
-      editExpActionResponse: {
-        experience_id: '',
-        message: '',
-        color: ''
-      },
-      destroyExpActionResponse: {
-        experience_id: '',
-        message: '',
-        color: ''
-      }
+      userExperiencesLoaded: this.userExperiences
     };
   },
   methods: {
     syncExpData: function syncExpData(event) {
+      this.userExperiencesLoaded.unshift(event.data.experience);
+    }
+  }
+}));
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=script&lang=js":
+/*!*************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=script&lang=js ***!
+  \*************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var _Jetstream_InputError__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Jetstream/InputError */ "./resources/js/Jetstream/InputError.vue");
+/* harmony import */ var _SuitlessFormCard_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../SuitlessFormCard.vue */ "./resources/js/Pages/Profile/Components/SuitlessFormCard.vue");
+/* harmony import */ var _Jetstream_Button__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Jetstream/Button */ "./resources/js/Jetstream/Button.vue");
+/* harmony import */ var _Jetstream_SecondaryButton__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Jetstream/SecondaryButton */ "./resources/js/Jetstream/SecondaryButton.vue");
+/* harmony import */ var _Jetstream_DialogModal__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @/Jetstream/DialogModal */ "./resources/js/Jetstream/DialogModal.vue");
+
+
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+  components: {
+    JetInputError: _Jetstream_InputError__WEBPACK_IMPORTED_MODULE_1__["default"],
+    SuitlessFormCard: _SuitlessFormCard_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    JetButton: _Jetstream_Button__WEBPACK_IMPORTED_MODULE_3__["default"],
+    JetSecondaryButton: _Jetstream_SecondaryButton__WEBPACK_IMPORTED_MODULE_4__["default"],
+    JetDialogModal: _Jetstream_DialogModal__WEBPACK_IMPORTED_MODULE_5__["default"]
+  },
+  data: function data() {
+    return {
+      openGradFormCard: this.showGradFormCard,
+      openGradFormButtonText: 'Adicionar',
+      showGradConfirmActionModal: false,
+      shouldResetGradForm: false,
+      formStructure: {
+        labels: {
+          formacao: 'Qual foi a formação obtida?',
+          instituicao: 'Onde adquiriu essa formação?',
+          data_da_formacao: 'Quando concluiu essa formação?'
+        },
+        inputs: {
+          formacao: {
+            type: 'text',
+            name: 'formacao',
+            id: 'formacao',
+            placeholder: 'Ex.: Marketing Digital',
+            maxlength: 100
+          },
+          instituicao: {
+            type: 'text',
+            name: 'instituicao',
+            id: 'instituicao',
+            placeholder: 'Ex.: Curso X',
+            maxlength: 50
+          },
+          data_da_formacao: {
+            type: 'text',
+            name: 'data_da_formacao',
+            id: 'data_da_formacao',
+            placeholder: 'Ex.: Fev. de 2020',
+            maxlength: 30
+          }
+        },
+        fields: {
+          formacao: '',
+          instituicao: '',
+          data_da_formacao: ''
+        }
+      },
+      graduationResponse: {
+        message: ""
+      }
+    };
+  },
+  emits: ['graduation-added'],
+  methods: {
+    showGradFormCard: function showGradFormCard() {
+      var _this = this;
+
+      var gradFormCard = this.$refs['addGraduationForm'].$el;
+      gradFormCard.classList.remove('hidden');
+      setTimeout(function () {
+        _this.openGradFormButtonText = 'Fechar';
+        _this.openGradFormCard = _this.hideExpFormCard;
+        gradFormCard.classList.replace('opacity-0', 'opacity-100');
+        gradFormCard.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center'
+        });
+      }, 200);
+    },
+    hideGradFormCard: function hideGradFormCard() {
+      var gradFormCard = document.getElementById('addGraduation');
+      var dirtyGradForm = this.isGradFormDirty();
+
+      if (dirtyGradForm) {
+        this.showGradModal();
+      } else {
+        gradFormCard.classList.replace('opacity-100', 'opacity-0');
+        this.openGradFormButtonText = 'Adicionar';
+        this.openGradFormCard = this.showGradFormCard;
+        setTimeout(function () {
+          gradFormCard.classList.add('hidden');
+        }, 200);
+      }
+    },
+    isGradFormDirty: function isGradFormDirty() {
+      var gradForm = document.getElementById('addGraduationForm'); // get the form's inputs that were filled
+
+      var gradInputs = gradForm.querySelectorAll('input');
+      var gradFilledInputs = [];
+      gradInputs.forEach(function (input) {
+        if (input.value != '') {
+          gradFilledInputs.push(input);
+        }
+      });
+
+      if (gradFilledInputs.length > 0) {
+        return true;
+      } else {
+        return false;
+      }
+    },
+    showGradModal: function showGradModal() {
+      return this.showGradConfirmActionModal = true;
+    },
+    hideGradModal: function hideGradModal() {
+      var withGradForm = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+
+      if (withGradForm == true) {
+        this.shouldResetGradForm = true;
+      }
+
+      return this.showGradConfirmActionModal = false;
+    },
+    dealWithGradEvent: function dealWithGradEvent(event) {
+      var _this2 = this;
+
       switch (event.action) {
-        case 'show':
-          this.userExperiencesLoaded.unshift(event.data.experience);
+        case 'reseted-form':
+          this.shouldResetGradForm = false;
           break;
 
-        case 'replace':
-          console.log(event); // let oldOccupation = this.userOccupationAreasLoaded.find(occupation_area => occupation_area.id == event.updated.occupation_area.id)
-          // let index = this.userOccupationAreasLoaded.indexOf(oldOccupation)
-          // this.userOccupationAreasLoaded[index] = event.updated.occupation_area
-          // this.occupationDetailsModal.content = event.updated.occupation_area
+        case 'stored':
+          this.graduationResponse.message = event.data.message;
+          setTimeout(function () {
+            _this2.graduationResponse.message = "";
+          }, 3000);
+          this.$emit('graduation-added', {
+            action: 'show',
+            data: event.data
+          });
+          break;
+      }
 
+      setTimeout(function () {
+        _this2.hideGradFormCard();
+      }, 10);
+    }
+  }
+}));
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=script&lang=js":
+/*!*************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=script&lang=js ***!
+  \*************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+  props: {
+    show: {
+      type: Boolean,
+      required: true
+    },
+    type: {
+      type: String,
+      required: true
+    },
+    message: {
+      type: String,
+      required: true
+    }
+  },
+  emits: ['close'],
+  methods: {
+    closeGradAlert: function closeGradAlert() {
+      this.$emit('close');
+    }
+  }
+}));
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=script&lang=js":
+/*!***********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=script&lang=js ***!
+  \***********************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+  props: {
+    course: {
+      type: String,
+      required: true
+    },
+    locale: {
+      type: String,
+      required: true
+    },
+    graduationDate: {
+      type: String,
+      required: true
+    }
+  }
+}));
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=script&lang=js":
+/*!*************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=script&lang=js ***!
+  \*************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var _Jetstream_Dropdown__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Jetstream/Dropdown */ "./resources/js/Jetstream/Dropdown.vue");
+/* harmony import */ var _Top_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Top.vue */ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue");
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+  components: {
+    JetDropdown: _Jetstream_Dropdown__WEBPACK_IMPORTED_MODULE_1__["default"],
+    HeaderTop: _Top_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+  },
+  props: {
+    authorPhoto: {
+      type: String,
+      required: true
+    },
+    authorName: {
+      type: String,
+      required: true
+    },
+    createdAt: {
+      type: String,
+      required: true
+    },
+    updatedAt: {
+      type: String,
+      required: true
+    }
+  },
+  emits: ['edit', 'destroy']
+}));
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=script&lang=js":
+/*!***********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=script&lang=js ***!
+  \***********************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+  props: {
+    authorName: {
+      type: String,
+      required: true
+    },
+    authorPhoto: {
+      type: String,
+      required: true
+    },
+    createdAt: {
+      type: String,
+      required: true
+    },
+    updatedAt: {
+      type: String,
+      required: true
+    }
+  },
+  methods: {
+    formatDate: function formatDate() {
+      var current = new Date().getTime();
+      var previous = new Date(this.createdAt).getTime();
+      moment__WEBPACK_IMPORTED_MODULE_1___default().locale('pt-br');
+      moment__WEBPACK_IMPORTED_MODULE_1___default()(current, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
+      moment__WEBPACK_IMPORTED_MODULE_1___default()(previous, 'YYYY-MM-DDTHH:mm:ss.SSSSZ').format("DD/MM/YYYY - HH:mm");
+      var msPerMinute = 60 * 1000;
+      var msPerHour = msPerMinute * 60;
+      var msPerDay = msPerHour * 24;
+      var msPerMonth = msPerDay * 30;
+      var msPerYear = msPerDay * 365;
+      var elapsed = current - previous;
+
+      switch (true) {
+        case elapsed < msPerMinute:
+          if (Math.round(elapsed / 1000) > 1) return Math.round(elapsed / 1000) + ' segundos atrás';
+          return 'Agora há pouco';
+
+        case elapsed < msPerHour:
+          if (Math.round(elapsed / msPerMinute) > 1) return Math.round(elapsed / msPerMinute) + ' minutos atrás';
+          return Math.round(elapsed / msPerMinute) + ' minuto atrás';
+
+        case elapsed < msPerDay:
+          if (Math.round(elapsed / msPerHour) > 1) return Math.round(elapsed / msPerHour) + ' horas atrás';
+          return Math.round(elapsed / msPerHour) + ' hora atrás';
+
+        case elapsed < msPerMonth:
+          if (Math.round(elapsed / msPerDay) > 1) return Math.round(elapsed / msPerDay) + ' dias atrás';
+          return Math.round(elapsed / msPerDay) + ' dia atrás';
+
+        case elapsed < msPerYear:
+          if (Math.round(elapsed / msPerMonth) > 1) return Math.round(elapsed / msPerMonth) + ' meses atrás';
+          return Math.round(elapsed / msPerMonth) + ' mês atrás';
+
+        default:
+          if (Math.round(elapsed / msPerYear) > 1) return Math.round(elapsed / msPerYear) + ' anos atrás';
+          return Math.round(elapsed / msPerYear) + ' ano atrás';
+      }
+    },
+    getEditedStamp: function getEditedStamp() {
+      if (this.createdAt != this.updatedAt) return '(Editado)';
+      return '';
+    }
+  }
+}));
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=script&lang=js":
+/*!******************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=script&lang=js ***!
+  \******************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var _Jetstream_Dropdown__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @/Jetstream/Dropdown */ "./resources/js/Jetstream/Dropdown.vue");
+/* harmony import */ var _Header_Index_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Header/Index.vue */ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue");
+/* harmony import */ var _Body_Index_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./Body/Index.vue */ "./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue");
+/* harmony import */ var _EditGrad_Card_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../EditGrad/Card.vue */ "./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue");
+/* harmony import */ var _DeleteExp_Card_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../DeleteExp/Card.vue */ "./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue");
+/* harmony import */ var _Alert_vue__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../Alert.vue */ "./resources/js/Pages/Profile/Components/Graduations/Alert.vue");
+
+
+
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+  components: {
+    JetDropdown: _Jetstream_Dropdown__WEBPACK_IMPORTED_MODULE_1__["default"],
+    CardHeader: _Header_Index_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    CardBody: _Body_Index_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
+    EditGradCard: _EditGrad_Card_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+    DeleteGradCard: _DeleteExp_Card_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
+    Alert: _Alert_vue__WEBPACK_IMPORTED_MODULE_6__["default"]
+  },
+  props: {
+    graduation: {
+      type: Object,
+      required: true
+    }
+  },
+  data: function data() {
+    return {
+      editGrad: {
+        show: false
+      },
+      destroyGrad: {
+        show: false
+      },
+      graduationLoaded: this.graduation,
+      updatedGradAlert: {
+        show: false,
+        type: '',
+        message: ''
+      },
+      deletedGraduation: null,
+      deletedGradAlert: {
+        show: false,
+        type: '',
+        message: ''
+      }
+    };
+  },
+  methods: {
+    slideRightAnimation: function slideRightAnimation() {
+      var gradCard = document.getElementById('graduation-' + this.graduation.id);
+      gradCard.classList.add('transform', 'translate-x-full', 'transition', 'duration-300');
+      setTimeout(function () {
+        gradCard.classList.add('hidden');
+        gradCard.classList.remove('transform', 'translate-x-full', 'transition', 'duration-300');
+      }, 300);
+    },
+    openEditGradCard: function openEditGradCard() {
+      var _this = this;
+
+      this.slideRightAnimation();
+      setTimeout(function () {
+        _this.editGrad.show = true;
+        setTimeout(function () {
+          _this.$refs['editGradCard-' + _this.graduation.id].$el.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+        }, 1);
+      }, 300);
+    },
+    dealWithResponse: function dealWithResponse() {
+      var event = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : null;
+      var eventFrom = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+
+      switch (eventFrom) {
+        case 'edit-card':
+          this.editGrad.show = false;
+
+          if (event !== null) {
+            this.graduationLoaded = event.response.updatedGraduation;
+            this.updatedGradAlert.message = event.response.message;
+            this.updatedGradAlert.type = event.response.type;
+            this.updatedGradAlert.show = true;
+          }
+
+          var gradCard = document.getElementById('graduation-' + this.graduation.id);
+          gradCard.classList.remove('hidden');
           break;
 
-        case 'remove':
-          console.log(event); // let occupation = this.userOccupationAreasLoaded.find(occupation_area => occupation_area.id == event.removed)
-          // let indexOccupation = this.userOccupationAreasLoaded.indexOf(occupation)
-          // this.userOccupationAreasLoaded.splice(indexOccupation, 1)
+        case 'delete-card':
+          this.destroyGrad.show = false;
+
+          if (event !== null) {
+            this.deletedGraduation = event.response.deletedGraduation;
+            document.getElementById('graduation-' + this.deletedGraduation).remove();
+            this.deletedGradAlert.show = true;
+            this.deletedGradAlert.type = event.response.type;
+            this.deletedGradAlert.message = event.response.message;
+          }
 
           break;
       }
+    },
+    closeUpdatedGradAlert: function closeUpdatedGradAlert() {
+      var _this2 = this;
+
+      var alert = this.$refs["updated-grad-".concat(this.graduationLoaded.id, "-alert")].$el;
+      alert.classList.add('transform', '-translate-y-full', 'transition', 'duration-300');
+      setTimeout(function () {
+        alert.classList.remove('transform', '-translate-y-full', 'transition', 'duration-300');
+        _this2.updatedGradAlert.show = false;
+      }, 300);
+    },
+    openDestroyGradModal: function openDestroyGradModal() {
+      var _this3 = this;
+
+      this.slideRightAnimation();
+      setTimeout(function () {
+        _this3.destroyGrad.show = true;
+        setTimeout(function () {
+          _this3.$refs['deleteGradCard-' + _this3.graduation.id].$el.scrollIntoView({
+            behavior: 'smooth',
+            block: 'center'
+          });
+        }, 1);
+      }, 300);
+    },
+    closeDeletedExpAlert: function closeDeletedExpAlert() {
+      var _this4 = this;
+
+      var alert = this.$refs["deleted-grad-".concat(this.graduationLoaded.id, "-alert")].$el;
+      alert.classList.add('transform', '-translate-y-full', 'transition', 'duration-300');
+      setTimeout(function () {
+        alert.classList.remove('transform', '-translate-y-full', 'transition', 'duration-300');
+        _this4.deletedGradAlert.show = false;
+      }, 300);
+    }
+  }
+}));
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=script&lang=js":
+/*!**********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=script&lang=js ***!
+  \**********************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var _Card_Header_Top_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../Card/Header/Top.vue */ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue");
+/* harmony import */ var _Card_Body_Index_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../Card/Body/Index.vue */ "./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue");
+/* harmony import */ var _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Jetstream/Button.vue */ "./resources/js/Jetstream/Button.vue");
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+  components: {
+    HeaderTop: _Card_Header_Top_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    Body: _Card_Body_Index_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    JetButton: _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+  },
+  props: {
+    graduation: {
+      type: Object,
+      required: true
+    },
+    show: {
+      type: Boolean,
+      required: true
+    }
+  },
+  data: function data() {
+    return {
+      deletedGradResponse: null
+    };
+  },
+  emits: ['cancel', 'destroyed'],
+  methods: {
+    closeDestroyGrad: function closeDestroyGrad(action) {
+      var _this = this;
+
+      var editGradCard = document.getElementById('destroy-graduation-' + this.graduation.id);
+      editGradCard.classList.add('transform', '-translate-x-full', 'transition', 'duration-300');
+      setTimeout(function () {
+        editGradCard.classList.add('hidden');
+        editGradCard.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300');
+
+        if (action == 'destroy') {
+          _this.$emit('destroyed', {
+            response: _this.deletedGradResponse
+          });
+        } else {
+          _this.$emit('cancel');
+        }
+      }, 300);
+    },
+    destroyGrad: function destroyGrad() {
+      var _this2 = this;
+
+      axios["delete"](route('api.destroyGrad', this.graduation.id), {
+        preserveScroll: true
+      }).then(function (response) {
+        if (response.data.errors) {
+          _this2.deletedGradResponse = response.data;
+        } else {
+          _this2.deletedGradResponse = response.data;
+
+          _this2.closeDestroyGrad('destroy');
+        }
+      });
+    }
+  }
+}));
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=script&lang=js":
+/*!*********************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=script&lang=js ***!
+  \*********************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var _Card_Header_Top_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../Card/Header/Top.vue */ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue");
+/* harmony import */ var _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Jetstream/InputError.vue */ "./resources/js/Jetstream/InputError.vue");
+/* harmony import */ var _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Jetstream/Button.vue */ "./resources/js/Jetstream/Button.vue");
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+  components: {
+    HeaderTop: _Card_Header_Top_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    JetInputError: _Jetstream_InputError_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
+    JetButton: _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+  },
+  props: {
+    graduation: {
+      type: Object,
+      required: true
+    },
+    show: {
+      type: Boolean,
+      required: true
+    }
+  },
+  data: function data() {
+    return {
+      updatedGraduation: this.graduation,
+      editGradForm: this.$inertia.form({
+        course: this.graduation.course,
+        locale: this.graduation.locale,
+        graduation_date: this.graduation.graduation_date,
+        errors: []
+      }),
+      updatedGradResponse: null
+    };
+  },
+  emits: ['cancel', 'updated'],
+  methods: {
+    closeEditGrad: function closeEditGrad(action) {
+      var _this = this;
+
+      var editGradCard = document.getElementById('edit-graduation-' + this.graduation.id);
+      editGradCard.classList.add('transform', '-translate-x-full', 'transition', 'duration-300');
+      setTimeout(function () {
+        editGradCard.classList.add('hidden');
+        editGradCard.classList.remove('transform', '-translate-x-full', 'transition', 'duration-300');
+
+        if (action == 'update') {
+          _this.$emit('updated', {
+            response: _this.updatedGradResponse
+          });
+        } else {
+          _this.$emit('cancel');
+        }
+      }, 300);
+    },
+    updateGrad: function updateGrad() {
+      var _this2 = this;
+
+      axios.put(route('api.updateGrad', this.graduation.id), {
+        'formacao': this.editGradForm.course,
+        'instituicao': this.editGradForm.locale,
+        'data_da_formacao': this.editGradForm.graduation_date,
+        preserveScroll: true
+      }).then(function (response) {
+        if (response.data.errors) {
+          _this2.editGradForm.errors = response.data.errors;
+        } else {
+          _this2.editGradForm.reset();
+
+          _this2.updatedGraduation = response.data.updatedGraduation;
+          _this2.editGradForm.course = _this2.updatedGraduation.course;
+          _this2.editGradForm.locale = _this2.updatedGraduation.locale;
+          _this2.editGradForm.graduation_date = _this2.updatedGraduation.graduation_date;
+          _this2.updatedGradResponse = response.data;
+
+          _this2.closeEditGrad('update');
+        }
+      });
+    },
+    errorFormat: function errorFormat(errors) {
+      var error = "";
+
+      for (var message in errors) {
+        error += errors[message];
+      }
+
+      return error;
+    }
+  }
+}));
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=script&lang=js":
+/*!*************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=script&lang=js ***!
+  \*************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+/* harmony import */ var _AddGraduationForm_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AddGraduationForm.vue */ "./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue");
+/* harmony import */ var _Jetstream_Button__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @/Jetstream/Button */ "./resources/js/Jetstream/Button.vue");
+/* harmony import */ var _Jetstream_InputError__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @/Jetstream/InputError */ "./resources/js/Jetstream/InputError.vue");
+/* harmony import */ var _Jetstream_Dropdown__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @/Jetstream/Dropdown */ "./resources/js/Jetstream/Dropdown.vue");
+/* harmony import */ var _Card_Index_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Card/Index.vue */ "./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue");
+
+
+
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,vue__WEBPACK_IMPORTED_MODULE_0__.defineComponent)({
+  components: {
+    AddGraduationForm: _AddGraduationForm_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    JetButton: _Jetstream_Button__WEBPACK_IMPORTED_MODULE_2__["default"],
+    JetInputError: _Jetstream_InputError__WEBPACK_IMPORTED_MODULE_3__["default"],
+    JetDropdown: _Jetstream_Dropdown__WEBPACK_IMPORTED_MODULE_4__["default"],
+    GradCard: _Card_Index_vue__WEBPACK_IMPORTED_MODULE_5__["default"]
+  },
+  props: {
+    userGraduations: {
+      type: Object,
+      required: true
+    }
+  },
+  data: function data() {
+    return {
+      userGraduationsLoaded: this.userGraduations
+    };
+  },
+  methods: {
+    syncExpData: function syncExpData(event) {
+      this.userGraduationsLoaded.unshift(event.data.graduation);
     }
   }
 }));
@@ -26835,7 +27558,7 @@ __webpack_require__.r(__webpack_exports__);
             maxlength: 255
           }
         },
-        formFields: {
+        fields: {
           area: ''
         }
       },
@@ -27495,7 +28218,7 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
     return {
       form: this.$inertia.form(_objectSpread(_objectSpread({
         _method: 'POST'
-      }, this.formFields), {}, {
+      }, this.formStructure.fields), {}, {
         errors: []
       }))
     };
@@ -27550,6 +28273,28 @@ function _defineProperty(obj, key, value) { if (key in obj) { Object.definePrope
           _this.cleanFormCard();
 
           _this.$emit('stored-experience', {
+            action: 'stored',
+            data: response.data
+          });
+        });
+        break;
+
+      case 3:
+        axios.post(route(this.storeRoute), {
+          'formacao': this.form.formacao,
+          'instituicao': this.form.instituicao,
+          'data_da_formacao': this.form.data_da_formacao,
+          preserveScroll: true
+        }).then(function (response) {
+          if (response.data.errors) {
+            return _this.form.errors = response.data.errors;
+          }
+
+          _this.form.reset();
+
+          _this.cleanFormCard();
+
+          _this.$emit('stored-graduation', {
             action: 'stored',
             data: response.data
           });
@@ -27880,6 +28625,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @/Components/Ideas/IdeaCard.vue */ "./resources/js/Components/Ideas/IdeaCard.vue");
 /* harmony import */ var _Components_OccupationArea_Index_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./Components/OccupationArea/Index.vue */ "./resources/js/Pages/Profile/Components/OccupationArea/Index.vue");
 /* harmony import */ var _Components_Experiences_Index_vue__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./Components/Experiences/Index.vue */ "./resources/js/Pages/Profile/Components/Experiences/Index.vue");
+/* harmony import */ var _Components_Graduations_Index_vue__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./Components/Graduations/Index.vue */ "./resources/js/Pages/Profile/Components/Graduations/Index.vue");
+
 
 
 
@@ -27899,39 +28646,13 @@ __webpack_require__.r(__webpack_exports__);
     JetButton: _Jetstream_Button_vue__WEBPACK_IMPORTED_MODULE_5__["default"],
     Idea: _Components_Ideas_IdeaCard_vue__WEBPACK_IMPORTED_MODULE_8__["default"],
     OccupationArea: _Components_OccupationArea_Index_vue__WEBPACK_IMPORTED_MODULE_9__["default"],
-    Experiences: _Components_Experiences_Index_vue__WEBPACK_IMPORTED_MODULE_10__["default"]
+    Experiences: _Components_Experiences_Index_vue__WEBPACK_IMPORTED_MODULE_10__["default"],
+    Graduations: _Components_Graduations_Index_vue__WEBPACK_IMPORTED_MODULE_11__["default"]
   },
   data: function data() {
     return {
       userIdeasLoaded: this.userIdeas,
-      userJoinRequestsLoaded: this.userJoinRequests,
-      // userGraduations: [],
-      addGrad: false,
-      // GRADUATION SECTION
-      gradForm: this.$inertia.form({
-        _method: 'POST',
-        instituicao: '',
-        formacao: '',
-        data_da_formacao: '',
-        errors: []
-      }),
-      editGradForm: this.$inertia.form({
-        _method: 'PUT',
-        instituicao: '',
-        formacao: '',
-        data_da_formacao: '',
-        errors: []
-      }),
-      editGradActionResponse: {
-        graduation_id: '',
-        message: '',
-        color: ''
-      },
-      destroyGradActionResponse: {
-        graduation_id: '',
-        message: '',
-        color: ''
-      }
+      userJoinRequestsLoaded: this.userJoinRequests
     };
   },
   props: {
@@ -27940,8 +28661,7 @@ __webpack_require__.r(__webpack_exports__);
     userJoinRequests: Object,
     userOccupationAreas: Object,
     userExperiences: Object,
-    userGraduations: Object // userProfilePhoto: String,
-
+    userGraduations: Object
   },
   methods: {
     formatDate: function formatDate(current, previous) {
@@ -28002,91 +28722,14 @@ __webpack_require__.r(__webpack_exports__);
 
       return error;
     },
-    // GRADUATION SECTION
-    storeGrad: function storeGrad() {
-      var _this = this;
-
-      this.gradForm.instituicao = document.getElementById('instituicao').value;
-      this.gradForm.formacao = document.getElementById('formacao').value;
-      this.gradForm.data_da_formacao = document.getElementById('data_da_formacao').value;
-      axios__WEBPACK_IMPORTED_MODULE_6___default().post(route('api.storeGrad'), {
-        'instituicao': this.gradForm.instituicao,
-        'formacao': this.gradForm.formacao,
-        'data_da_formacao': this.gradForm.data_da_formacao,
-        preserveScroll: true
-      }).then(function (response) {
-        if (response.data.errors) {
-          _this.gradForm.errors = response.data.errors;
-        } else {
-          document.getElementById('instituicao').value = '';
-          document.getElementById('formacao').value = '';
-          document.getElementById('data_da_formacao').value = '';
-          _this.addGrad = !_this.addGrad;
-
-          _this.userGraduations.unshift(response.data.graduation);
-
-          _this.editGradActionResponse.message = response.data.message;
-        }
-      });
-    },
-    // Methods Related to "EDIT GRADUATION"
-    editGradCard: function editGradCard(graduationId) {
-      document.getElementById("graduation_".concat(graduationId, "_card")).classList.value += " transform translate-x-full transition duration-300";
-      setTimeout(function () {
-        document.getElementById("graduation_".concat(graduationId, "_card")).classList.value += " hidden";
-        document.getElementById("edit_graduation_".concat(graduationId, "_card")).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4";
-      }, 300);
-    },
-    closeEditGradCard: function closeEditGradCard(graduationId) {
-      document.getElementById("edit_graduation_".concat(graduationId, "_card")).classList.value += " transform -translate-x-full transition duration-300";
-      setTimeout(function () {
-        document.getElementById("edit_graduation_".concat(graduationId, "_card")).classList.value += " hidden";
-        document.getElementById("graduation_".concat(graduationId, "_card")).classList.value = "shadow-md rounded-2xl p-4 bg-white w-full mb-4";
-      }, 300);
-    },
-    updateGrad: function updateGrad(gradId) {
-      var _this2 = this;
-
-      this.editGradForm.instituicao = document.getElementById('update_instituicao_' + gradId).value;
-      this.editGradForm.formacao = document.getElementById('update_formacao_' + gradId).value;
-      this.editGradForm.data_da_formacao = document.getElementById('update_data_da_formacao_' + gradId).value;
-      axios__WEBPACK_IMPORTED_MODULE_6___default().put(route('api.updateGrad', gradId), {
-        'instituicao': this.editGradForm.instituicao,
-        'formacao': this.editGradForm.formacao,
-        'data_da_formacao': this.editGradForm.data_da_formacao,
-        preserveScroll: true
-      }).then(function (response) {
-        if (response.data.errors) {
-          _this2.editGradForm.errors = response.data.errors;
-        } else {
-          document.getElementById('update_instituicao_' + gradId).value = '';
-          document.getElementById('update_formacao_' + gradId).value = '';
-          document.getElementById('update_data_da_formacao_' + gradId).value = '';
-
-          _this2.userGraduations.filter(function (graduation) {
-            if (graduation.id == gradId) {
-              graduation.locale = _this2.editGradForm.instituicao;
-              graduation.course = _this2.editGradForm.formacao;
-              graduation.graduation_date = _this2.editGradForm.data_da_formacao;
-            }
-          });
-
-          _this2.editGradActionResponse.graduation_id = gradId;
-          _this2.editGradActionResponse.message = response.data.message;
-          _this2.editGradActionResponse.color = 'bg-green-400';
-
-          _this2.closeEditGradCard(gradId);
-        }
-      });
-    },
     closeEditAlert: function closeEditAlert(graduationId) {
-      var _this3 = this;
+      var _this = this;
 
       document.getElementById("alert_edit_grad_".concat(graduationId)).classList.value += " transform -translate-y-full transition duration-300";
       setTimeout(function () {
-        _this3.editGradActionResponse.grduation_id = null;
-        _this3.editGradActionResponse.message = '';
-        _this3.editGradActionResponse.color = '';
+        _this.editGradActionResponse.grduation_id = null;
+        _this.editGradActionResponse.message = '';
+        _this.editGradActionResponse.color = '';
       }, 150);
     },
     // Methods Related to "DESTROY GRADUATION"
@@ -28098,23 +28741,23 @@ __webpack_require__.r(__webpack_exports__);
       }, 300);
     },
     destroyGrad: function destroyGrad(gradId) {
-      var _this4 = this;
+      var _this2 = this;
 
       axios__WEBPACK_IMPORTED_MODULE_6___default()["delete"](route('api.destroyGrad', gradId), {
         preserveScroll: true
       }).then(function (response) {
         if (!response.data.errors) {
-          _this4.closeDestroyGradCard(gradId, 'destroyGradMethod');
+          _this2.closeDestroyGradCard(gradId, 'destroyGradMethod');
 
-          _this4.destroyGradActionResponse.graduation_id = gradId;
-          _this4.destroyGradActionResponse.message = response.data.message;
-          _this4.destroyGradActionResponse.color = 'bg-green-400';
+          _this2.destroyGradActionResponse.graduation_id = gradId;
+          _this2.destroyGradActionResponse.message = response.data.message;
+          _this2.destroyGradActionResponse.color = 'bg-green-400';
         } else {
-          _this4.destroyGradActionResponse.graduation_id = gradId;
-          _this4.destroyGradActionResponse.message = response.data.errors;
-          _this4.destroyGradActionResponse.color = 'bg-red-400';
+          _this2.destroyGradActionResponse.graduation_id = gradId;
+          _this2.destroyGradActionResponse.message = response.data.errors;
+          _this2.destroyGradActionResponse.color = 'bg-red-400';
 
-          _this4.closeDestroyGradCard(gradId, 'profile');
+          _this2.closeDestroyGradCard(gradId, 'profile');
         }
       });
     },
@@ -28130,13 +28773,13 @@ __webpack_require__.r(__webpack_exports__);
       }, 300);
     },
     closeDestroyGradAlert: function closeDestroyGradAlert(graduationId) {
-      var _this5 = this;
+      var _this3 = this;
 
       document.getElementById("alert_destroy_grad_".concat(graduationId)).classList.value += " transform -translate-y-full transition duration-300";
       setTimeout(function () {
-        _this5.destroyGradActionResponse.graduation_id = null;
-        _this5.destroyGradActionResponse.message = '';
-        _this5.destroyGradActionResponse.color = '';
+        _this3.destroyGradActionResponse.graduation_id = null;
+        _this3.destroyGradActionResponse.message = '';
+        _this3.destroyGradActionResponse.color = '';
       }, 150);
     },
     goToMyIdeas: function goToMyIdeas() {
@@ -28145,10 +28788,6 @@ __webpack_require__.r(__webpack_exports__);
     seeIdea: function seeIdea(ideaId) {
       _inertiajs_inertia__WEBPACK_IMPORTED_MODULE_7__.Inertia.get(route('seeIost', ideaId));
     }
-  },
-  mounted: function mounted() {// axios.get(route('api.getGrad')).then(response => {
-    //     this.userGraduations = response.data.userGraduations;
-    // })
   }
 }));
 
@@ -44395,6 +45034,841 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=template&id=2a148302":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=template&id=2a148302 ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+var _hoisted_1 = {
+  "class": "w-full"
+};
+var _hoisted_2 = {
+  "class": "flex items-center justify-between"
+};
+var _hoisted_3 = {
+  "class": "w-full flex items-center justify-start"
+};
+
+var _hoisted_4 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "ml-2 text-base inline-block"
+}, " Formações ", -1
+/* HOISTED */
+);
+
+var _hoisted_5 = {
+  "class": "ml-3 text-sm text-gray-500"
+};
+var _hoisted_6 = {
+  "class": "flex flex-col"
+};
+
+var _hoisted_7 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Tem certeza que deseja fechar? ");
+
+var _hoisted_8 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "mt-4"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "text-sm text-gray-600"
+}, " Você tem certeza que deseja fechar o formulário? As informações que você digitou não serão salvas. ")], -1
+/* HOISTED */
+);
+
+var _hoisted_9 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Cancelar ");
+
+var _hoisted_10 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Fechar ");
+
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_SuitlessFormCard = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("SuitlessFormCard");
+
+  var _component_jet_secondary_button = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-secondary-button");
+
+  var _component_jet_button = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-button");
+
+  var _component_jet_dialog_modal = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-dialog-modal");
+
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [_hoisted_4, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_5, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.graduationResponse.message), 1
+  /* TEXT */
+  )]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_6, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    onClick: _cache[0] || (_cache[0] = function () {
+      return _ctx.openGradFormCard && _ctx.openGradFormCard.apply(_ctx, arguments);
+    }),
+    "class": "w-full bg-white rounded-2xl shadow-md p-2 px-4 text-gray-500 font-bold text-sm text-center hover:bg-gray-300 hover:text-gray-700 transition duration-200"
+  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.openGradFormButtonText), 1
+  /* TEXT */
+  )])])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Add Experience Form "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_SuitlessFormCard, {
+    onStoredExperience: _cache[1] || (_cache[1] = function ($event) {
+      return _ctx.dealWithGradEvent($event);
+    }),
+    onExperienceFormReseted: _cache[2] || (_cache[2] = function ($event) {
+      return _ctx.dealWithGradEvent($event);
+    }),
+    id: 'addGraduation',
+    "form-id": 'addGraduationForm',
+    "form-type": 3,
+    "store-route": 'api.storeGrad',
+    "form-structure": _ctx.formStructure,
+    "reset-form": _ctx.shouldResetGradForm,
+    "class": "hidden mt-2 opacity-0 transition duration-500 ease-in-out",
+    ref: "addGraduationForm"
+  }, null, 8
+  /* PROPS */
+  , ["store-route", "form-structure", "reset-form"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Modal "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_dialog_modal, {
+    show: _ctx.showGradConfirmActionModal,
+    onClose: _ctx.hideGradModal
+  }, {
+    title: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [_hoisted_7];
+    }),
+    content: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [_hoisted_8];
+    }),
+    footer: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_secondary_button, {
+        "class": "mr-2",
+        onClick: _ctx.hideGradModal
+      }, {
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [_hoisted_9];
+        }),
+        _: 1
+        /* STABLE */
+
+      }, 8
+      /* PROPS */
+      , ["onClick"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_button, {
+        onClick: _cache[3] || (_cache[3] = function ($event) {
+          return _ctx.hideGradModal(true);
+        })
+      }, {
+        "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+          return [_hoisted_10];
+        }),
+        _: 1
+        /* STABLE */
+
+      })];
+    }),
+    _: 1
+    /* STABLE */
+
+  }, 8
+  /* PROPS */
+  , ["show", "onClose"])], 64
+  /* STABLE_FRAGMENT */
+  );
+}
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=template&id=2487d5f0":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=template&id=2487d5f0 ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+
+var _hoisted_1 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-5 w-5 mr-2",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_2 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  width: "16",
+  height: "16",
+  fill: "currentColor",
+  "class": "h-6 w-6 text-white items-center",
+  viewBox: "0 0 1792 1792"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  d: "M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_3 = [_hoisted_2];
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return _ctx.show ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+    key: 0,
+    "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["mb-4 rounded-2xl container flex items-center text-white text-sm font-bold px-4 py-2 relative", {
+      'bg-green-500': _ctx.type === 'success',
+      'bg-red-500': _ctx.type === 'error'
+    }]),
+    role: "alert"
+  }, [_hoisted_1, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.message), 1
+  /* TEXT */
+  ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    onClick: _cache[0] || (_cache[0] = function ($event) {
+      return _ctx.closeGradAlert();
+    }),
+    "class": "absolute top-0 bottom-0 right-0 px-4 items-center"
+  }, _hoisted_3)], 2
+  /* CLASS */
+  )) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true);
+}
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=template&id=6fa98d30":
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=template&id=6fa98d30 ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+var _hoisted_1 = {
+  "class": "flex items-center justify-between space-x-12"
+};
+var _hoisted_2 = {
+  "class": "flex flex-col"
+};
+var _hoisted_3 = {
+  "class": "font-bold text-lg text-black ml-2"
+};
+var _hoisted_4 = {
+  "class": "text-sm text-gray-500 ml-2"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_3, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.course), 1
+  /* TEXT */
+  ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_4, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.locale) + " - " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.graduationDate), 1
+  /* TEXT */
+  )])]);
+}
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=template&id=558ed39b":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=template&id=558ed39b ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+var _hoisted_1 = {
+  "class": "flex items-center justify-between mb-4"
+};
+var _hoisted_2 = {
+  "class": "flex items-center"
+};
+var _hoisted_3 = {
+  "class": "relative"
+};
+
+var _hoisted_4 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+  "class": "text-gray-200 hover:text-gray-500"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  width: "20",
+  height: "20",
+  fill: "currentColor",
+  viewBox: "0 0 1792 1792",
+  xmlns: "http://www.w3.org/2000/svg"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  d: "M1088 1248v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z"
+})])], -1
+/* HOISTED */
+);
+
+var _hoisted_5 = {
+  "class": "absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100",
+  style: {
+    "right": "-7px",
+    "top": "-1px"
+  }
+};
+
+var _hoisted_6 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+  "class": "block px-4 py-2 text-xs text-gray-400"
+}, " Sua formação ", -1
+/* HOISTED */
+);
+
+var _hoisted_7 = {
+  "class": "grid grid-cols-1 px-4 pb-3"
+};
+
+var _hoisted_8 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "mt-3 h-4 w-4",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_9 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "ml-2 my-2"
+}, "Editar", -1
+/* HOISTED */
+);
+
+var _hoisted_10 = [_hoisted_8, _hoisted_9];
+var _hoisted_11 = {
+  "class": "mt-3 rounded-2xl text-base border-none"
+};
+
+var _hoisted_12 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "mt-1 h-4 w-4",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_13 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
+  "class": "ml-2"
+}, "Apagar", -1
+/* HOISTED */
+);
+
+var _hoisted_14 = [_hoisted_12, _hoisted_13];
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_HeaderTop = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("HeaderTop");
+
+  var _component_jet_dropdown = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-dropdown");
+
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_HeaderTop, {
+    authorPhoto: _ctx.authorPhoto,
+    authorName: _ctx.authorName,
+    createdAt: _ctx.createdAt,
+    updatedAt: _ctx.updatedAt
+  }, null, 8
+  /* PROPS */
+  , ["authorPhoto", "authorName", "createdAt", "updatedAt"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_dropdown, {
+    width: "48"
+  }, {
+    trigger: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [_hoisted_4];
+    }),
+    content: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_5, [_hoisted_6, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_7, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[0] || (_cache[0] = function ($event) {
+          return _ctx.$emit('edit');
+        }),
+        "class": "w-full pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-gray-200 border-none"
+      }, _hoisted_10), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_11, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+        onClick: _cache[1] || (_cache[1] = function ($event) {
+          return _ctx.$emit('destroy');
+        }),
+        "class": "w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-500 hover:text-white border-none"
+      }, _hoisted_14)])])])];
+    }),
+    _: 1
+    /* STABLE */
+
+  })])])]);
+}
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=template&id=d7a7ea44":
+/*!***************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=template&id=d7a7ea44 ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+var _hoisted_1 = {
+  "class": "flex items-center"
+};
+var _hoisted_2 = ["src"];
+var _hoisted_3 = {
+  "class": "flex flex-col ml-2"
+};
+var _hoisted_4 = {
+  "class": "font-bold text-sm text-black"
+};
+var _hoisted_5 = {
+  "class": "text-sm text-gray-500"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
+    src: _ctx.authorPhoto,
+    alt: "users",
+    "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
+  }, null, 8
+  /* PROPS */
+  , _hoisted_2), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_4, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.authorName), 1
+  /* TEXT */
+  ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_5, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate() + " " + _ctx.getEditedStamp()), 1
+  /* TEXT */
+  )])]);
+}
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=template&id=02cf5912":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=template&id=02cf5912 ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+var _hoisted_1 = ["id"];
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_Alert = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("Alert");
+
+  var _component_CardHeader = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("CardHeader");
+
+  var _component_CardBody = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("CardBody");
+
+  var _component_EditGradCard = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("EditGradCard");
+
+  var _component_DeleteGradCard = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("DeleteGradCard");
+
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Deleted experience alert "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_Alert, {
+    show: _ctx.deletedGradAlert.show,
+    type: _ctx.deletedGradAlert.type,
+    message: _ctx.deletedGradAlert.message,
+    ref: "deleted-grad-".concat(_ctx.graduation.id, "-alert"),
+    "class": "mt-4",
+    onClose: _cache[0] || (_cache[0] = function ($event) {
+      return _ctx.closeDeletedExpAlert();
+    })
+  }, null, 8
+  /* PROPS */
+  , ["show", "type", "message"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Main content "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
+    id: 'graduation-' + _ctx.graduationLoaded.id,
+    "class": "shadow-md rounded-2xl my-4 p-3 bg-white w-full"
+  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Updated Exp alert "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_Alert, {
+    show: _ctx.updatedGradAlert.show,
+    type: _ctx.updatedGradAlert.type,
+    message: _ctx.updatedGradAlert.message,
+    ref: "updated-grad-".concat(_ctx.graduationLoaded.id, "-alert"),
+    onClose: _cache[1] || (_cache[1] = function ($event) {
+      return _ctx.closeUpdatedGradAlert();
+    })
+  }, null, 8
+  /* PROPS */
+  , ["show", "type", "message"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_CardHeader, {
+    onEdit: _cache[2] || (_cache[2] = function ($event) {
+      return _ctx.openEditGradCard();
+    }),
+    onDestroy: _cache[3] || (_cache[3] = function ($event) {
+      return _ctx.openDestroyGradModal();
+    }),
+    authorPhoto: _ctx.$page.props.user.profile_photo_url,
+    authorName: _ctx.$page.props.user.name,
+    createdAt: _ctx.graduationLoaded.created_at,
+    updatedAt: _ctx.graduationLoaded.updated_at
+  }, null, 8
+  /* PROPS */
+  , ["authorPhoto", "authorName", "createdAt", "updatedAt"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_CardBody, {
+    course: _ctx.graduationLoaded.course,
+    locale: _ctx.graduationLoaded.locale,
+    "graduation-date": _ctx.graduationLoaded.graduation_date
+  }, null, 8
+  /* PROPS */
+  , ["course", "locale", "graduation-date"])], 8
+  /* PROPS */
+  , _hoisted_1), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Update Grad Card "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_EditGradCard, {
+    onCancel: _cache[4] || (_cache[4] = function ($event) {
+      return _ctx.dealWithResponse(null, 'edit-card');
+    }),
+    onUpdated: _cache[5] || (_cache[5] = function ($event) {
+      return _ctx.dealWithResponse($event, 'edit-card');
+    }),
+    show: _ctx.editGrad.show,
+    graduation: _ctx.graduationLoaded,
+    ref: 'editGradCard-' + _ctx.graduationLoaded.id
+  }, null, 8
+  /* PROPS */
+  , ["show", "graduation"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Delete Exp Card "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_DeleteGradCard, {
+    onCancel: _cache[6] || (_cache[6] = function ($event) {
+      return _ctx.dealWithResponse(null, 'delete-card');
+    }),
+    onDestroyed: _cache[7] || (_cache[7] = function ($event) {
+      return _ctx.dealWithResponse($event, 'delete-card');
+    }),
+    show: _ctx.destroyGrad.show,
+    graduation: _ctx.graduationLoaded,
+    ref: 'deleteGradCard-' + _ctx.graduationLoaded.id
+  }, null, 8
+  /* PROPS */
+  , ["show", "graduation"])], 64
+  /* STABLE_FRAGMENT */
+  );
+}
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=template&id=6117f231":
+/*!**************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=template&id=6117f231 ***!
+  \**************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+var _hoisted_1 = ["id"];
+var _hoisted_2 = {
+  "class": "mx-3 my-3"
+};
+var _hoisted_3 = {
+  "class": "flex justify-between"
+};
+var _hoisted_4 = {
+  "class": "text-gray-500 text-lg font-semibold"
+};
+
+var _hoisted_5 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-5 w-5",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M6 18L18 6M6 6l12 12"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_6 = [_hoisted_5];
+var _hoisted_7 = {
+  "class": "shadow-md rounded-2xl my-4 p-3 bg-gray-50 w-full"
+};
+var _hoisted_8 = {
+  "class": "flex items-center justify-between mb-4"
+};
+var _hoisted_9 = {
+  "class": "flex items-center justify-end"
+};
+
+var _hoisted_10 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Apagar ");
+
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_HeaderTop = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("HeaderTop");
+
+  var _component_Body = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("Body");
+
+  var _component_jet_button = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-button");
+
+  return _ctx.show ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+    key: 0,
+    id: "destroy-graduation-".concat(_ctx.graduation.id),
+    "class": "shadow-md rounded-2xl my-4 p-3 bg-white w-full"
+  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_3, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_4, "Apagar " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.graduation.course), 1
+  /* TEXT */
+  ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    onClick: _cache[0] || (_cache[0] = function ($event) {
+      return _ctx.closeDestroyGrad('cancel');
+    }),
+    "class": "bg-gray-200 rounded-full p-1 text-gray-500"
+  }, _hoisted_6)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_7, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_8, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_HeaderTop, {
+    authorPhoto: _ctx.$page.props.user.profile_photo_url,
+    authorName: _ctx.$page.props.user.name,
+    createdAt: _ctx.graduation.created_at,
+    updatedAt: _ctx.graduation.updated_at
+  }, null, 8
+  /* PROPS */
+  , ["authorPhoto", "authorName", "createdAt", "updatedAt"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_Body, {
+    course: _ctx.graduation.course,
+    locale: _ctx.graduation.locale,
+    "graduation-date": _ctx.graduation.graduation_date
+  }, null, 8
+  /* PROPS */
+  , ["course", "locale", "graduation-date"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_9, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_button, {
+    onClick: _cache[1] || (_cache[1] = function ($event) {
+      return _ctx.destroyGrad('destroy');
+    }),
+    "class": "ml-4 shadow-md",
+    onclick: "disabled"
+  }, {
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [_hoisted_10];
+    }),
+    _: 1
+    /* STABLE */
+
+  })])])], 8
+  /* PROPS */
+  , _hoisted_1)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true);
+}
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=template&id=7d9d0d93":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=template&id=7d9d0d93 ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+var _hoisted_1 = ["id"];
+var _hoisted_2 = {
+  "class": "flex justify-between mx-3"
+};
+var _hoisted_3 = {
+  "class": "text-gray-500 text-lg font-semibold"
+};
+
+var _hoisted_4 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
+  xmlns: "http://www.w3.org/2000/svg",
+  "class": "h-5 w-5",
+  fill: "none",
+  viewBox: "0 0 24 24",
+  stroke: "currentColor"
+}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
+  "stroke-linecap": "round",
+  "stroke-linejoin": "round",
+  "stroke-width": "2",
+  d: "M6 18L18 6M6 6l12 12"
+})], -1
+/* HOISTED */
+);
+
+var _hoisted_5 = [_hoisted_4];
+var _hoisted_6 = {
+  "class": "my-1 pt-3 px-3 w-full"
+};
+var _hoisted_7 = {
+  "class": "w-full"
+};
+
+var _hoisted_8 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
+  "for": "update_formacao"
+}, "Qual foi a formação obtida?", -1
+/* HOISTED */
+);
+
+var _hoisted_9 = {
+  "class": "w-full bg-gray-200 rounded-2xl px-2 mt-2"
+};
+var _hoisted_10 = {
+  "class": "w-full pt-3"
+};
+
+var _hoisted_11 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
+  "for": "update_instituicao"
+}, "Onde adquiriu essa formação?", -1
+/* HOISTED */
+);
+
+var _hoisted_12 = {
+  "class": "w-full bg-gray-200 rounded-2xl px-2 mt-2"
+};
+var _hoisted_13 = {
+  "class": "w-full pt-3"
+};
+
+var _hoisted_14 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
+  "for": "update_data_da_formacao"
+}, "Quando concluiu essa formação?", -1
+/* HOISTED */
+);
+
+var _hoisted_15 = {
+  "class": "w-full bg-gray-200 rounded-2xl px-2 mt-2"
+};
+var _hoisted_16 = {
+  "class": "flex items-center justify-end mt-6"
+};
+
+var _hoisted_17 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Editar ");
+
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_jet_input_error = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-input-error");
+
+  var _component_jet_button = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-button");
+
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
+    id: 'edit-graduation-' + _ctx.graduation.id,
+    "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)(["shadow-md rounded-2xl my-4 p-3 bg-white w-full", {
+      'hidden': !_ctx.show
+    }])
+  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_2, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", _hoisted_3, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.graduation.course), 1
+  /* TEXT */
+  ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
+    onClick: _cache[0] || (_cache[0] = function ($event) {
+      return _ctx.closeEditGrad('cancel');
+    }),
+    "class": "bg-gray-200 rounded-full p-1 text-gray-500"
+  }, _hoisted_5)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_6, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
+    onSubmit: _cache[4] || (_cache[4] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function ($event) {
+      return _ctx.updateGrad();
+    }, ["prevent"]))
+  }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_7, [_hoisted_8, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
+    message: _ctx.errorFormat(_ctx.editGradForm.errors.course),
+    "class": "mt-2 font-semibold"
+  }, null, 8
+  /* PROPS */
+  , ["message"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_9, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+    "class": "w-full rounded p-1 border-none bg-transparent focus:outline-none focus:ring-0 focus:border-none focus:shadow-none text-gray-500",
+    type: "text",
+    name: "update_formacao",
+    placeholder: "Ex.: Marketing Digital",
+    maxlength: "100",
+    "onUpdate:modelValue": _cache[1] || (_cache[1] = function ($event) {
+      return _ctx.editGradForm.course = $event;
+    })
+  }, null, 512
+  /* NEED_PATCH */
+  ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.editGradForm.course]])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_10, [_hoisted_11, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
+    message: _ctx.errorFormat(_ctx.editGradForm.errors.locale),
+    "class": "mt-2 font-semibold"
+  }, null, 8
+  /* PROPS */
+  , ["message"])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_12, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+    "class": "w-full rounded p-1 border-none bg-transparent focus:outline-none focus:ring-0 focus:border-none focus:shadow-none text-gray-500",
+    type: "text",
+    name: "update_instituicao",
+    placeholder: "Ex.: Curso X",
+    maxlength: "50",
+    "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
+      return _ctx.editGradForm.locale = $event;
+    })
+  }, null, 512
+  /* NEED_PATCH */
+  ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.editGradForm.locale]])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_13, [_hoisted_14, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
+    message: _ctx.errorFormat(_ctx.editGradForm.errors.graduation_date),
+    "class": "mt-2 font-semibold"
+  }, null, 8
+  /* PROPS */
+  , ["message"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_15, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.withDirectives)((0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
+    "class": "w-full rounded p-1 border-none bg-transparent focus:outline-none focus:ring-0 focus:border-none focus:shadow-none text-gray-500",
+    type: "text",
+    name: "update_data_da_formacao",
+    placeholder: "Ex.: Fev de 2020",
+    maxlength: "30",
+    "onUpdate:modelValue": _cache[3] || (_cache[3] = function ($event) {
+      return _ctx.editGradForm.graduation_date = $event;
+    })
+  }, null, 512
+  /* NEED_PATCH */
+  ), [[vue__WEBPACK_IMPORTED_MODULE_0__.vModelText, _ctx.editGradForm.graduation_date]])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_16, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_button, {
+    "class": "ml-4 shadow-md",
+    onclick: "disabled"
+  }, {
+    "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
+      return [_hoisted_17];
+    }),
+    _: 1
+    /* STABLE */
+
+  })])], 32
+  /* HYDRATE_EVENTS */
+  )])], 10
+  /* CLASS, PROPS */
+  , _hoisted_1);
+}
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=template&id=14c5097e":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=template&id=14c5097e ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* binding */ render)
+/* harmony export */ });
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.esm-bundler.js");
+
+var _hoisted_1 = {
+  "class": "mb-2 mx-2 inline-block"
+};
+function render(_ctx, _cache, $props, $setup, $data, $options) {
+  var _component_AddGraduationForm = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("AddGraduationForm");
+
+  var _component_GradCard = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("GradCard");
+
+  return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" EXPERIENCES SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_1, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_AddGraduationForm, {
+    onGraduationAdded: _cache[0] || (_cache[0] = function ($event) {
+      return _ctx.syncExpData($event);
+    })
+  }), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" EXPERIENCE SECTION "), ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.userGraduationsLoaded, function (graduation) {
+    return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createBlock)(_component_GradCard, {
+      key: graduation.id,
+      graduation: graduation
+    }, null, 8
+    /* PROPS */
+    , ["graduation"]);
+  }), 128
+  /* KEYED_FRAGMENT */
+  ))])], 2112
+  /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */
+  );
+}
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/OccupationArea/AddOccupationForm.vue?vue&type=template&id=0d753bda":
 /*!********************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/OccupationArea/AddOccupationForm.vue?vue&type=template&id=0d753bda ***!
@@ -45276,479 +46750,12 @@ var _hoisted_18 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElement
 /* HOISTED */
 );
 
-var _hoisted_19 = {
-  "class": "mb-2 mx-2 inline-block"
-};
-var _hoisted_20 = {
-  "class": "flex flex-col"
-};
-var _hoisted_21 = {
-  "class": "w-full"
-};
-var _hoisted_22 = {
-  "class": "flex items-center"
-};
-
-var _hoisted_23 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "ml-2 text-base inline-block"
-}, " Certificados ", -1
-/* HOISTED */
-);
-
-var _hoisted_24 = {
-  "class": "flex flex-col"
-};
-
-var _hoisted_25 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "w-full font-bold text-xs p-1 mx-1 text-center",
-  id: "addText"
-}, " + ", -1
-/* HOISTED */
-);
-
-var _hoisted_26 = [_hoisted_25];
-var _hoisted_27 = {
-  "class": "bg-white rounded-2xl shadow-md flex p-6 px-auto overflow-hidden"
-};
-var _hoisted_28 = {
-  "class": "w-full"
-};
-var _hoisted_29 = {
-  "class": "w-full"
-};
-
-var _hoisted_30 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
-  "for": "instituicao"
-}, "Qual a instituição?", -1
-/* HOISTED */
-);
-
-var _hoisted_31 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "w-full pt-3 border-b-2"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-  "class": "w-full rounded border-none",
-  type: "text",
-  name: "instituicao",
-  id: "instituicao",
-  placeholder: "Ex.: Empresa X",
-  maxlength: "50"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_32 = {
-  "class": "w-full pt-3"
-};
-
-var _hoisted_33 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
-  "for": "formacao"
-}, "Qual é a formação?", -1
-/* HOISTED */
-);
-
-var _hoisted_34 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "w-full pt-3 border-b-2"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-  "class": "w-full rounded border-none",
-  type: "text",
-  name: "formacao",
-  id: "formacao",
-  placeholder: "Ex.: Formação/Certificado em Marketing",
-  maxlength: "100"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_35 = {
-  "class": "w-full pt-3"
-};
-
-var _hoisted_36 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
-  "for": "data_da_formacao"
-}, "Quando se formou/formará?", -1
-/* HOISTED */
-);
-
-var _hoisted_37 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "w-full pt-3 border-b-2"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-  "class": "w-full rounded border-none",
-  type: "text",
-  name: "data_da_formacao",
-  id: "data_da_formacao",
-  placeholder: "Ex.: Fev de 2020",
-  maxlength: "30"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_38 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-  "class": "w-full p-1 mt-3 rounded bg-gray-100 hover:bg-gray-300 hover:text-white font-semibold",
-  type: "submit"
-}, "Enviar", -1
-/* HOISTED */
-);
-
-var _hoisted_39 = ["id"];
-
-var _hoisted_40 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  "class": "h-5 w-5 mr-2",
-  fill: "none",
-  viewBox: "0 0 24 24",
-  stroke: "currentColor"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
-  "stroke-linecap": "round",
-  "stroke-linejoin": "round",
-  "stroke-width": "2",
-  d: "M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_41 = ["onClick"];
-
-var _hoisted_42 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  width: "16",
-  height: "16",
-  fill: "currentColor",
-  "class": "h-6 w-6 text-white items-center",
-  viewBox: "0 0 1792 1792"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
-  d: "M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_43 = [_hoisted_42];
-var _hoisted_44 = ["id"];
-var _hoisted_45 = ["id"];
-
-var _hoisted_46 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  "class": "h-5 w-5 mr-2",
-  fill: "none",
-  viewBox: "0 0 24 24",
-  stroke: "currentColor"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
-  "stroke-linecap": "round",
-  "stroke-linejoin": "round",
-  "stroke-width": "2",
-  d: "M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_47 = ["onClick"];
-
-var _hoisted_48 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  width: "16",
-  height: "16",
-  fill: "currentColor",
-  "class": "h-6 w-6 text-white items-center",
-  viewBox: "0 0 1792 1792"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
-  d: "M1490 1322q0 40-28 68l-136 136q-28 28-68 28t-68-28l-294-294-294 294q-28 28-68 28t-68-28l-136-136q-28-28-28-68t28-68l294-294-294-294q-28-28-28-68t28-68l136-136q28-28 68-28t68 28l294 294 294-294q28-28 68-28t68 28l136 136q28 28 28 68t-28 68l-294 294 294 294q28 28 28 68z"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_49 = [_hoisted_48];
-var _hoisted_50 = {
-  "class": "flex items-center justify-between mb-2"
-};
-var _hoisted_51 = {
-  "class": "flex items-center"
-};
-var _hoisted_52 = ["src"];
-var _hoisted_53 = {
-  "class": "flex flex-col"
-};
-var _hoisted_54 = {
-  "class": "font-bold text-md text-black ml-2"
-};
-var _hoisted_55 = ["id"];
-var _hoisted_56 = ["id"];
-var _hoisted_57 = {
-  "class": "flex items-center"
-};
-var _hoisted_58 = {
-  "class": "relative"
-};
-
-var _hoisted_59 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-  "class": "text-gray-200 hover:text-gray-500"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
-  width: "20",
-  height: "20",
-  fill: "currentColor",
-  viewBox: "0 0 1792 1792",
-  xmlns: "http://www.w3.org/2000/svg"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
-  d: "M1088 1248v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68zm0-512v192q0 40-28 68t-68 28h-192q-40 0-68-28t-28-68v-192q0-40 28-68t68-28h192q40 0 68 28t28 68z"
-})])], -1
-/* HOISTED */
-);
-
-var _hoisted_60 = {
-  "class": "absolute z-10 w-60 p-2 bg-white rounded-2xl shadow-md ring-1 ring-gray-100",
-  style: {
-    "right": "-7px",
-    "top": "-1px"
-  }
-};
-
-var _hoisted_61 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-  "class": "block px-4 py-2 text-xs text-gray-400"
-}, " Seu certificado ", -1
-/* HOISTED */
-);
-
-var _hoisted_62 = {
-  "class": "grid grid-cols-1 px-4 pb-3"
-};
-var _hoisted_63 = ["onClick"];
-
-var _hoisted_64 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  "class": "mt-3 h-4 w-4",
-  fill: "none",
-  viewBox: "0 0 24 24",
-  stroke: "currentColor"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
-  "stroke-linecap": "round",
-  "stroke-linejoin": "round",
-  "stroke-width": "2",
-  d: "M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_65 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "ml-2 my-2"
-}, "Editar", -1
-/* HOISTED */
-);
-
-var _hoisted_66 = [_hoisted_64, _hoisted_65];
-var _hoisted_67 = {
-  "class": "mt-3 rounded-2xl text-base border-none"
-};
-var _hoisted_68 = ["onClick"];
-
-var _hoisted_69 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  "class": "mt-1 h-4 w-4",
-  fill: "none",
-  viewBox: "0 0 24 24",
-  stroke: "currentColor"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
-  "stroke-linecap": "round",
-  "stroke-linejoin": "round",
-  "stroke-width": "2",
-  d: "M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_70 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "ml-2"
-}, "Apagar", -1
-/* HOISTED */
-);
-
-var _hoisted_71 = [_hoisted_69, _hoisted_70];
-var _hoisted_72 = {
-  "class": "flex items-center justify-between space-x-12"
-};
-var _hoisted_73 = {
-  "class": "flex flex-col"
-};
-var _hoisted_74 = {
-  "class": "font-bold text-lg text-black ml-2"
-};
-var _hoisted_75 = {
-  "class": "text-sm text-gray-500 ml-2"
-};
-var _hoisted_76 = ["id"];
-var _hoisted_77 = {
-  "class": "flex justify-between"
-};
-
-var _hoisted_78 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "text-gray-500 text-lg font-semibold"
-}, "Editar Certificado", -1
-/* HOISTED */
-);
-
-var _hoisted_79 = ["onClick"];
-
-var _hoisted_80 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  "class": "h-5 w-5",
-  fill: "none",
-  viewBox: "0 0 24 24",
-  stroke: "currentColor"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
-  "stroke-linecap": "round",
-  "stroke-linejoin": "round",
-  "stroke-width": "2",
-  d: "M6 18L18 6M6 6l12 12"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_81 = [_hoisted_80];
-var _hoisted_82 = {
-  "class": "shadow-md rounded-2xl my-4 p-3 bg-gray-50 w-full"
-};
-var _hoisted_83 = {
-  "class": "w-full flex mb-6"
-};
-var _hoisted_84 = {
-  "class": "flex items-center"
-};
-var _hoisted_85 = ["src"];
-var _hoisted_86 = {
-  "class": "flex flex-col"
-};
-var _hoisted_87 = {
-  "class": "font-bold text-md text-black ml-2"
-};
-var _hoisted_88 = ["id"];
-var _hoisted_89 = ["id"];
-var _hoisted_90 = {
-  "class": "w-full"
-};
-var _hoisted_91 = {
-  "class": "flex flex-col"
-};
-var _hoisted_92 = ["onSubmit"];
-var _hoisted_93 = {
-  "class": "w-full"
-};
-
-var _hoisted_94 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
-  "for": "update_instituicao"
-}, "Qual é a instituição?", -1
-/* HOISTED */
-);
-
-var _hoisted_95 = {
-  "class": "w-full pt-3 border-b-2"
-};
-var _hoisted_96 = ["id", "value"];
-var _hoisted_97 = {
-  "class": "w-full pt-3"
-};
-
-var _hoisted_98 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
-  "for": "update_formacao"
-}, "Qual é a formação?", -1
-/* HOISTED */
-);
-
-var _hoisted_99 = {
-  "class": "w-full pt-3 border-b-2"
-};
-var _hoisted_100 = ["id", "value"];
-var _hoisted_101 = {
-  "class": "w-full pt-3"
-};
-
-var _hoisted_102 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("label", {
-  "for": "update_data_da_formacao"
-}, "Quando se formou/formará?", -1
-/* HOISTED */
-);
-
-var _hoisted_103 = {
-  "class": "w-full pt-3 border-b-2"
-};
-var _hoisted_104 = ["id", "value"];
-var _hoisted_105 = {
-  "class": "flex items-center justify-end mt-8"
-};
-
-var _hoisted_106 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Editar ");
-
-var _hoisted_107 = ["id"];
-var _hoisted_108 = {
-  "class": "flex justify-between"
-};
-
-var _hoisted_109 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", {
-  "class": "text-gray-500 text-lg font-semibold"
-}, "Apagar Certificado", -1
-/* HOISTED */
-);
-
-var _hoisted_110 = ["onClick"];
-
-var _hoisted_111 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("svg", {
-  xmlns: "http://www.w3.org/2000/svg",
-  "class": "h-5 w-5",
-  fill: "none",
-  viewBox: "0 0 24 24",
-  stroke: "currentColor"
-}, [/*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("path", {
-  "stroke-linecap": "round",
-  "stroke-linejoin": "round",
-  "stroke-width": "2",
-  d: "M6 18L18 6M6 6l12 12"
-})], -1
-/* HOISTED */
-);
-
-var _hoisted_112 = [_hoisted_111];
-var _hoisted_113 = {
-  "class": "shadow-md rounded-2xl my-4 p-3 bg-gray-50 w-full"
-};
-var _hoisted_114 = {
-  "class": "w-full flex mb-6"
-};
-var _hoisted_115 = {
-  "class": "flex items-center"
-};
-var _hoisted_116 = ["src"];
-var _hoisted_117 = {
-  "class": "flex flex-col"
-};
-var _hoisted_118 = {
-  "class": "font-bold text-md text-black ml-2"
-};
-var _hoisted_119 = ["id"];
-var _hoisted_120 = ["id"];
-var _hoisted_121 = {
-  "class": "flex items-center justify-between mb-4 space-x-12"
-};
-var _hoisted_122 = {
-  "class": "flex flex-col"
-};
-var _hoisted_123 = {
-  "class": "font-bold text-base text-black ml-2"
-};
-var _hoisted_124 = {
-  "class": "text-sm text-gray-500 ml-2"
-};
-var _hoisted_125 = {
-  "class": "flex items-center justify-end"
-};
-
-var _hoisted_126 = /*#__PURE__*/(0,vue__WEBPACK_IMPORTED_MODULE_0__.createTextVNode)(" Apagar ");
-
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   var _component_OccupationArea = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("OccupationArea");
 
   var _component_Experiences = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("Experiences");
 
-  var _component_jet_input_error = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-input-error");
-
-  var _component_jet_dropdown = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-dropdown");
-
-  var _component_jet_button = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("jet-button");
+  var _component_Graduations = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("Graduations");
 
   var _component_app_layout = (0,vue__WEBPACK_IMPORTED_MODULE_0__.resolveComponent)("app-layout");
 
@@ -45776,280 +46783,11 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         "user-experiences": _ctx.userExperiences
       }, null, 8
       /* PROPS */
-      , ["user-experiences"]), _hoisted_18, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" GRADUATIONS SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_19, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_20, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_21, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_22, [_hoisted_23, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_24, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-        onClick: _cache[0] || (_cache[0] = function ($event) {
-          return _ctx.addGrad = !_ctx.addGrad;
-        }),
-        "class": "inline-flex ml-3 bg-white rounded-full shadow-md hover:bg-gray-600 hover:text-white hover:cursor-pointer"
-      }, _hoisted_26)])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Add Grad Form "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-        "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)([{
-          'hidden': !_ctx.addGrad
-        }, "w-full mt-2 mb-3"]),
-        id: "addExpForm"
-      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_27, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_28, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
-        onSubmit: _cache[1] || (_cache[1] = (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function () {
-          return _ctx.storeGrad && _ctx.storeGrad.apply(_ctx, arguments);
-        }, ["prevent"]))
-      }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_29, [_hoisted_30, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
-        message: _ctx.errorFormat(_ctx.gradForm.errors.instituicao),
-        "class": "mt-2 font-semibold"
+      , ["user-experiences"]), _hoisted_18, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" GRADUATIONS SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_Graduations, {
+        "user-graduations": _ctx.userGraduations
       }, null, 8
       /* PROPS */
-      , ["message"])]), _hoisted_31, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_32, [_hoisted_33, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
-        message: _ctx.errorFormat(_ctx.gradForm.errors.formacao),
-        "class": "mt-2 font-semibold"
-      }, null, 8
-      /* PROPS */
-      , ["message"])]), _hoisted_34, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_35, [_hoisted_36, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
-        message: _ctx.errorFormat(_ctx.gradForm.errors.data_da_formacao),
-        "class": "mt-2 font-semibold"
-      }, null, 8
-      /* PROPS */
-      , ["message"])]), _hoisted_37, _hoisted_38], 32
-      /* HYDRATE_EVENTS */
-      )])])], 2
-      /* CLASS */
-      )]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Graduations "), ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)(vue__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.renderList)(_ctx.userGraduations, function (graduation) {
-        return (0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-          key: graduation.id,
-          "class": "my-4"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Alert \"Destroy Graduation\" "), _ctx.destroyGradActionResponse.message && _ctx.destroyGradActionResponse.graduation_id == graduation.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-          key: 0,
-          id: "alert_destroy_grad_".concat(graduation.id),
-          "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)('mb-4 rounded-2xl container ' + _ctx.destroyGradActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'),
-          role: "alert"
-        }, [_hoisted_40, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.destroyGradActionResponse.message), 1
-        /* TEXT */
-        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-          onClick: function onClick($event) {
-            return _ctx.closeDestroyGradAlert(graduation.id);
-          },
-          "class": "absolute top-0 bottom-0 right-0 px-4 items-center"
-        }, _hoisted_43, 8
-        /* PROPS */
-        , _hoisted_41)], 10
-        /* CLASS, PROPS */
-        , _hoisted_39)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Graduation "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-          id: "graduation_".concat(graduation.id, "_card"),
-          "class": "shadow-md rounded-2xl my-4 p-3 bg-white w-full"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Alert \"Edit Graduation\" "), _ctx.editGradActionResponse.message && _ctx.editGradActionResponse.graduation_id == graduation.id ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("div", {
-          key: 0,
-          id: "alert_edit_grad_".concat(graduation.id),
-          "class": (0,vue__WEBPACK_IMPORTED_MODULE_0__.normalizeClass)('mb-4 rounded-2xl container ' + _ctx.editGradActionResponse.color + ' flex items-center text-white text-sm font-bold px-4 py-2 relative'),
-          role: "alert"
-        }, [_hoisted_46, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("p", null, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.editGradActionResponse.message), 1
-        /* TEXT */
-        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-          onClick: function onClick($event) {
-            return _ctx.closeEditAlert(graduation.id);
-          },
-          "class": "absolute top-0 bottom-0 right-0 px-4 items-center"
-        }, _hoisted_49, 8
-        /* PROPS */
-        , _hoisted_47)], 10
-        /* CLASS, PROPS */
-        , _hoisted_45)) : (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)("v-if", true), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Graduation Header "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_50, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_51, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
-          src: _ctx.user.profile_photo_url,
-          alt: "users",
-          "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
-        }, null, 8
-        /* PROPS */
-        , _hoisted_52), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_53, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_54, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.user.name), 1
-        /* TEXT */
-        ), graduation.created_at == graduation.updated_at ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", {
-          key: 0,
-          id: "graduation_".concat(graduation.id, "_date"),
-          "class": "text-sm text-gray-500 ml-2"
-        }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(new Date().getTime(), new Date(graduation.created_at).getTime())), 9
-        /* TEXT, PROPS */
-        , _hoisted_55)) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", {
-          key: 1,
-          id: "graduation_".concat(graduation.id, "_date"),
-          "class": "text-sm text-gray-500 ml-2"
-        }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(new Date().getTime(), new Date(graduation.created_at).getTime())) + " (Editado) ", 9
-        /* TEXT, PROPS */
-        , _hoisted_56))])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_57, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_58, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_dropdown, {
-          width: "48"
-        }, {
-          trigger: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-            return [_hoisted_59];
-          }),
-          content: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-            return [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_60, [_hoisted_61, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_62, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-              onClick: function onClick($event) {
-                return _ctx.editGradCard(graduation.id);
-              },
-              "class": "w-full pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-gray-200 border-none"
-            }, _hoisted_66, 8
-            /* PROPS */
-            , _hoisted_63), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_67, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-              onClick: function onClick($event) {
-                return _ctx.destroyGradCard(graduation.id);
-              },
-              "class": "w-full p-2 pl-3 flex inline-flex rounded-2xl text-gray-600 text-base hover:bg-red-500 hover:text-white border-none"
-            }, _hoisted_71, 8
-            /* PROPS */
-            , _hoisted_68)])])])];
-          }),
-          _: 2
-          /* DYNAMIC */
-
-        }, 1024
-        /* DYNAMIC_SLOTS */
-        )])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Graduation body "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_72, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_73, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_74, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(graduation.course), 1
-        /* TEXT */
-        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_75, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(graduation.locale) + " - " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(graduation.graduation_date), 1
-        /* TEXT */
-        )])])], 8
-        /* PROPS */
-        , _hoisted_44), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Edit Grad Card "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-          id: "edit_graduation_".concat(graduation.id, "_card"),
-          "class": "hidden shadow-md rounded-2xl my-4 p-3 bg-white w-full"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_77, [_hoisted_78, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-          onClick: function onClick($event) {
-            return _ctx.closeEditGradCard(graduation.id);
-          },
-          "class": "bg-gray-200 rounded-full p-1 text-gray-500"
-        }, _hoisted_81, 8
-        /* PROPS */
-        , _hoisted_79)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Graduation Header "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_82, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_83, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_84, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
-          src: _ctx.user.profile_photo_url,
-          alt: "users",
-          "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
-        }, null, 8
-        /* PROPS */
-        , _hoisted_85), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_86, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_87, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.user.name), 1
-        /* TEXT */
-        ), graduation.created_at == graduation.updated_at ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", {
-          key: 0,
-          id: "graduation_".concat(graduation.id, "_date"),
-          "class": "text-sm text-gray-500 ml-2"
-        }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(new Date().getTime(), new Date(graduation.created_at).getTime())), 9
-        /* TEXT, PROPS */
-        , _hoisted_88)) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", {
-          key: 1,
-          id: "graduation_".concat(graduation.id, "_date"),
-          "class": "text-sm text-gray-500 ml-2"
-        }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(new Date().getTime(), new Date(graduation.created_at).getTime())) + " (Editado) ", 9
-        /* TEXT, PROPS */
-        , _hoisted_89))])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Graduation body "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_90, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_91, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("form", {
-          onSubmit: (0,vue__WEBPACK_IMPORTED_MODULE_0__.withModifiers)(function ($event) {
-            return _ctx.updateGrad(graduation.id);
-          }, ["prevent"])
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_93, [_hoisted_94, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", null, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
-          message: _ctx.errorFormat(_ctx.editGradForm.errors.instituicao),
-          "class": "mt-2 font-semibold"
-        }, null, 8
-        /* PROPS */
-        , ["message"])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_95, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-          "class": "w-full bg-transparent border-transparent focus:border-transparent focus:ring-0 rounded border-none",
-          type: "text",
-          name: "update_instituicao",
-          id: "update_instituicao_".concat(graduation.id),
-          placeholder: "Ex.: Empresa X",
-          maxlength: "50",
-          value: graduation.locale
-        }, null, 8
-        /* PROPS */
-        , _hoisted_96)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_97, [_hoisted_98, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
-          message: _ctx.errorFormat(_ctx.editGradForm.errors.formacao),
-          "class": "mt-2 font-semibold"
-        }, null, 8
-        /* PROPS */
-        , ["message"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_99, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-          "class": "w-full bg-transparent border-transparent focus:border-transparent focus:ring-0 rounded border-none",
-          type: "text",
-          name: "update_formacao",
-          id: "update_formacao_".concat(graduation.id),
-          placeholder: "Ex.: Programador Web",
-          maxlength: "100",
-          value: graduation.course
-        }, null, 8
-        /* PROPS */
-        , _hoisted_100)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_101, [_hoisted_102, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_input_error, {
-          message: _ctx.errorFormat(_ctx.editGradForm.errors.data_da_formacao),
-          "class": "mt-2 font-semibold"
-        }, null, 8
-        /* PROPS */
-        , ["message"])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_103, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("input", {
-          "class": "w-full bg-transparent border-transparent focus:border-transparent focus:ring-0 rounded border-none",
-          type: "text",
-          name: "update_data_da_formacao",
-          id: "update_data_da_formacao_".concat(graduation.id),
-          placeholder: "Ex.: Fev de 2020",
-          maxlength: "30",
-          value: graduation.graduation_date
-        }, null, 8
-        /* PROPS */
-        , _hoisted_104)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_105, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_button, {
-          "class": "ml-4 shadow-md",
-          onclick: "disabled"
-        }, {
-          "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-            return [_hoisted_106];
-          }),
-          _: 1
-          /* STABLE */
-
-        })])], 40
-        /* PROPS, HYDRATE_EVENTS */
-        , _hoisted_92)])])])], 8
-        /* PROPS */
-        , _hoisted_76), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Destroy Grad Card "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", {
-          id: "destroy_graduation_".concat(graduation.id, "_card"),
-          "class": "hidden shadow-md rounded-2xl my-4 p-3 bg-white w-full"
-        }, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_108, [_hoisted_109, (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("button", {
-          onClick: function onClick($event) {
-            return _ctx.closeDestroyGradCard(graduation.id);
-          },
-          "class": "bg-gray-200 rounded-full p-1 text-gray-500"
-        }, _hoisted_112, 8
-        /* PROPS */
-        , _hoisted_110)]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Graduation Header "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_113, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_114, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_115, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("img", {
-          src: _ctx.user.profile_photo_url,
-          alt: "users",
-          "class": "h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0"
-        }, null, 8
-        /* PROPS */
-        , _hoisted_116), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_117, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_118, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.user.name), 1
-        /* TEXT */
-        ), graduation.created_at == graduation.updated_at ? ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", {
-          key: 0,
-          id: "graduation_".concat(graduation.id, "_date"),
-          "class": "text-sm text-gray-500 ml-2"
-        }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(new Date().getTime(), new Date(graduation.created_at).getTime())), 9
-        /* TEXT, PROPS */
-        , _hoisted_119)) : ((0,vue__WEBPACK_IMPORTED_MODULE_0__.openBlock)(), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementBlock)("span", {
-          key: 1,
-          id: "graduation_".concat(graduation.id, "_date"),
-          "class": "text-sm text-gray-500 ml-2"
-        }, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(_ctx.formatDate(new Date().getTime(), new Date(graduation.created_at).getTime())) + " (Editado) ", 9
-        /* TEXT, PROPS */
-        , _hoisted_120))])])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Graduation body "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_121, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_122, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_123, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(graduation.course), 1
-        /* TEXT */
-        ), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("span", _hoisted_124, (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(graduation.locale) + " - " + (0,vue__WEBPACK_IMPORTED_MODULE_0__.toDisplayString)(graduation.graduation_date), 1
-        /* TEXT */
-        )])]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createElementVNode)("div", _hoisted_125, [(0,vue__WEBPACK_IMPORTED_MODULE_0__.createVNode)(_component_jet_button, {
-          onClick: function onClick($event) {
-            return _ctx.destroyGrad(graduation.id);
-          },
-          "class": "ml-4 shadow-md",
-          onclick: "disabled"
-        }, {
-          "default": (0,vue__WEBPACK_IMPORTED_MODULE_0__.withCtx)(function () {
-            return [_hoisted_126];
-          }),
-          _: 2
-          /* DYNAMIC */
-
-        }, 1032
-        /* PROPS, DYNAMIC_SLOTS */
-        , ["onClick"])])])], 8
-        /* PROPS */
-        , _hoisted_107)]);
-      }), 128
-      /* KEYED_FRAGMENT */
-      ))]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div id=\"element\">\n                                    Hi. I'm #element.\n                                </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" IDEAS SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <hr class=\"border border-gray-100\">\n                                <div class=\"w-full ml-4\">\n                                    <p class=\"text-base\">\n                                        Ideias\n                                    </p>\n                                </div>\n                                <div v-if=\"userIdeasLoaded.data.length > 0\">\n                                    <div v-for=\"idea in userIdeasLoaded.data\" :key=\"idea.id\" class=\"my-2 mx-2\">\n                                        <idea\n                                            :ideaId=\"idea.id\"\n                                            :title=\"idea.title\"\n                                            :description=\"idea.description\"\n                                            :joinRequestsCounter=\"idea.join_requests.length\"\n                                            :joinRequests=\"idea.join_requests\"\n                                            :createdAt=\"idea.created_at\"\n                                            :updatedAt=\"idea.updated_at\"\n                                            :authorId=\"$page.props.user.id\"\n                                            :authorName=\"$page.props.user.name\"\n                                            :authorProfilePhoto=\"$page.props.user.profile_photo_url\"\n                                            :authorLastSeen=\"$page.props.user.last_seen\"\n                                        ></idea>\n                                    </div>\n                                    <div v-if=\"userIdeasLoaded.next_page_url != null\" class=\"mx-2\">\n                                        <button @click=\"goToMyIdeas()\" class=\"w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md\">Carregar mais</button>\n                                    </div>\n                                </div>\n                                <div v-else class=\"w-full mt-2\">\n                                    <p class=\"w-full text-center text-gray-500\">Ainda não adicionou</p>\n                                </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Interested Ideas "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div class=\"w-full mt-6\">\n                                    <p class=\"text-base font-semibold mx-2 text-gray-600\">\n                                        Ideias que esse usuário tem interesse\n                                    </p>\n                                </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Ideas "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div v-if=\"userJoinRequestsLoaded.data.length > 0\">\n                                    <div v-for=\"joinRequest in userJoinRequestsLoaded.data\" :key=\"joinRequest.id\" class=\"my-2 mx-2\">\n                                        <idea\n                                            :ideaId=\"joinRequest.idea.id\"\n                                            :title=\"joinRequest.idea.title\"\n                                            :description=\"joinRequest.idea.description\"\n                                            :joinRequestsCounter=\"joinRequest.idea.join_requests.length\"\n                                            :joinRequests=\"joinRequest.idea.join_requests\"\n                                            :createdAt=\"joinRequest.idea.created_at\"\n                                            :updatedAt=\"joinRequest.idea.updated_at\"\n                                            :authorId=\"joinRequest.idea.author.id\"\n                                            :authorName=\"joinRequest.idea.author.name\"\n                                            :authorProfilePhoto=\"joinRequest.idea.author.profile_photo_url\"\n                                            :authorLastSeen=\"joinRequest.idea.author.last_seen\"\n                                        ></idea>\n                                    </div>\n                                    <div v-if=\"userJoinRequestsLoaded.next_page_url != null\" class=\"mx-2\">\n                                        <button @click=\"goToMyIdeas()\" class=\"w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md\">Carregar mais</button>\n                                    </div>\n                                </div>\n                                <div v-else class=\"w-full mt-2\">\n                                    <p class=\"w-full text-center text-gray-500\">Ainda não se interessou por nenhuma</p>\n                                </div> ")])])])])])])];
+      , ["user-graduations"]), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div id=\"element\">\n                                    Hi. I'm #element.\n                                </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" IDEAS SECTION "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <hr class=\"border border-gray-100\">\n                                <div class=\"w-full ml-4\">\n                                    <p class=\"text-base\">\n                                        Ideias\n                                    </p>\n                                </div>\n                                <div v-if=\"userIdeasLoaded.data.length > 0\">\n                                    <div v-for=\"idea in userIdeasLoaded.data\" :key=\"idea.id\" class=\"my-2 mx-2\">\n                                        <idea\n                                            :ideaId=\"idea.id\"\n                                            :title=\"idea.title\"\n                                            :description=\"idea.description\"\n                                            :joinRequestsCounter=\"idea.join_requests.length\"\n                                            :joinRequests=\"idea.join_requests\"\n                                            :createdAt=\"idea.created_at\"\n                                            :updatedAt=\"idea.updated_at\"\n                                            :authorId=\"$page.props.user.id\"\n                                            :authorName=\"$page.props.user.name\"\n                                            :authorProfilePhoto=\"$page.props.user.profile_photo_url\"\n                                            :authorLastSeen=\"$page.props.user.last_seen\"\n                                        ></idea>\n                                    </div>\n                                    <div v-if=\"userIdeasLoaded.next_page_url != null\" class=\"mx-2\">\n                                        <button @click=\"goToMyIdeas()\" class=\"w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md\">Carregar mais</button>\n                                    </div>\n                                </div>\n                                <div v-else class=\"w-full mt-2\">\n                                    <p class=\"w-full text-center text-gray-500\">Ainda não adicionou</p>\n                                </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Interested Ideas "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div class=\"w-full mt-6\">\n                                    <p class=\"text-base font-semibold mx-2 text-gray-600\">\n                                        Ideias que esse usuário tem interesse\n                                    </p>\n                                </div> "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" Ideas "), (0,vue__WEBPACK_IMPORTED_MODULE_0__.createCommentVNode)(" <div v-if=\"userJoinRequestsLoaded.data.length > 0\">\n                                    <div v-for=\"joinRequest in userJoinRequestsLoaded.data\" :key=\"joinRequest.id\" class=\"my-2 mx-2\">\n                                        <idea\n                                            :ideaId=\"joinRequest.idea.id\"\n                                            :title=\"joinRequest.idea.title\"\n                                            :description=\"joinRequest.idea.description\"\n                                            :joinRequestsCounter=\"joinRequest.idea.join_requests.length\"\n                                            :joinRequests=\"joinRequest.idea.join_requests\"\n                                            :createdAt=\"joinRequest.idea.created_at\"\n                                            :updatedAt=\"joinRequest.idea.updated_at\"\n                                            :authorId=\"joinRequest.idea.author.id\"\n                                            :authorName=\"joinRequest.idea.author.name\"\n                                            :authorProfilePhoto=\"joinRequest.idea.author.profile_photo_url\"\n                                            :authorLastSeen=\"joinRequest.idea.author.last_seen\"\n                                        ></idea>\n                                    </div>\n                                    <div v-if=\"userJoinRequestsLoaded.next_page_url != null\" class=\"mx-2\">\n                                        <button @click=\"goToMyIdeas()\" class=\"w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md\">Carregar mais</button>\n                                    </div>\n                                </div>\n                                <div v-else class=\"w-full mt-2\">\n                                    <p class=\"w-full text-center text-gray-500\">Ainda não se interessou por nenhuma</p>\n                                </div> ")])])])])])])];
     }),
     _: 1
     /* STABLE */
@@ -123649,11 +124387,214 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
-const script = {}
+/* harmony import */ var _AddGraduationForm_vue_vue_type_template_id_2a148302__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AddGraduationForm.vue?vue&type=template&id=2a148302 */ "./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=template&id=2a148302");
+/* harmony import */ var _AddGraduationForm_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AddGraduationForm.vue?vue&type=script&lang=js */ "./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=script&lang=js");
+/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
 
 ;
-const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_0__["default"])(script, [['__file',"resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue"]])
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_AddGraduationForm_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_AddGraduationForm_vue_vue_type_template_id_2a148302__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Alert.vue":
+/*!*********************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Alert.vue ***!
+  \*********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Alert_vue_vue_type_template_id_2487d5f0__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Alert.vue?vue&type=template&id=2487d5f0 */ "./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=template&id=2487d5f0");
+/* harmony import */ var _Alert_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Alert.vue?vue&type=script&lang=js */ "./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=script&lang=js");
+/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_Alert_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_Alert_vue_vue_type_template_id_2487d5f0__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Pages/Profile/Components/Graduations/Alert.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue":
+/*!*******************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Index_vue_vue_type_template_id_6fa98d30__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=6fa98d30 */ "./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=template&id=6fa98d30");
+/* harmony import */ var _Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js */ "./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=script&lang=js");
+/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_Index_vue_vue_type_template_id_6fa98d30__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue":
+/*!*********************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue ***!
+  \*********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Index_vue_vue_type_template_id_558ed39b__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=558ed39b */ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=template&id=558ed39b");
+/* harmony import */ var _Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js */ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=script&lang=js");
+/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_Index_vue_vue_type_template_id_558ed39b__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue":
+/*!*******************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Top_vue_vue_type_template_id_d7a7ea44__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Top.vue?vue&type=template&id=d7a7ea44 */ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=template&id=d7a7ea44");
+/* harmony import */ var _Top_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Top.vue?vue&type=script&lang=js */ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=script&lang=js");
+/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_Top_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_Top_vue_vue_type_template_id_d7a7ea44__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue":
+/*!**************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue ***!
+  \**************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Index_vue_vue_type_template_id_02cf5912__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=02cf5912 */ "./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=template&id=02cf5912");
+/* harmony import */ var _Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js */ "./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=script&lang=js");
+/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_Index_vue_vue_type_template_id_02cf5912__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Pages/Profile/Components/Graduations/Card/Index.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue":
+/*!******************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Card_vue_vue_type_template_id_6117f231__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Card.vue?vue&type=template&id=6117f231 */ "./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=template&id=6117f231");
+/* harmony import */ var _Card_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Card.vue?vue&type=script&lang=js */ "./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=script&lang=js");
+/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_Card_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_Card_vue_vue_type_template_id_6117f231__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue"]])
+/* hot reload */
+if (false) {}
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue":
+/*!*****************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue ***!
+  \*****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var _Card_vue_vue_type_template_id_7d9d0d93__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Card.vue?vue&type=template&id=7d9d0d93 */ "./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=template&id=7d9d0d93");
+/* harmony import */ var _Card_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Card.vue?vue&type=script&lang=js */ "./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=script&lang=js");
+/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
+
+;
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_Card_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_Card_vue_vue_type_template_id_7d9d0d93__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue"]])
+/* hot reload */
+if (false) {}
+
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
 
@@ -123670,11 +124611,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
-const script = {}
+/* harmony import */ var _Index_vue_vue_type_template_id_14c5097e__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=14c5097e */ "./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=template&id=14c5097e");
+/* harmony import */ var _Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js */ "./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=script&lang=js");
+/* harmony import */ var C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./node_modules/vue-loader/dist/exportHelper.js */ "./node_modules/vue-loader/dist/exportHelper.js");
+
+
+
 
 ;
-const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_0__["default"])(script, [['__file',"resources/js/Pages/Profile/Components/Graduations/Index.vue"]])
+const __exports__ = /*#__PURE__*/(0,C_Users_Usuario_Documents_projetos_Suitless_new_Upgrade_to_laravel_9_Suitless_3_node_modules_vue_loader_dist_exportHelper_js__WEBPACK_IMPORTED_MODULE_2__["default"])(_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_1__["default"], [['render',_Index_vue_vue_type_template_id_14c5097e__WEBPACK_IMPORTED_MODULE_0__.render],['__file',"resources/js/Pages/Profile/Components/Graduations/Index.vue"]])
+/* hot reload */
+if (false) {}
+
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (__exports__);
 
@@ -125578,6 +126526,150 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=script&lang=js":
+/*!*********************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=script&lang=js ***!
+  \*********************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_AddGraduationForm_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_AddGraduationForm_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./AddGraduationForm.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=script&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=script&lang=js":
+/*!*********************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=script&lang=js ***!
+  \*********************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Alert_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Alert_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Alert.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=script&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=script&lang=js":
+/*!*******************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=script&lang=js ***!
+  \*******************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=script&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=script&lang=js":
+/*!*********************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=script&lang=js ***!
+  \*********************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=script&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=script&lang=js":
+/*!*******************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=script&lang=js ***!
+  \*******************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Top_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Top_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Top.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=script&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=script&lang=js":
+/*!**************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=script&lang=js ***!
+  \**************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=script&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=script&lang=js":
+/*!******************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=script&lang=js ***!
+  \******************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Card_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Card_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Card.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=script&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=script&lang=js":
+/*!*****************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=script&lang=js ***!
+  \*****************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Card_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Card_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Card.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=script&lang=js");
+ 
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=script&lang=js":
+/*!*********************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=script&lang=js ***!
+  \*********************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__["default"])
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_script_lang_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=script&lang=js */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=script&lang=js");
+ 
+
+/***/ }),
+
 /***/ "./resources/js/Pages/Profile/Components/OccupationArea/AddOccupationForm.vue?vue&type=script&lang=js":
 /*!************************************************************************************************************!*\
   !*** ./resources/js/Pages/Profile/Components/OccupationArea/AddOccupationForm.vue?vue&type=script&lang=js ***!
@@ -127270,6 +128362,150 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_0793ae02__WEBPACK_IMPORTED_MODULE_0__.render)
 /* harmony export */ });
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_0793ae02__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=template&id=0793ae02 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Experiences/Index.vue?vue&type=template&id=0793ae02");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=template&id=2a148302":
+/*!***************************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=template&id=2a148302 ***!
+  \***************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_AddGraduationForm_vue_vue_type_template_id_2a148302__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_AddGraduationForm_vue_vue_type_template_id_2a148302__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./AddGraduationForm.vue?vue&type=template&id=2a148302 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue?vue&type=template&id=2a148302");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=template&id=2487d5f0":
+/*!***************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=template&id=2487d5f0 ***!
+  \***************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Alert_vue_vue_type_template_id_2487d5f0__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Alert_vue_vue_type_template_id_2487d5f0__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Alert.vue?vue&type=template&id=2487d5f0 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Alert.vue?vue&type=template&id=2487d5f0");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=template&id=6fa98d30":
+/*!*************************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=template&id=6fa98d30 ***!
+  \*************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_6fa98d30__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_6fa98d30__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=template&id=6fa98d30 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue?vue&type=template&id=6fa98d30");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=template&id=558ed39b":
+/*!***************************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=template&id=558ed39b ***!
+  \***************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_558ed39b__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_558ed39b__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=template&id=558ed39b */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue?vue&type=template&id=558ed39b");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=template&id=d7a7ea44":
+/*!*************************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=template&id=d7a7ea44 ***!
+  \*************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Top_vue_vue_type_template_id_d7a7ea44__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Top_vue_vue_type_template_id_d7a7ea44__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Top.vue?vue&type=template&id=d7a7ea44 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue?vue&type=template&id=d7a7ea44");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=template&id=02cf5912":
+/*!********************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=template&id=02cf5912 ***!
+  \********************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_02cf5912__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_02cf5912__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=template&id=02cf5912 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue?vue&type=template&id=02cf5912");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=template&id=6117f231":
+/*!************************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=template&id=6117f231 ***!
+  \************************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Card_vue_vue_type_template_id_6117f231__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Card_vue_vue_type_template_id_6117f231__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Card.vue?vue&type=template&id=6117f231 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue?vue&type=template&id=6117f231");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=template&id=7d9d0d93":
+/*!***********************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=template&id=7d9d0d93 ***!
+  \***********************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Card_vue_vue_type_template_id_7d9d0d93__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Card_vue_vue_type_template_id_7d9d0d93__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Card.vue?vue&type=template&id=7d9d0d93 */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue?vue&type=template&id=7d9d0d93");
+
+
+/***/ }),
+
+/***/ "./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=template&id=14c5097e":
+/*!***************************************************************************************************!*\
+  !*** ./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=template&id=14c5097e ***!
+  \***************************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "render": () => (/* reexport safe */ _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_14c5097e__WEBPACK_IMPORTED_MODULE_0__.render)
+/* harmony export */ });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_clonedRuleSet_5_use_0_node_modules_vue_loader_dist_templateLoader_js_ruleSet_1_rules_2_node_modules_vue_loader_dist_index_js_ruleSet_0_use_0_Index_vue_vue_type_template_id_14c5097e__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!../../../../../../node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!../../../../../../node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./Index.vue?vue&type=template&id=14c5097e */ "./node_modules/babel-loader/lib/index.js??clonedRuleSet-5.use[0]!./node_modules/vue-loader/dist/templateLoader.js??ruleSet[1].rules[2]!./node_modules/vue-loader/dist/index.js??ruleSet[0].use[0]!./resources/js/Pages/Profile/Components/Graduations/Index.vue?vue&type=template&id=14c5097e");
 
 
 /***/ }),
@@ -129567,6 +130803,13 @@ var map = {
 	"./Profile/Components/Experiences/EditExp/Card.vue": "./resources/js/Pages/Profile/Components/Experiences/EditExp/Card.vue",
 	"./Profile/Components/Experiences/Index.vue": "./resources/js/Pages/Profile/Components/Experiences/Index.vue",
 	"./Profile/Components/Graduations/AddGraduationForm.vue": "./resources/js/Pages/Profile/Components/Graduations/AddGraduationForm.vue",
+	"./Profile/Components/Graduations/Alert.vue": "./resources/js/Pages/Profile/Components/Graduations/Alert.vue",
+	"./Profile/Components/Graduations/Card/Body/Index.vue": "./resources/js/Pages/Profile/Components/Graduations/Card/Body/Index.vue",
+	"./Profile/Components/Graduations/Card/Header/Index.vue": "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Index.vue",
+	"./Profile/Components/Graduations/Card/Header/Top.vue": "./resources/js/Pages/Profile/Components/Graduations/Card/Header/Top.vue",
+	"./Profile/Components/Graduations/Card/Index.vue": "./resources/js/Pages/Profile/Components/Graduations/Card/Index.vue",
+	"./Profile/Components/Graduations/DeleteExp/Card.vue": "./resources/js/Pages/Profile/Components/Graduations/DeleteExp/Card.vue",
+	"./Profile/Components/Graduations/EditGrad/Card.vue": "./resources/js/Pages/Profile/Components/Graduations/EditGrad/Card.vue",
 	"./Profile/Components/Graduations/Index.vue": "./resources/js/Pages/Profile/Components/Graduations/Index.vue",
 	"./Profile/Components/OccupationArea/AddOccupationForm.vue": "./resources/js/Pages/Profile/Components/OccupationArea/AddOccupationForm.vue",
 	"./Profile/Components/OccupationArea/Index.vue": "./resources/js/Pages/Profile/Components/OccupationArea/Index.vue",

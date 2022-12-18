@@ -81,7 +81,7 @@
                     preserveScroll: true
                 }).then(response => {
                     if(response.data.errors){
-                        this.editExpForm.errors = response.data.errors
+                        this.deletedExpResponse = response.data
                     } else {
                         this.deletedExpResponse = response.data
                         this.closeDestroyExp('destroy')
