@@ -19,7 +19,7 @@ import { debounce } from 'lodash/function'
 
 export default defineComponent({
     props: {
-        content_type: { type: String},
+        content_type: { type: String },
         loadMore: { type: Function },
     },
 

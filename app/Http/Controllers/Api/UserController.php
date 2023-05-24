@@ -177,7 +177,7 @@ class UserController extends Controller
                     'created_at' => $graduation->created_at,
                     'updated_at' => $graduation->updated_at
                 ],
-                'message' => 'Formação adicionada, ' . explode(' ', Auth::user()->name)[0] . '! ;)'
+                'message' => 'Formação adicionada!'
             ], Response::HTTP_OK);
         }
     }

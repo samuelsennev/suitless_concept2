@@ -1,6 +1,7 @@
 <template>
     <div class="flex items-center">
-        <img :src="authorPhoto" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover  flex-shrink-0">
+        <img :src="authorPhoto" alt="users" class="h-12 w-12 rounded-full mx-auto inline-block object-cover flex-shrink-0">
+        <span v-if="isUserOnline()" class="w-4 h-4 rounded-full bg-green-400 absolute z-0 ml-8 mt-9 border-2 border-white"></span>
         <div class="flex flex-col ml-2">
             <span class="font-bold text-sm text-black">
                 {{ authorName }}
@@ -33,9 +34,19 @@
             updatedAt: {
                 type: String,
                 required: true
+            },
+            lastSeen: {
+                type: String,
+                required: true
             }
         },
         methods: {
+            isUserOnline(){
+                var now = new Date().getTime()
+                var last_seen = new Date(this.lastSeen).getTime()
+
+                return now - last_seen <= (7 * 60) * 1000  ? true : false
+            },
             formatDate: function() {
                 let current = new Date().getTime()
                 let previous = new Date(this.createdAt).getTime()

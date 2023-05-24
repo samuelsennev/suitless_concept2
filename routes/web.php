@@ -26,7 +26,7 @@ Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(funct
     Route::get('/paginas', [PageController::class, 'allPages'])->name('allPages');
 
     Route::get('/pesquisar', [PageController::class, 'searchPage'])->name('searchPage');
-    
+
     Route::get('/ideia/{idea}', [PageController::class, 'seeIdea'])->name('seeIdea');
 
     Route::prefix('chat')->group(function(){
@@ -42,14 +42,18 @@ Route::middleware(['verified', 'auth:sanctum', 'isAllowedToLogin'])->group(funct
         Route::get('/{userName}', [PageController::class, 'getUserPage'])->name('get-userPage');
         Route::get('/{userId}/enviar-convite', [PageController::class, 'sendInvitePage'])->name('send-invite-page');
     });
-    
+
     Route::prefix('parcerias')->group(function(){
         Route::get('/', [PageController::class, 'showPartners'])->name('show-partners');
         Route::get('/convites-recebidos', [PageController::class, 'showReceivedInvites'])->name('show-received-invites');
         Route::get('/convites-enviados', [PageController::class, 'showSentInvites'])->name('show-sent-invites');
     });
 
-    Route::get('/meu-perfil', [PageController::class, 'myProfile'])->name('my-profile');
+    Route::prefix('/meu-perfil')->group(function(){
+        Route::get('/', [PageController::class, 'myProfile'])->name('my-profile');
+        Route::get('/{recordType}/tudo', [PageController::class, 'seeAllMyRecords'])->name('all-my-records');
+    });
+
     Route::get('/minhas-ideias', [PageController::class, 'myIdeas'])->name('my-ideas');
 
     Route::get('/sugestoes', [PageController::class, 'getSuggestionsPage'])->name('get-suggestionsPage');

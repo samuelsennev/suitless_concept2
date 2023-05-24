@@ -14,7 +14,6 @@ return new class extends Migration
     public function up()
     {
         Schema::table('join_requests', function (Blueprint $table) {
-            $table->dropForeign('likes_post_id_foreign');
             $table->dropForeign('likes_user_id_foreign');
             $table->renameColumn('post_id', 'idea_id');
 

@@ -1,26 +1,25 @@
 <template>
-    <div class="mt-3 mb-2 mx-2 inline-block">
+    <div class="my-2 mx-2 inline-block">
         <div class="flex flex-col">
             <AddOccupationForm @occupation-added="syncOccupationData($event)"/>
 
             <!-- Occupation areas -->
-            <div class="grid grid-cols-3 mt-2 flex items-stretch gap-2">
+            <div class="grid grid-cols-3 my-4 flex items-stretch gap-2">
                 <button @click="showOccupationDetailsModal(occupation_area)" v-for="occupation_area in userOccupationAreasLoaded" :key="occupation_area.id"
                     class="p-2 shadow-md rounded-2xl bg-white">
                     <div class="w-full flex items-center">
                         <p class="w-full text-base text-center font-semibold">{{ occupation_area.area }}</p>
                     </div>
                 </button>
-
-                <!-- Occupation's details Modal -->
-                <DetailsModal
-                    :data="occupationDetailsModal"
-                    @update-occupation="syncOccupationData($event)"
-                    @remove-destroyed-occupation="syncOccupationData($event)"
-                />
             </div>
         </div>
     </div>
+    <!-- Occupation's details Modal -->
+    <DetailsModal
+        :data="occupationDetailsModal"
+        @update-occupation="syncOccupationData($event)"
+        @remove-destroyed-occupation="syncOccupationData($event)"
+    />
 </template>
 
 <script>

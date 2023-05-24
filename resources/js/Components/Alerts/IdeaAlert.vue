@@ -1,7 +1,7 @@
 <template>
     <div v-if="idea_alert.show">
-        <div class="mb-4 rounded-2xl container flex items-center text-white text-sm font-bold px-4 py-2 relative" 
-            :class="idea_alert.type == 'success' ? 'bg-green-400' : 'bg-red-500'"
+        <div class="mb-4 rounded-2xl container flex items-center text-white text-sm font-bold px-4 py-2 relative"
+            :class="idea_alert.type == 'success' ? 'bg-green-500' : 'bg-red-500'"
             :id="`idea_${idea_id}_destroyed_alert`"
             role="alert">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">

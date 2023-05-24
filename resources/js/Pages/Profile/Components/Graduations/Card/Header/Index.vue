@@ -5,6 +5,7 @@
             :authorName="authorName"
             :createdAt="createdAt"
             :updatedAt="updatedAt"
+            :lastSeen="$page.props.user.last_seen"
         />
         <div class="flex items-center">
             <div class="relative">

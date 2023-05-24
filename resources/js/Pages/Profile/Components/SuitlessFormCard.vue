@@ -102,7 +102,9 @@
             'stored-occupation',
             'occupation-form-reseted',
             'stored-experience',
-            'experience-form-reseted'
+            'experience-form-reseted',
+            'stored-graduation',
+            'graduation-form-reseted'
         ],
         methods: {
             errorFormat: function(errors) {

@@ -20,8 +20,8 @@
 
     <!-- Add Experience Form -->
     <SuitlessFormCard
-        @stored-experience="dealWithGradEvent($event)"
-        @experience-form-reseted="dealWithGradEvent($event)"
+        @stored-graduation="dealWithGradEvent($event)"
+        @graduation-form-reseted="dealWithGradEvent($event)"
         :id="'addGraduation'"
         :form-id="'addGraduationForm'"
         :form-type="3"

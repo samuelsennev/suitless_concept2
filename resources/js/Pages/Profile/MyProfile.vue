@@ -31,50 +31,23 @@
 
                                 <!-- OCCUPATION AREAS SECTION -->
                                 <OccupationArea :user-occupation-areas="userOccupationAreas"/>
-                                <hr class="border border-gray-100">
+                                <hr class="border border-gray-100"/>
 
                                 <!-- EXPERIENCES SECTION -->
                                 <Experiences :user-experiences="userExperiences"/>
-                                <hr class="border border-gray-100">
+                                <hr class="border border-gray-100"/>
 
                                 <!-- GRADUATIONS SECTION -->
                                 <Graduations :user-graduations="userGraduations"/>
-                                <hr class="border border-gray-100">
+                                <hr class="border border-gray-100"/>
 
                                 <!-- IDEAS SECTION -->
-                                <!-- <UserIdeas :user-ideas="userIdeas"/> -->
+                                <Ideas :ideas="userIdeas"/>
+                                <hr class="border border-gray-100"/>
 
                                 <!-- Interested Ideas -->
-                                <!-- <div class="w-full mt-6">
-                                    <p class="text-base font-semibold mx-2 text-gray-600">
-                                        Ideias que esse usuário tem interesse
-                                    </p>
-                                </div> -->
-
-                                <!-- Ideas -->
-                                <!-- <div v-if="userJoinRequestsLoaded.data.length > 0">
-                                    <div v-for="joinRequest in userJoinRequestsLoaded.data" :key="joinRequest.id" class="my-2 mx-2">
-                                        <idea
-                                            :ideaId="joinRequest.idea.id"
-                                            :title="joinRequest.idea.title"
-                                            :description="joinRequest.idea.description"
-                                            :joinRequestsCounter="joinRequest.idea.join_requests.length"
-                                            :joinRequests="joinRequest.idea.join_requests"
-                                            :createdAt="joinRequest.idea.created_at"
-                                            :updatedAt="joinRequest.idea.updated_at"
-                                            :authorId="joinRequest.idea.author.id"
-                                            :authorName="joinRequest.idea.author.name"
-                                            :authorProfilePhoto="joinRequest.idea.author.profile_photo_url"
-                                            :authorLastSeen="joinRequest.idea.author.last_seen"
-                                        ></idea>
-                                    </div>
-                                    <div v-if="userJoinRequestsLoaded.next_page_url != null" class="mx-2">
-                                        <button @click="goToMyIdeas()" class="w-full p-2 bg-white text-gray-500 rounded-2xl shadow-md">Carregar mais</button>
-                                    </div>
-                                </div>
-                                <div v-else class="w-full mt-2">
-                                    <p class="w-full text-center text-gray-500">Ainda não se interessou por nenhuma</p>
-                                </div> -->
+                                <InterestedIdeas :ideas="userJoinRequests"/>
+                                <hr class="border border-gray-100"/>
                             </div>
                         </div>
                     </div>
@@ -91,7 +64,8 @@
     import JetDropdown from '@/Jetstream/Dropdown.vue';
     import JetButton from '@/Jetstream/Button.vue';
     import { Inertia } from '@inertiajs/inertia';
-    import UserIdeas from '@/Components/Ideas/Index.vue';
+    import Ideas from './Components/Ideas/Index.vue';
+    import InterestedIdeas from './Components/InterestedIdeas/Index.vue'
     import OccupationArea from './Components/OccupationArea/Index.vue';
     import Experiences from './Components/Experiences/Index.vue';
     import Graduations from './Components/Graduations/Index.vue';
@@ -102,16 +76,11 @@
             JetInputError,
             JetDropdown,
             JetButton,
-            UserIdeas,
             OccupationArea,
             Experiences,
             Graduations,
-        },
-        data() {
-            return {
-                // userIdeasLoaded: this.userIdeas,
-                // userJoinRequestsLoaded: this.userJoinRequests,
-            }
+            Ideas,
+            InterestedIdeas,
         },
         props: {
             user: Object,
@@ -121,14 +90,18 @@
             userExperiences: Object,
             userGraduations: Object,
         },
+        data() {
+            return {
+                userJoinRequestsLoaded: this.userJoinRequests,
+            }
+        },
         methods: {
+            seeAll(content){
+                console.log("seeAll: " + content)
+            },
             goToMyIdeas(){
                 return Inertia.get(route('my-ideas'))
             },
-
-            // seeIdea(ideaId){
-            //     Inertia.get(route('seeIost', ideaId))
-            // }
         },
     })
 </script>
